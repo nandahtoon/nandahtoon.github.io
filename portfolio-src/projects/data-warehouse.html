@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Nanda Htoon’s portfolio in IT operations, enterprise infrastructure and business systems.">
+<title>Data warehouse &amp; reporting | Nanda Htoon</title>
+<style>
+:root{color-scheme:light;--paper:#f8f6f0;--ink:#192d3b;--muted:#495b65;--accent:#865826;--line:#d9d5c9;--navy:#162c39;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+a{color:inherit;text-underline-offset:.28em}
+a:focus-visible{outline:3px solid #aa7236;outline-offset:5px}
+a:hover{text-decoration-thickness:2px}
+.wrap{width:min(1120px,calc(100% - 64px));margin-inline:auto}
+header{border-bottom:1px solid var(--line)}
+nav,nav ul,.brand,footer .wrap{display:flex;align-items:center;gap:24px;justify-content:space-between}
+nav{min-height:76px;padding:10px 0}
+nav ul{list-style:none;padding:0;margin:0;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:.91rem;font-weight:650}
+nav a:hover{text-decoration:underline}
+.brand{gap:12px;white-space:nowrap}
+.monogram{border:1px solid var(--line);padding:3px 8px;color:var(--accent);font:1.1rem var(--serif)}
+.hero{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);align-items:center;gap:clamp(24px,6vw,76px);padding-block:clamp(44px,8vw,106px)}
+.kicker,.tag{text-transform:uppercase;letter-spacing:.13em;font-size:.73rem;font-weight:750;color:var(--accent)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08}
+h1{font-size:clamp(3.45rem,8vw,7rem);letter-spacing:-.055em;margin:12px 0 20px}
+h2{font-size:clamp(2.15rem,4.5vw,3.55rem);letter-spacing:-.035em}
+h3{font-size:clamp(1.43rem,2.2vw,1.85rem)}
+.lead{font-size:clamp(1.14rem,2.4vw,1.45rem);line-height:1.35;font-weight:560;max-width:32ch}
+.summary{color:var(--muted);margin:16px 0 24px;max-width:57ch}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px}
+.button{display:inline-flex;min-height:46px;align-items:center;background:var(--navy);color:#fff;padding:8px 17px;text-decoration:none;font-weight:650}
+.button:hover{background:#2c4857}
+.profile{background:var(--navy);color:#fff;padding:clamp(20px,4vw,40px);border-top:4px solid #b58d57}
+.profile h2{font-size:1.75rem;letter-spacing:0;margin-bottom:14px}
+dl{margin:0}
+dl div{padding:13px 0;border-top:1px solid #526771}
+dt{color:#e5bf88;font-size:.79rem}
+dd{margin:3px 0 0}
+section{border-top:1px solid var(--line);padding-block:clamp(34px,6vw,68px);scroll-margin-top:12px}
+.section-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px 32px;margin-bottom:22px}
+.section-heading p,article p,#connect p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px}
+article{padding:23px 0;border-top:1px solid var(--line)}
+article p{margin-top:9px;max-width:49ch}
+.tag{margin-bottom:9px}
+.skills{background:#eeece3}
+ul.interests{display:flex;flex-wrap:wrap;list-style:none;gap:8px;padding:0;margin:0}
+.interests li{border:1px solid #c9c4b7;padding:5px 11px}
+#connect p{max-width:57ch;margin-bottom:15px}
+footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:.88rem}
+.skip{position:absolute;left:12px;top:-100px;background:white;padding:8px}
+.skip:focus{top:8px}
+@media(max-width:720px){.wrap{width:calc(100% - 36px)}.hero,.grid{grid-template-columns:1fr}nav{align-items:flex-start;flex-wrap:wrap;gap:6px 20px}nav ul{gap:6px 16px}nav li a{display:inline-flex;min-height:44px;align-items:center}}
+
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+nav a{display:inline-flex;align-items:center;min-height:44px}
+.hero{position:relative}
+.hero .lead{max-width:29ch}
+.text-link{min-height:44px;display:inline-flex;align-items:center;gap:7px;font-weight:650}
+.button{border-radius:4px;gap:8px}
+.profile{background:linear-gradient(140deg,#203b49,var(--navy) 68%);border-radius:5px;box-shadow:0 12px 30px #162c3917}
+.profile dl div:last-child{padding-bottom:0}
+#experience{background:#f1eee6}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.filters button{border:1px solid #bbb6aa;background:transparent;color:var(--ink);font:inherit;font-size:.87rem;font-weight:640;padding:7px 13px;min-height:44px;border-radius:4px;cursor:pointer}
+.filters button:hover{border-color:var(--ink)}
+.filters button:focus-visible{outline:3px solid #aa7236;outline-offset:3px}
+.filters button[aria-pressed=true]{background:var(--navy);color:white;border-color:var(--navy)}
+.case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.case{background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:clamp(17px,3vw,29px)}
+.case .tag{margin:0 0 8px;color:var(--accent)}
+.case.featured{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px 48px;align-items:center;border-left:4px solid #a87943}
+.featured h3{font-size:clamp(1.75rem,3.6vw,2.65rem)}
+.project-facts{border-left:1px solid var(--line);padding-left:22px}
+.project-facts div{border:0;padding:6px 0}
+.project-facts dt{color:var(--accent);font-weight:700}
+.project-facts dd{font-size:.93rem}
+.skills{background:var(--paper)}
+#connect{background:var(--navy);color:white}
+#connect p{color:#e2e9ec}
+#connect .button{background:var(--paper);color:var(--navy)}
+#connect .button:hover{background:#e9dfcf}
+@media(max-width:650px){
+  .case-grid,.case.featured{grid-template-columns:1fr}
+  .project-facts{border-left:0;border-top:1px solid var(--line);padding:9px 0 0}
+}
+
+.organization{font-size:.88rem;font-weight:700;color:var(--accent)}
+.stack{padding-top:11px;border-top:1px solid var(--line);font-size:.84rem}
+.case .stack{margin-top:15px;max-width:none}
+.career-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:24px 56px}
+.career-intro{margin:12px 0 0;max-width:32ch;color:var(--muted)}
+.career-list{list-style:none;margin:0;padding:0}
+.career-list li{display:grid;grid-template-columns:minmax(0,105px) minmax(0,1fr);gap:8px 18px;border-top:1px solid var(--line);padding:16px 0}
+.career-list h3{font-size:1.32rem}
+.career-list p{margin-top:4px}
+.career-list p:last-child{color:var(--muted)}
+.career-period{font-size:.85rem;font-weight:700;font-variant-numeric:tabular-nums}
+@media(max-width:720px){.career-layout{grid-template-columns:1fr}.career-list li{grid-template-columns:minmax(0,80px) minmax(0,1fr)}}
+@media print{header,footer,.actions,.filters{display:none!important}.wrap{width:100%}.hero,section{padding:16px 0}article,.career-list li{break-inside:avoid}.profile,#connect{background:white;color:var(--ink);box-shadow:none}#connect p,.profile dt{color:var(--ink)}}
+
+@media screen {
+  .masthead{background:radial-gradient(ellipse at 85% 0%,#284658 0,transparent 57%),#142c38;color:#fff;border-bottom:4px solid #ae895f}
+  .masthead .kicker{color:#edc495;display:flex;align-items:center;gap:12px}
+  .masthead .kicker::before{content:"";width:32px;border-top:1px solid currentColor}
+  .masthead .summary{color:#dde6e8}
+  .masthead .button{background:#f4e9d8;color:#182d37}
+  .masthead .button:hover{background:white}
+  .masthead .profile{background:#f4efe5;color:#192d3b;border:0;border-radius:2px;box-shadow:7px 7px 0 #aa865c;padding:clamp(20px,3vw,36px)}
+  .profile dt{color:#805522}
+  .profile dl div{border-color:#cec6b7}
+  .monogram{background:var(--navy);color:#f0dabe;border:0;padding:7px 9px}
+  #experience{background:#faf8f3}
+  .case{background:#fffefb}
+  .case.featured{background:#eee8db;border-color:#d9cbb4;border-left-color:#95652e}
+  .case-grid{align-items:stretch}
+  .career-list li{border-top:0;border-left:1px solid #c8b698;position:relative;padding:0 0 24px 18px;margin-left:4px}
+  .career-list li::before{content:"";position:absolute;left:-4px;top:8px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .career-list li:last-child{padding-bottom:0}
+  @media(max-width:720px){.hero{padding-block:38px 44px}.profile{margin-right:7px}nav ul{column-gap:14px}}
+}
+@media screen and (max-width:720px){.masthead .profile{display:none}.hero{padding-block:32px}.hero h1{margin-block:8px}.hero .summary{margin-block:10px 16px}}
+.case .project-link{display:inline-flex;align-items:center;min-height:44px;font-weight:650}.detail{max-width:750px;padding-block:50px}.detail h1{font-size:clamp(2.4rem,6vw,4.8rem)}.detail h2{font-size:1.65rem;margin:26px 0 8px}</style>
+</head>
+<body><main><article class="wrap detail" id="data-warehouse"><a href="../index.html#experience">← All case studies</a><h1>Data warehouse &amp; reporting</h1><p>Led the team developing a data warehouse and prepared quarterly reports for the board. Supported initiatives including Odoo procure-to-pay and digital field applications.</p><h2>Reporting audience</h2><p>At Early Dawn I prepared customized quarterly reports for the board and supported the core banking system and infrastructure across the head office and branches.</p></article></main></body></html>
