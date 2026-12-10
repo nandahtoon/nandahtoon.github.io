@@ -162,7 +162,8 @@ const server = http.createServer((req,res)=>{
           assert.ok(await vpn.isVisible());
           assert.ok((await vpn.textContent()).includes('FortiGate 30E-3G4G-INTL'));
           assert.ok((await vpn.textContent()).includes('LTE router / firewall'));
-          assert.ok((await page.locator('article.detail').textContent()).includes('The firewall platform was Fortinet FortiGate'));
+          assert.ok((await page.locator('article.detail').textContent()).includes('The head office firewall was Fortinet FortiGate 200E'));
+          assert.ok((await vpn.textContent()).includes('Head office · FortiGate 200E'));
           assert.ok(!(await vpn.textContent()).includes('Teltonika RUT950'));
           assert.ok(!(await page.locator('article.detail').textContent()).includes('FortiGate 40F-3G4G'));
           assert.ok((await page.locator('article.detail').textContent()).includes('Hardware model confirmed by firsthand implementation experience'));
