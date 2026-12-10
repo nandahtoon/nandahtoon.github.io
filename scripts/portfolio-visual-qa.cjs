@@ -110,6 +110,10 @@ const server = http.createServer((req,res)=>{
           assert.ok(await page.locator('.governance-grid:not(.support-model)').isVisible());
           assert.ok(await page.locator('.support-model').isVisible());
           assert.ok((await page.locator('article.detail').textContent()).includes('Evaluated Spiceworks and Jira for ticketing'));
+          const controls=page.locator('table[aria-label="Regional IT operations controls"]');
+          assert.equal(await controls.locator('tbody tr').count(),5);
+          assert.deepEqual(await controls.locator('tbody th').allTextContents(),['Weekly reports','Monthly reports','Site visit plans','Preventive maintenance schedules','Standard operating procedures (SOPs)']);
+          assert.ok(await controls.isVisible());
           const home=await page.request.get(origin+'/index.html');assert.ok(home.ok());
           assert.ok((await home.text()).includes('href="projects/pgmf-it-governance.html"'),'homepage governance link');
         }
