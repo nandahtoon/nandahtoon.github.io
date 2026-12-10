@@ -1,0 +1,79 @@
+const { chromium } = require('playwright');
+const fs = require('node:fs');
+const path = require('node:path');
+const http = require('node:http');
+const assert = require('node:assert/strict');
+const root = process.cwd();
+const names = ['enterprise-infrastructure','nationwide-ipvpn','squid-digital-field','pgmf-core-banking','windows-endpoint-management'];
+const expected = [1,4,1,1,1];
+const out = path.resolve(process.env.QA_OUTPUT || 'qa-artifacts');
+fs.mkdirSync(out,{recursive:true});
+const mime = {'.html':'text/html; charset=utf-8','.js':'application/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
+const server = http.createServer((req,res)=>{
+  const p = path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));
+  const f = p===root ? path.join(root,'index.html') : p;
+  if (!f.startsWith(root+path.sep) || !fs.existsSync(f) || !fs.statSync(f).isFile()) {res.writeHead(404).end();return;}
+  res.writeHead(200,{'Content-Type':mime[path.extname(f)] || 'application/octet-stream'});
+  fs.createReadStream(f).pipe(res);
+});
+(async()=>{
+  let browser;
+  try {
+    await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+    const origin='http://127.0.0.1:'+server.address().port;
+    browser=await chromium.launch({headless:true});
+    const issues=[], report=[];
+    for (const [i,name] of names.entries()) {
+      const rel='projects/'+name+'.html';
+      assert.equal(fs.readFileSync(rel,'utf8'),fs.readFileSync('portfolio-src/'+rel,'utf8'),name+' source parity');
+      for (const [width,height] of [[1440,900],[390,844],[320,760]]) {
+        const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1});
+        page.on('pageerror',e=>issues.push(name+' '+width+' JS: '+e.message));
+        const response=await page.goto(origin+'/'+rel,{waitUntil:'load'});
+        assert.equal(response.status(),200);
+        await page.evaluate(()=>document.fonts.ready);
+        const result=await page.evaluate(()=>{
+          const bad=[];
+          if(document.documentElement.scrollWidth>innerWidth+2)bad.push('document horizontal overflow');
+          const svgs=[...document.querySelectorAll('svg.technical-svg')];
+          const details=[...document.querySelectorAll('.text-diagram')];
+          for(const [i,svg] of svgs.entries()){
+            const vb=svg.viewBox.baseVal;
+            const rect=svg.getBoundingClientRect();
+            if(rect.width<=0||rect.height<=0)bad.push('SVG '+i+' invisible');
+            const wrapper=svg.closest('.technical-visual');
+            if(!wrapper||wrapper.tabIndex!==0)bad.push('SVG '+i+' missing accessible scroll');
+            if(wrapper&&wrapper.scrollWidth>wrapper.clientWidth+1){wrapper.scrollLeft=wrapper.scrollWidth; if(wrapper.scrollLeft<=0)bad.push('SVG '+i+' not scrollable');wrapper.scrollLeft=0;}
+            for(const t of svg.querySelectorAll('text')){
+              const b=t.getBBox();
+              if(b.x<vb.x-1||b.y<vb.y-1||b.x+b.width>vb.x+vb.width+1||b.y+b.height>vb.y+vb.height+1)bad.push('SVG '+i+' clipped label: '+t.textContent);
+            }
+            const labels=[...svg.querySelectorAll('text')].map(t=>({text:t.textContent,b:t.getBBox()}));
+            for(let a=0;a<labels.length;a++)for(let b=a+1;b<labels.length;b++){
+              const x=labels[a].b,y=labels[b].b;
+              if(Math.min(x.x+x.width,y.x+y.width)-Math.max(x.x,y.x)>3 && Math.min(x.y+x.height,y.y+y.height)-Math.max(x.y,y.y)>3)bad.push('SVG '+i+' label overlap: '+labels[a].text+' / '+labels[b].text);
+            }
+            for(const marker of svg.querySelectorAll('[marker-end]')){
+              const ref=marker.getAttribute('marker-end').match(/^url\(#(.+)\)$/);
+              if(!ref||!document.getElementById(ref[1]))bad.push('SVG '+i+' unresolved marker');
+            }
+          }
+          return {count:svgs.length,details:details.length,bad};
+        });
+        if(result.count!==expected[i])issues.push(name+' '+width+' diagram count '+result.count);
+        issues.push(...result.bad.map(s=>name+' '+width+' '+s));
+        if(result.details<1)issues.push(name+' missing text fallback');
+        const disclosure=page.locator('.text-diagram summary').first();await disclosure.click();assert.equal(await disclosure.locator('..').getAttribute('open'),'');
+        await disclosure.click();
+        const links=await page.locator('a[href]').evaluateAll(as=>as.map(a=>a.href).filter(u=>u.startsWith(location.origin)));
+        for(const url of new Set(links)){if(!(await fetch(url)).ok)issues.push('broken local link '+url);}
+        await page.screenshot({path:path.join(out,name+'-'+width+'.png'),fullPage:true});
+        for(const [j,svg] of (await page.locator('svg.technical-svg').all()).entries())if(width===1440)await svg.screenshot({path:path.join(out,name+'-diagram-'+(j+1)+'.png')});
+        report.push({name,width,diagrams:result.count,issues:result.bad});await page.close();
+      }
+    }
+    fs.writeFileSync(path.join(out,'report.json'),JSON.stringify({report,issues},null,2));
+    console.log(JSON.stringify({pages:report.length,diagramChecks:report.reduce((n,r)=>n+r.diagrams,0),issues},null,2));
+    assert.equal(issues.length,0,issues.join('\n'));
+  }finally{if(browser)await browser.close();server.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});
