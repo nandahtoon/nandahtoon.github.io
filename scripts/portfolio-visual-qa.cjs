@@ -143,6 +143,8 @@ const server = http.createServer((req,res)=>{
           await home.close();
         }else if(name==='core-banking'){
           assert.equal(await page.locator('.project-facts dd').first().textContent(),'IT Manager (2019–2020)');
+          assert.ok((await page.locator('article.detail').textContent()).includes('existing core banking platform during my tenure was Temenos T24'));
+          assert.ok((await page.locator('article.detail').textContent()).includes('target product name and final migration outcome remain unverified'));
           assert.equal(await page.locator('.governance-grid > div').count(),6);
           assert.equal(await page.locator('table[aria-label="Fullerton data and continuity scope"] tbody tr').count(),5);
           assert.ok(await page.locator('figure[aria-label="Fullerton functional responsibility model"]').isVisible());
