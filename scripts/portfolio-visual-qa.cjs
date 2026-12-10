@@ -147,6 +147,8 @@ const server = http.createServer((req,res)=>{
           assert.ok((await page.locator('article.detail').textContent()).includes('target product name and final migration outcome remain unverified'));
           assert.equal(await page.locator('.governance-grid > div').count(),6);
           assert.equal(await page.locator('table[aria-label="Fullerton data and continuity scope"] tbody tr').count(),5);
+          assert.ok((await page.locator('article.detail').textContent()).includes('My primary responsibilities were IT operations, MIS support, data migration and project implementation'));
+          assert.ok(!(await page.locator('article.detail').textContent()).includes('direct development of ETL'));
           assert.ok(await page.locator('figure[aria-label="Fullerton functional responsibility model"]').isVisible());
           const home=await page.request.get(origin+'/index.html');
           assert.ok((await home.text()).includes('href="projects/core-banking.html"'));
