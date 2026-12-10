@@ -167,6 +167,9 @@ const server = http.createServer((req,res)=>{
           for(const term of ['MikroTik Cloud Core Router (CCR)','MPT internet','Telenor internet','Central VPN & internet gateway'])assert.ok((await vpn.textContent()).includes(term));
           assert.equal(await page.locator('table[aria-label="Hayman network continuity measures"] tbody tr').count(),5);
           assert.ok((await page.locator('article.detail').textContent()).includes('Synology network-attached storage (NAS) services were available'));
+          const nas=page.locator('figure[aria-label="Hayman local storage and backup responsibilities"]');
+          assert.ok(await nas.isVisible());
+          for(const term of ['File sharing','Centralized backup','Musoni cloud CBS','Offline CBS database copies'])assert.ok((await nas.textContent()).includes(term));
           assert.ok((await page.locator('article.detail').textContent()).includes('higher-tier model than the CCR1036'));
           assert.ok((await page.locator('article.detail').textContent()).includes('not an assertion of installed equipment'));
           assert.ok(!(await vpn.textContent()).includes('Teltonika RUT950'));
