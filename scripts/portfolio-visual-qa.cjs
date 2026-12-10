@@ -4,8 +4,8 @@ const path = require('node:path');
 const http = require('node:http');
 const assert = require('node:assert/strict');
 const root = process.cwd();
-const names = ['enterprise-infrastructure','nationwide-ipvpn','squid-digital-field','pgmf-core-banking','windows-endpoint-management'];
-const expected = [1,4,1,1,1];
+const names = ['enterprise-infrastructure','nationwide-ipvpn','squid-digital-field','pgmf-core-banking','windows-endpoint-management','pgmf-inhouse-applications'];
+const expected = [1,4,1,1,1,0];
 const out = path.resolve(process.env.QA_OUTPUT || 'qa-artifacts');
 fs.mkdirSync(out,{recursive:true});
 const mime = {'.html':'text/html; charset=utf-8','.js':'application/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
@@ -72,9 +72,32 @@ const server = http.createServer((req,res)=>{
         });
         if(result.count!==expected[i])issues.push(name+' '+width+' diagram count '+result.count);
         issues.push(...result.bad.map(s=>name+' '+width+' '+s));
-        if(result.details<1)issues.push(name+' missing text fallback');
-        const disclosure=page.locator('.text-diagram summary').first();await disclosure.click();assert.equal(await disclosure.locator('..').getAttribute('open'),'');
-        await disclosure.click();
+        if(expected[i]>0){
+          if(result.details<1)issues.push(name+' missing text fallback');
+          const disclosure=page.locator('.text-diagram summary').first();await disclosure.click();assert.equal(await disclosure.locator('..').getAttribute('open'),'');
+          await disclosure.click();
+        }else{
+          assert.equal(await page.locator('.scope-grid > div').count(),2);
+          const stacks=await page.locator('.scope-grid .app-stack').allTextContents();
+          assert.equal(stacks.length,2);
+          assert.ok(stacks[0].includes('C# · .NET · ASP.NET · JavaScript · Microsoft SQL Server'));
+          assert.ok(stacks[1].includes('PHP · JavaScript · MySQL'));
+          assert.equal(await page.locator('.lifecycle > div').count(),4);
+          assert.equal(await page.locator('.ppi-flow .arch-node').count(),4);
+          assert.ok((await page.locator('.ppi-flow').textContent()).includes('Field loan officers & MIS officers'));
+          assert.ok((await page.locator('.ppi-flow').textContent()).includes('Reporting and analysis'));
+          assert.ok((await page.locator('article.detail').textContent()).includes('developed specifically for PGMF'));
+          assert.ok((await page.locator('article.detail').textContent()).includes('Related program context — LIFT and MARC'));
+          assert.ok((await page.locator('article.detail').textContent()).includes('not evidence that MARC or its partner institutions used my particular application'));
+          assert.ok((await page.locator('article.detail').textContent()).includes('subsequent adoption after my departure is unknown'));
+          assert.equal(await page.locator('table[aria-label="Confirmed asset management record categories"] tbody tr').count(),5);
+          assert.ok((await page.locator('table[aria-label="Confirmed asset management record categories"]').textContent()).includes('Budget used to purchase each asset'));
+          assert.ok((await page.locator('.scope-grid').textContent()).includes('IT Asset & Equipment Lifecycle Management'));
+          assert.ok((await page.locator('article.detail').textContent()).includes('hosted centrally and used by the entire IT team'));
+          const visible=await page.locator('.scope-grid').isVisible();if(!visible)issues.push(name+' missing application scope');
+          const home=await page.request.get(origin+'/index.html');assert.ok(home.ok());
+          assert.ok((await home.text()).includes('href="projects/pgmf-inhouse-applications.html"'),'homepage case study link');
+        }
         const links=await page.locator('a[href]').evaluateAll(as=>as.map(a=>a.href).filter(u=>u.startsWith(location.origin)));
         for(const url of new Set(links)){if(!(await fetch(url)).ok)issues.push('broken local link '+url);}
         await page.screenshot({path:path.join(out,name+'-'+width+'.png'),fullPage:true});
