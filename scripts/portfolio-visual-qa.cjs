@@ -78,6 +78,11 @@ const server = http.createServer((req,res)=>{
           await disclosure.click();
         }else{
           assert.equal(await page.locator('.scope-grid > div').count(),3);
+          const stacks=await page.locator('.scope-grid .app-stack').allTextContents();
+          assert.equal(stacks.length,3);
+          assert.ok(stacks[0].includes('C# · .NET · ASP.NET · JavaScript'));
+          assert.ok(stacks[1].includes('PHP · JavaScript · MySQL'));
+          assert.ok(stacks[2].includes('PHP · JavaScript · MySQL'));
           const visible=await page.locator('.scope-grid').isVisible();if(!visible)issues.push(name+' missing application scope');
           const home=await page.request.get(origin+'/index.html');assert.ok(home.ok());
           assert.ok((await home.text()).includes('href="projects/pgmf-inhouse-applications.html"'),'homepage case study link');
