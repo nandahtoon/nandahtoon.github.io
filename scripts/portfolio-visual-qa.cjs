@@ -4,8 +4,8 @@ const path = require('node:path');
 const http = require('node:http');
 const assert = require('node:assert/strict');
 const root = process.cwd();
-const names = ['enterprise-infrastructure','nationwide-ipvpn','squid-digital-field','pgmf-core-banking','windows-endpoint-management'];
-const expected = [1,4,1,1,1];
+const names = ['enterprise-infrastructure','nationwide-ipvpn','squid-digital-field','pgmf-core-banking','windows-endpoint-management','pgmf-inhouse-applications'];
+const expected = [1,4,1,1,1,0];
 const out = path.resolve(process.env.QA_OUTPUT || 'qa-artifacts');
 fs.mkdirSync(out,{recursive:true});
 const mime = {'.html':'text/html; charset=utf-8','.js':'application/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
@@ -72,9 +72,16 @@ const server = http.createServer((req,res)=>{
         });
         if(result.count!==expected[i])issues.push(name+' '+width+' diagram count '+result.count);
         issues.push(...result.bad.map(s=>name+' '+width+' '+s));
-        if(result.details<1)issues.push(name+' missing text fallback');
-        const disclosure=page.locator('.text-diagram summary').first();await disclosure.click();assert.equal(await disclosure.locator('..').getAttribute('open'),'');
-        await disclosure.click();
+        if(expected[i]>0){
+          if(result.details<1)issues.push(name+' missing text fallback');
+          const disclosure=page.locator('.text-diagram summary').first();await disclosure.click();assert.equal(await disclosure.locator('..').getAttribute('open'),'');
+          await disclosure.click();
+        }else{
+          assert.equal(await page.locator('.scope-grid > div').count(),3);
+          const visible=await page.locator('.scope-grid').isVisible();if(!visible)issues.push(name+' missing application scope');
+          const home=await page.request.get(origin+'/index.html');assert.ok(home.ok());
+          assert.ok((await home.text()).includes('href="projects/pgmf-inhouse-applications.html"'),'homepage case study link');
+        }
         const links=await page.locator('a[href]').evaluateAll(as=>as.map(a=>a.href).filter(u=>u.startsWith(location.origin)));
         for(const url of new Set(links)){if(!(await fetch(url)).ok)issues.push('broken local link '+url);}
         await page.screenshot({path:path.join(out,name+'-'+width+'.png'),fullPage:true});
