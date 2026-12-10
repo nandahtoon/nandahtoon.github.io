@@ -52,6 +52,30 @@ jobs:
               status=1
             fi
           done | tee qa-artifacts/live-status.txt
+      - name: Capture Hayman public source evidence (diagnostic)
+        if: github.event_name == 'pull_request' && github.head_ref == 'portfolio/hayman-digital-transformation'
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          NODE_PATH: ${{ runner.temp }}/portfolio-qa/node_modules
+        run: |
+          mkdir -p hayman-public-evidence
+          node scripts/capture-hayman-public-evidence.cjs || true
+          url='https://easy.com.mm/KBZ%20PAY%20User%20Guide%20for%20Easy%20Microfinance.pdf'
+          if curl --fail --silent --show-error --location --max-time 35 "$url" -o "$RUNNER_TEMP/kbz-guide.pdf" && command -v pdftoppm >/dev/null && pdftoppm -f 1 -l 1 -r 180 -png -singlefile "$RUNNER_TEMP/kbz-guide.pdf" hayman-public-evidence/kbz-quickpay-page-1; then
+            printf 'Captured source page 1; visual review pending. Source: %s\n' "$url" | tee hayman-public-evidence/kbz-capture-status.txt
+            sha256sum hayman-public-evidence/kbz-quickpay-page-1.png >> hayman-public-evidence/kbz-capture-status.txt
+          else
+            printf 'KBZ source page capture failed. Source: %s\n' "$url" | tee hayman-public-evidence/kbz-capture-status.txt
+          fi
+      - name: Retain Hayman evidence captures
+        if: always() && github.event_name == 'pull_request' && github.head_ref == 'portfolio/hayman-digital-transformation'
+        uses: actions/upload-artifact@v4
+        with:
+          name: hayman-public-evidence
+          path: hayman-public-evidence/
+          if-no-files-found: warn
+          retention-days: 90
       - name: Upload QA screenshots and results
         if: always()
         uses: actions/upload-artifact@v4
