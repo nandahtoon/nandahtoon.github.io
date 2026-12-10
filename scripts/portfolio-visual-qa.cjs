@@ -4,8 +4,8 @@ const path = require('node:path');
 const http = require('node:http');
 const assert = require('node:assert/strict');
 const root = process.cwd();
-const names = ['enterprise-infrastructure','nationwide-ipvpn','squid-digital-field','pgmf-core-banking','windows-endpoint-management','pgmf-inhouse-applications','pgmf-it-governance'];
-const expected = [1,4,1,1,1,0,0];
+const names = ['enterprise-infrastructure','nationwide-ipvpn','squid-digital-field','pgmf-core-banking','windows-endpoint-management','pgmf-inhouse-applications','pgmf-it-governance','pgmf-digital-transformation'];
+const expected = [1,4,1,1,1,0,0,0];
 const out = path.resolve(process.env.QA_OUTPUT || 'qa-artifacts');
 fs.mkdirSync(out,{recursive:true});
 const mime = {'.html':'text/html; charset=utf-8','.js':'application/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
@@ -128,6 +128,21 @@ const server = http.createServer((req,res)=>{
           assert.ok(await continuity.isVisible());
           const home=await page.request.get(origin+'/index.html');assert.ok(home.ok());
           assert.ok((await home.text()).includes('href="projects/pgmf-it-governance.html"'),'homepage governance link');
+        }
+        if(name==='pgmf-digital-transformation'){
+          assert.equal(await page.locator('.program-workstreams > article').count(),7);
+          assert.equal(await page.locator('.scope-metrics > div').count(),4);
+          assert.equal(await page.locator('.program-outcomes > div').count(),4);
+          assert.deepEqual(await page.locator('.program-workstreams a').evaluateAll(as=>as.map(a=>a.getAttribute('href'))),names.slice(0,7).map(n=>n+'.html'));
+          const home=await browser.newPage({viewport:{width,height},deviceScaleFactor:1});
+          await home.goto(origin+'/index.html',{waitUntil:'load'});
+          assert.ok(await home.locator('.program-overview').isVisible());
+          assert.equal(await home.locator('.program-overview a').getAttribute('href'),'projects/pgmf-digital-transformation.html');
+          if(await home.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2))issues.push('homepage '+width+' horizontal overflow');
+          await home.screenshot({path:path.join(out,'homepage-'+width+'.png'),fullPage:true});
+          await home.close();
+        }else{
+          assert.equal(await page.locator('a[aria-label="View PGMF program overview"]').getAttribute('href'),'pgmf-digital-transformation.html');
         }
         const links=await page.locator('a[href]').evaluateAll(as=>as.map(a=>a.href).filter(u=>u.startsWith(location.origin)));
         for(const url of new Set(links)){if(!(await fetch(url)).ok)issues.push('broken local link '+url);}
