@@ -1,0 +1,36 @@
+name: Portfolio browser QA
+on:
+  pull_request:
+    paths:
+      - 'projects/**'
+      - 'portfolio-src/**'
+      - 'scripts/portfolio-visual-qa.cjs'
+      - '.github/workflows/portfolio-visual-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated Playwright
+        run: |
+          npm install --prefix "$RUNNER_TEMP/portfolio-qa" --no-save playwright@1.56.1
+          "$RUNNER_TEMP/portfolio-qa/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Validate portfolio in Chromium
+        env:
+          NODE_PATH: ${{ runner.temp }}/portfolio-qa/node_modules
+        run: node scripts/portfolio-visual-qa.cjs
+      - name: Upload QA screenshots and results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-browser-qa
+          path: qa-artifacts/
+          if-no-files-found: warn
+          retention-days: 7
