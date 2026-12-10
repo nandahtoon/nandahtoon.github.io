@@ -83,6 +83,9 @@ const server = http.createServer((req,res)=>{
           assert.ok(stacks[0].includes('C# · .NET · ASP.NET · JavaScript · Microsoft SQL Server'));
           assert.ok(stacks[1].includes('PHP · JavaScript · MySQL'));
           assert.equal(await page.locator('.lifecycle > div').count(),4);
+          assert.equal(await page.locator('.ppi-flow .arch-node').count(),4);
+          assert.ok((await page.locator('.ppi-flow').textContent()).includes('Field loan officers & MIS officers'));
+          assert.ok((await page.locator('.ppi-flow').textContent()).includes('Reporting and analysis'));
           assert.equal(await page.locator('table[aria-label="Confirmed asset management record categories"] tbody tr').count(),5);
           assert.ok((await page.locator('table[aria-label="Confirmed asset management record categories"]').textContent()).includes('Budget used to purchase each asset'));
           assert.ok((await page.locator('.scope-grid').textContent()).includes('IT Asset & Equipment Lifecycle Management'));
