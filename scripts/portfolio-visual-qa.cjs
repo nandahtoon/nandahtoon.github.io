@@ -86,7 +86,7 @@ const server = http.createServer((req,res)=>{
           assert.equal(await page.locator('table[aria-label="Confirmed asset management record categories"] tbody tr').count(),5);
           assert.ok((await page.locator('table[aria-label="Confirmed asset management record categories"]').textContent()).includes('Budget used to purchase each asset'));
           assert.ok((await page.locator('.scope-grid').textContent()).includes('IT Asset & Equipment Lifecycle Management'));
-          assert.ok((await page.locator('article.detail').textContent()).includes('hosted centrally at PGMF head office and used by the entire IT team'));
+          assert.ok((await page.locator('article.detail').textContent()).includes('hosted centrally and used by the entire IT team'));
           const visible=await page.locator('.scope-grid').isVisible();if(!visible)issues.push(name+' missing application scope');
           const home=await page.request.get(origin+'/index.html');assert.ok(home.ok());
           assert.ok((await home.text()).includes('href="projects/pgmf-inhouse-applications.html"'),'homepage case study link');
