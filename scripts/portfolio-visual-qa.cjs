@@ -162,6 +162,8 @@ const server = http.createServer((req,res)=>{
           assert.ok(await vpn.isVisible());
           assert.ok((await vpn.textContent()).includes('Fortinet 4G router'));
           assert.ok(!(await vpn.textContent()).includes('Teltonika RUT950'));
+          assert.ok((await page.locator('article.detail').textContent()).includes('FortiGate 40F-3G4G'));
+          assert.ok((await page.locator('article.detail').textContent()).includes('not verified Hayman-installed equipment'));
           assert.ok((await vpn.textContent()).includes('Telenor private APN SIM'));
           assert.ok((await page.locator('article.detail').textContent()).includes('not independently verified live integrations with all five providers'));
           assert.ok((await page.locator('article.detail').textContent()).includes('Wave Money integration was implemented during my tenure'));
