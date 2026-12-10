@@ -114,6 +114,10 @@ const server = http.createServer((req,res)=>{
           assert.equal(await controls.locator('tbody tr').count(),5);
           assert.deepEqual(await controls.locator('tbody th').allTextContents(),['Weekly reports','Monthly reports','Site visit plans','Preventive maintenance schedules','Standard operating procedures (SOPs)']);
           assert.ok(await controls.isVisible());
+          const financial=page.locator('table[aria-label="IT financial planning and procurement responsibilities"]');
+          assert.equal(await financial.locator('tbody tr').count(),4);
+          assert.deepEqual(await financial.locator('tbody th').allTextContents(),['Annual IT budget','CAPEX planning','OPEX planning','Procurement technical evaluation']);
+          assert.ok(await financial.isVisible());
           const home=await page.request.get(origin+'/index.html');assert.ok(home.ok());
           assert.ok((await home.text()).includes('href="projects/pgmf-it-governance.html"'),'homepage governance link');
         }
