@@ -166,6 +166,9 @@ const server = http.createServer((req,res)=>{
           assert.ok((await vpn.textContent()).includes('Head office · FortiGate 200E'));
           for(const term of ['MikroTik Cloud Core Router (CCR)','MPT internet','Telenor internet','Central VPN & internet gateway'])assert.ok((await vpn.textContent()).includes(term));
           assert.equal(await page.locator('table[aria-label="Hayman network continuity measures"] tbody tr').count(),5);
+          assert.ok((await page.locator('article.detail').textContent()).includes('Synology network-attached storage (NAS) services were available'));
+          assert.ok((await page.locator('article.detail').textContent()).includes('higher-tier model than the CCR1036'));
+          assert.ok((await page.locator('article.detail').textContent()).includes('not an assertion of installed equipment'));
           assert.ok(!(await vpn.textContent()).includes('Teltonika RUT950'));
           assert.ok(!(await page.locator('article.detail').textContent()).includes('FortiGate 40F-3G4G'));
           assert.ok((await page.locator('article.detail').textContent()).includes('Hardware model confirmed by firsthand implementation experience'));
