@@ -157,6 +157,11 @@ const server = http.createServer((req,res)=>{
           assert.equal(await page.locator('.governance-grid > div').count(),6);
           assert.equal(await page.locator('table[aria-label="Hayman IT and MIS governance responsibilities"] tbody tr').count(),5);
           assert.ok(await page.locator('figure[aria-label="Hayman digital capability model"]').isVisible());
+          assert.ok((await page.locator('article.detail').textContent()).includes('did not progress beyond the internal demo stage'));
+          const vpn=page.locator('figure[aria-label="Hayman private APN and VPN connectivity model"]');
+          assert.ok(await vpn.isVisible());
+          assert.ok((await vpn.textContent()).includes('Teltonika RUT950'));
+          assert.ok((await vpn.textContent()).includes('Telenor private APN SIM'));
           assert.ok((await page.locator('article.detail').textContent()).includes('not independently verified live integrations with all five providers'));
           assert.ok((await page.locator('article.detail').textContent()).includes('Wave Money integration was implemented during my tenure'));
           const providers=page.locator('table[aria-label="Hayman payment evidence and attribution"]');
