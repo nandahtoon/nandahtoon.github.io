@@ -4,8 +4,8 @@ const path = require('node:path');
 const http = require('node:http');
 const assert = require('node:assert/strict');
 const root = process.cwd();
-const names = ['enterprise-infrastructure','nationwide-ipvpn','squid-digital-field','pgmf-core-banking','windows-endpoint-management','pgmf-inhouse-applications'];
-const expected = [1,4,1,1,1,0];
+const names = ['enterprise-infrastructure','nationwide-ipvpn','squid-digital-field','pgmf-core-banking','windows-endpoint-management','pgmf-inhouse-applications','pgmf-it-governance'];
+const expected = [1,4,1,1,1,0,0];
 const out = path.resolve(process.env.QA_OUTPUT || 'qa-artifacts');
 fs.mkdirSync(out,{recursive:true});
 const mime = {'.html':'text/html; charset=utf-8','.js':'application/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
@@ -76,7 +76,7 @@ const server = http.createServer((req,res)=>{
           if(result.details<1)issues.push(name+' missing text fallback');
           const disclosure=page.locator('.text-diagram summary').first();await disclosure.click();assert.equal(await disclosure.locator('..').getAttribute('open'),'');
           await disclosure.click();
-        }else{
+        }else if(name==='pgmf-inhouse-applications'){
           assert.equal(await page.locator('.scope-grid > div').count(),2);
           const stacks=await page.locator('.scope-grid .app-stack').allTextContents();
           assert.equal(stacks.length,2);
@@ -97,6 +97,15 @@ const server = http.createServer((req,res)=>{
           const visible=await page.locator('.scope-grid').isVisible();if(!visible)issues.push(name+' missing application scope');
           const home=await page.request.get(origin+'/index.html');assert.ok(home.ok());
           assert.ok((await home.text()).includes('href="projects/pgmf-inhouse-applications.html"'),'homepage case study link');
+        }else if(name==='pgmf-it-governance'){
+          assert.equal(await page.locator('.scope-metrics > div').count(),4);
+          assert.deepEqual(await page.locator('.scope-metrics strong').allTextContents(),['4,500+','116','13','4']);
+          assert.equal(await page.locator('.governance-grid > div').count(),6);
+          assert.equal(await page.locator('table[aria-label="Documented policy and standardization deliverables"] tbody tr').count(),3);
+          assert.equal(await page.locator('.related a').count(),6);
+          assert.ok(await page.locator('.governance-grid').isVisible());
+          const home=await page.request.get(origin+'/index.html');assert.ok(home.ok());
+          assert.ok((await home.text()).includes('href="projects/pgmf-it-governance.html"'),'homepage governance link');
         }
         const links=await page.locator('a[href]').evaluateAll(as=>as.map(a=>a.href).filter(u=>u.startsWith(location.origin)));
         for(const url of new Set(links)){if(!(await fetch(url)).ok)issues.push('broken local link '+url);}
