@@ -159,7 +159,10 @@ const server = http.createServer((req,res)=>{
           assert.ok(await page.locator('figure[aria-label="Hayman digital capability model"]').isVisible());
           assert.ok((await page.locator('article.detail').textContent()).includes('not independently verified live integrations with all five providers'));
           assert.ok((await page.locator('article.detail').textContent()).includes('Wave Money integration was implemented during my tenure'));
-          assert.equal(await page.locator('table[aria-label="Hayman payment evidence and attribution"] tbody tr').count(),3);
+          const providers=page.locator('table[aria-label="Hayman payment evidence and attribution"]');
+          assert.deepEqual(await providers.locator('tbody th').allTextContents(),['Wave Money','Ongo','KBZPay','Citizens Pay','AYA Pay']);
+          assert.equal(await providers.locator('tbody tr').count(),5);
+          assert.ok(await providers.locator('tbody tr').evaluateAll(rows=>rows.every(r=>r.querySelector('a[href^="https://"]'))));
           assert.equal(await page.locator('.scope-metrics > div').count(),4);
           const home=await page.request.get(origin+'/index.html');assert.ok((await home.text()).includes('href="projects/digital-payments.html"'));
         }else{
