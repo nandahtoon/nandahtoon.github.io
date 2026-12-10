@@ -164,6 +164,8 @@ const server = http.createServer((req,res)=>{
           assert.ok((await vpn.textContent()).includes('LTE router / firewall'));
           assert.ok((await page.locator('article.detail').textContent()).includes('The head office firewall was Fortinet FortiGate 200E'));
           assert.ok((await vpn.textContent()).includes('Head office · FortiGate 200E'));
+          for(const term of ['MikroTik Cloud Core Router (CCR)','MPT internet','Telenor internet','Central VPN & internet gateway'])assert.ok((await vpn.textContent()).includes(term));
+          assert.equal(await page.locator('table[aria-label="Hayman network continuity measures"] tbody tr').count(),5);
           assert.ok(!(await vpn.textContent()).includes('Teltonika RUT950'));
           assert.ok(!(await page.locator('article.detail').textContent()).includes('FortiGate 40F-3G4G'));
           assert.ok((await page.locator('article.detail').textContent()).includes('Hardware model confirmed by firsthand implementation experience'));
