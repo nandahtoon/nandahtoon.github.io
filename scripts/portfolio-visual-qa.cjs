@@ -160,7 +160,8 @@ const server = http.createServer((req,res)=>{
           assert.ok((await page.locator('article.detail').textContent()).includes('did not progress beyond the internal demo stage'));
           const vpn=page.locator('figure[aria-label="Hayman private APN and VPN connectivity model"]');
           assert.ok(await vpn.isVisible());
-          assert.ok((await vpn.textContent()).includes('Teltonika RUT950'));
+          assert.ok((await vpn.textContent()).includes('Fortinet 4G router'));
+          assert.ok(!(await vpn.textContent()).includes('Teltonika RUT950'));
           assert.ok((await vpn.textContent()).includes('Telenor private APN SIM'));
           assert.ok((await page.locator('article.detail').textContent()).includes('not independently verified live integrations with all five providers'));
           assert.ok((await page.locator('article.detail').textContent()).includes('Wave Money integration was implemented during my tenure'));
