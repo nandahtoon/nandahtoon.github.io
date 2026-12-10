@@ -100,7 +100,11 @@ const server = http.createServer((req,res)=>{
         }else if(name==='pgmf-it-governance'){
           assert.equal(await page.locator('.scope-metrics > div').count(),4);
           assert.deepEqual(await page.locator('.scope-metrics strong').allTextContents(),['4,500+','116','13','4']);
-          assert.equal(await page.locator('.governance-grid > div').count(),6);
+          assert.equal(await page.locator('.governance-grid:not(.support-model) > div').count(),6);
+          assert.equal(await page.locator('.support-model > div').count(),3);
+          assert.equal(await page.locator('.support-model .arch-row .arch-node').count(),2);
+          assert.ok((await page.locator('.support-model').textContent()).includes('nine field IT officers in total'));
+          assert.ok((await page.locator('article.detail').textContent()).includes('email, telephone and group communications'));
           assert.equal(await page.locator('table[aria-label="Documented policy and standardization deliverables"] tbody tr').count(),3);
           assert.equal(await page.locator('.related a').count(),6);
           assert.ok(await page.locator('.governance-grid').isVisible());
