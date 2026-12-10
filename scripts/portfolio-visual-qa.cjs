@@ -4,8 +4,8 @@ const path = require('node:path');
 const http = require('node:http');
 const assert = require('node:assert/strict');
 const root = process.cwd();
-const names = ['enterprise-infrastructure','nationwide-ipvpn','squid-digital-field','pgmf-core-banking','windows-endpoint-management','pgmf-inhouse-applications','pgmf-it-governance','pgmf-digital-transformation'];
-const expected = [1,4,1,1,1,0,0,0];
+const names = ['enterprise-infrastructure','nationwide-ipvpn','squid-digital-field','pgmf-core-banking','windows-endpoint-management','pgmf-inhouse-applications','pgmf-it-governance','pgmf-digital-transformation','core-banking'];
+const expected = [1,4,1,1,1,0,0,0,0];
 const out = path.resolve(process.env.QA_OUTPUT || 'qa-artifacts');
 fs.mkdirSync(out,{recursive:true});
 const mime = {'.html':'text/html; charset=utf-8','.js':'application/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
@@ -141,6 +141,13 @@ const server = http.createServer((req,res)=>{
           if(await home.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2))issues.push('homepage '+width+' horizontal overflow');
           await home.screenshot({path:path.join(out,'homepage-'+width+'.png'),fullPage:true});
           await home.close();
+        }else if(name==='core-banking'){
+          assert.equal(await page.locator('.project-facts dd').first().textContent(),'IT Manager (2019–2020)');
+          assert.equal(await page.locator('.governance-grid > div').count(),6);
+          assert.equal(await page.locator('table[aria-label="Fullerton data and continuity scope"] tbody tr').count(),5);
+          assert.ok(await page.locator('figure[aria-label="Fullerton functional responsibility model"]').isVisible());
+          const home=await page.request.get(origin+'/index.html');
+          assert.ok((await home.text()).includes('href="projects/core-banking.html"'));
         }else{
           assert.equal(await page.locator('a[aria-label="View PGMF program overview"]').getAttribute('href'),'pgmf-digital-transformation.html');
         }

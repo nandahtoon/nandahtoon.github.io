@@ -39,7 +39,7 @@ jobs:
         run: |
           mkdir -p qa-artifacts
           status=0
-          for name in enterprise-infrastructure nationwide-ipvpn squid-digital-field pgmf-core-banking windows-endpoint-management pgmf-inhouse-applications pgmf-it-governance pgmf-digital-transformation; do
+          for name in enterprise-infrastructure nationwide-ipvpn squid-digital-field pgmf-core-banking windows-endpoint-management pgmf-inhouse-applications pgmf-it-governance pgmf-digital-transformation core-banking; do
             if curl --fail --silent --show-error --location --max-time 20 "https://nandahtoon.github.io/projects/$name.html" -o "$RUNNER_TEMP/$name.html"; then
               if cmp -s "projects/$name.html" "$RUNNER_TEMP/$name.html"; then
                 echo "$name: LIVE MATCH"
