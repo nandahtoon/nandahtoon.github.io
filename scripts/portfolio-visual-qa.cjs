@@ -118,6 +118,10 @@ const server = http.createServer((req,res)=>{
           assert.equal(await financial.locator('tbody tr').count(),4);
           assert.deepEqual(await financial.locator('tbody th').allTextContents(),['Annual IT budget','CAPEX planning','OPEX planning','Procurement technical evaluation']);
           assert.ok(await financial.isVisible());
+          const risk=page.locator('table[aria-label="Technology risk management responsibilities"]');
+          assert.equal(await risk.locator('tbody tr').count(),4);
+          assert.deepEqual(await risk.locator('tbody th').allTextContents(),['IT risk register','Risk assessment','Mitigation planning','Risk Management Committee']);
+          assert.ok(await risk.isVisible());
           const home=await page.request.get(origin+'/index.html');assert.ok(home.ok());
           assert.ok((await home.text()).includes('href="projects/pgmf-it-governance.html"'),'homepage governance link');
         }
