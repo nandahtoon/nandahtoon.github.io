@@ -43,7 +43,17 @@ const server = http.createServer((req,res)=>{
             if(rect.width<=0||rect.height<=0)bad.push('SVG '+i+' invisible');
             const wrapper=svg.closest('.technical-visual');
             if(!wrapper||wrapper.tabIndex!==0)bad.push('SVG '+i+' missing accessible scroll');
-            if(wrapper&&wrapper.scrollWidth>wrapper.clientWidth+1){wrapper.scrollLeft=wrapper.scrollWidth; if(wrapper.scrollLeft<=0)bad.push('SVG '+i+' not scrollable');wrapper.scrollLeft=0;}
+            if(wrapper&&wrapper.scrollWidth>wrapper.clientWidth+2)bad.push('SVG '+i+' default overview clipped');
+            const toggle=wrapper?.previousElementSibling?.previousElementSibling;
+            if(!toggle||toggle.type!=='checkbox'||toggle.checked)bad.push('SVG '+i+' missing unchecked zoom toggle');
+            if(toggle&&innerWidth<=650){
+              toggle.click();
+              if(wrapper.scrollWidth<=wrapper.clientWidth+2)bad.push('SVG '+i+' full-size mode did not expand');
+              wrapper.scrollLeft=wrapper.scrollWidth;
+              if(wrapper.scrollLeft<=0)bad.push('SVG '+i+' full-size mode not scrollable');
+              toggle.click();wrapper.scrollLeft=0;
+              if(wrapper.scrollWidth>wrapper.clientWidth+2)bad.push('SVG '+i+' overview not restored');
+            }
             for(const t of svg.querySelectorAll('text')){
               const b=t.getBBox();
               if(b.x<vb.x-1||b.y<vb.y-1||b.x+b.width>vb.x+vb.width+1||b.y+b.height>vb.y+vb.height+1)bad.push('SVG '+i+' clipped label: '+t.textContent);
