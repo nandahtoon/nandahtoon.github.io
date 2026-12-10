@@ -83,6 +83,7 @@ const server = http.createServer((req,res)=>{
           assert.ok(stacks[0].includes('C# · .NET · ASP.NET · JavaScript · Microsoft SQL Server'));
           assert.ok(stacks[1].includes('PHP · JavaScript · MySQL'));
           assert.equal(await page.locator('.lifecycle > div').count(),4);
+          assert.equal(await page.locator('table[aria-label="Confirmed asset management record categories"] tbody tr').count(),4);
           assert.ok((await page.locator('.scope-grid').textContent()).includes('IT Asset & Equipment Lifecycle Management'));
           const visible=await page.locator('.scope-grid').isVisible();if(!visible)issues.push(name+' missing application scope');
           const home=await page.request.get(origin+'/index.html');assert.ok(home.ok());
