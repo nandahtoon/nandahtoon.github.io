@@ -122,6 +122,10 @@ const server = http.createServer((req,res)=>{
           assert.equal(await risk.locator('tbody tr').count(),4);
           assert.deepEqual(await risk.locator('tbody th').allTextContents(),['IT risk register','Risk assessment','Mitigation planning','Risk Management Committee']);
           assert.ok(await risk.isVisible());
+          const continuity=page.locator('table[aria-label="Business continuity and disaster recovery responsibilities"]');
+          assert.equal(await continuity.locator('tbody tr').count(),2);
+          assert.deepEqual(await continuity.locator('tbody th').allTextContents(),['Disaster Recovery Plan (DRP)','Business Continuity Plan (BCP)']);
+          assert.ok(await continuity.isVisible());
           const home=await page.request.get(origin+'/index.html');assert.ok(home.ok());
           assert.ok((await home.text()).includes('href="projects/pgmf-it-governance.html"'),'homepage governance link');
         }
