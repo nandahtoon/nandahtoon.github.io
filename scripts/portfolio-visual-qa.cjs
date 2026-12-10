@@ -107,7 +107,9 @@ const server = http.createServer((req,res)=>{
           assert.ok((await page.locator('article.detail').textContent()).includes('email, telephone and group communications'));
           assert.equal(await page.locator('table[aria-label="Documented policy and standardization deliverables"] tbody tr').count(),3);
           assert.equal(await page.locator('.related a').count(),6);
-          assert.ok(await page.locator('.governance-grid').isVisible());
+          assert.ok(await page.locator('.governance-grid:not(.support-model)').isVisible());
+          assert.ok(await page.locator('.support-model').isVisible());
+          assert.ok((await page.locator('article.detail').textContent()).includes('Evaluated Spiceworks and Jira for ticketing'));
           const home=await page.request.get(origin+'/index.html');assert.ok(home.ok());
           assert.ok((await home.text()).includes('href="projects/pgmf-it-governance.html"'),'homepage governance link');
         }
