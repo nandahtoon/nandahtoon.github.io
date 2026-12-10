@@ -158,6 +158,9 @@ const server = http.createServer((req,res)=>{
           assert.equal(await page.locator('table[aria-label="Hayman IT and MIS governance responsibilities"] tbody tr').count(),5);
           assert.ok(await page.locator('figure[aria-label="Hayman digital capability model"]').isVisible());
           assert.ok((await page.locator('article.detail').textContent()).includes('not independently verified live integrations with all five providers'));
+          assert.ok((await page.locator('article.detail').textContent()).includes('Wave Money integration was implemented during my tenure'));
+          assert.equal(await page.locator('table[aria-label="Hayman payment evidence and attribution"] tbody tr').count(),3);
+          assert.equal(await page.locator('.scope-metrics > div').count(),4);
           const home=await page.request.get(origin+'/index.html');assert.ok((await home.text()).includes('href="projects/digital-payments.html"'));
         }else{
           assert.equal(await page.locator('a[aria-label="View PGMF program overview"]').getAttribute('href'),'pgmf-digital-transformation.html');
