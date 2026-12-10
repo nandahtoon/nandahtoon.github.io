@@ -77,12 +77,13 @@ const server = http.createServer((req,res)=>{
           const disclosure=page.locator('.text-diagram summary').first();await disclosure.click();assert.equal(await disclosure.locator('..').getAttribute('open'),'');
           await disclosure.click();
         }else{
-          assert.equal(await page.locator('.scope-grid > div').count(),3);
+          assert.equal(await page.locator('.scope-grid > div').count(),2);
           const stacks=await page.locator('.scope-grid .app-stack').allTextContents();
-          assert.equal(stacks.length,3);
-          assert.ok(stacks[0].includes('C# · .NET · ASP.NET · JavaScript'));
+          assert.equal(stacks.length,2);
+          assert.ok(stacks[0].includes('C# · .NET · ASP.NET · JavaScript · Microsoft SQL Server'));
           assert.ok(stacks[1].includes('PHP · JavaScript · MySQL'));
-          assert.ok(stacks[2].includes('PHP · JavaScript · MySQL'));
+          assert.equal(await page.locator('.lifecycle > div').count(),4);
+          assert.ok((await page.locator('.scope-grid').textContent()).includes('IT Asset & Equipment Lifecycle Management'));
           const visible=await page.locator('.scope-grid').isVisible();if(!visible)issues.push(name+' missing application scope');
           const home=await page.request.get(origin+'/index.html');assert.ok(home.ok());
           assert.ok((await home.text()).includes('href="projects/pgmf-inhouse-applications.html"'),'homepage case study link');
