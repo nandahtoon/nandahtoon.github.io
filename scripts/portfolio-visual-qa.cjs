@@ -87,7 +87,9 @@ const server = http.createServer((req,res)=>{
           assert.ok((await page.locator('.ppi-flow').textContent()).includes('Field loan officers & MIS officers'));
           assert.ok((await page.locator('.ppi-flow').textContent()).includes('Reporting and analysis'));
           assert.ok((await page.locator('article.detail').textContent()).includes('developed specifically for PGMF'));
-          assert.ok(!(await page.locator('article.detail').textContent()).includes('MARC'));
+          assert.ok((await page.locator('article.detail').textContent()).includes('Related program context — LIFT and MARC'));
+          assert.ok((await page.locator('article.detail').textContent()).includes('not evidence that MARC or its partner institutions used my particular application'));
+          assert.ok((await page.locator('article.detail').textContent()).includes('subsequent adoption after my departure is unknown'));
           assert.equal(await page.locator('table[aria-label="Confirmed asset management record categories"] tbody tr').count(),5);
           assert.ok((await page.locator('table[aria-label="Confirmed asset management record categories"]').textContent()).includes('Budget used to purchase each asset'));
           assert.ok((await page.locator('.scope-grid').textContent()).includes('IT Asset & Equipment Lifecycle Management'));
