@@ -23,3 +23,6 @@ Ten chapter-ending module recaps reuse original public Learning Lab training rec
 The first objective of every module displays key learning points without expansion. Every objective has a direct inline recap link; the normal contents branch puts its recap first. Chapter-end recap opens by default. Ten original case studies provide four bilingual choice checks per module with explicit rationale reveal. Responses never alter stored exam or learning progress; they are independent practice, not official exam questions.
 
 The forty case questions are weighted 12/4/4/16/2/1/1 by the February syllabus categories (not equal by training module), with all four choice rationales available after an explicit check. Case questions are original independent module practice, not an official or timed mock. No score or exam readiness evidence is synthesized.
+
+## V9 lightweight module presentations
+Every chapter opens with an original visual overview beside its visible KLPs. Its chapter-end recap also offers a collapsed presentation, cycling the overview and all relevant existing concept diagrams. Only the active slide is rendered (original inline SVG and CSS); no external images/fonts. No added learning progress or exam score. Versioned v9 offline shell includes all ten new overview records.
