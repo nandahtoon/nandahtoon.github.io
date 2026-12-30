@@ -10,7 +10,7 @@ function updatePwaUI(){
  update.hidden=!workerRegistration?.waiting||!!state.exam;update.textContent=t("Update app","App အဆင့်မြှင့်");
 }
 async function checkOffline(){
- try{const keys=await caches.keys();if(!keys.includes(SHELL_CACHE)){offlineReady=false;updatePwaUI();return}const c=await caches.open(SHELL_CACHE);offlineReady=(await Promise.all(SHELL_PATHS.map(p=>c.match(new URL(p,location.href).href)))).every(Boolean)}catch{offlineReady=false}updatePwaUI();
+ try{const keys=await caches.keys();if(!navigator.serviceWorker.controller||workerRegistration?.waiting||!keys.includes(SHELL_CACHE)){offlineReady=false;updatePwaUI();return}const c=await caches.open(SHELL_CACHE);offlineReady=(await Promise.all(SHELL_PATHS.map(p=>c.match(new URL(p,location.href).href)))).every(Boolean)}catch{offlineReady=false}updatePwaUI();
 }
 function installGuide(){
  const d=document.querySelector("#install-help");document.querySelector("#install-title").textContent=t("Install ITIL Learning Lab","ITIL Learning Lab ထည့်သွင်းရန်");
@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  document.querySelector("#install-app").addEventListener("click",async()=>{if(!installEvent){installGuide();return}const event=installEvent;installEvent=null;try{await event.prompt();const choice=await event.userChoice;if(choice?.outcome==="accepted")installState=true;updatePwaUI()}catch{installGuide()}});
  document.querySelector("#update-app").addEventListener("click",()=>{if(state.exam||!workerRegistration?.waiting)return;requestReload=true;workerRegistration.waiting.postMessage({type:"ACTIVATE_UPDATE"})});
  if("serviceWorker" in navigator && location.protocol!=="file:"){
- navigator.serviceWorker.addEventListener("controllerchange",()=>{checkOffline();if(requestReload){requestReload=false;location.reload()}});
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{checkOffline();if(requestReload){requestReload=false;if(!state.exam)location.reload()}});
  navigator.serviceWorker.register("./sw.js").then(reg=>{workerRegistration=reg;updatePwaUI();reg.addEventListener("updatefound",()=>{const w=reg.installing;w?.addEventListener("statechange",()=>{updatePwaUI();if(w.state==="activated")checkOffline()})});navigator.serviceWorker.ready.then(checkOffline);checkOffline()}).catch(()=>{document.querySelector("#offline-status").textContent=t("Offline setup unavailable. Online study still works.","Offline ပြင်ဆင်၍မရပါ။ Online လေ့လာနိုင်ပါသည်။")});
  }else updatePwaUI();
 });

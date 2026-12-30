@@ -108,6 +108,11 @@ with sync_playwright() as p:
         page.get_by_role("button",name="Start 40-question timed practice").click()
         assert page.locator(".question-grid button").count()==40
         assert page.locator("#exam-clock").is_visible()
+        # Simulate an activation requested before a timed exam began. Do not reload the exam.
+        page.evaluate("""()=>{window.examActivationMarker=true;requestReload=true;navigator.serviceWorker.dispatchEvent(new Event("controllerchange"))}""")
+        page.wait_for_timeout(150)
+        assert page.evaluate("window.examActivationMarker===true&&!requestReload&&!!state.exam")
+        assert page.locator("#exam-clock").is_visible()
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         exam=page.evaluate("JSON.parse(localStorage.getItem('svc-learning-public-v1')).exam")
         assert len(set(i["id"] for i in exam["items"]))==40
