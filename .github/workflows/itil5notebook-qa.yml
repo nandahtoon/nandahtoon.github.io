@@ -10,16 +10,22 @@ permissions:
 jobs:
   browser:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install playwright==1.56.0 && python -m playwright install --with-deps chromium
+      - run: pip install playwright==1.56.0 && python -m playwright install --with-deps ${{ matrix.engine }}
       - run: python .github/scripts/itil5notebook_browser.py
+        env:
+          NOTEBOOK_BROWSER: ${{ matrix.engine }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: notebook-screenshots
+          name: notebook-screenshots-${{ matrix.engine }}
           path: notebook-qa/
