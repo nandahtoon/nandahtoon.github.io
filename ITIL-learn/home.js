@@ -19,7 +19,7 @@ function home(){
 
  const memoryTile=put(node("article","card next-card"),put(node("div","next-icon"),icon("review")),put(node("div","next-copy"),node("div","eyebrow",t("MEMORIZE","မှတ်မိအောင်")),node("h2","",t("Terms & memory cues","ဝေါဟာရနှင့် မှတ်ဉာဏ်ကူ")),node("p","muted",t("98 terms · 12 comparison and recall sets","ဝေါဟာရ ၉၈ · နှိုင်းယှဉ် မှတ်ဉာဏ်ကူ ၁၂ ခု"))),button(t("Open memory lab","မှတ်ဉာဏ်လေ့ကျင့်"),()=>go("memory"),"ghost"));
  const dashboard=put(node("div","course-dashboard"),
- put(node("div","dashboard-main"),titleRow(t("Your course roadmap","သင်ယူမှု လမ်းကြောင်း")),courseRoadmap(),recapEntry(),titleRow(t("Three ways to learn","လေ့လာနည်း သုံးမျိုး")),modeGrid()),
+ put(node("div","dashboard-main"),titleRow(t("Your course roadmap","သင်ယူမှု လမ်းကြောင်း")),courseRoadmap(),visualEntry(),recapEntry(),titleRow(t("Three ways to learn","လေ့လာနည်း သုံးမျိုး")),modeGrid()),
  put(node("aside","dashboard-aside"),titleRow(t("Your next steps","နောက်တစ်ဆင့်")),put(node("div","stack"),focus,practiceTile,memoryTile),titleRow(t("Exam preparation","စာမေးပွဲ ပြင်ဆင်မှု")),examIntro()));
  main.append(dashboard,titleRow(t("Explore by topic","Topic အလိုက် စူးစမ်း"),button(t("All topics","အားလုံး"),()=>{filter="";group="";go("topics")},"text-button")));
 

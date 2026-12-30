@@ -7,7 +7,7 @@ const vm = require("node:vm");
 const root = path.resolve(__dirname, "../../ITIL-learn");
 const read = name => fs.readFileSync(path.join(root, name), "utf8");
 const scripts = [...read("index.html").matchAll(/<script\s+src="([^"]+)"/g)].map(m => m[1]);
-const expected = ["theme.js","data.js","syllabus.js","coverage.js","syllabus-view.js","exam.js","coverage-view.js","training.js","modes.js","state.js","ui.js","home.js","study.js","flashcards.js","practice.js","exam-view.js","memory.js","progress.js","pwa.js","app.js"];
+const expected = ["theme.js","data.js","visual-data.js","syllabus.js","coverage.js","syllabus-view.js","exam.js","coverage-view.js","training.js","modes.js","state.js","ui.js","home.js","study.js","flashcards.js","practice.js","exam-view.js","memory.js","progress.js","visual-lessons.js","pwa.js","app.js"];
 assert.deepEqual(scripts, expected, "Classic-script dependency order changed");
 assert.equal(new Set(scripts).size, scripts.length, "Duplicate script tag");
 const files = fs.readdirSync(root).filter(name => name.endsWith(".js") && name !== "sw.js").sort();
