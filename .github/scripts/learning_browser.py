@@ -244,7 +244,7 @@ with sync_playwright() as p:
     page.evaluate("navigator.serviceWorker.ready")
     page.evaluate("""async()=>{let k='svc-learning-public-v1',s=JSON.parse(localStorage.getItem(k)||'{}');s.read=['value'];s.language='en';s.learningMode='topic';localStorage.setItem(k,JSON.stringify(s));let old=await caches.open('public-learning-v5');await old.put('/learning/',new Response('legacy shell'));await navigator.serviceWorker.register('/learning/sw.js',{scope:'/learning/'});}""")
     page.wait_for_function("async()=>!(await caches.keys()).includes('public-learning-v5')")
-    assert page.evaluate("async()=> (await caches.keys()).includes('itil-learn-shell-v7')")
+    assert page.evaluate("async()=> (await caches.keys()).includes('itil-learn-shell-v8')")
     page.goto(url.replace("/ITIL-learn/","/learning/")+"?from=legacy#main")
     page.wait_for_url(url+"?from=legacy#main")
     assert page.get_by_text("1/98",exact=True).is_visible()
@@ -504,6 +504,40 @@ with sync_playwright() as p:
         assert page.get_by_role("button",name="Resume timed practice").is_visible()
         assert not errors,errors
         print(f"{width}: all appearance choices, contrast >=4.5, saved progress, Burmese, offline and active-exam theme safety PASS")
+        c.close()
+    # Training recap route: distinct from the seven exam categories and no mastery auto-credit.
+    for width in (320, 1366):
+        c=b.new_context(viewport={"width":width,"height":900})
+        page=c.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
+        page.goto(url);page.evaluate("navigator.serviceWorker.ready")
+        page.locator('nav button[data-view=learn]').click()
+        page.get_by_role("button",name="Open course recaps",exact=True).click()
+        assert page.locator(".recap-unit").count()==10
+        assert page.locator(".recap-activity").count()==2
+        assert page.locator(".recap-unit[open], .recap-answer[open], .recap-activity-answer[open]").count()==0
+        page.locator('.recap-unit[data-recap="6"] > summary').click()
+        assert page.locator('.recap-unit[data-recap="6"] .recap-points').is_visible()
+        page.locator('.recap-unit[data-recap="6"] .recap-answer summary').click()
+        assert page.locator('.recap-unit[data-recap="6"] .recap-answer p').is_visible()
+        page.locator('.recap-activity-answer summary').last.click()
+        assert page.locator(".recap-steps").last.locator("li").count()==7
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        page.screenshot(path=f"learning-qa/course-recap-{width}.png",full_page=True)
+        page.locator("#language").click()
+        assert page.evaluate("document.documentElement.lang")=="my"
+        page.locator('.recap-unit[data-recap="9"] > summary').click()
+        assert any("\u1000" <= ch <= "\u109f" for ch in page.locator('.recap-unit[data-recap="9"] .recap-points').inner_text())
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        page.locator('.recap-unit[data-recap="9"] .recap-links button').first.click()
+        assert page.locator('[data-objective-id="2.1.1"] .objective-guide').is_visible()
+        assert page.evaluate("Object.keys(JSON.parse(localStorage.getItem('svc-learning-public-v1')).syllabusRecall).length")==0
+        c.set_offline(True);page.reload()
+        page.locator('nav button[data-view=learn]').click()
+        page.locator(".recap-entry button").click()
+        assert page.locator(".recap-unit").count()==10
+        assert page.locator(".recap-activity").count()==2
+        assert not errors,errors
+        print(f"{width}: original bilingual recaps, reveal, mapping, no mastery credit, and offline PASS")
         c.close()
     b.close()
 server.shutdown()
