@@ -83,6 +83,10 @@ with sync_playwright() as p:
         assert page.locator(".chapter").count()==10
         page.locator(".exam-filter").select_option("review")
         assert page.locator(".toc-page").count()==1 and "1.1.3" in page.locator(".toc-page").inner_text()
+        page.locator(".exam-filter").select_option("area-4")
+        assert page.locator(".toc-page").count()==34
+        page.locator(".exam-filter").select_option("area-1")
+        assert page.locator(".toc-page").count()==28
         page.locator(".exam-filter").select_option("all")
         page.screenshot(path=f"notebook-qa/tree-{width}.png")
         page.locator(".toc-search").fill("1.1.4");assert page.locator(".toc-page").count()==1
@@ -121,6 +125,7 @@ with sync_playwright() as p:
         assert page.locator("html").get_attribute("data-theme")=="night"
         assert page.locator("html").get_attribute("lang")=="my"
         assert page.evaluate("JSON.parse(localStorage.getItem('svc-learning-public-v1')).history[0]")==123
+        assert page.evaluate("JSON.parse(localStorage.getItem('itil5-notebook-exam-focus-v1'))['1.1.3']")== "review"
         assert set(page.evaluate("Object.keys(JSON.parse(localStorage.getItem('itil5-notebook-v1')))"))=={"id","lang","theme"}
         assert not errors,errors
         ctx.close();print(engine,width,height,"PASS",flush=True)
@@ -154,6 +159,7 @@ with sync_playwright() as p:
         for j,objective in enumerate(ids):
             assert page.locator(".spread").get_attribute("data-objective")==objective
             assert page.locator(".exam-focus").get_attribute("data-exam-objective")==objective
+            assert page.locator(".exam-area-note").text_content().strip()
             assert page.locator(".exam-cue p").text_content().strip() and page.locator(".exam-trap p").text_content().strip() and page.locator(".exam-check p").text_content().strip() and page.locator(".exam-rationale p").text_content().strip()
             geometry=page.evaluate("""()=>{document.querySelectorAll('.leaf details').forEach(d=>d.open=true);const rect=s=>document.querySelector(s).getBoundingClientRect();const spread=document.querySelector('.spread');const lesson=rect('.lesson'),recall=rect('.recall'),translation=rect('.translation'),answer=rect('.answer'),nav=rect('.page-nav');return {lessonToRecall:recall.top-lesson.bottom,translationToRecall:recall.top-translation.bottom,answerToNav:nav.top-answer.bottom,inside:spread.scrollHeight-(recall.bottom-spread.getBoundingClientRect().top+spread.scrollTop),width:spread.scrollWidth-spread.clientWidth}}""")
             assert all(geometry[k]>=-1 for k in ("lessonToRecall","translationToRecall","answerToNav","inside")) and geometry["width"]<=1,(engine,language,objective,geometry)

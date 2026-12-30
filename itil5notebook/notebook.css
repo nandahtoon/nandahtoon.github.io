@@ -79,3 +79,5 @@ dialog[open]{display:flex;flex-direction:column;gap:6px}dialog::backdrop{backgro
 .exam-filter{background:var(--paper);border:1px solid var(--rule);border-radius:6px;width:100%;min-width:0;max-width:100%;padding:6px 8px}
 .toc-rating{grid-column:2;font-size:.72rem;color:var(--accent)}
 @media(orientation:portrait){.leaf .exam-focus{padding:6px 10px}.exam-rationale{padding:8px 9px!important}}
+
+.exam-area-note{font-size:.75rem;color:var(--muted);line-height:1.5}
