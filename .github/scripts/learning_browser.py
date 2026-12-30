@@ -244,7 +244,7 @@ with sync_playwright() as p:
     page.evaluate("navigator.serviceWorker.ready")
     page.evaluate("""async()=>{let k='svc-learning-public-v1',s=JSON.parse(localStorage.getItem(k)||'{}');s.read=['value'];s.language='en';s.learningMode='topic';localStorage.setItem(k,JSON.stringify(s));let old=await caches.open('public-learning-v5');await old.put('/learning/',new Response('legacy shell'));await navigator.serviceWorker.register('/learning/sw.js',{scope:'/learning/'});}""")
     page.wait_for_function("async()=>!(await caches.keys()).includes('public-learning-v5')")
-    assert page.evaluate("async()=> (await caches.keys()).includes('itil-learn-shell-v4')")
+    assert page.evaluate("async()=> (await caches.keys()).includes('itil-learn-shell-v5')")
     page.goto(url.replace("/ITIL-learn/","/learning/")+"?from=legacy#main")
     page.wait_for_url(url+"?from=legacy#main")
     assert page.get_by_text("1/98",exact=True).is_visible()
@@ -373,6 +373,71 @@ with sync_playwright() as p:
     assert page.locator(".coverage-stat strong").all_text_contents()==["95/95","95/95","52 / 43"]
     assert not errors,errors
     print("Full course coverage: 95 original explanations, 95 recall checks, all seven module flows, bilingual and offline PASS")
+    c.close()
+    # Legacy recent gaps migrate to an honest outstanding review queue. 
+    # Only confirmed later completed practice on the exact ID clears an item.
+    c=b.new_context(viewport={"width":390,"height":844})
+    page=c.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
+    page.goto(url);page.evaluate("navigator.serviceWorker.ready")
+    expected=page.evaluate("""()=>{const k='svc-learning-public-v1',s=JSON.parse(localStorage.getItem(k)||'{}'),ids=drawExam().map(i=>i.id),ans=ids.map(id=>rows.find(r=>r.id===id).correct),now=Date.now(),extra=rows.find(r=>window.QUESTION_META[r.id].cat>0&&!ids.includes(r.id)).id;ans[0]=(ans[0]+1)%4;ans[1]=null;ans[3]=(ans[3]+1)%4;s.examHistory=[{ids,answers:ans,flags:[ids[0],ids[2]],time:now-1000,elapsed:1200,score:37}];s.history=[{score:3,total:5,time:now,missed:[ids[3],extra],module:null}];delete s.reviewGaps;s.learningMode='exam';localStorage.setItem(k,JSON.stringify(s));return {ids:[...ids.slice(0,4),extra],persistedExam:s.examHistory[0]}}""")
+    page.reload();page.get_by_role("button",name="Learn with Exam Focus").click()
+    assert page.locator(".gap-row").count()==5
+    assert page.get_by_role("heading",name="5 concepts to review",exact=True).is_visible()
+    reasons=page.locator(".gap-reason").all_text_contents()
+    assert any("Unanswered" in x for x in reasons) and any("Flagged" in x for x in reasons) and any("Incorrect" in x for x in reasons)
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    page.screenshot(path="learning-qa/exam-focus-review-queue-390.png",full_page=True)
+    # A completed unrelated practice must not make old unresolved IDs disappear.
+    page.evaluate("""()=>{const pool=rows.filter(r=>!weakestIds().includes(r.id)&&window.QUESTION_META[r.id].cat>0).slice(0,1);quiz=null;stashQuiz();go('quiz');startQuiz(1,pool)}""")
+    q=page.locator("main article h2").first.inner_text()
+    correct=page.evaluate("q=>{let r=window.LESSONS.find(x=>x[6]===q);return r[8][r[9]]}",q)
+    next(btn for btn in page.locator(".choices button").all() if btn.inner_text()[3:]==correct).click()
+    page.get_by_role("button",name="See results").click()
+    page.get_by_role("button",name="Return to Exam Focus").click()
+    assert page.locator(".gap-row").count()==5
+    page.get_by_role("button",name="Drill weak concepts").click()
+    active=page.evaluate("JSON.parse(localStorage.getItem('svc-learning-public-v1')).activeQuiz")
+    assert set(i["id"] for i in active["items"])==set(expected["ids"])
+    for i in range(5):
+        q=page.locator("main article h2").first.inner_text()
+        correct=page.evaluate("q=>{let r=window.LESSONS.find(x=>x[6]===q);return r[8][r[9]]}",q)
+        next(btn for btn in page.locator(".choices button").all() if (btn.inner_text()[3:]==correct)==(i!=0)).click()
+        page.get_by_role("button",name="Next question" if i<4 else "See results").click()
+    page.get_by_role("button",name="Return to Exam Focus").click()
+    assert page.locator(".gap-row").count()==1
+    page.reload();page.get_by_role("button",name="Learn with Exam Focus").click()
+    assert page.locator(".gap-row").count()==1
+    page.get_by_role("button",name="Drill weak concepts").click()
+    q=page.locator("main article h2").first.inner_text()
+    correct=page.evaluate("q=>{let r=window.LESSONS.find(x=>x[6]===q);return r[8][r[9]]}",q)
+    next(btn for btn in page.locator(".choices button").all() if btn.inner_text()[3:]==correct).click()
+    page.get_by_role("button",name="See results").click()
+    page.get_by_role("button",name="Return to Exam Focus").click()
+    assert page.locator(".gap-row").count()==0
+    assert page.get_by_role("heading",name="No open review gaps",exact=True).is_visible()
+    assert page.evaluate("JSON.parse(localStorage.getItem('svc-learning-public-v1')).examHistory[0]")==expected["persistedExam"]
+    assert page.evaluate("Object.keys(JSON.parse(localStorage.getItem('svc-learning-public-v1')).reviewGaps).length")==0
+    # A larger queue retains every untested item when completing a 10-question drill.
+    page.evaluate("""()=>{quiz=null;stashQuiz();const ids=rows.filter(r=>window.QUESTION_META[r.id].cat>0).slice(0,13).map(r=>r.id);for(const id of ids)recordReviewEvidence(state.reviewGaps,id,'flagged','timed',Date.now(),true);save();go('examfocus')}""")
+    assert page.locator(".gap-row").count()==13
+    page.get_by_role("button",name="Drill weak concepts").click()
+    assert page.evaluate("JSON.parse(localStorage.getItem('svc-learning-public-v1')).activeQuiz.items.length")==10
+    for i in range(10):
+        q=page.locator("main article h2").first.inner_text()
+        correct=page.evaluate("q=>{let r=window.LESSONS.find(x=>x[6]===q);return r[8][r[9]]}",q)
+        next(btn for btn in page.locator(".choices button").all() if btn.inner_text()[3:]==correct).click()
+        page.get_by_role("button",name="Next question" if i<9 else "See results").click()
+    page.get_by_role("button",name="Return to Exam Focus").click()
+    assert page.locator(".gap-row").count()==3
+    # New flags reopen the corresponding item; a later unflagged correct timed answer resolves it.
+    page.evaluate("""()=>{const id=weakestIds()[0],row=rows.find(r=>r.id===id);recordReviewEvidence(state.reviewGaps,id,'correct','short',Date.now());applyTimedEvidence(state.reviewGaps,{ids:[id],answers:[row.correct],flags:[id],time:Date.now()});save();render()}""")
+    assert page.locator(".gap-row").count()==3
+    page.evaluate("""()=>{const id=weakestIds()[0],row=rows.find(r=>r.id===id);applyTimedEvidence(state.reviewGaps,{ids:[id],answers:[row.correct],flags:[],time:Date.now()});save();render()}""")
+    assert page.locator(".gap-row").count()==2
+    c.set_offline(True);page.reload();page.get_by_role("button",name="Learn with Exam Focus").click()
+    assert page.locator(".gap-row").count()==2
+    assert not errors,errors
+    print("Exam Focus gap queue: legacy five-item migration, exact targeted retry, unrelated attempt, persistence, 10-item cap, flags reopening and resolution PASS")
     c.close()
     b.close()
 server.shutdown()
