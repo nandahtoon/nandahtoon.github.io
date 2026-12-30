@@ -490,8 +490,8 @@ window.VISUAL_SLIDES=[
       ]
     ],
     "note": [
-      "The arrows are a memory aid; real improvement iterates with evidence.",
-      "အစဉ်ပြထားတာက မှတ်ဉာဏ်ကူအတွက်ပါ။ လက်တွေ့တိုးတက်မှုမှာ အထောက်အထားအရ ပြန်လုပ်နိုင်ပါတယ်။"
+      "The numbered steps are a memory aid; real improvement iterates with evidence.",
+      "နံပါတ်စဉ်ပြထားတာက မှတ်ဉာဏ်ကူအတွက်ပါ။ လက်တွေ့တိုးတက်မှုမှာ အထောက်အထားအရ ပြန်လုပ်နိုင်ပါတယ်။"
     ],
     "example": [
       "Reduce average password-reset turnaround from two hours to 30 minutes: baseline, target, pilot self-service, measure, then keep monitoring usefulness.",
