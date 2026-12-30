@@ -858,8 +858,8 @@ window.NOTEBOOK_CASEBOOK = [
       [
         "3.2.5",
         [
-          "A tested release needs rollback rehearsal and support team readiness before live introduction. Which activity leads this work?",
-          "Test အောင် Release ကို Live မတင်မီ Rollback စမ်းနှင့် Support Team Ready လုပ်တာ ဘယ် Activity လဲ။"
+          "A tested change needs rollback rehearsal and support team readiness before live introduction. Which activity leads this work?",
+          "Test အောင် Change ကို Live မတင်မီ Rollback စမ်းနှင့် Support Team Ready လုပ်တာ ဘယ် Activity လဲ။"
         ],
         2,
         [
@@ -1278,8 +1278,8 @@ window.NOTEBOOK_CASEBOOK = [
       [
         "4.6.2",
         [
-          "The baseline is known, but the desired service recovery time has not been agreed. What should happen next?",
-          "လက်ရှိ Baseline သိပြီး Desired Recovery Time မသဘောတူသေးရင် ဘာဆက်လုပ်ရမလဲ။"
+          "Earlier, after measuring the 60-minute baseline but before leaders agreed the 40-minute target, what should happen next?",
+          "အစောပိုင်းမှာ လက်ရှိ Median ၆၀ မိနစ် သိပြီး Target ၄၀ မိနစ် မသဘောတူရသေးခင် ဘာဆက်လုပ်သင့်သလဲ။"
         ],
         2,
         [

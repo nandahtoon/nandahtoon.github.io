@@ -117,7 +117,7 @@ function casePractice(num){
  const walkthrough=put(node("details","case-walkthrough"),node("summary","",t("Worked reasoning","လက်တွေ့ စဉ်းစားပုံ ကြည့်ရန်")));for(const step of c.walkthrough)walkthrough.append(node("p","",t(...step)));block.append(walkthrough);
  for(const [i,q] of c.questions.entries()){
   const [id,stem,correct,choices]=q;
-  const item=put(node("section","case-question"),node("h4","",t("Question ","မေးခွန်း ")+(i+1)+" · "+id),node("p","case-stem",t(...stem)));
+  const item=put(node("section","case-question"),node("h4","",t("Question ","မေးခွန်း ")+(i+1)+" · "+id+" · BL"+byId.get(id)[2]),node("p","case-stem",t(...stem)));
   item.dataset.caseObjective=id;
   const options=node("div","case-options");options.setAttribute("role","group");options.setAttribute("aria-label",t("Choose one answer","အဖြေတစ်ခု ရွေးပါ"));
   let selected=-1;const answer=node("div","case-feedback");answer.setAttribute("role","status");answer.hidden=true;
