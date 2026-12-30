@@ -26,9 +26,11 @@ jobs:
         run: |
           node --check learning/app.js
           node --check learning/exam.js
+          node --check learning/syllabus.js
           node --check learning/data.js
           node --check learning/sw.js
-          node -e 'global.window={};require("./learning/data.js");let r=window.LESSONS;if(r.length!==50||new Set(r.map(x=>x[0])).size!==50||r.some(x=>x.length!==10||x[8].length!==4||new Set(x[8]).size!==4||!Number.isInteger(x[9])||x[9]<0||x[9]>3))process.exit(1)'
+          node -e 'global.window={};require("./learning/data.js");let r=window.LESSONS;if(r.length!==98||new Set(r.map(x=>x[0])).size!==98||r.some(x=>x.length!==10||x[8].length!==4||new Set(x[8]).size!==4||!Number.isInteger(x[9])||x[9]<0||x[9]>3))process.exit(1)'
+          node -e 'global.window={};require("./learning/data.js");require("./learning/syllabus.js");const r=window.LESSONS,p=window.SYLLABUS_PLAN,m=window.QUESTION_META,ids=new Set(r.map(x=>x[0]));if(p.length!==95||new Set(p.map(x=>x[0])).size!==95||p.filter(x=>x[2]===1).length!==52||p.filter(x=>x[2]===2).length!==43||p.some(x=>x[5].some(id=>!ids.has(id)))||Object.keys(m).length!==98||!r.every(x=>m[x[0]]))process.exit(1)'
       - name: Keep visual QA evidence
         if: always()
         uses: actions/upload-artifact@v4

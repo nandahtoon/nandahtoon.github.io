@@ -34,7 +34,7 @@ with sync_playwright() as p:
         page.get_by_role("button",name="Mark as read").click()
         assert page.get_by_role("button",name="Read ✓").count()==1
         page.locator('nav button[data-view=home]').click()
-        assert "1/50" in page.locator("main").inner_text()
+        assert "1/98" in page.locator("main").inner_text()
         page.locator('nav button[data-view=review]').click()
         page.get_by_role("button",name="Review due cards").click()
         for i in range(5):
@@ -75,10 +75,10 @@ with sync_playwright() as p:
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         page.reload()
         assert page.evaluate("document.documentElement.lang")=="my"
-        assert "1/50" in page.locator("main").inner_text()
+        assert "1/98" in page.locator("main").inner_text()
         c.set_offline(True)
         page.reload()
-        assert "1/50" in page.locator("main").inner_text()
+        assert "1/98" in page.locator("main").inner_text()
         assert page.evaluate("document.documentElement.lang")=="my"
         assert page.get_by_role("button",name="ဆက်ဖြေမယ်",exact=True).count()==1
         page.get_by_role("button",name="ဆက်ဖြေမယ်",exact=True).click()
@@ -94,7 +94,7 @@ with sync_playwright() as p:
         page.goto(url)
         page.evaluate("navigator.serviceWorker.ready")
         page.get_by_role("button",name="Open memory lab").click()
-        assert page.get_by_role("button",name="Reveal memory cue").count()==10
+        assert page.get_by_role("button",name="Reveal memory cue").count()==12
         page.get_by_role("button",name="Reveal memory cue").first.click()
         assert page.get_by_text("What job does it do? Can it do that job reliably?",exact=True).is_visible()
         page.get_by_role("searchbox",name="Search glossary").fill("Utility and warranty")
@@ -107,6 +107,8 @@ with sync_playwright() as p:
         exam=page.evaluate("JSON.parse(localStorage.getItem('svc-learning-public-v1')).exam")
         assert len(set(i["id"] for i in exam["items"]))==40
         assert exam["deadline"]-exam["started"]==3600000
+        allocation=page.evaluate("ids=>{const m=window.QUESTION_META;return {cats:[1,2,3,4,5,6,7].map(c=>ids.filter(id=>m[id].cat===c).length),bl:[1,2].map(b=>ids.filter(id=>m[id].bl===b).length)}}",[i["id"] for i in exam["items"]])
+        assert allocation=={"cats":[12,4,4,16,2,1,1],"bl":[16,24]},allocation
         for n in range(2):
             q=page.locator("main article h2").first.inner_text()
             answer=page.evaluate("q=>{let r=window.LESSONS.find(x=>x[6]===q);return r[8][r[9]]}",q)
@@ -139,5 +141,42 @@ with sync_playwright() as p:
         assert not errors,errors
         print(f"{width}x{height}: memory glossary, 40 unique items, timer, flag, resume, withheld answers, score and expiry PASS")
         c.close()
+    # Module digest, recall tracking, checkpoint and persisted return.
+    c=b.new_context(viewport={"width":390,"height":844})
+    page=c.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
+    page.goto(url)
+    page.get_by_role("button",name="Continue syllabus modules").click()
+    assert page.locator(".module-tab").count()==7
+    assert page.locator(".syllabus-card").count()==28
+    page.locator(".module-tab").nth(6).click()
+    assert page.locator(".syllabus-card").count()==4
+    page.get_by_role("button",name="Reveal study notes").first.click()
+    page.get_by_role("button",name="Open full concept").first.click()
+    page.get_by_role("button",name="Back to module").click()
+    page.get_by_role("button",name="Reveal study notes").first.click()
+    page.get_by_role("button",name="Remembered",exact=True).first.click()
+    assert page.locator(".rating.good").count()==1
+    page.reload()
+    page.get_by_role("button",name="Continue syllabus modules").click()
+    assert page.locator(".syllabus-card").count()==4
+    assert page.locator(".rating.good").count()==1
+    page.screenshot(path="learning-qa/module-390.png",full_page=True)
+    page.get_by_role("button",name="Module checkpoint").first.click()
+    for n in range(2):
+        q=page.locator("main article h2").first.inner_text()
+        correct=page.evaluate("q=>{let r=window.LESSONS.find(x=>x[6]===q);return r[8][r[9]]}",q)
+        next(btn for btn in page.locator(".choices button").all() if btn.inner_text()[3:]!=correct).click()
+        page.get_by_role("button",name="Next question" if n==0 else "See results").click()
+    assert page.locator("main article h2").first.inner_text().endswith(" / 2")
+    page.get_by_role("button",name="Retry missed").click()
+    assert page.evaluate("JSON.parse(localStorage.getItem('svc-learning-public-v1')).activeQuiz.module")==7
+    for n in range(2):
+        page.locator(".choices button").first.click()
+        page.get_by_role("button",name="Next question" if n==0 else "See results").click()
+    page.get_by_role("button",name="Return to module").click()
+    assert page.get_by_text("Latest module checkpoint:",exact=False).is_visible()
+    assert not errors,errors
+    print("Syllabus: seven modules, objective notes, linked concept return, recall persistence and module checkpoint PASS")
+    c.close()
     b.close()
 server.shutdown()
