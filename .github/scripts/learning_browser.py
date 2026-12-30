@@ -237,7 +237,7 @@ with sync_playwright() as p:
     page.evaluate("navigator.serviceWorker.ready")
     page.evaluate("""async()=>{let k='svc-learning-public-v1',s=JSON.parse(localStorage.getItem(k)||'{}');s.read=['value'];s.language='en';s.learningMode='topic';localStorage.setItem(k,JSON.stringify(s));let old=await caches.open('public-learning-v5');await old.put('/learning/',new Response('legacy shell'));await navigator.serviceWorker.register('/learning/sw.js',{scope:'/learning/'});}""")
     page.wait_for_function("async()=>!(await caches.keys()).includes('public-learning-v5')")
-    assert page.evaluate("async()=> (await caches.keys()).includes('itil-learn-shell-v1')")
+    assert page.evaluate("async()=> (await caches.keys()).includes('itil-learn-shell-v2')")
     page.goto(url.replace("/ITIL-learn/","/learning/")+"?from=legacy#main")
     page.wait_for_url(url+"?from=legacy#main")
     assert page.get_by_text("1/98",exact=True).is_visible()
@@ -248,6 +248,45 @@ with sync_playwright() as p:
     assert page.get_by_text("1/98",exact=True).is_visible()
     assert not errors,errors
     print("Canonical ITIL-learn route, legacy redirect, old-cache retirement, prior progress and offline reload PASS")
+    c.close()
+    # Installability assets, offline readiness and guided lesson resume.
+    c=b.new_context(viewport={"width":320,"height":700})
+    page=c.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
+    page.goto(url)
+    page.evaluate("navigator.serviceWorker.ready")
+    page.wait_for_function("document.querySelector('#offline-status').textContent.includes('Offline ready')")
+    manifest=page.evaluate("fetch('./manifest.webmanifest').then(r=>r.json())")
+    assert manifest["id"]=="./" and manifest["start_url"]=="./" and manifest["scope"]=="./" and manifest["display"]=="standalone"
+    for src,size in [("icon-192.png",192),("icon-512.png",512)]:
+        assert page.evaluate("""async ({src,size})=>{const img=new Image();img.src=src;await img.decode();return img.naturalWidth===size&&img.naturalHeight===size}""",{"src":src,"size":size})
+    page.evaluate("installEvent=null")
+    page.get_by_role("button",name="Install app",exact=True).click()
+    assert page.locator("#install-help").is_visible()
+    assert page.get_by_text("iPhone / iPad:",exact=False).is_visible()
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    page.get_by_role("button",name="Close",exact=True).click()
+    page.get_by_role("button",name="Learn with Topic").click()
+    page.get_by_role("searchbox",name="Search concepts").fill("Incident management")
+    page.get_by_role("button",name="Study concept").click()
+    assert page.locator(".guided-lesson").is_visible()
+    assert page.locator(".lesson-journey span").count()==3
+    page.get_by_text("Reveal best answer & explanation",exact=True).click()
+    assert page.locator(".answer-key").is_visible()
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    page.screenshot(path="learning-qa/guided-lesson-320.png",full_page=True)
+    page.reload()
+    page.get_by_role("button",name="Resume lesson",exact=True).click()
+    assert page.locator(".guided-lesson h2").inner_text()=="Incident management"
+    page.get_by_role("button",name="Read & continue").click()
+    assert page.locator(".lesson-row").count()==1
+    c.set_offline(True)
+    page.reload()
+    assert page.get_by_text("Offline · learning available",exact=True).is_visible()
+    assert page.get_by_text("1/98",exact=True).is_visible()
+    page.get_by_role("button",name="Learn with Module").click()
+    assert page.locator(".module-tab").count()==7
+    assert not errors,errors
+    print("PWA: manifest, 192/512px icons, installation guide, cache ready, guided recall, exact resume, offline module flow PASS")
     c.close()
     b.close()
 server.shutdown()
