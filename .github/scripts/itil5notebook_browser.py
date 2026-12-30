@@ -33,6 +33,9 @@ with sync_playwright() as p:
         page=ctx.new_page(); errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
         page.goto(url+"?v=4")
         assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="4"
+        if engine=="chromium":
+            page.evaluate("navigator.serviceWorker.ready")
+            page.wait_for_function("navigator.serviceWorker.controller !== null")
         # Existing notebook places and legacy progress must remain intact.
         page.evaluate("""()=>{localStorage.removeItem('itil5-notebook-v1');localStorage.setItem('svc-learning-public-v1',JSON.stringify({bookObjectiveId:'1.1.2',history:[123],exam:{x:1}}))}""")
         page.reload()

@@ -45,13 +45,7 @@ function render(direction=""){document.documentElement.dataset.theme=state.theme
 document.addEventListener("keydown",e=>{if(!opened||toc.open||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.defaultPrevented||e.target.closest("input,select,textarea,button,a,summary,[contenteditable]"))return;if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();openPage(index()+(e.key==="ArrowLeft"?-1:1),true)}});
 save();render();
 if("serviceWorker" in navigator){
-  const wasControlled=!!navigator.serviceWorker.controller;
-  let refreshing=false;
-  navigator.serviceWorker.addEventListener("controllerchange",()=>{
-    if(!wasControlled||refreshing)return;
-    refreshing=true;
-    save();
-    location.reload();
-  });
-  navigator.serviceWorker.register("sw.js",{scope:"./",updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{});
+  // Versioned entry and assets are already current even during worker replacement.
+  // Registering prompts the browser's normal update check without interrupting reading.
+  navigator.serviceWorker.register("sw.js",{scope:"./",updateViaCache:"none"}).catch(()=>{});
 }
