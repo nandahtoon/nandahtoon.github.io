@@ -182,3 +182,9 @@ html[lang=my] #toc .chapter-title,html[lang=my] #toc .toc-title{line-height:1.65
 .module-presentation details{padding:6px 8px;margin:7px 0 0}
 @media(orientation:portrait){.module-presentation .visual-nodes{grid-template-columns:1fr}.module-presentation .presentation-slide{padding:9px}}
 @media(max-width:360px){.module-presentation .visual-node{grid-template-columns:25px minmax(0,1fr);gap:5px}.module-presentation .visual-node-symbol{width:24px;height:24px}}
+
+/* Small visual connectors emphasize direction without a heavy fixed-size graphic. */
+.module-presentation .visual-flow .visual-nodes{gap:15px}
+.module-presentation .visual-flow .visual-node{position:relative}
+.module-presentation .visual-flow .visual-node:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:-11px;width:6px;height:6px;border-right:1.5px solid var(--accent);border-bottom:1.5px solid var(--accent);transform:translateX(-50%) rotate(45deg);pointer-events:none}
+.module-presentation .visual-map .visual-map-hub{border-bottom:1px solid var(--accent)}
