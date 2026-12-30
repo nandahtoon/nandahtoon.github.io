@@ -245,8 +245,8 @@ with sync_playwright() as p:
     page.evaluate("navigator.serviceWorker.ready")
     page.evaluate("""async()=>{let k='svc-learning-public-v1',s=JSON.parse(localStorage.getItem(k)||'{}');s.read=['value'];s.language='en';s.learningMode='topic';localStorage.setItem(k,JSON.stringify(s));let old=await caches.open('public-learning-v5');await old.put('/learning/',new Response('legacy shell'));await navigator.serviceWorker.register('/learning/sw.js',{scope:'/learning/'});}""")
     page.wait_for_function("async()=>!(await caches.keys()).includes('public-learning-v5')")
-    assert page.evaluate("async()=> (await caches.keys()).includes('itil-learn-shell-v18')")
-    assert page.evaluate("""async()=>{const cache=await caches.open('itil-learn-shell-v18'),assets=[...document.querySelectorAll('script[src]')].map(s=>s.src).concat([...document.querySelectorAll('link[rel=stylesheet]')].map(l=>l.href));return (await Promise.all(assets.map(src=>cache.match(src)))).every(Boolean)}"""), "Every loaded module must be available offline"
+    assert page.evaluate("async()=> (await caches.keys()).includes('itil-learn-shell-v19')")
+    assert page.evaluate("""async()=>{const cache=await caches.open('itil-learn-shell-v19'),assets=[...document.querySelectorAll('script[src]')].map(s=>s.src).concat([...document.querySelectorAll('link[rel=stylesheet]')].map(l=>l.href));return (await Promise.all(assets.map(src=>cache.match(src)))).every(Boolean)}"""), "Every loaded module must be available offline"
     page.goto(url.replace("/ITIL-learn/","/learning/")+"?from=legacy#main")
     page.wait_for_url(url+"?from=legacy#main")
     assert page.get_by_text("1/98",exact=True).is_visible()
@@ -639,19 +639,26 @@ with sync_playwright() as p:
         page.goto(url);page.evaluate("navigator.serviceWorker.ready")
         page.get_by_role("button",name="Open visual presentations",exact=True).click()
         assert page.locator("#main .visual-slide").count()==1
-        assert page.locator(".visual-picker option").count()==12
+        assert page.locator(".visual-picker option").count()==36
         assert page.get_by_role("button",name="Previous slide",exact=True).is_disabled()
         assert page.locator('nav button[data-view=learn]').get_attribute("aria-current")=="page"
         page.get_by_role("button",name="Next slide",exact=True).click()
         assert page.locator(".visual-picker").input_value()=="1"
+        page.locator(".visual-footer-nav button[data-action-icon=next]").click()
+        assert page.locator(".visual-picker").input_value()=="2"
+        page.locator(".visual-footer-nav button[data-action-icon=prev]").click()
+        assert page.locator(".visual-picker").input_value()=="1"
         for lang in ["en","my"]:
             if page.evaluate("document.documentElement.lang")!=lang: page.locator("#language").click()
-            for i in range(12):
+            for i in range(36):
                 page.locator(".visual-picker").select_option(str(i))
                 assert page.evaluate("i=>document.querySelector('.visual-slide h2').textContent===window.VISUAL_SLIDES[i].title[document.documentElement.lang==='my'?1:0]",i)
                 assert page.evaluate("i=>document.querySelectorAll('.visual-node').length===window.VISUAL_SLIDES[i].nodes.length",i)
                 assert page.evaluate("i=>[...document.querySelectorAll('.visual-node')].every(n=>n.querySelector('svg path')?.getAttribute('d'))&&document.querySelectorAll('.visual-node-symbol').length===window.VISUAL_SLIDES[i].nodes.length",i)
                 assert page.evaluate("document.querySelector('.visual-progress').value")==i+1
+                assert page.evaluate("i=>[...document.querySelectorAll('.visual-objective-links button')].map(b=>b.innerText).join(',')===window.VISUAL_SLIDES[i].objectives.join(',')",i)
+                assert page.evaluate("""()=>[...document.querySelectorAll('.visual-controls button,.visual-objective-links button,.visual-footer-nav button')].every(b=>{const r=b.getBoundingClientRect();return r.height>=43.9&&r.width>=43.9&&b.getAttribute('aria-label')})"""),(width,lang,i)
+                assert page.evaluate("i=>window.VISUAL_SLIDES[i].nodes.every(n=>Boolean(VISUAL_TERM_SYMBOLS[n[0]]&&VISUAL_SYMBOLS[VISUAL_TERM_SYMBOLS[n[0]]]))",i)
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),(width,lang,i)
                 assert page.locator(".visual-answer").get_attribute("open") is None
                 assert page.locator(".visual-example").is_visible()
@@ -659,7 +666,7 @@ with sync_playwright() as p:
             assert page.locator(".visual-controls button").last.is_disabled()
             page.locator(".visual-answer summary").click()
             assert page.locator(".visual-answer").get_attribute("open") is not None
-            page.locator(".visual-picker").select_option("5")
+            page.locator(".visual-picker").select_option(str(page.evaluate("window.VISUAL_SLIDES.findIndex(s=>s.id==='lifecycle-activities')")))
             page.screenshot(path=f"learning-qa/visual-{width}-{lang}.png",full_page=True)
         # Focus and keyboard navigation are transient and never score learning.
         page.locator(".visual-picker").select_option("0")
@@ -676,7 +683,7 @@ with sync_playwright() as p:
         page.keyboard.press("Escape")
         assert not page.locator("body").evaluate("el=>el.classList.contains('presentation-focus')")
         assert page.locator("header").is_visible()
-        page.locator(".visual-picker").select_option("5")
+        page.locator(".visual-picker").select_option(str(page.evaluate("window.VISUAL_SLIDES.findIndex(s=>s.id==='lifecycle-activities')")))
         page.locator(".visual-focus-toggle").click()
         page.screenshot(path=f"learning-qa/visual-focus-{width}.png",full_page=True)
         assert page.evaluate("Object.keys(state.syllabusRecall).length===0 && state.answeredIds.length===0 && state.history.length===0")
@@ -684,27 +691,44 @@ with sync_playwright() as p:
         assert page.locator('.recap-unit[data-recap="6"]').get_attribute("open") is not None
         assert not page.locator("body").evaluate("el=>el.classList.contains('presentation-focus')")
         page.locator('.recap-unit[data-recap="6"] .recap-body > button').click()
-        assert page.locator(".visual-picker").input_value()=="5"
+        assert page.evaluate("state.visualSlideId==='lifecycle-activities'")
         page.locator(".visual-browse").click()
-        assert page.locator(".visual-library-card").count()==12
+        assert page.locator(".visual-library-card").count()==36
         assert page.locator(".visual-library-group").count()==10
+        assert page.locator(".visual-coverage-strip").get_attribute("data-mapped")=="95"
+        assert page.locator(".visual-coverage-strip").get_attribute("data-total")=="95"
+        page.locator("#visual-module-filter").select_option("6")
+        assert page.locator(".visual-library-card").count()==12 and page.locator(".visual-library-group").count()==1
+        assert page.locator(".visual-library-group").get_attribute("data-visual-module")=="6"
+        page.locator("#visual-module-filter").select_option("0")
+        page.locator("#visual-search").fill("1.4.1")
+        assert page.locator(".visual-library-card").count()==1
+        assert page.locator(".visual-library-card").get_attribute("data-slide-id")=="service-roles"
+        page.locator(".visual-library-card").click()
+        assert page.evaluate("state.visualSlideId==='service-roles'")
+        page.locator(".visual-objective-links button").filter(has_text="1.4.1",has_not_text="1.4.10").first.click()
+        assert page.locator('[data-objective-id="1.4.1"] .objective-guide').is_visible()
+        assert page.evaluate("Object.keys(state.syllabusRecall).length===0 && state.answeredIds.length===0 && state.history.length===0")
+        page.evaluate("go('visual-index')")
+        page.locator(".visual-filter-clear").click()
+        assert page.locator(".visual-library-card").count()==36
+        page.screenshot(path=f"learning-qa/visual-library-{width}.png",full_page=True)
         assert page.evaluate("""()=>[...document.querySelectorAll('.visual-library-grid')].filter(g=>g.children.length===1).every(g=>Math.abs(g.getBoundingClientRect().width-g.firstElementChild.getBoundingClientRect().width)<2)"""), "Single-slide module cards must use the available row width"
         assert page.locator('nav button[data-view=learn]').get_attribute("aria-current")=="page"
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),width
         page.locator("#visual-search").fill("Curation")
-        assert page.locator(".visual-library-card").count()==1
-        assert page.locator(".visual-library-card").get_attribute("data-slide-id")=="ai-capabilities"
+        assert page.locator(".visual-library-card[data-slide-id='ai-capabilities']").count()==1
         page.locator("#visual-search").fill("unmatched-term-xyz")
         assert page.locator(".visual-library-card").count()==0
         page.locator("#visual-search").fill("Curation")
-        page.locator(".visual-library-card").click()
-        assert page.locator(".visual-picker").input_value()=="10"
+        page.locator(".visual-library-card[data-slide-id='ai-capabilities']").click()
+        assert page.evaluate("state.visualSlideId==='ai-capabilities'")
         assert page.evaluate("state.visualSlideId==='ai-capabilities'")
         c.set_offline(True);page.reload()
         page.locator("#language").click()
         page.get_by_role("button",name="Open visual presentations",exact=True).click()
-        assert page.locator(".visual-picker option").count()==12
-        assert page.locator(".visual-picker").input_value()=="10" and page.locator(".visual-node").count()==6
+        assert page.locator(".visual-picker option").count()==36
+        assert page.evaluate("state.visualSlideId==='ai-capabilities'") and page.locator(".visual-node").count()==6
         page.evaluate("startExam()")
         page.evaluate("go('visual')")
         assert page.locator("#exam-clock").is_visible()
@@ -714,13 +738,13 @@ with sync_playwright() as p:
         page.keyboard.press("ArrowRight")
         assert page.locator("#exam-clock").is_visible() and not page.locator("body").evaluate("el=>el.classList.contains('presentation-focus')")
         assert not errors,errors
-        print(f"{width}x{height}: 12 visual slides, library/search, exact offline resume, EN/MM, focus, no overflow and exam guard PASS")
+        print(f"{width}x{height}: 36 visual slides, 95 objective links, library/search, exact offline resume, EN/MM, focus, no overflow and exam guard PASS")
         c.close()
     # Real local backup/reset/import with isolated synthetic learner state.
     c=b.new_context(viewport={"width":390,"height":844},accept_downloads=True)
     page=c.new_page();page.goto(url);page.evaluate("navigator.serviceWorker.ready")
     page.get_by_role("button",name="Open visual presentations",exact=True).click()
-    page.locator(".visual-picker").select_option("10")
+    page.locator(".visual-picker").select_option(str(page.evaluate("window.VISUAL_SLIDES.findIndex(s=>s.id==='ai-capabilities')")))
     assert page.evaluate("clean({}).visualSlideId===null && clean({visualSlideId:'invalid'}).visualSlideId===null && clean({visualSlideId:'ai-capabilities'}).visualSlideId==='ai-capabilities'")
     page.locator('nav button[data-view=progress]').click()
     with page.expect_download() as capture:
@@ -736,7 +760,7 @@ with sync_playwright() as p:
     page.wait_for_function("state.visualSlideId==='ai-capabilities'")
     page.locator('nav button[data-view=home]').click()
     page.get_by_role("button",name="Open visual presentations",exact=True).click()
-    assert page.locator(".visual-picker").input_value()=="10"
+    assert page.evaluate("state.visualSlideId==='ai-capabilities'")
     assert page.evaluate("Object.keys(state.syllabusRecall).length===0 && state.answeredIds.length===0 && state.history.length===0")
     print("Presentation bookmark: stable ID validation, real export/import, reset and exact resume PASS")
     c.close()

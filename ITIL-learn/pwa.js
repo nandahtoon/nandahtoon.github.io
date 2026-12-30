@@ -1,6 +1,6 @@
 "use strict";
 let installEvent=null,workerRegistration=null,offlineReady=false,installState=false,requestReload=false;
-const SHELL_CACHE="itil-learn-shell-v18",SHELL_PATHS=["./","./index.html","./theme.js","./data.js","./visual-data.js","./syllabus.js","./coverage.js","./syllabus-view.js","./exam.js","./coverage-view.js","./training.js","./modes.js","./state.js","./ui.js","./home.js","./study.js","./flashcards.js","./practice.js","./exam-view.js","./memory.js","./progress.js","./visual-diagram.js","./visual-lessons.js","./pwa.js","./app.js","./style.css","./visual.css","./icon.svg","./icon-192.png","./icon-512.png","./manifest.webmanifest"];
+const SHELL_CACHE="itil-learn-shell-v19",SHELL_PATHS=["./","./index.html","./theme.js","./data.js","./visual-data.js","./syllabus.js","./coverage.js","./syllabus-view.js","./exam.js","./coverage-view.js","./training.js","./modes.js","./state.js","./ui.js","./home.js","./study.js","./flashcards.js","./practice.js","./exam-view.js","./memory.js","./progress.js","./visual-diagram.js","./visual-lessons.js","./pwa.js","./app.js","./style.css","./visual.css","./icon.svg","./icon-192.png","./icon-512.png","./manifest.webmanifest"];
 function standalone(){return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true||installState}
 function updatePwaUI(){
  const el=document.querySelector("#offline-status"),install=document.querySelector("#install-app"),update=document.querySelector("#update-app");
