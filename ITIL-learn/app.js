@@ -55,7 +55,7 @@ function render(){heading();main.replaceChildren();if(view==="home")home();else 
 function courseRoadmap(){
  const panel=put(node("section","course-roadmap"),node("p","muted",t("Seven modules cover the syllabus. Tap any module to learn or revisit it.","Module ၇ ခုက syllabus အပိုင်းများကို လွှမ်းခြုံပါတယ်။ လေ့လာရန် module ကို ရွေးပါ။")));
  const grid=node("div","roadmap-grid");
- for(const m of window.SYLLABUS_MODULES){const cat=Number(m[0]),c=moduleCounts(cat),all=c.reviewed===c.total,chosen=state.moduleSelected===cat,chip=put(node("span","roadmap-number "+(all?"done":"")),all?icon("check"):node("span","",String(cat).padStart(2,"0")));
+ for(const m of window.SYLLABUS_MODULES){const cat=Number(m[0]),c=moduleCounts(cat),all=c.remembered===c.total,chosen=state.moduleSelected===cat,chip=put(node("span","roadmap-number "+(all?"done":"")),all?icon("check"):node("span","",String(cat).padStart(2,"0")));
  const b=button("",()=>selectModule(cat),"roadmap-item"+(chosen?" roadmap-current":""));b.setAttribute("aria-label",t("Open module ","Module ဖွင့်ပါ ")+cat+": "+moduleName(cat));const info=put(node("span","roadmap-info"),node("strong","",moduleName(cat)),node("span","roadmap-meta",c.reviewed+"/"+c.total+" "+t("reviewed","ပြန်စစ်ပြီး")+" · "+m[3]+"/40 "+t("marks","အမှတ်")),bar(c.reviewed,c.total));b.append(chip,info,icon("next"));grid.append(b)}
  panel.append(grid);return panel;
 }

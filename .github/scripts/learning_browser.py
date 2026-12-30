@@ -313,6 +313,7 @@ with sync_playwright() as p:
         assert page.evaluate("document.activeElement.classList.contains('syllabus-card')")
         page.get_by_role("button",name="Remembered",exact=True).first.click()
         assert page.locator(".syllabus-card").count()==3
+        assert page.evaluate("document.activeElement.classList.contains('syllabus-card')")
         page.get_by_role("button",name="Remembered only · 1").click()
         assert page.locator(".syllabus-card").count()==1
         page.get_by_role("button",name="All · 4").click()
