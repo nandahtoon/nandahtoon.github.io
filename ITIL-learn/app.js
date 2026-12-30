@@ -1,6 +1,6 @@
 "use strict";
 /* Application composition: navigation and one render entry point. */
-const LEARNING_DETAIL_VIEWS = ["memory", "syllabus", "topics", "examfocus", "recap", "visual", "visual-index", "book"];
+const LEARNING_DETAIL_VIEWS = ["memory", "syllabus", "topics", "examfocus", "recap", "visual", "visual-index"];
 let view = "home";
 quiz = restoreQuiz();
 
@@ -48,8 +48,6 @@ function go(requestedView) {
 }
 
 function render() {
-  if(view==='book'&&location.hash!=='#notebook')history.replaceState(null,'','#notebook');
-  else if(view!=='book'&&location.hash==='#notebook')history.replaceState(null,'',location.pathname+location.search);
   syncVisualFocus();
   heading();
   main.replaceChildren();
@@ -66,7 +64,6 @@ function render() {
     case "recap": recapPage(); break;
     case "visual": visualPage(); break;
     case "visual-index": visualLibraryPage(); break;
-    case "book": notebookPage(); break;
     default: progress();
   }
   if (!persist) main.append(node("p", "feedback bad", t(
@@ -84,5 +81,4 @@ $("#language").onclick = () => {
   save();
   render();
 };
-window.addEventListener('hashchange',()=>{if(location.hash==='#notebook'&&view!=='book')openNotebook()});
-if(location.hash==='#notebook')openNotebook();else render();
+render();

@@ -7,7 +7,7 @@ const vm = require("node:vm");
 const root = path.resolve(__dirname, "../../ITIL-learn");
 const read = name => fs.readFileSync(path.join(root, name), "utf8");
 const scripts = [...read("index.html").matchAll(/<script\s+src="([^"]+)"/g)].map(m => m[1]);
-const expected = ["theme.js","data.js","visual-data.js","syllabus.js","coverage.js","syllabus-view.js","exam.js","coverage-view.js","training.js","modes.js","state.js","ui.js","home.js","study.js","flashcards.js","practice.js","exam-view.js","memory.js","progress.js","visual-diagram.js","visual-lessons.js","book.js","pwa.js","app.js"];
+const expected = ["theme.js","data.js","visual-data.js","syllabus.js","coverage.js","syllabus-view.js","exam.js","coverage-view.js","training.js","modes.js","state.js","ui.js","home.js","study.js","flashcards.js","practice.js","exam-view.js","memory.js","progress.js","visual-diagram.js","visual-lessons.js","pwa.js","app.js"];
 assert.deepEqual(scripts, expected, "Classic-script dependency order changed");
 assert.equal(new Set(scripts).size, scripts.length, "Duplicate script tag");
 const files = fs.readdirSync(root).filter(name => name.endsWith(".js") && name !== "sw.js").sort();
@@ -27,7 +27,7 @@ assert.equal(new Set(shell).size, shell.length, "Duplicate precache entry");
 assert.equal(sw.match(/CACHE="([^"]+)"/)[1], pwa.match(/SHELL_CACHE="([^"]+)"/)[1], "Cache versions disagree");
 for (const name of scripts) assert.ok(shell.includes("./"+name), "Offline module missing: "+name);
 const styles = [...read("index.html").matchAll(/<link\s+rel="stylesheet"\s+href="([^"]+)"/g)].map(m=>m[1]);
-assert.deepEqual(styles, ["style.css","visual.css","book.css"], "Presentation CSS must load after core CSS");
+assert.deepEqual(styles, ["style.css","visual.css"], "Presentation CSS must load after core CSS");
 for (const name of styles) assert.ok(shell.includes("./"+name), "Offline stylesheet missing: "+name);
 for (const item of shell) if (item !== "./") assert.ok(fs.existsSync(path.join(root,item)), "Missing shell file: "+item);
 for (const required of ["./", "./index.html", "./style.css", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"]) assert.ok(shell.includes(required));
@@ -44,5 +44,3 @@ assert.ok(slides.every((s,i)=>Array.isArray(s.objectives)&&s.objectives.length&&
 for(const slide of slides)for(const [term] of slide.nodes)assert.ok(paths[icons[term]],"Missing semantic icon path: "+term);
 for(const recap of recaps){const actual=slides.filter(s=>s.module===recap[0]).flatMap(s=>s.objectives);assert.equal([...actual].sort().join(","),[...recap[3]].sort().join(","),"Module crosswalk incomplete: "+recap[0]);}
 console.log("All 95 objective mappings exact; 36 presentations, ten training modules, 12 stable bookmarks and all SVG terms PASS");
-
-const bookContext={window:{},document:{addEventListener(){}}};vm.runInNewContext(read("syllabus.js")+"\n"+read("coverage.js")+"\n"+read("book.js")+"\nwindow.BOOK_PAGES=notebookPages();",bookContext);const bp=bookContext.window.BOOK_PAGES;assert.equal(bp.length,95);assert.equal(new Set(bp.map(p=>p.row[0])).size,95);assert.equal(bp.map(p=>p.row[0]).sort().join(","),plan.map(r=>r[0]).sort().join(","));console.log("Notebook covers exactly 95 stable objectives across all 10 training chapters PASS");
