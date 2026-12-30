@@ -19,7 +19,7 @@ with sync_playwright() as p:
         errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
         page.goto(url)
         page.evaluate("navigator.serviceWorker.ready")
-        assert page.locator("h1").inner_text().startswith("Small")
+        assert page.locator("h1").inner_text()=="ITIL Foundation 5"
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         assert page.locator(".study-ring").count()==1
         assert page.locator(".path-card").count()==4
@@ -244,7 +244,7 @@ with sync_playwright() as p:
     page.evaluate("navigator.serviceWorker.ready")
     page.evaluate("""async()=>{let k='svc-learning-public-v1',s=JSON.parse(localStorage.getItem(k)||'{}');s.read=['value'];s.language='en';s.learningMode='topic';localStorage.setItem(k,JSON.stringify(s));let old=await caches.open('public-learning-v5');await old.put('/learning/',new Response('legacy shell'));await navigator.serviceWorker.register('/learning/sw.js',{scope:'/learning/'});}""")
     page.wait_for_function("async()=>!(await caches.keys()).includes('public-learning-v5')")
-    assert page.evaluate("async()=> (await caches.keys()).includes('itil-learn-shell-v5')")
+    assert page.evaluate("async()=> (await caches.keys()).includes('itil-learn-shell-v6')")
     page.goto(url.replace("/ITIL-learn/","/learning/")+"?from=legacy#main")
     page.wait_for_url(url+"?from=legacy#main")
     assert page.get_by_text("1/98",exact=True).is_visible()
@@ -441,5 +441,66 @@ with sync_playwright() as p:
     assert not errors,errors
     print("Exam Focus gap queue: legacy five-item migration, exact targeted retry, unrelated attempt, persistence, 10-item cap, flags reopening and resolution PASS")
     c.close()
+    # Editorial themes are device preferences; system follows OS, manual persists,
+    # and theme changes must not affect learner state or active exam deadline.
+    for width,height in [(320,700),(390,844),(1366,900)]:
+        c=b.new_context(viewport={"width":width,"height":height},color_scheme="dark")
+        page=c.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
+        page.goto(url)
+        page.evaluate("navigator.serviceWorker.ready")
+        assert page.evaluate("document.documentElement.dataset.theme")== "dark"
+        assert page.evaluate("document.documentElement.dataset.themeChoice")== "system"
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        page.get_by_role("button",name="Appearance",exact=True).click()
+        assert page.locator("#appearance-dialog").is_visible()
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        for choice in ["light","paper","dark"]:
+            page.locator('[data-theme-option="'+choice+'"]').click()
+            assert page.evaluate("document.documentElement.dataset.theme")==choice
+            assert page.locator('[data-theme-option="'+choice+'"]').get_attribute("aria-pressed")=="true"
+            failed=page.evaluate("""()=>{const css=getComputedStyle(document.documentElement),pairs=[['--ink','--paper'],['--ink','--canvas'],['--muted','--paper'],['--muted','--canvas'],['--accent-text','--tint'],['--accent-text','--paper'],['--on-accent','--accent'],['--on-accent','--accent-hover'],['--success-ink','--success-bg'],['--error-ink','--error-bg'],['--warn-ink','--warn-bg'],['--blue-ink','--blue-bg'],['--purple-ink','--purple-bg']];function luminance(name){const h=css.getPropertyValue(name).trim().slice(1);const v=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return v[0]*.2126+v[1]*.7152+v[2]*.0722}return pairs.map(([f,b])=>{let x=luminance(f),y=luminance(b);return {f,b,ratio:(Math.max(x,y)+.05)/(Math.min(x,y)+.05)}}).filter(x=>!Number.isFinite(x.ratio)||x.ratio<4.5)}""")
+            assert not failed,(choice,failed)
+        page.get_by_role("button",name="Done",exact=True).click()
+        assert not page.locator("#appearance-dialog").is_visible()
+        page.screenshot(path=f"learning-qa/theme-dark-{width}.png",full_page=True)
+        page.get_by_role("button",name="Learn with Topic").click()
+        page.get_by_role("searchbox",name="Search concepts").fill("Incident management")
+        page.get_by_role("button",name="Study concept").click()
+        page.get_by_role("button",name="Mark as read").click()
+        page.reload()
+        assert page.evaluate("document.documentElement.dataset.theme")== "dark"
+        assert page.get_by_text("1/98",exact=True).is_visible()
+        page.get_by_role("button",name="Appearance",exact=True).click()
+        page.locator('[data-theme-option="paper"]').click()
+        page.get_by_role("button",name="Done",exact=True).click()
+        page.screenshot(path=f"learning-qa/theme-paper-{width}.png",full_page=True)
+        page.get_by_role("button",name="Learn with Module").click()
+        page.get_by_role("button",name="Study next objective").click()
+        assert page.locator(".objective-guide").is_visible()
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        page.locator("#language").click()
+        assert page.evaluate("document.documentElement.lang")=="my"
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        page.screenshot(path=f"learning-qa/theme-paper-burmese-{width}.png",full_page=True)
+        page.locator("#language").click()
+        page.locator('nav button[data-view=home]').click()
+        page.get_by_role("button",name="Start 40-question timed practice").click()
+        deadline=page.evaluate("JSON.parse(localStorage.getItem('svc-learning-public-v1')).exam.deadline")
+        page.get_by_role("button",name="Appearance",exact=True).click()
+        page.locator('[data-theme-option="system"]').click()
+        page.get_by_role("button",name="Done",exact=True).click()
+        assert page.evaluate("document.documentElement.dataset.theme")=="dark"
+        assert page.evaluate("JSON.parse(localStorage.getItem('svc-learning-public-v1')).exam.deadline")==deadline
+        page.emulate_media(color_scheme="light")
+        page.wait_for_function("document.documentElement.dataset.theme==='light'")
+        assert page.locator("#exam-clock").is_visible()
+        assert page.locator(".choices .correct,.choices .wrong,.feedback").count()==0
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        c.set_offline(True);page.reload()
+        assert page.evaluate("document.documentElement.dataset.theme")=="light"
+        assert page.get_by_role("button",name="Resume timed practice").is_visible()
+        assert not errors,errors
+        print(f"{width}: all appearance choices, contrast >=4.5, saved progress, Burmese, offline and active-exam theme safety PASS")
+        c.close()
     b.close()
 server.shutdown()
