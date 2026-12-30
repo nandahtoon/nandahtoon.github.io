@@ -9,7 +9,7 @@ A build-free, offline-first static learning app. The public edition contains ori
 | Content and syllabus metadata | `data.js`, `syllabus.js`, `coverage.js`, `visual-data.js` |
 | Local state and compatibility | `state.js` |
 | Shared DOM and translation | `ui.js`, `style.css`, `theme.js` |
-| Study experience | `home.js`, `study.js`, `syllabus-view.js`, `coverage-view.js`, `training.js`, `modes.js`, `memory.js`, `visual-lessons.js` |
+| Study experience | `home.js`, `study.js`, `syllabus-view.js`, `coverage-view.js`, `training.js`, `modes.js`, `memory.js`, `visual-lessons.js`, `visual-diagram.js`, `visual.css` |
 | Practice and assessment | `flashcards.js`, `practice.js`, `exam.js`, `exam-view.js` |
 | Progress and backups | `progress.js` |
 | App composition | `app.js` |
@@ -28,4 +28,4 @@ Maintain the same script order in HTML and complete module coverage in both offl
 - Existing syllabus and content validators: 95 criterion IDs, 98 original topics/questions, 10 training modules and 34 factual practice names.
 
 Maintain the public/private boundary. Structural and browser checks do not establish exam readiness or replace human content review.
-Visual presentations use original inline SVG concept symbols and CSS layout connectors, without remote assets. Focus view and slide position are transient presentation UI, not scored learner evidence. Keyboard navigation is scoped to the visual view and does not intercept exam, dialog or form controls.
+Visual presentations use original inline SVG concept symbols and CSS layout connectors, without remote assets. Focus view is transient presentation UI; a validated stable slide ID is saved with local progress and restored by backup/import/reset. It is a navigation bookmark, not scored learner evidence. Keyboard navigation is scoped to the visual view and does not intercept exam, dialog or form controls.

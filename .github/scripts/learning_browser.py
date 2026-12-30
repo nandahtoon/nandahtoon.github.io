@@ -1,4 +1,5 @@
 from pathlib import Path
+import json
 import os
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from threading import Thread
@@ -244,8 +245,8 @@ with sync_playwright() as p:
     page.evaluate("navigator.serviceWorker.ready")
     page.evaluate("""async()=>{let k='svc-learning-public-v1',s=JSON.parse(localStorage.getItem(k)||'{}');s.read=['value'];s.language='en';s.learningMode='topic';localStorage.setItem(k,JSON.stringify(s));let old=await caches.open('public-learning-v5');await old.put('/learning/',new Response('legacy shell'));await navigator.serviceWorker.register('/learning/sw.js',{scope:'/learning/'});}""")
     page.wait_for_function("async()=>!(await caches.keys()).includes('public-learning-v5')")
-    assert page.evaluate("async()=> (await caches.keys()).includes('itil-learn-shell-v16')")
-    assert page.evaluate("""async()=>{const cache=await caches.open('itil-learn-shell-v16'),scripts=[...document.querySelectorAll('script[src]')].map(s=>s.src);return (await Promise.all(scripts.map(src=>cache.match(src)))).every(Boolean)}"""), "Every loaded module must be available offline"
+    assert page.evaluate("async()=> (await caches.keys()).includes('itil-learn-shell-v17')")
+    assert page.evaluate("""async()=>{const cache=await caches.open('itil-learn-shell-v17'),assets=[...document.querySelectorAll('script[src]')].map(s=>s.src).concat([...document.querySelectorAll('link[rel=stylesheet]')].map(l=>l.href));return (await Promise.all(assets.map(src=>cache.match(src)))).every(Boolean)}"""), "Every loaded module must be available offline"
     page.goto(url.replace("/ITIL-learn/","/learning/")+"?from=legacy#main")
     page.wait_for_url(url+"?from=legacy#main")
     assert page.get_by_text("1/98",exact=True).is_visible()
@@ -684,19 +685,59 @@ with sync_playwright() as p:
         assert not page.locator("body").evaluate("el=>el.classList.contains('presentation-focus')")
         page.locator('.recap-unit[data-recap="6"] .recap-body > button').click()
         assert page.locator(".visual-picker").input_value()=="5"
+        page.locator(".visual-browse").click()
+        assert page.locator(".visual-library-card").count()==12
+        assert page.locator(".visual-library-group").count()==10
+        assert page.locator('nav button[data-view=learn]').get_attribute("aria-current")=="page"
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),width
+        page.locator("#visual-search").fill("Curation")
+        assert page.locator(".visual-library-card").count()==1
+        assert page.locator(".visual-library-card").get_attribute("data-slide-id")=="ai-capabilities"
+        page.locator("#visual-search").fill("unmatched-term-xyz")
+        assert page.locator(".visual-library-card").count()==0
+        page.locator("#visual-search").fill("Curation")
+        page.locator(".visual-library-card").click()
+        assert page.locator(".visual-picker").input_value()=="10"
+        assert page.evaluate("state.visualSlideId==='ai-capabilities'")
         c.set_offline(True);page.reload()
         page.locator("#language").click()
         page.get_by_role("button",name="Open visual presentations",exact=True).click()
         assert page.locator(".visual-picker option").count()==12
-        assert page.locator(".visual-node").count()==4
+        assert page.locator(".visual-picker").input_value()=="10" and page.locator(".visual-node").count()==6
         page.evaluate("startExam()")
         page.evaluate("go('visual')")
         assert page.locator("#exam-clock").is_visible()
+        page.evaluate("go('visual-index')")
+        assert page.locator("#exam-clock").is_visible() and page.locator(".visual-library-card").count()==0
         assert page.locator(".visual-slide").count()==0
         page.keyboard.press("ArrowRight")
         assert page.locator("#exam-clock").is_visible() and not page.locator("body").evaluate("el=>el.classList.contains('presentation-focus')")
         assert not errors,errors
-        print(f"{width}x{height}: 12 visual slides, icons, EN/MM, focus, keyboard, no overflow, offline and exam guard PASS")
+        print(f"{width}x{height}: 12 visual slides, library/search, exact offline resume, EN/MM, focus, no overflow and exam guard PASS")
         c.close()
+    # Real local backup/reset/import with isolated synthetic learner state.
+    c=b.new_context(viewport={"width":390,"height":844},accept_downloads=True)
+    page=c.new_page();page.goto(url);page.evaluate("navigator.serviceWorker.ready")
+    page.get_by_role("button",name="Open visual presentations",exact=True).click()
+    page.locator(".visual-picker").select_option("10")
+    assert page.evaluate("clean({}).visualSlideId===null && clean({visualSlideId:'invalid'}).visualSlideId===null && clean({visualSlideId:'ai-capabilities'}).visualSlideId==='ai-capabilities'")
+    page.locator('nav button[data-view=progress]').click()
+    with page.expect_download() as capture:
+        page.get_by_role("button",name="Export backup",exact=True).click()
+    backup=capture.value.path()
+    snapshot=json.loads(Path(backup).read_text())
+    assert snapshot["format"]=="learning-lab-public-v1" and snapshot["progress"]["visualSlideId"]=="ai-capabilities"
+    page.once("dialog",lambda d:d.accept())
+    page.get_by_role("button",name="Reset progress",exact=True).click()
+    assert page.evaluate("state.visualSlideId===null")
+    page.once("dialog",lambda d:d.accept())
+    page.locator('input[type=file]').set_input_files(backup)
+    page.wait_for_function("state.visualSlideId==='ai-capabilities'")
+    page.locator('nav button[data-view=home]').click()
+    page.get_by_role("button",name="Open visual presentations",exact=True).click()
+    assert page.locator(".visual-picker").input_value()=="10"
+    assert page.evaluate("Object.keys(state.syllabusRecall).length===0 && state.answeredIds.length===0 && state.history.length===0")
+    print("Presentation bookmark: stable ID validation, real export/import, reset and exact resume PASS")
+    c.close()
     b.close()
 server.shutdown()
