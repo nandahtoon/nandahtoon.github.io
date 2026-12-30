@@ -244,7 +244,7 @@ with sync_playwright() as p:
     page.evaluate("navigator.serviceWorker.ready")
     page.evaluate("""async()=>{let k='svc-learning-public-v1',s=JSON.parse(localStorage.getItem(k)||'{}');s.read=['value'];s.language='en';s.learningMode='topic';localStorage.setItem(k,JSON.stringify(s));let old=await caches.open('public-learning-v5');await old.put('/learning/',new Response('legacy shell'));await navigator.serviceWorker.register('/learning/sw.js',{scope:'/learning/'});}""")
     page.wait_for_function("async()=>!(await caches.keys()).includes('public-learning-v5')")
-    assert page.evaluate("async()=> (await caches.keys()).includes('itil-learn-shell-v8')")
+    assert page.evaluate("async()=> (await caches.keys()).includes('itil-learn-shell-v9')")
     page.goto(url.replace("/ITIL-learn/","/learning/")+"?from=legacy#main")
     page.wait_for_url(url+"?from=legacy#main")
     assert page.get_by_text("1/98",exact=True).is_visible()
@@ -517,8 +517,15 @@ with sync_playwright() as p:
         assert page.locator(".recap-unit[open], .recap-answer[open], .recap-activity-answer[open]").count()==0
         page.locator('.recap-unit[data-recap="6"] > summary').click()
         assert page.locator('.recap-unit[data-recap="6"] .recap-points').is_visible()
-        page.locator('.recap-unit[data-recap="6"] .recap-answer summary').click()
-        assert page.locator('.recap-unit[data-recap="6"] .recap-answer p').is_visible()
+        page.locator('.recap-unit[data-recap="6"] > .recap-body > .recap-selfcheck .recap-answer summary').click()
+        assert page.locator('.recap-unit[data-recap="6"] > .recap-body > .recap-selfcheck .recap-answer p').is_visible()
+        assert page.locator(".lifecycle-subunit").count()==10
+        page.locator('.lifecycle-subunit[data-part="6.10"] > summary').click()
+        assert "restored" in page.locator('.lifecycle-subunit[data-part="6.10"] p').first.inner_text().lower()
+        page.locator(".practice-reference > summary").click()
+        assert page.locator(".practice-roster").nth(0).locator("li").count()==12
+        assert page.locator(".practice-roster").nth(1).locator("li").count()==22
+        assert page.evaluate("new Set(window.TRAINING_RECAPS.flatMap(r=>r[3])).size") == 95
         page.locator('.recap-activity-answer summary').last.click()
         assert page.locator(".recap-steps").last.locator("li").count()==7
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
