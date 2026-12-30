@@ -1,7 +1,13 @@
 from pathlib import Path
 import os
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from threading import Thread
+from functools import partial
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parents[2]/"learning"
+server=ThreadingHTTPServer(("127.0.0.1",0),partial(SimpleHTTPRequestHandler,directory=str(root.parent)))
+Thread(target=server.serve_forever,daemon=True).start()
+url=f"http://127.0.0.1:{server.server_port}/learning/"
 with sync_playwright() as p:
     kwargs={"headless":True,"args":["--no-sandbox"]}
     if os.getenv("CHROMIUM_PATH"):kwargs["executable_path"]=os.environ["CHROMIUM_PATH"]
@@ -10,7 +16,8 @@ with sync_playwright() as p:
         c=b.new_context(viewport={"width":width,"height":height})
         page=c.new_page()
         errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
-        page.goto((root/"index.html").as_uri())
+        page.goto(url)
+        page.evaluate("navigator.serviceWorker.ready")
         assert page.locator("h1").inner_text().startswith("Small")
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         page.locator('nav button[data-view=learn]').click()
@@ -38,6 +45,9 @@ with sync_playwright() as p:
             assert page.locator(".choices button:disabled").count()==4
             page.get_by_role("button",name="Next question" if i<9 else "See results").click()
         assert "Practice complete" in page.locator("main").inner_text()
+        page.locator('nav button[data-view=home]').click()
+        page.get_by_role("button",name="Take 10-question practice").click()
+        assert page.locator(".choices button").count()==4
         page.locator('nav button[data-view=progress]').click()
         assert "Recent practice" in page.locator("main").inner_text()
         page.locator("#language").click()
@@ -46,7 +56,12 @@ with sync_playwright() as p:
         page.reload()
         assert page.evaluate("document.documentElement.lang")=="my"
         assert "1/20" in page.locator("main").inner_text()
+        c.set_offline(True)
+        page.reload()
+        assert "1/20" in page.locator("main").inner_text()
+        assert page.evaluate("document.documentElement.lang")=="my"
         assert not errors,errors
         print(f"{width}x{height}: learning, rating, quiz, persistence, bilingual overflow PASS")
         c.close()
     b.close()
+server.shutdown()
