@@ -36,7 +36,5 @@ Visual presentations use original inline SVG concept symbols and CSS layout conn
 ### Visual objective coverage
 The deck contains 36 independent bilingual presentations, exactly one primary mapping per each of the 95 verified syllabus objectives, grouped by the 10 existing training modules. `objectives` are primary instructional links, not evidence of mastery or official slides. `visualObjectiveIds`, `visualMappedCount`, module filter, exact objective search and node/recall view share those IDs. Bookmark IDs remain stable across reordering; mapped objective links open the full existing unit without marking it remembered. All 143 unique visual terms have semantic SVG paths.
 
-### Notebook reader
-`book.js` and `book.css` render the existing 95 original objective notes in training-module order, with separate recall and visual cues. The stable `bookObjectiveId` is validated, persisted and exported using the existing state key. A page turn is only navigation; no recall or exam record is modified. Desktop uses a two-leaf spread, narrow screens a continuous single leaf, and reduced-motion mode disables the turn animation. Both assets are in the offline shell.
-
-V21 places an illustrated notebook cover at the top of Home and Learn, provides a direct #notebook link with active exam guard, and uses bounded horizontal touch turns plus accessible arrows/keyboard. The reader keeps its validated bookmark and existing local state unchanged. The physical binding and warm paper style adapt to dark and light modes; reduced motion remains respected.
+### V19 restoration
+The user selected removal of the in-app notebook (V20/V21). This is V19's original visual and learning layout, with a fresh v22 shell cache so previously installed apps update safely. Existing local records remain intact, including a validated legacy notebook bookmark if present; there is no notebook route or reader UI here. The new notebook app has a separate route and storage.
