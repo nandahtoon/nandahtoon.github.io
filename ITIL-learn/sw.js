@@ -1,5 +1,5 @@
 "use strict";
-const CACHE="itil-learn-shell-v15";
+const CACHE="itil-learn-shell-v16";
 const FILES=["./","./index.html","./theme.js","./data.js","./visual-data.js","./syllabus.js","./coverage.js","./syllabus-view.js","./exam.js","./coverage-view.js","./training.js","./modes.js","./state.js","./ui.js","./home.js","./study.js","./flashcards.js","./practice.js","./exam-view.js","./memory.js","./progress.js","./visual-lessons.js","./pwa.js","./app.js","./style.css","./icon.svg","./icon-192.png","./icon-512.png","./manifest.webmanifest"];
 const SCOPE=new URL(self.registration.scope),SHELL=new Set(FILES.map(p=>new URL(p,SCOPE).href));
 self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(p=>new Request(new URL(p,SCOPE),{cache:"reload"}))))));

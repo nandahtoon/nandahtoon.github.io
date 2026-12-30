@@ -244,8 +244,8 @@ with sync_playwright() as p:
     page.evaluate("navigator.serviceWorker.ready")
     page.evaluate("""async()=>{let k='svc-learning-public-v1',s=JSON.parse(localStorage.getItem(k)||'{}');s.read=['value'];s.language='en';s.learningMode='topic';localStorage.setItem(k,JSON.stringify(s));let old=await caches.open('public-learning-v5');await old.put('/learning/',new Response('legacy shell'));await navigator.serviceWorker.register('/learning/sw.js',{scope:'/learning/'});}""")
     page.wait_for_function("async()=>!(await caches.keys()).includes('public-learning-v5')")
-    assert page.evaluate("async()=> (await caches.keys()).includes('itil-learn-shell-v15')")
-    assert page.evaluate("""async()=>{const cache=await caches.open('itil-learn-shell-v15'),scripts=[...document.querySelectorAll('script[src]')].map(s=>s.src);return (await Promise.all(scripts.map(src=>cache.match(src)))).every(Boolean)}"""), "Every loaded module must be available offline"
+    assert page.evaluate("async()=> (await caches.keys()).includes('itil-learn-shell-v16')")
+    assert page.evaluate("""async()=>{const cache=await caches.open('itil-learn-shell-v16'),scripts=[...document.querySelectorAll('script[src]')].map(s=>s.src);return (await Promise.all(scripts.map(src=>cache.match(src)))).every(Boolean)}"""), "Every loaded module must be available offline"
     page.goto(url.replace("/ITIL-learn/","/learning/")+"?from=legacy#main")
     page.wait_for_url(url+"?from=legacy#main")
     assert page.get_by_text("1/98",exact=True).is_visible()
@@ -649,6 +649,8 @@ with sync_playwright() as p:
                 page.locator(".visual-picker").select_option(str(i))
                 assert page.evaluate("i=>document.querySelector('.visual-slide h2').textContent===window.VISUAL_SLIDES[i].title[document.documentElement.lang==='my'?1:0]",i)
                 assert page.evaluate("i=>document.querySelectorAll('.visual-node').length===window.VISUAL_SLIDES[i].nodes.length",i)
+                assert page.evaluate("i=>[...document.querySelectorAll('.visual-node')].every(n=>n.querySelector('svg path')?.getAttribute('d'))&&document.querySelectorAll('.visual-node-symbol').length===window.VISUAL_SLIDES[i].nodes.length",i)
+                assert page.evaluate("document.querySelector('.visual-progress').value")==i+1
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),(width,lang,i)
                 assert page.locator(".visual-answer").get_attribute("open") is None
                 assert page.locator(".visual-example").is_visible()
@@ -658,9 +660,28 @@ with sync_playwright() as p:
             assert page.locator(".visual-answer").get_attribute("open") is not None
             page.locator(".visual-picker").select_option("5")
             page.screenshot(path=f"learning-qa/visual-{width}-{lang}.png",full_page=True)
+        # Focus and keyboard navigation are transient and never score learning.
+        page.locator(".visual-picker").select_option("0")
+        page.locator(".visual-focus-toggle").click()
+        assert page.locator("body").evaluate("el=>el.classList.contains('presentation-focus')")
+        assert page.locator(".visual-focus-toggle").get_attribute("aria-pressed")=="true"
+        assert not page.locator("header").is_visible() and not page.locator('nav[aria-label="Study modes"]').is_visible()
+        assert page.evaluate("getComputedStyle(document.querySelector('.visual-flow .visual-node'),'::after').content")!="none"
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        page.locator("main").focus();page.keyboard.press("ArrowRight")
+        assert page.locator(".visual-picker").input_value()=="1"
+        page.locator("main").focus();page.keyboard.press("ArrowLeft")
+        assert page.locator(".visual-picker").input_value()=="0"
+        page.keyboard.press("Escape")
+        assert not page.locator("body").evaluate("el=>el.classList.contains('presentation-focus')")
+        assert page.locator("header").is_visible()
+        page.locator(".visual-picker").select_option("5")
+        page.locator(".visual-focus-toggle").click()
+        page.screenshot(path=f"learning-qa/visual-focus-{width}.png",full_page=True)
         assert page.evaluate("Object.keys(state.syllabusRecall).length===0 && state.answeredIds.length===0 && state.history.length===0")
         page.locator(".visual-recall .actions button").first.click()
         assert page.locator('.recap-unit[data-recap="6"]').get_attribute("open") is not None
+        assert not page.locator("body").evaluate("el=>el.classList.contains('presentation-focus')")
         page.locator('.recap-unit[data-recap="6"] .recap-body > button').click()
         assert page.locator(".visual-picker").input_value()=="5"
         c.set_offline(True);page.reload()
@@ -672,8 +693,10 @@ with sync_playwright() as p:
         page.evaluate("go('visual')")
         assert page.locator("#exam-clock").is_visible()
         assert page.locator(".visual-slide").count()==0
+        page.keyboard.press("ArrowRight")
+        assert page.locator("#exam-clock").is_visible() and not page.locator("body").evaluate("el=>el.classList.contains('presentation-focus')")
         assert not errors,errors
-        print(f"{width}x{height}: 12 visual slides, EN/MM, navigation, no overflow, offline and exam guard PASS")
+        print(f"{width}x{height}: 12 visual slides, icons, EN/MM, focus, keyboard, no overflow, offline and exam guard PASS")
         c.close()
     b.close()
 server.shutdown()

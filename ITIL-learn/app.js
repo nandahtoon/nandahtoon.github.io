@@ -47,6 +47,7 @@ function go(requestedView) {
 }
 
 function render() {
+  syncVisualFocus();
   heading();
   main.replaceChildren();
   switch (view) {
