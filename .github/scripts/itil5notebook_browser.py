@@ -35,8 +35,8 @@ with sync_playwright() as p:
     for width,height in [(320,640),(390,844),(768,1024),(844,390),(1024,768),(1366,900)]:
         ctx=browser.new_context(viewport={"width":width,"height":height},reduced_motion="reduce")
         page=ctx.new_page(); errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
-        page.goto(url+"?v=5")
-        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="5"
+        page.goto(url+"?v=6")
+        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="6"
         if engine=="chromium":
             page.evaluate("navigator.serviceWorker.ready")
             page.wait_for_function("navigator.serviceWorker.controller !== null")
@@ -79,7 +79,7 @@ with sync_playwright() as p:
         assert page.locator("html").get_attribute("data-theme")=="night"
         assert page.locator('[data-theme="night"].paper-tag').get_attribute("aria-pressed")=="true"
         assert page.locator("dialog").is_visible()
-        assert "Notebook v5" in page.locator(".release-label").inner_text()
+        assert "Notebook v6" in page.locator(".release-label").inner_text()
         assert page.locator(".chapter").count()==10
         page.locator(".exam-filter").select_option("review")
         assert page.locator(".toc-page").count()==1 and "1.1.3" in page.locator(".toc-page").inner_text()
@@ -88,7 +88,22 @@ with sync_playwright() as p:
         page.locator(".exam-filter").select_option("area-1")
         assert page.locator(".toc-page").count()==28
         page.locator(".exam-filter").select_option("all")
+        page.locator(".toc-search").fill("1.4.2")
+        page.locator(".toc-page").click()
+        ensure_toolbar(page)
+        page.locator("#tools button").first.click()
+        assert page.evaluate("document.activeElement.id==='toc-title'")
+        assert page.locator(".chapter[open]").count()==1
+        assert "1.4.2" in page.locator(".toc-page[aria-current=page]").inner_text()
+        assert page.locator(".chapter-summary").count()==10
+        assert page.locator(".theme-swatch").count()==2
+        assert page.locator(".toc-list").evaluate("el=>el.clientHeight")>=100
+        assert page.evaluate("""()=>{const l=document.querySelector('.toc-list').getBoundingClientRect(),a=document.querySelector('.toc-page[aria-current=page]').getBoundingClientRect();return a.top>=l.top-1&&a.bottom<=l.bottom+1}"""),"current topic does not fit in tree"
+        assert page.evaluate("()=>document.querySelector('#toc').scrollWidth<=document.querySelector('#toc').clientWidth+1")
         page.screenshot(path=f"notebook-qa/tree-{width}.png")
+        page.locator(".chapter-summary").first.click()
+        assert page.locator(".chapter[open]").count()==1
+        assert page.locator(".chapter").first.get_attribute("open") is not None
         page.locator(".toc-search").fill("1.1.4");assert page.locator(".toc-page").count()==1
         page.locator(".toc-page").click();assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
         # Exact iPhone report: English, 1.1.4, translation expanded, active recall below.
@@ -118,7 +133,7 @@ with sync_playwright() as p:
         if engine=="chromium":
             page.evaluate("navigator.serviceWorker.ready")
             page.wait_for_function("navigator.serviceWorker.controller !== null")
-            assert page.evaluate("async()=>{const c=await caches.open('itil5notebook-shell-v5');return (await c.keys()).length===13}")
+            assert page.evaluate("async()=>{const c=await caches.open('itil5notebook-shell-v6');return (await c.keys()).length===13}")
             ctx.set_offline(True)
         page.reload()
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
@@ -131,7 +146,7 @@ with sync_playwright() as p:
         ctx.close();print(engine,width,height,"PASS",flush=True)
     # Actual idle auto-hide and reveal control; keep keyboard and pointer entry available.
     ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
-    page=ctx.new_page();page.goto(url+"?v=5")
+    page=ctx.new_page();page.goto(url+"?v=6")
     page.wait_for_function("document.querySelector('.deskbar').dataset.hidden==='true'",timeout=10000)
     assert page.locator("#reveal-tools").is_visible()
     assert not page.locator(".deskbar").is_visible()
@@ -177,20 +192,20 @@ with sync_playwright() as p:
         page.reload();assert page.locator("#old-shell").is_visible()
         legacy=False
         # This query must bypass the old cached index and versioned JS/CSS must bypass old assets.
-        page.goto(url+"?v=5")
-        page.wait_for_function("""async()=>{const keys=await caches.keys();return keys.includes('itil5notebook-shell-v5')&&!keys.includes('itil5notebook-shell-v3')}""")
+        page.goto(url+"?v=6")
+        page.wait_for_function("""async()=>{const keys=await caches.keys();return keys.includes('itil5notebook-shell-v6')&&!keys.includes('itil5notebook-shell-v3')}""")
         # Cache deletion precedes clients.claim; wait for the actual controlling worker's response.
-        page.wait_for_function("""()=>new Promise(resolve=>{const worker=navigator.serviceWorker.controller;if(!worker){resolve(false);return}const channel=new MessageChannel();const timer=setTimeout(()=>{channel.port1.close();resolve(false)},250);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data.release==='5')};worker.postMessage({type:'notebook-version'},[channel.port2])})""")
+        page.wait_for_function("""()=>new Promise(resolve=>{const worker=navigator.serviceWorker.controller;if(!worker){resolve(false);return}const channel=new MessageChannel();const timer=setTimeout(()=>{channel.port1.close();resolve(false)},250);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data.release==='6')};worker.postMessage({type:'notebook-version'},[channel.port2])})""")
         page.wait_for_load_state("load")
-        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="5"
+        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="6"
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
         assert page.locator("html").get_attribute("data-theme")=="night"
         assert page.locator(".reader-dock,.binding").count()==0
         assert page.locator(".leaf").first.evaluate("el=>getComputedStyle(el).fontFamily").lower().find("system-ui")>=0
         page.goto(url);assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
-        ctx.set_offline(True);page.goto(url+"?v=5")
+        ctx.set_offline(True);page.goto(url+"?v=6")
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
-        print("chromium stale v3 install → versioned v5 → normal online → offline PASS",flush=True)
+        print("chromium stale v3 install → versioned v6 → normal online → offline PASS",flush=True)
         ctx.close()
     browser.close()
 server.shutdown()
