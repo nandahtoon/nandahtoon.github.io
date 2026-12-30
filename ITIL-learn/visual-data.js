@@ -1,7 +1,8 @@
 "use strict";
-/* Original, independent visual teaching aids; no course slides or exam questions reproduced. */
+/* Original, independent visual teaching aids; stable IDs support exact local resume. */
 window.VISUAL_SLIDES=[
   {
+    "id": "value-output",
     "module": 1,
     "title": [
       "From output to value",
@@ -52,6 +53,7 @@ window.VISUAL_SLIDES=[
     ]
   },
   {
+    "id": "service-roles",
     "module": 2,
     "title": [
       "Who does what in a service relationship?",
@@ -102,6 +104,7 @@ window.VISUAL_SLIDES=[
     ]
   },
   {
+    "id": "value-system",
     "module": 3,
     "title": [
       "The value system works together",
@@ -157,6 +160,7 @@ window.VISUAL_SLIDES=[
     ]
   },
   {
+    "id": "governance",
     "module": 4,
     "title": [
       "Governance: direction and feedback",
@@ -207,6 +211,7 @@ window.VISUAL_SLIDES=[
     ]
   },
   {
+    "id": "guiding-principles",
     "module": 5,
     "title": [
       "Seven principles, seven decision lenses",
@@ -272,6 +277,7 @@ window.VISUAL_SLIDES=[
     ]
   },
   {
+    "id": "lifecycle-activities",
     "module": 6,
     "title": [
       "Eight lifecycle activities",
@@ -342,6 +348,7 @@ window.VISUAL_SLIDES=[
     ]
   },
   {
+    "id": "activity-practice",
     "module": 6,
     "title": [
       "Activities and practices are not the same",
@@ -392,6 +399,7 @@ window.VISUAL_SLIDES=[
     ]
   },
   {
+    "id": "value-stream",
     "module": 7,
     "title": [
       "Value stream: see work end to end",
@@ -442,6 +450,7 @@ window.VISUAL_SLIDES=[
     ]
   },
   {
+    "id": "continual-improvement",
     "module": 8,
     "title": [
       "Continual improvement: from purpose to relevance",
@@ -507,6 +516,7 @@ window.VISUAL_SLIDES=[
     ]
   },
   {
+    "id": "four-dimensions",
     "module": 9,
     "title": [
       "Four dimensions: one service, four views",
@@ -557,6 +567,7 @@ window.VISUAL_SLIDES=[
     ]
   },
   {
+    "id": "ai-capabilities",
     "module": 9,
     "title": [
       "The AI capability model: six Cs",
@@ -617,6 +628,7 @@ window.VISUAL_SLIDES=[
     ]
   },
   {
+    "id": "complementary-frameworks",
     "module": 10,
     "title": [
       "ITIL and complementary ways of working",
