@@ -25,8 +25,8 @@ window.NOTEBOOK_MODULE_VISUALS = [
       ],
       [
         "Outcome",
-        "Consumer uses the capability",
-        "Consumer စွမ်းရည်အသုံးချပြီး ရလဒ်ရ"
+        "Meaningful change achieved by the consumer through use",
+        "Consumer က အသုံးချမှုကြောင့် ရရှိသော အကျိုးရှိတဲ့ ပြောင်းလဲမှု"
       ],
       [
         "Value",
@@ -164,8 +164,8 @@ window.NOTEBOOK_MODULE_VISUALS = [
       ],
       [
         "Value",
-        "Outcomes co-created with stakeholders",
-        "Stakeholder များ အတူရရှိသော Outcome/Value"
+        "Perceived benefits derived from outcomes, balanced with costs and risks",
+        "ရလဒ်မှ ခံစားရသော အကျိုးတန်ဖိုးကို Cost နှင့် Risk အတူ ချိန်ဆသည်"
       ]
     ],
     "note": [
