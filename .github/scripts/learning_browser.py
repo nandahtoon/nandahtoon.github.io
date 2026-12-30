@@ -244,7 +244,7 @@ with sync_playwright() as p:
     page.evaluate("navigator.serviceWorker.ready")
     page.evaluate("""async()=>{let k='svc-learning-public-v1',s=JSON.parse(localStorage.getItem(k)||'{}');s.read=['value'];s.language='en';s.learningMode='topic';localStorage.setItem(k,JSON.stringify(s));let old=await caches.open('public-learning-v5');await old.put('/learning/',new Response('legacy shell'));await navigator.serviceWorker.register('/learning/sw.js',{scope:'/learning/'});}""")
     page.wait_for_function("async()=>!(await caches.keys()).includes('public-learning-v5')")
-    assert page.evaluate("async()=> (await caches.keys()).includes('itil-learn-shell-v3')")
+    assert page.evaluate("async()=> (await caches.keys()).includes('itil-learn-shell-v4')")
     page.goto(url.replace("/ITIL-learn/","/learning/")+"?from=legacy#main")
     page.wait_for_url(url+"?from=legacy#main")
     assert page.get_by_text("1/98",exact=True).is_visible()
@@ -331,5 +331,48 @@ with sync_playwright() as p:
         assert not errors,errors
         print(f"{width}: course roadmap, direct module, review queue, next objective and persistent progress PASS")
         c.close()
+    # Every objective has an original bilingual teaching note and recall check.
+    c=b.new_context(viewport={"width":390,"height":844})
+    page=c.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
+    page.goto(url)
+    page.evaluate("navigator.serviceWorker.ready")
+    page.locator('nav button[data-view=learn]').click()
+    assert page.locator(".coverage-stat strong").all_text_contents()==["95/95","95/95","52 / 43"]
+    assert page.locator(".coverage-module").count()==7
+    expected=[28,5,11,34,8,5,4]
+    ids=[]
+    for cat,total in enumerate(expected,1):
+        if cat==1: page.get_by_role("button",name="View content for module 1",exact=True).click()
+        else: page.locator(".module-tab").nth(cat-1).click()
+        assert page.locator(".syllabus-card").count()==total
+        page.get_by_role("button",name="Study next objective").click()
+        guide=page.locator(".objective-guide").first
+        assert guide.is_visible() and len(guide.locator(".objective-explain").inner_text())>35
+        assert guide.locator(".objective-answer").get_attribute("open") is None
+        guide.get_by_text("Reveal recall answer",exact=True).click()
+        assert guide.locator(".objective-answer p").first.is_visible()
+        # Expand all notes via app state in this isolated test only; don't record learner ratings.
+        page.evaluate("""()=>{moduleOpen=new Set(window.SYLLABUS_PLAN.filter(x=>x[1]===moduleSelected).map(x=>x[0]));render()}""")
+        guides=page.locator(".objective-guide")
+        assert guides.count()==total
+        ids.extend(guides.evaluate_all("(items)=>items.map(el=>el.dataset.noteId)"))
+        assert page.locator(".objective-recall").count()==total
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        if cat==4:
+            page.screenshot(path="learning-qa/expanded-course-notes-390.png",full_page=True)
+            page.locator("#language").click()
+            assert page.evaluate("document.documentElement.lang")== "my"
+            assert page.locator(".objective-explain").first.inner_text()!= ""
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+            page.locator("#language").click()
+    assert len(ids)==95 and len(set(ids))==95
+    page.locator('nav button[data-view=learn]').click()
+    c.set_offline(True)
+    page.reload()
+    page.locator('nav button[data-view=learn]').click()
+    assert page.locator(".coverage-stat strong").all_text_contents()==["95/95","95/95","52 / 43"]
+    assert not errors,errors
+    print("Full course coverage: 95 original explanations, 95 recall checks, all seven module flows, bilingual and offline PASS")
+    c.close()
     b.close()
 server.shutdown()
