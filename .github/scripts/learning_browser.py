@@ -536,6 +536,11 @@ with sync_playwright() as p:
         page.locator(".recap-entry button").click()
         assert page.locator(".recap-unit").count()==10
         assert page.locator(".recap-activity").count()==2
+        page.locator("#language").click()
+        page.locator('nav button[data-view=home]').click()
+        page.get_by_role("button",name="Start 40-question timed practice").click()
+        page.evaluate("go('recap')")
+        assert page.locator("#exam-clock").is_visible() and page.locator(".recap-unit").count()==0
         assert not errors,errors
         print(f"{width}: original bilingual recaps, reveal, mapping, no mastery credit, and offline PASS")
         c.close()
