@@ -19,7 +19,9 @@ with sync_playwright() as p:
         page.reload()
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.2"
         assert page.locator("#tools > button").count()==2
-        assert page.locator(".binding i").count()==9
+        assert page.locator(".binding").count()==0
+        assert page.locator(".leaf h1").evaluate("el=>parseFloat(getComputedStyle(el).fontSize)")>=20
+        assert page.locator(".explanation").evaluate("el=>parseFloat(getComputedStyle(el).fontSize)")>=16
         assert "pinch-zoom" in page.locator(".spread").evaluate("el=>getComputedStyle(el).touchAction")
         assert page.locator(".reader-dock").count()==0
         assert page.locator(".page-nav").evaluate("el=>getComputedStyle(el).position")=="static"
