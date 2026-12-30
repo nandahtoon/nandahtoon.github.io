@@ -244,7 +244,7 @@ with sync_playwright() as p:
     page.evaluate("navigator.serviceWorker.ready")
     page.evaluate("""async()=>{let k='svc-learning-public-v1',s=JSON.parse(localStorage.getItem(k)||'{}');s.read=['value'];s.language='en';s.learningMode='topic';localStorage.setItem(k,JSON.stringify(s));let old=await caches.open('public-learning-v5');await old.put('/learning/',new Response('legacy shell'));await navigator.serviceWorker.register('/learning/sw.js',{scope:'/learning/'});}""")
     page.wait_for_function("async()=>!(await caches.keys()).includes('public-learning-v5')")
-    assert page.evaluate("async()=> (await caches.keys()).includes('itil-learn-shell-v12')")
+    assert page.evaluate("async()=> (await caches.keys()).includes('itil-learn-shell-v13')")
     page.goto(url.replace("/ITIL-learn/","/learning/")+"?from=legacy#main")
     page.wait_for_url(url+"?from=legacy#main")
     assert page.get_by_text("1/98",exact=True).is_visible()
@@ -607,5 +607,27 @@ with sync_playwright() as p:
     assert page.evaluate("blank().answeredIds.length===0")
     print("Training checkpoint: separate tag, offline resume, retry, durable distinct coverage, unseen-first, migration, no mastery credit, Myanmar PASS")
     c.close()
+    # Geometry tests catch cards with a collapsed text track even if document overflow is zero.
+    for width,height in [(320,640),(390,844),(768,700),(1024,600),(1366,900)]:
+        c=b.new_context(viewport={"width":width,"height":height})
+        page=c.new_page()
+        errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
+        page.goto(url)
+        page.evaluate("navigator.serviceWorker.ready")
+        for lang in ["en","my"]:
+            if page.evaluate("document.documentElement.lang")!=lang: page.locator("#language").click()
+            for mode in ["home","learn","quiz"]:
+                # Isolated synthetic history only; never writes a learner's real record.
+                if mode=="quiz": page.evaluate("state.history=[{score:0,total:1,time:1,missed:[rows[0].id],attempted:[rows[0].id],module:null}];quiz=null")
+                page.locator('nav button[data-view='+mode+']').click()
+                dimensions=page.evaluate("""()=>[...document.querySelectorAll('.next-card')].map(card=>{const rect=card.getBoundingClientRect(),copy=card.querySelector('.next-copy').getBoundingClientRect(),action=card.querySelector('button').getBoundingClientRect();return {width:rect.width,copy:copy.width,actionInside:action.left>=rect.left-1&&action.right<=rect.right+1,overlap:Math.min(copy.right,action.right)>Math.max(copy.left,action.left)+1&&Math.min(copy.bottom,action.bottom)>Math.max(copy.top,action.top)+1}})""")
+                assert dimensions and all(d["copy"]>=100 and d["copy"]>=d["width"]*.35 and d["actionInside"] and not d["overlap"] for d in dimensions),(width,lang,mode,dimensions)
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),(width,lang,mode)
+                if width>=721:
+                    assert page.evaluate("document.querySelector('nav').getBoundingClientRect().height <= innerHeight-90"),(width,lang)
+                if mode=="learn":page.screenshot(path=f"learning-qa/layout-{width}-{lang}.png",full_page=True)
+            assert not errors,errors
+        print(f"{width}x{height}: EN/MM Home, Learn, Quiz card geometry and navigation PASS")
+        c.close()
     b.close()
 server.shutdown()
