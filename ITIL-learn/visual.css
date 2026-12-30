@@ -142,3 +142,5 @@ html[lang="my"] .visual-node p,html[lang="my"] .visual-explanation p{line-height
  .visual-slide{gap:12px;padding:13px}.visual-stage{gap:13px}.visual-recall .actions button.icon-action{width:44px}
 }
 @media(max-width:520px){.visual-nodes{grid-template-columns:1fr}.visual-node{grid-template-columns:36px minmax(0,1fr)}.visual-map .visual-node:nth-child(n+2)::before{display:none}.visual-title-copy h2{font-size:clamp(1.1rem,5vw,1.45rem)}}
+
+.visual-footer-nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;text-align:center;padding:9px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius)}.visual-footer-nav>span{font-variant-numeric:tabular-nums;font-size:.88rem}

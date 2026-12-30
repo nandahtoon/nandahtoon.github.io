@@ -644,6 +644,10 @@ with sync_playwright() as p:
         assert page.locator('nav button[data-view=learn]').get_attribute("aria-current")=="page"
         page.get_by_role("button",name="Next slide",exact=True).click()
         assert page.locator(".visual-picker").input_value()=="1"
+        page.locator(".visual-footer-nav button[data-action-icon=next]").click()
+        assert page.locator(".visual-picker").input_value()=="2"
+        page.locator(".visual-footer-nav button[data-action-icon=prev]").click()
+        assert page.locator(".visual-picker").input_value()=="1"
         for lang in ["en","my"]:
             if page.evaluate("document.documentElement.lang")!=lang: page.locator("#language").click()
             for i in range(36):
@@ -653,7 +657,7 @@ with sync_playwright() as p:
                 assert page.evaluate("i=>[...document.querySelectorAll('.visual-node')].every(n=>n.querySelector('svg path')?.getAttribute('d'))&&document.querySelectorAll('.visual-node-symbol').length===window.VISUAL_SLIDES[i].nodes.length",i)
                 assert page.evaluate("document.querySelector('.visual-progress').value")==i+1
                 assert page.evaluate("i=>[...document.querySelectorAll('.visual-objective-links button')].map(b=>b.innerText).join(',')===window.VISUAL_SLIDES[i].objectives.join(',')",i)
-                assert page.evaluate("""()=>[...document.querySelectorAll('.visual-controls button,.visual-objective-links button')].every(b=>{const r=b.getBoundingClientRect();return r.height>=43.9&&r.width>=43.9&&b.getAttribute('aria-label')})"""),(width,lang,i)
+                assert page.evaluate("""()=>[...document.querySelectorAll('.visual-controls button,.visual-objective-links button,.visual-footer-nav button')].every(b=>{const r=b.getBoundingClientRect();return r.height>=43.9&&r.width>=43.9&&b.getAttribute('aria-label')})"""),(width,lang,i)
                 assert page.evaluate("i=>window.VISUAL_SLIDES[i].nodes.every(n=>Boolean(VISUAL_TERM_SYMBOLS[n[0]]&&VISUAL_SYMBOLS[VISUAL_TERM_SYMBOLS[n[0]]]))",i)
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),(width,lang,i)
                 assert page.locator(".visual-answer").get_attribute("open") is None

@@ -74,8 +74,8 @@ window.VISUAL_SLIDES=[
     ],
     "layout": "grid",
     "explain": [
-      "A digital product combines resources and technology into a capability. Digital services use one or more products to help consumers achieve outcomes. Managing both means coordinating the whole lifecycle, from need and creation through use, evolution and retirement; continual improvement follows evidence, not just defects.",
-      "Digital Product က အရင်းအမြစ်နဲ့ နည်းပညာကို ပေါင်းစပ်ပြီး အသုံးချနိုင်တဲ့ စွမ်းရည်တစ်ခု ဖြစ်စေတယ်။ Digital Service က ထုတ်ကုန်တစ်ခု သို့ အများအပြားကို အသုံးပြုပြီး သုံးစွဲသူရဲ့ ရည်ရွယ်ရလဒ်ရအောင် ကူညီတယ်။ နှစ်မျိုးလုံး စီမံရာမှာ လိုအပ်ချက်၊ ဖန်တီးမှု၊ အသုံးပြုမှု၊ တိုးတက်မှုနဲ့ အစားထိုးရပ်နားမှုအထိ ချိတ်ဆက်စဉ်းစားရတယ်။"
+      "A digital product combines resources and technology into a capability. Digital services use one or more products to help consumers achieve outcomes. Digital product and service management (DPSM) coordinates the whole lifecycle, from need and creation through use, evolution and retirement; continual improvement follows evidence, not just defects.",
+      "Digital Product က အရင်းအမြစ်နဲ့ နည်းပညာကို ပေါင်းစပ်ပြီး အသုံးချနိုင်တဲ့ စွမ်းရည်တစ်ခု ဖြစ်စေတယ်။ Digital Service က ထုတ်ကုန်တစ်ခု သို့ အများအပြားကို အသုံးပြုပြီး သုံးစွဲသူရဲ့ ရည်ရွယ်ရလဒ်ရအောင် ကူညီတယ်။ Digital Product and Service Management (DPSM) မှာ လိုအပ်ချက်၊ ဖန်တီးမှု၊ အသုံးပြုမှု၊ တိုးတက်မှုနဲ့ အစားထိုးရပ်နားမှုအထိ ချိတ်ဆက်စဉ်းစားရတယ်။"
     ],
     "nodes": [
       [
@@ -237,7 +237,7 @@ window.VISUAL_SLIDES=[
     "layout": "compare",
     "explain": [
       "Outcome matters along with the monetary costs and risks a service removes, retains or introduces. Risk is a possible event that could harm objectives; cost means money spent. Lowest price is not always highest value.",
-      "ဝန်ဆောင်မှုရဲ့ ရလဒ်နဲ့အတူ လျှော့ပေးတဲ့၊ ဆက်ကျန်တဲ့၊ ထပ်တိုးလာတဲ့ ငွေကြေးကုန်ကျစရိတ်နဲ့ ဆုံးရှုံးနိုင်ခြေကို ကြည့်ရတယ်။ Cost က သုံးစွဲငွေ၊ Risk က ရည်မှန်းချက်ကို ထိခိုက်နိုင်တဲ့ ဖြစ်ရပ်ပါ။ အချိုဆုံးဈေးက အမြင့်ဆုံးတန်ဖိုး အမြဲမဟုတ်ပါ။"
+      "ဝန်ဆောင်မှုရဲ့ ရလဒ်နဲ့အတူ လျှော့ပေးတဲ့၊ ဆက်ကျန်တဲ့၊ ထပ်တိုးလာတဲ့ ငွေကြေးကုန်ကျစရိတ်နဲ့ ဆုံးရှုံးနိုင်ခြေကို ကြည့်ရတယ်။ Cost က သုံးစွဲငွေ၊ Risk က ရည်မှန်းချက်ကို ထိခိုက်နိုင်တဲ့ ဖြစ်ရပ်ပါ။ ဈေးအနိမ့်ဆုံးက အမြင့်ဆုံးတန်ဖိုး အမြဲမဟုတ်ပါ။"
     ],
     "nodes": [
       [
@@ -267,7 +267,7 @@ window.VISUAL_SLIDES=[
     ],
     "example": [
       "An inexpensive backup offer saves monthly fees but gives unreliable restoration. A higher-priced option could better protect operational outcomes.",
-      "စျေးသက်သာတဲ့ Backup သည် နေ့စဉ်စရိတ်ချွေတာပေမယ့် ပြန်အသုံးချနိုင်မှု မသေချာပါ။ ပိုစျေးကြီးတဲ့ရွေးချယ်မှုက လုပ်ငန်းရလဒ်ကို ပိုကာကွယ်နိုင်တယ်။"
+      "ဈေးသက်သာတဲ့ Backup က လစဉ်ကုန်ကျစရိတ် သက်သာပေမယ့် ပြန်လည်ရယူအသုံးပြုနိုင်မှု မသေချာပါ။ ပိုဈေးကြီးတဲ့ရွေးချယ်မှုက လုပ်ငန်းရလဒ်ကို ပိုကာကွယ်နိုင်တယ်။"
     ],
     "question": [
       "Why might the higher-priced service create greater value?",
@@ -413,8 +413,8 @@ window.VISUAL_SLIDES=[
     ],
     "layout": "flow",
     "explain": [
-      "The service journey follows provider and consumer actions and interactions over time, including what each party can see. A touchpoint is a point of interaction. Study onboarding, ongoing use, feedback and ending the relationship from both perspectives.",
-      "Service Journey ဆိုတာ Provider နဲ့ Consumer အချိန်တစ်လျှောက် လုပ်ဆောင်၊ ဆက်ဆံကြပုံကို နှစ်ဖက်မြင်ရတဲ့ အချက်တွေအပါအဝင် စဉ်းစားတာပါ။ Touchpoint က နှစ်ဖက် ထိတွေ့ဆက်ဆံတဲ့ နေရာ/အချိန်ပါ။ စတင်သုံး၊ အသုံးပြုဆဲ၊ အကြံပြုနဲ့ အဆုံးသတ်မှုကို နှစ်ဖက်မြင်ကွင်းက စစ်ပါ။"
+      "The service journey follows provider and consumer actions and interactions over time, including what each party can see. A touchpoint is a point of interaction; the Band of Visibility describes the actions visible from a party’s perspective and may differ between provider and consumer. Study onboarding, ongoing use, feedback and ending the relationship from both perspectives.",
+      "Service Journey ဆိုတာ Provider နဲ့ Consumer အချိန်တစ်လျှောက် လုပ်ဆောင်၊ ဆက်ဆံကြပုံကို နှစ်ဖက်မြင်ရတဲ့ အချက်တွေအပါအဝင် စဉ်းစားတာပါ။ Touchpoint က နှစ်ဖက် ထိတွေ့ဆက်ဆံတဲ့ နေရာ/အချိန်ပါ။ Band of Visibility ဆိုတာ တစ်ဖက်စီက မြင်နိုင်တဲ့ လုပ်ဆောင်မှုအပိုင်းဖြစ်ပြီး Provider နဲ့ Consumer မြင်နိုင်တာ မတူနိုင်ပါ။ စတင်သုံး၊ အသုံးပြုဆဲ၊ အကြံပြုနဲ့ အဆုံးသတ်မှုကို နှစ်ဖက်မြင်ကွင်းက စစ်ပါ။"
     ],
     "nodes": [
       [
@@ -753,8 +753,8 @@ window.VISUAL_SLIDES=[
       ],
       [
         "Deliver",
-        "Provide agreed access, goods and actions; routine requests, user join/leave, SLA and feedback",
-        "သဘောတူ Access၊ Goods၊ Actions ပေး၊ Request ပုံမှန်ဖြည့်၊ User ဝင်/ထွက်၊ SLA နဲ့ Feedback"
+        "Provide agreed access, goods and actions; a service request is a user or authorized representative's request to initiate an agreed normal service action. Include routine requests, user join/leave, SLA and feedback",
+        "သဘောတူ Access၊ Goods၊ Actions ပေး။ Service Request က User သို့ ခွင့်ပြုကိုယ်စားလှယ်က သဘောတူထားတဲ့ ပုံမှန်ဝန်ဆောင်မှု လုပ်ဆောင်ချက် စတင်ပေးရန် တောင်းဆိုခြင်းပါ။ Request ဖြည့်၊ User ဝင်/ထွက်၊ SLA နဲ့ Feedback ပါဝင်"
       ],
       [
         "Support",

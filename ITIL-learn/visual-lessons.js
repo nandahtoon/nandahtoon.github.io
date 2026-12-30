@@ -90,7 +90,10 @@ function visualPage(){
       actionButton("quiz",t("Practice this module","Module စမ်းဖြေမယ်"),()=>startTrainingCheckpoint(slide.module),"primary")));
   const related=recapLinks(visualObjectiveIds(slide));related.classList.add("visual-objective-links");
   recall.append(node("small","visual-action-hint",t("Book: full module · checklist: practice","စာအုပ်ပုံ: Module အပြည့် · စာရင်းပုံ: စမ်းဖြေ")));
-  main.append(toolbar,put(node("article","card visual-slide"),title,put(node("div","visual-stage"),visualDiagram(slide),explanation),related),recall,
+  const footerPrev=actionButton("prev",t("Previous presentation","ယခင် ပုံဖြင့်ရှင်းပြချက်"),()=>selectVisual(visualIndex-1),"ghost");footerPrev.disabled=visualIndex===0;
+  const footerNext=actionButton("next",t("Next presentation","နောက် ပုံဖြင့်ရှင်းပြချက်"),()=>selectVisual(visualIndex+1),"primary");footerNext.disabled=visualIndex===deck.length-1;
+  const footerNav=put(node("div","visual-footer-nav"),footerPrev,node("span","muted",t("Slide ","ပုံပြချက် ")+(visualIndex+1)+" / "+deck.length),footerNext);footerNav.setAttribute("role","group");footerNav.setAttribute("aria-label",t("Continue presentation","ပုံပြချက် ဆက်လေ့လာရန်"));
+  main.append(toolbar,put(node("article","card visual-slide"),title,put(node("div","visual-stage"),visualDiagram(slide),explanation),related),recall,footerNav,
     node("p","muted",t("Original learning illustrations, not official slides or exam questions. Self-checks are not scored.","ကိုယ်ပိုင် သင်ယူမှုပုံပြချက်များသာဖြစ်ပြီး Official Slide သို့ စာမေးပွဲမေးခွန်း မဟုတ်ပါ။ ပြန်မှတ်မှုအတွက် အမှတ်မသတ်မှတ်ပါ။")));
 }
 
