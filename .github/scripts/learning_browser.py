@@ -44,7 +44,8 @@ with sync_playwright() as p:
             page.locator(".choices button").first.click()
             assert page.locator(".choices button:disabled").count()==4
             page.get_by_role("button",name="Next question" if i<9 else "See results").click()
-        assert "Practice complete" in page.locator("main").inner_text()
+        assert page.get_by_text("Practice complete",exact=True).is_visible()
+        assert page.locator("main article h2").first.inner_text().endswith(" / 10")
         page.locator('nav button[data-view=home]').click()
         page.get_by_role("button",name="Take 10-question practice").click()
         assert page.locator(".choices button").count()==4
