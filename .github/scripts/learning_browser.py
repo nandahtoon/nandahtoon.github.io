@@ -35,7 +35,7 @@ with sync_playwright() as p:
         page.locator('nav button[data-view=home]').click()
         page.locator('nav button[data-view=learn]').click()
         page.get_by_role("button",name="Learn with Topic").click()
-        page.locator('input[type=search]').fill('Incident management')
+        page.locator('input[type=search]').fill('When work is interrupted, restore an acceptable service quickly')
         assert page.locator('main article').count()==1
         page.get_by_role("button",name="Study concept").click()
         page.get_by_role("button",name="Mark as read").click()
@@ -197,7 +197,7 @@ with sync_playwright() as p:
     page.locator('nav button[data-view=learn]').click()
     assert page.locator(".mode-tile").count()==3
     page.get_by_role("button",name="Learn with Topic").click()
-    page.locator("input[type=search]").fill("Incident management")
+    page.locator("input[type=search]").fill("When work is interrupted, restore an acceptable service quickly")
     assert page.locator(".lesson-row").count()==1
     page.get_by_role("button",name="Study concept").click()
     page.get_by_role("button",name="Next lesson").click()
@@ -244,7 +244,7 @@ with sync_playwright() as p:
     page.evaluate("navigator.serviceWorker.ready")
     page.evaluate("""async()=>{let k='svc-learning-public-v1',s=JSON.parse(localStorage.getItem(k)||'{}');s.read=['value'];s.language='en';s.learningMode='topic';localStorage.setItem(k,JSON.stringify(s));let old=await caches.open('public-learning-v5');await old.put('/learning/',new Response('legacy shell'));await navigator.serviceWorker.register('/learning/sw.js',{scope:'/learning/'});}""")
     page.wait_for_function("async()=>!(await caches.keys()).includes('public-learning-v5')")
-    assert page.evaluate("async()=> (await caches.keys()).includes('itil-learn-shell-v6')")
+    assert page.evaluate("async()=> (await caches.keys()).includes('itil-learn-shell-v7')")
     page.goto(url.replace("/ITIL-learn/","/learning/")+"?from=legacy#main")
     page.wait_for_url(url+"?from=legacy#main")
     assert page.get_by_text("1/98",exact=True).is_visible()
@@ -273,7 +273,7 @@ with sync_playwright() as p:
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
     page.get_by_role("button",name="Close",exact=True).click()
     page.get_by_role("button",name="Learn with Topic").click()
-    page.get_by_role("searchbox",name="Search concepts").fill("Incident management")
+    page.get_by_role("searchbox",name="Search concepts").fill("When work is interrupted, restore an acceptable service quickly")
     page.get_by_role("button",name="Study concept").click()
     assert page.locator(".guided-lesson").is_visible()
     assert page.locator(".lesson-journey span").count()==3
@@ -364,7 +364,10 @@ with sync_playwright() as p:
             page.screenshot(path="learning-qa/expanded-course-notes-390.png",full_page=True)
             page.locator("#language").click()
             assert page.evaluate("document.documentElement.lang")== "my"
-            assert page.locator(".objective-explain").first.inner_text()!= ""
+            assert any("\u1000" <= ch <= "\u109f" for ch in page.locator(".objective-explain").first.inner_text())
+            assert any("\u1000" <= ch <= "\u109f" for ch in page.locator(".objective-recall").first.inner_text())
+            page.locator(".objective-language summary").first.click()
+            assert page.locator(".objective-language p").first.is_visible()
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
             page.locator("#language").click()
     assert len(ids)==95 and len(set(ids))==95
@@ -464,7 +467,7 @@ with sync_playwright() as p:
         assert not page.locator("#appearance-dialog").is_visible()
         page.screenshot(path=f"learning-qa/theme-dark-{width}.png",full_page=True)
         page.get_by_role("button",name="Learn with Topic").click()
-        page.get_by_role("searchbox",name="Search concepts").fill("Incident management")
+        page.get_by_role("searchbox",name="Search concepts").fill("When work is interrupted, restore an acceptable service quickly")
         page.get_by_role("button",name="Study concept").click()
         page.get_by_role("button",name="Mark as read").click()
         page.reload()

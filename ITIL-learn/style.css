@@ -418,3 +418,14 @@ html[lang="my"] p,html[lang="my"] .objective-explain,html[lang="my"] .concept-ex
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 .translation{background:var(--surface)}.coverage-name{font-weight:700;line-height:1.35}
+
+/* Myanmar reading. Local fonts only; no remote font request in the PWA. */
+html[lang="my"]{font-family:"Noto Sans Myanmar","Myanmar Text","Pyidaungsu","Padauk",system-ui,sans-serif}
+html[lang="my"] .objective-explain,html[lang="my"] .concept-explanation,html[lang="my"] .cue-note p,html[lang="my"] .feedback p{line-height:1.95;word-break:normal;overflow-wrap:anywhere}
+html[lang="my"] h1,html[lang="my"] h2,html[lang="my"] h3,html[lang="my"] h4,html[lang="my"] button,html[lang="my"] summary{letter-spacing:0;line-height:1.65}
+html[lang="my"] .eyebrow,html[lang="my"] .nav-course-kicker{letter-spacing:0;text-transform:none;line-height:1.65}
+html[lang="my"] .syllabus-card h3{line-height:1.65}
+html[lang="my"] .roadmap-info strong,html[lang="my"] .module-tab strong,html[lang="my"] .coverage-name{line-height:1.55}
+.question-language{background:var(--surface);font-size:.88rem}
+.question-language p{font-family:system-ui,sans-serif;line-height:1.65}
+@media(max-width:720px){html[lang="my"] nav button{line-height:1.2;min-height:62px}html[lang="my"] .module-tab strong{min-height:3em}html[lang="my"] .lesson-row button{min-height:44px}}
