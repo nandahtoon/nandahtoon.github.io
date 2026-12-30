@@ -288,6 +288,8 @@ with sync_playwright() as p:
     assert page.locator(".lesson-row").count()==1
     c.set_offline(True)
     page.reload()
+    # The offline badge is computed asynchronously after reload by checking the scoped cache.
+    page.get_by_text("Offline · learning available",exact=True).wait_for(state="visible",timeout=15000)
     assert page.get_by_text("Offline · learning available",exact=True).is_visible()
     assert page.get_by_text("1/98",exact=True).is_visible()
     page.get_by_role("button",name="Learn with Module").click()
