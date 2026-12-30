@@ -1,0 +1,25 @@
+name: ITIL 5 Notebook QA
+on:
+  pull_request:
+    paths: ["itil5notebook/**", ".github/workflows/itil5notebook-qa.yml", ".github/scripts/itil5notebook_browser.py"]
+  push:
+    branches: [main]
+    paths: ["itil5notebook/**", ".github/workflows/itil5notebook-qa.yml", ".github/scripts/itil5notebook_browser.py"]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright==1.56.0 && python -m playwright install --with-deps chromium
+      - run: python .github/scripts/itil5notebook_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: notebook-screenshots
+          path: notebook-qa/
