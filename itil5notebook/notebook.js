@@ -43,7 +43,7 @@ book.addEventListener("click",e=>{if(!e.target.closest("button,a,summary,details
 function node(tag,cls,value){const x=document.createElement(tag);if(cls)x.className=cls;if(value!==undefined)x.textContent=value;return x}
 function put(parent,...children){parent.append(...children);return parent}
 function button(label,fn,cls=""){const b=node("button",cls,label);b.type="button";b.onclick=fn;return b}
-const paths={back:"m15 4-8 8 8 8",next:"m9 4 8 8-8 8",toc:"M5 4v16M5 6h5M5 12h5M5 18h5M10 4h10v4H10zM10 10h10v4H10zM10 16h10v4H10z",close:"m5 5 14 14M19 5 5 19",book:"M3 4h7l2 2 2-2h7v16h-7l-2 2-2-2H3zM12 6v16",cover:"M5 3h14v18H5zM8 3v18",check:"m4 12 5 5L20 6"};
+const paths={back:"m15 4-8 8 8 8",next:"m9 4 8 8-8 8",toc:"M5 4v16M5 6h5M5 12h5M5 18h5M10 4h10v4H10zM10 10h10v4H10zM10 16h10v4H10z",close:"m5 5 14 14M19 5 5 19",book:"M3 4h7l2 2 2-2h7v16h-7l-2 2-2-2H3zM12 6v16",cover:"M5 3h14v18H5zM8 3v18",fullscreen:"M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6",check:"m4 12 5 5L20 6"};
 function control(name,label,fn){const b=button("",fn,"icon-control");b.title=label;b.setAttribute("aria-label",label);const s=document.createElementNS("http://www.w3.org/2000/svg","svg"),p=document.createElementNS(s.namespaceURI,"path");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("aria-hidden","true");p.setAttribute("d",paths[name]);p.setAttribute("fill","none");p.setAttribute("stroke","currentColor");p.setAttribute("stroke-width","1.8");p.setAttribute("stroke-linecap","round");p.setAttribute("stroke-linejoin","round");s.append(p);b.append(s);return b}
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{storageAvailable=false}document.documentElement.dataset.theme=state.theme;document.documentElement.lang=t("en","my")}
 function index(){return Math.max(0,pages.findIndex(p=>p.row[0]===state.id))}
@@ -61,7 +61,7 @@ function themeTags(){
   const rail=node("div","theme-tags");rail.setAttribute("role","group");rail.setAttribute("aria-label",t("Paper themes","စာရွက်အရောင်"));
   for(const [id,label] of [["parchment","Parchment"],["night","NightInk"]]){
     const b=button("",()=>{state.theme=id;save();rail.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.theme===id)));},"paper-tag");
-    b.dataset.theme=id;b.title=label;b.setAttribute("aria-label",label);b.setAttribute("aria-pressed",String(state.theme===id));b.append(node("span","tag-label",label));rail.append(b);
+    b.dataset.theme=id;b.title=label;b.setAttribute("aria-label",label);b.setAttribute("aria-pressed",String(state.theme===id));const swatch=node("span","theme-swatch");swatch.setAttribute("aria-hidden","true");b.append(swatch,node("span","tag-label",label));rail.append(b);
   }
   return rail;
 }
@@ -90,8 +90,69 @@ const right=put(node("section","leaf recall"),node("p","kicker",t("ACTIVE RECALL
 if(s){const fig=put(node("details","diagram"),node("summary","",t("Visual memory aid","ပုံဖြင့် မှတ်ဉာဏ်ကူ")+" · "+t(...s.title)),visualDiagram(s),node("h3","",t("Workplace example","လုပ်ငန်းခွင် ဥပမာ")),node("p","",t(...s.example)));right.append(fig)}const focus=examFocus(r[0]);if(focus)right.append(focus);right.append(put(node("div","leaf-footer reader-footer"),nav(i,"page-nav")));
 const spread=put(node("article","spread"+(direction?" turn-"+direction:"")),left,right);spread.dataset.objective=r[0];spread.setAttribute("aria-label",t("Open notebook","ဖွင့်ထားသော မှတ်စုစာအုပ်"));book.append(spread);
 let touch=null;spread.addEventListener("pointerdown",e=>{if(e.pointerType!=="touch"||!e.isPrimary||e.target.closest("button,a,summary,details,input,select,textarea"))return;touch={id:e.pointerId,x:e.clientX,y:e.clientY}});spread.addEventListener("pointercancel",()=>touch=null);spread.addEventListener("pointerup",e=>{if(!touch||touch.id!==e.pointerId)return;const dx=e.clientX-touch.x,dy=e.clientY-touch.y;touch=null;if(Math.abs(dx)>72&&Math.abs(dx)>1.7*Math.abs(dy)&&!window.getSelection()?.toString())openPage(i+(dx<0?1:-1),true)})}
-function fillToc(){toc.replaceChildren();const close=control("close",t("Close contents","မာတိကာ ပိတ်ရန်"),()=>toc.close());const title=node("h2","",t("Contents","မာတိကာ"));title.id="toc-title";const search=node("input","toc-search");search.type="search";search.placeholder=t("Search titles or objective IDs","ခေါင်းစဉ် သို့ သင်ရိုးအမှတ် ရှာရန်");search.setAttribute("aria-label",search.placeholder);const list=node("div","toc-list");const fill=()=>{list.replaceChildren();const q=search.value.trim().toLocaleLowerCase(),exact=validId(q);for(const c of content.chapters){const matches=pages.map((p,i)=>({p,i})).filter(({p})=>p.chapter[0]===c[0]&&(!examReady||examFilter==="all"||examFilter==="review"&&examRatings[p.row[0]]==="review"||examFilter==="unrated"&&!examRatings[p.row[0]]||examFilter==="confident"&&examRatings[p.row[0]]==="confident"||examFilter.startsWith("area-")&&p.row[1]===Number(examFilter.slice(5)))&&(!q||(exact?p.row[0]===q:[p.row[0],p.row[3],p.row[4],c[1],c[2]].some(x=>x.toLocaleLowerCase().includes(q)))));if(!matches.length)continue;const d=put(node("details","chapter"),node("summary","",String(c[0]).padStart(2,"0")+ " · "+t(c[1],c[2])+" ("+matches.length+")"));d.open=!!q||examFilter!=="all"||c[0]===pages[index()].chapter[0];for(const {p,i} of matches){const b=button("",()=>{toc.close();openPage(i)},"toc-page");b.append(node("span","",""+(i+1)),node("span","",p.row[0]+" · "+t(p.row[3],p.row[4])));if(i===index())b.setAttribute("aria-current","page");if(examReady&&examRatings[p.row[0]]){const mark=node("small","toc-rating",examRatings[p.row[0]]==="review"?t("Review","ပြန်လေ့လာ"):t("Confident","နားလည်ပြီ"));b.append(mark)}d.append(b)}list.append(d)}if(!list.children.length)list.append(node("p","",t("No matching pages","ကိုက်ညီသော စာမျက်နှာ မတွေ့ပါ")))};search.oninput=fill;toc.append(put(node("div","toc-head"),title,close),search,themeTags());if(examReady){const filter=node("select","exam-filter");filter.setAttribute("aria-label",t("Filter by exam area or self-rating","သင်ရိုးအပိုင်း သို့မဟုတ် မိမိအကဲဖြတ်မှုအလိုက် စစ်ရန်"));for(const [id,en,mm] of [["all","All objectives","သင်ရိုးအချက် အားလုံး"],["review","Marked for review","ပြန်လေ့လာရန် မှတ်ထားသည်"],["unrated","Not yet rated","အကဲမဖြတ်ရသေး"],["confident","Self-rated confident","မိမိကိုယ်တိုင် နားလည်မှုရှိကြောင်း မှတ်ထားသည်"]]){const option=node("option","",t(en,mm));option.value=id;filter.append(option)}const weights=node("optgroup");weights.label=t("Exam priority · 40/40 personal goal","စာမေးပွဲ ဦးစားပေး · ၄၀/၄၀ ကိုယ်ပိုင်ပန်းတိုင်");for(const [area,en,mm,marks] of examAreas){const option=node("option","",area+" · "+t(en,mm)+" ("+marks+"/40)");option.value="area-"+area;weights.append(option)}filter.append(weights);filter.value=examFilter;filter.onchange=()=>{examFilter=filter.value;fill()};toc.append(filter)}toc.append(list);const extras=node("div","toc-extras");extras.append(button(t("Book cover","စာအုပ်မျက်နှာဖုံး"),()=>{toc.close();opened=false;render();book.focus()},"drawer-action"));if(document.fullscreenEnabled&&document.documentElement.requestFullscreen){extras.append(button(document.fullscreenElement?t("Exit full screen","မျက်နှာပြင်အပြည့်မှ ထွက်ရန်"):t("Full screen","မျက်နှာပြင်အပြည့်"),async()=>{toc.close();try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}},"drawer-action"))}extras.append(node("small","",t("Independent study companion · Not affiliated with PeopleCert · Objective mapping is not exam mastery","ကိုယ်ပိုင် လေ့လာရေးအထောက်အကူ · PeopleCert နှင့် မသက်ဆိုင်ပါ · သင်ရိုးချိတ်ဆက်မှုသည် စာမေးပွဲကျွမ်းကျင်မှု မဟုတ်ပါ")+(storageAvailable?"":t(" · Reading position cannot be saved"," · ဖတ်လက်စနေရာ မသိမ်းနိုင်ပါ"))));extras.append(node("small","release-label","Notebook v5 · Exam focus"));toc.append(extras);fill()}
-function showToc(){fillToc();toc.showModal();clearTimeout(toolbarTimer)}
+function fillToc(){
+  toc.replaceChildren();
+  const close=control("close",t("Close contents","မာတိကာ ပိတ်ရန်"),()=>toc.close());
+  const title=node("h2","",t("Contents","မာတိကာ"));
+  title.id="toc-title";title.tabIndex=-1;
+  const head=put(node("div","toc-head"),title,themeTags(),close);
+  const search=node("input","toc-search");
+  search.type="search";search.placeholder=t("Find a topic or ID","ခေါင်းစဉ်၊ အမှတ် ရှာရန်");search.setAttribute("aria-label",search.placeholder);
+  const list=node("div","toc-list");
+  const disclaimer=t("Independent study companion. Not affiliated with PeopleCert. Objective mapping is not exam mastery.","ကိုယ်ပိုင် လေ့လာရေးအထောက်အကူ ဖြစ်ပါတယ်။ PeopleCert နှင့် မသက်ဆိုင်ပါ။ သင်ရိုးအချက် ချိတ်ဆက်ထားမှုက စာမေးပွဲ အဆင်သင့်ဖြစ်ကြောင်း မဆိုလိုပါ။")+(storageAvailable?"":t(" Reading position cannot be saved."," ဖတ်လက်စနေရာ မသိမ်းနိုင်ပါ။"));
+  const fill=()=>{
+    list.replaceChildren();
+    const q=search.value.trim().toLocaleLowerCase(),exact=validId(q);
+    for(const c of content.chapters){
+      const matches=pages.map((p,i)=>({p,i})).filter(({p})=>p.chapter[0]===c[0]&&(!examReady||examFilter==="all"||examFilter==="review"&&examRatings[p.row[0]]==="review"||examFilter==="unrated"&&!examRatings[p.row[0]]||examFilter==="confident"&&examRatings[p.row[0]]==="confident"||examFilter.startsWith("area-")&&p.row[1]===Number(examFilter.slice(5)))&&(!q||(exact?p.row[0]===q:[p.row[0],p.row[3],p.row[4],c[1],c[2]].some(x=>x.toLocaleLowerCase().includes(q)))));
+      if(!matches.length)continue;
+      const summary=put(node("summary","chapter-summary"),node("span","chapter-number",String(c[0]).padStart(2,"0")),node("span","chapter-title",t(c[1],c[2])),node("span","chapter-count",String(matches.length)));
+      const d=put(node("details","chapter"),summary);
+      d.open=!!q||examFilter!=="all"||c[0]===pages[index()].chapter[0];
+      // Toggle one normal browsing branch at a time. Search and exam filters show all relevant branches.
+      summary.addEventListener("click",()=>{if(!q&&examFilter==="all"&&!d.open)for(const sibling of list.querySelectorAll(".chapter[open]"))if(sibling!==d)sibling.open=false;});
+      for(const {p,i} of matches){
+        const b=button("",()=>{toc.close();openPage(i)},"toc-page");
+        const copy=put(node("span","toc-copy"),node("span","toc-id",p.row[0]),node("span","toc-title",t(p.row[3],p.row[4])));
+        b.append(node("span","toc-index",String(i+1)),copy);
+        if(i===index())b.setAttribute("aria-current","page");
+        if(examReady&&examRatings[p.row[0]])b.append(node("small","toc-rating",examRatings[p.row[0]]==="review"?t("Review","ပြန်လေ့လာ"):t("Confident","နားလည်ပြီ")));
+        d.append(b);
+      }
+      list.append(d);
+    }
+    if(!list.children.length)list.append(node("p","toc-empty",t("No matching pages","ကိုက်ညီသော စာမျက်နှာ မတွေ့ပါ။")));
+    list.append(put(node("details","toc-about"),node("summary","",t("About this notebook","မှတ်စုစာအုပ်အကြောင်း")),node("p","",disclaimer)));
+    list.scrollTop=0;
+  };
+  search.oninput=fill;
+  toc.append(head,search);
+  if(examReady){
+    const filter=node("select","exam-filter");filter.setAttribute("aria-label",t("Filter by exam area or self-rating","သင်ရိုးအပိုင်း သို့မဟုတ် အကဲဖြတ်မှုအလိုက် စစ်ရန်"));
+    for(const [id,en,mm] of [["all","All topics","သင်ရိုးအချက် အားလုံး"],["review","Review again","ပြန်လေ့လာရန်"],["unrated","Unrated","အကဲမဖြတ်ရသေး"],["confident","Confident","နားလည်ပြီ"]]){
+      const option=node("option","",t(en,mm));option.value=id;filter.append(option);
+    }
+    const weights=node("optgroup");weights.label=t("Exam priority · 40/40 personal goal","စာမေးပွဲ ဦးစားပေး · ၄၀/၄၀ ကိုယ်ပိုင်ပန်းတိုင်");
+    for(const [area,en,mm,marks] of examAreas){const option=node("option","",area+" · "+t(en,mm)+" ("+marks+"/40)");option.value="area-"+area;weights.append(option)}
+    filter.append(weights);filter.value=examFilter;filter.onchange=()=>{examFilter=filter.value;fill()};toc.append(filter);
+  }
+  toc.append(list);
+  const extras=node("div","toc-extras");
+  const coverButton=control("cover",t("Book cover","စာအုပ်မျက်နှာဖုံး"),()=>{toc.close();opened=false;render();book.focus()});
+  coverButton.classList.add("drawer-action");extras.append(coverButton);
+  if(document.fullscreenEnabled&&document.documentElement.requestFullscreen){
+    const fullscreen=control("fullscreen",document.fullscreenElement?t("Exit full screen","မျက်နှာပြင်အပြည့်မှ ထွက်ရန်"):t("Full screen","မျက်နှာပြင်အပြည့်"),async()=>{toc.close();try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}});
+    fullscreen.classList.add("drawer-action");extras.append(fullscreen);
+  }
+  extras.append(node("small","release-label","Notebook v6 · 95 objectives"));
+  toc.append(extras);fill();
+}
+function showToc(){
+  fillToc();toc.showModal();clearTimeout(toolbarTimer);
+  const title=$("#toc-title");title.focus({preventScroll:true});
+  const list=toc.querySelector(".toc-list"),current=list.querySelector("[aria-current=page]");
+  if(current){const a=list.getBoundingClientRect(),b=current.getBoundingClientRect();if(b.bottom>a.bottom||b.top<a.top)list.scrollTop+=b.top-a.top-12;}
+}
 function render(direction=""){document.documentElement.dataset.theme=state.theme;document.documentElement.lang=t("en","my");document.body.dataset.view=opened?"reader":"cover";renderTools();book.replaceChildren();opened?reader(direction):cover();$("#foot").hidden=true;showTopBar()}
 document.addEventListener("keydown",e=>{if(!opened||toc.open||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.defaultPrevented||e.target.closest("input,select,textarea,button,a,summary,[contenteditable]"))return;if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();openPage(index()+(e.key==="ArrowLeft"?-1:1),true)}});
 save();render();

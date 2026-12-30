@@ -13,3 +13,5 @@ The v4 entry is ./?v=4. Versioned asset URLs bypass earlier cache-first workers;
 
 Top controls automatically hide after ~4 seconds of idle reading. Tap the page or subtle top handle to restore; keyboard focus and open contents drawer keep controls accessible. No layout shifts or new fixed bottom bar.
 \n\nExam focus supplements all 95 independent objective notes with bilingual original memory cues, traps and rationale-led self-checks. Self-ratings use `itil5-notebook-exam-focus-v1` only, remain local, and do not measure or change formal exam readiness or Learning Lab progress.\n
+## V6 contents tree
+Compact iPhone-style drawer header, accessible paper swatches, explicit expand/collapse chevrons, aligned objective IDs and titles, scroll-to-current topic, single normal-browsing chapter open, and compact icon footer. Search and exam filters still expand matching chapters; full disclaimer remains in About this notebook. Reader pages, 95 study/exam rows, 36 presentations and saved state remain unchanged. Versioned v6 entry and offline cache.
