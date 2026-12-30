@@ -1,7 +1,7 @@
 "use strict";
-const CACHE="itil5notebook-shell-v4";
+const CACHE="itil5notebook-shell-v5";
 const ROOT=new URL(self.registration.scope);
-const FILES=["./","./index.html","./?v=4","./notebook.css?v=4","./notebook.js?v=4","./content.js?v=4","./diagram.js?v=4","./manifest.webmanifest?v=4","./icon.svg","./icon-192.png","./icon-512.png"];
+const FILES=["./","./index.html","./?v=5","./notebook.css?v=5","./notebook.js?v=5","./content.js?v=5","./diagram.js?v=5","./exam-category4.js?v=5","./exam-other.js?v=5","./manifest.webmanifest?v=5","./icon.svg","./icon-192.png","./icon-512.png"];
 // A release is activated only after its complete, versioned offline shell was fetched fresh.
 self.addEventListener("install",event=>event.waitUntil(
   caches.open(CACHE).then(cache=>cache.addAll(FILES.map(path=>new Request(new URL(path,ROOT),{cache:"reload"})))).then(()=>self.skipWaiting())
@@ -28,4 +28,4 @@ self.addEventListener("fetch",event=>{
   event.respondWith(caches.open(CACHE).then(cache=>cache.match(event.request)).then(response=>response||fetch(event.request)));
 });
 
-self.addEventListener("message",event=>{if(event.data?.type==="notebook-version")event.ports[0]?.postMessage({release:"4"})});
+self.addEventListener("message",event=>{if(event.data?.type==="notebook-version")event.ports[0]?.postMessage({release:"5"})});

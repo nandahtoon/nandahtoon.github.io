@@ -63,3 +63,19 @@ dialog[open]{display:flex;flex-direction:column;gap:6px}dialog::backdrop{backgro
 .toolbar-reveal span{display:block;width:29px;height:4px;border-radius:3px;background:currentColor;opacity:.75}
 .toolbar-reveal:focus-visible{outline:3px solid var(--accent);outline-offset:-3px;border-radius:8px}
 @media(prefers-reduced-motion:reduce){.deskbar{transition:none}}
+
+/* Quiet supplementary exam focus; no dashboard or persistent chrome. */
+.leaf .exam-focus{border-left:3px solid var(--accent);padding:6px 12px}
+.exam-lens{display:grid;gap:12px;padding:5px 0}
+.exam-entry{padding-bottom:4px;border-bottom:1px dashed var(--rule)}
+.exam-entry h3{font-size:.79rem;line-height:1.6;color:var(--accent);font-weight:750;margin:0}
+.exam-entry p,.exam-rationale p{margin:4px 0 8px;line-height:1.75}
+.exam-trap h3{color:var(--ink)}
+.exam-note{display:block;line-height:1.6;color:var(--muted);font-size:.77rem}
+.exam-ratings{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.exam-rating{flex:1 1 125px;min-width:44px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);padding:6px 8px;font-weight:600;color:var(--accent)}
+.exam-rating[aria-pressed=true]{background:var(--veil);border-color:var(--accent);box-shadow:inset 0 -2px var(--accent)}
+.leaf .exam-rating-status{margin:7px 0 0;color:var(--muted);font-size:.8rem;line-height:1.5}
+.exam-filter{background:var(--paper);border:1px solid var(--rule);border-radius:6px;width:100%;min-width:0;max-width:100%;padding:6px 8px}
+.toc-rating{grid-column:2;font-size:.72rem;color:var(--accent)}
+@media(orientation:portrait){.leaf .exam-focus{padding:6px 10px}.exam-rationale{padding:8px 9px!important}}
