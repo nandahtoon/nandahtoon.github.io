@@ -28,3 +28,4 @@ Maintain the same script order in HTML and complete module coverage in both offl
 - Existing syllabus and content validators: 95 criterion IDs, 98 original topics/questions, 10 training modules and 34 factual practice names.
 
 Maintain the public/private boundary. Structural and browser checks do not establish exam readiness or replace human content review.
+Visual presentations use original inline SVG concept symbols and CSS layout connectors, without remote assets. Focus view and slide position are transient presentation UI, not scored learner evidence. Keyboard navigation is scoped to the visual view and does not intercept exam, dialog or form controls.
