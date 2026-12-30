@@ -29,3 +29,6 @@ Maintain the same script order in HTML and complete module coverage in both offl
 
 Maintain the public/private boundary. Structural and browser checks do not establish exam readiness or replace human content review.
 Visual presentations use original inline SVG concept symbols and CSS layout connectors, without remote assets. Focus view is transient presentation UI; a validated stable slide ID is saved with local progress and restored by backup/import/reset. It is a navigation bookmark, not scored learner evidence. Keyboard navigation is scoped to the visual view and does not intercept exam, dialog or form controls.
+
+### Icon action primitives
+`actionButton(kind, label, handler, className)` and `setActionIcon` in `ui.js` render original SVG paths, preserve localized accessible names/title, and use 44px targets. Use text for answers, objective/slide cards, counts, non-obvious ratings/filters and destructive/submit decisions. Navigation and ordinary actions are icon-first; language shows its active code. The presentation toolbar uses the same primitives.

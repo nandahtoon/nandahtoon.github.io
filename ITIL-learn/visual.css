@@ -99,3 +99,12 @@ html[lang="my"] .visual-node p,html[lang="my"] .visual-explanation p{line-height
 @media(max-width:720px){.visual-slide-head,.visual-resume{grid-template-columns:1fr;gap:9px}.visual-resume>button,.visual-browse{justify-self:start;max-width:100%}.visual-library-grid{grid-template-columns:1fr}.visual-library-card{padding:13px}}
 @media(max-width:420px){.visual-map .visual-node:nth-child(n+2)::before{display:none}.visual-browse,.visual-resume>button{width:100%}}
 @media(max-height:500px){.presentation-focus .visual-controls{position:static}}
+
+/* Compact presentation controls keep the slide chooser and position visible. */
+.visual-controls button.icon-action,.visual-browse.icon-action,.visual-resume>button.icon-action{width:44px;min-width:44px;max-width:44px;justify-self:center}
+.visual-slide-head .visual-browse.icon-action,.visual-resume>button.icon-action{justify-self:end}
+@media(max-width:720px){
+ .visual-controls{grid-template-columns:repeat(3,minmax(44px,1fr))}
+ .visual-controls .chip,.visual-picker,.visual-controls .visual-progress{grid-column:1/-1}
+ .visual-controls .visual-focus-toggle{grid-column:auto}
+}

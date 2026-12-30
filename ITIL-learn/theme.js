@@ -21,13 +21,12 @@ function setAppearance(choice){
 function updateAppearanceLabels(){
  const title=document.querySelector("#appearance-title");if(!title)return;
  const translate=(en,mm)=>document.documentElement.lang==="my"?mm:en;
- document.querySelector("#appearance").setAttribute("aria-label",translate("Appearance","အသွင်အပြင်"));
- document.querySelector("#appearance-label").textContent=translate("Theme","အရောင်");
+ setActionIcon(document.querySelector("#appearance"),"sun",translate("Appearance","အသွင်အပြင်"));
  title.textContent=translate("Appearance","အသွင်အပြင်");
  document.querySelector("#appearance-description").textContent=translate("Choose a reading theme. Your study progress is unaffected.","ဖတ်ရှုရန် အရောင်ပုံစံရွေးပါ။ သင်ယူမှု မှတ်တမ်း မပြောင်းလဲပါ။");
  const names={system:["System","စက်အလိုက်"],light:["Light","အလင်း"],paper:["Paper","စာရွက်"],dark:["Dark","အမှောင်"]};
  document.querySelectorAll("[data-theme-name]").forEach(el=>{el.textContent=translate(...names[el.dataset.themeName])});
- document.querySelector("#appearance-done").textContent=translate("Done","ပြီးပြီ");
+ setActionIcon(document.querySelector("#appearance-done"),"check",translate("Done","ပြီးပြီ"));
  applyAppearance();
 }
 applyAppearance();
