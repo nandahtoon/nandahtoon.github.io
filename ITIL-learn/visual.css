@@ -88,7 +88,7 @@ html[lang="my"] .visual-node p,html[lang="my"] .visual-explanation p{line-height
 .visual-library-list{display:grid;gap:20px;min-width:0}
 .visual-library-group{display:grid;gap:10px;min-width:0}
 .visual-library-group>h2{font-size:1.08rem;padding:4px 0;border-bottom:1px solid var(--line)}
-.visual-library-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.visual-library-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px}
 .visual-library-card{min-width:0;width:100%;display:grid;gap:9px;text-align:left;justify-content:stretch;justify-items:start;align-content:start;padding:15px;background:var(--paper);border:1px solid var(--line-strong);border-radius:var(--radius);overflow-wrap:anywhere}
 .visual-library-card:hover{background:var(--surface);border-color:var(--accent)}
 .visual-library-card>strong{font-size:1.06rem;line-height:1.45}

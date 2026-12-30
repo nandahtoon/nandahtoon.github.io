@@ -688,6 +688,7 @@ with sync_playwright() as p:
         page.locator(".visual-browse").click()
         assert page.locator(".visual-library-card").count()==12
         assert page.locator(".visual-library-group").count()==10
+        assert page.evaluate("""()=>[...document.querySelectorAll('.visual-library-grid')].filter(g=>g.children.length===1).every(g=>Math.abs(g.getBoundingClientRect().width-g.firstElementChild.getBoundingClientRect().width)<2)"""), "Single-slide module cards must use the available row width"
         assert page.locator('nav button[data-view=learn]').get_attribute("aria-current")=="page"
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),width
         page.locator("#visual-search").fill("Curation")
