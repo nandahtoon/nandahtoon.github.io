@@ -23,11 +23,16 @@ with sync_playwright() as p:
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         assert page.locator(".study-ring").count()==1
         assert page.locator(".path-card").count()==4
+        assert page.locator(".mode-tile").count()==3
         page.screenshot(path=f"learning-qa/home-{width}.png",full_page=True)
         page.get_by_role("button",name="Continue learning").click()
+        assert page.locator(".mode-tile").count()==3
+        page.get_by_role("button",name="Learn with Topic").click()
+        page.get_by_role("button",name="Study concept").first.click()
         assert page.get_by_role("button",name="Read & continue").count()==1
         page.locator('nav button[data-view=home]').click()
         page.locator('nav button[data-view=learn]').click()
+        page.get_by_role("button",name="Learn with Topic").click()
         page.locator('input[type=search]').fill('Incident management')
         assert page.locator('main article').count()==1
         page.get_by_role("button",name="Study concept").click()
@@ -145,7 +150,7 @@ with sync_playwright() as p:
     c=b.new_context(viewport={"width":390,"height":844})
     page=c.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
     page.goto(url)
-    page.get_by_role("button",name="Continue syllabus modules").click()
+    page.get_by_role("button",name="Learn with Module").click()
     assert page.locator(".module-tab").count()==7
     assert page.locator(".syllabus-card").count()==28
     page.locator(".module-tab").nth(6).click()
@@ -157,7 +162,7 @@ with sync_playwright() as p:
     page.get_by_role("button",name="Remembered",exact=True).first.click()
     assert page.locator(".rating.good").count()==1
     page.reload()
-    page.get_by_role("button",name="Continue syllabus modules").click()
+    page.get_by_role("button",name="Learn with Module").click()
     assert page.locator(".syllabus-card").count()==4
     assert page.locator(".rating.good").count()==1
     page.screenshot(path="learning-qa/module-390.png",full_page=True)
@@ -177,6 +182,53 @@ with sync_playwright() as p:
     assert page.get_by_text("Latest module checkpoint:",exact=False).is_visible()
     assert not errors,errors
     print("Syllabus: seven modules, objective notes, linked concept return, recall persistence and module checkpoint PASS")
+    c.close()
+    # Path choices, bounded topic/module sequences, and exam-focus adaptive drill.
+    c=b.new_context(viewport={"width":390,"height":844})
+    page=c.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
+    page.goto(url)
+    page.locator('nav button[data-view=learn]').click()
+    assert page.locator(".mode-tile").count()==3
+    page.get_by_role("button",name="Learn with Topic").click()
+    page.locator("input[type=search]").fill("Incident management")
+    assert page.locator(".lesson-row").count()==1
+    page.get_by_role("button",name="Study concept").click()
+    page.get_by_role("button",name="Next lesson").click()
+    assert page.locator(".lesson-row").count()==1
+    page.locator('nav button[data-view=learn]').click()
+    page.get_by_role("button",name="Learn with Module").click()
+    page.locator(".module-tab").nth(6).click()
+    page.get_by_role("button",name="Reveal study notes").first.click()
+    page.get_by_role("button",name="Open full concept").first.click()
+    page.get_by_role("button",name="Next lesson").click()
+    assert page.get_by_role("button",name="Back to module").count()==1
+    assert page.locator("main article h2").inner_text()=="Operate, deliver and support"
+    page.get_by_role("button",name="Back to module").click()
+    page.locator('nav button[data-view=learn]').click()
+    page.get_by_role("button",name="Learn with Exam Focus").click()
+    assert page.get_by_text("Focus on the 28/40 mark areas",exact=True).is_visible()
+    page.screenshot(path="learning-qa/focus-390.png",full_page=True)
+    page.get_by_role("button",name="Start focused lesson").click()
+    page.get_by_role("button",name="Read & continue").click()
+    assert page.get_by_role("button",name="Back to Exam Focus").is_visible()
+    page.get_by_role("button",name="Back to Exam Focus").click()
+    page.get_by_role("button",name="Priority practice · 10").click()
+    session=page.evaluate("JSON.parse(localStorage.getItem('svc-learning-public-v1')).activeQuiz")
+    mix=page.evaluate("ids=>[1,4].map(c=>ids.filter(id=>window.QUESTION_META[id].cat===c).length)",[i["id"] for i in session["items"]])
+    assert mix==[4,6]
+    for n in range(10):
+        q=page.locator("main article h2").first.inner_text()
+        correct=page.evaluate("q=>{let r=window.LESSONS.find(x=>x[6]===q);return r[8][r[9]]}",q)
+        next(btn for btn in page.locator(".choices button").all() if btn.inner_text()[3:]!=correct).click()
+        page.get_by_role("button",name="Next question" if n<9 else "See results").click()
+    page.reload()
+    page.get_by_role("button",name="Continue learning").click()
+    assert page.get_by_role("button",name="Drill weak concepts").is_visible()
+    page.get_by_role("button",name="Drill weak concepts").click()
+    retry=page.evaluate("JSON.parse(localStorage.getItem('svc-learning-public-v1')).activeQuiz")
+    assert set(i["id"] for i in retry["items"])==set(i["id"] for i in session["items"])
+    assert not errors,errors
+    print("Three modes: topic and module bounded paths, focus study, 4/6 priority mix, persisted weak-concept drill PASS")
     c.close()
     b.close()
 server.shutdown()
