@@ -163,9 +163,16 @@ with sync_playwright() as p:
     page.screenshot(path="learning-qa/module-390.png",full_page=True)
     page.get_by_role("button",name="Module checkpoint").first.click()
     for n in range(2):
-        page.locator(".choices button").first.click()
+        q=page.locator("main article h2").first.inner_text()
+        correct=page.evaluate("q=>{let r=window.LESSONS.find(x=>x[6]===q);return r[8][r[9]]}",q)
+        next(btn for btn in page.locator(".choices button").all() if btn.inner_text()[3:]!=correct).click()
         page.get_by_role("button",name="Next question" if n==0 else "See results").click()
     assert page.locator("main article h2").first.inner_text().endswith(" / 2")
+    page.get_by_role("button",name="Retry missed").click()
+    assert page.evaluate("JSON.parse(localStorage.getItem('svc-learning-public-v1')).activeQuiz.module")==7
+    for n in range(2):
+        page.locator(".choices button").first.click()
+        page.get_by_role("button",name="Next question" if n==0 else "See results").click()
     page.get_by_role("button",name="Return to module").click()
     assert page.get_by_text("Latest module checkpoint:",exact=False).is_visible()
     assert not errors,errors
