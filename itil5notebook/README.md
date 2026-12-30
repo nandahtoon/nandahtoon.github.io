@@ -1,0 +1,2 @@
+# ITIL 5 Notebook
+Standalone independent study edition. The public Learning Lab original notes and diagrams are embedded as a self-contained dataset; no official textbook or proprietary exam questions are copied. 95 objectives, 10 training chapters, 36 original visual mappings. Study and recall are not exam mastery. `itil5-notebook-v1` stores only language, theme and place. Optional initial carryover reads only a valid bookObjectiveId; never writes the old app. Its service worker and cache operate within /itil5notebook/ only.
