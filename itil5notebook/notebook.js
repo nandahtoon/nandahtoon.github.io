@@ -110,6 +110,10 @@ function moduleRecap(num){
  }
  const activity=num===1?recapData.activities[0]:num===8?recapData.activities[1]:null;
  if(activity){const example=put(node("details","module-activity-example"),node("summary","",t("Reveal worked example","လက်တွေ့ နမူနာ ကြည့်ရန်")));for(const row of activity[5])example.append(put(node("section","module-activity-step"),node("h3","",t(row[0],row[1])),node("p","",t(row[2],row[3]))));inner.append(put(node("details","module-learning-activity"),node("summary","",t("Activity","လေ့ကျင့်ခန်း")+" · "+t(activity[0],activity[1])),node("p","",t(activity[3],activity[4])),example,recapObjectiveLinks(activity[2])))}
+ if(examReady){
+  const cues=put(node("details","module-all-cues"),node("summary","",t("All objective memory cues","သင်ရိုးအချက်အားလုံး မှတ်ဉာဏ်ကူ")+" ("+r[3].length+")"));
+  for(const id of r[3]){const row=byId.get(id),exam=examRows.get(id);if(!row||!exam)continue;const entry=put(node("section","module-objective-cue"),put(node("div","module-cue-head"),recapObjectiveLinks([id]),node("h3","",t(row[3],row[4]))),node("p","",t(exam[2],exam[3])));entry.dataset.cueObjective=id;cues.append(entry)}inner.append(cues);
+ }
  inner.append(node("p","module-recap-note",t("Original independent study recap; use the objective notes and checks as well. Not an official slide or exam paper.","ကိုယ်ပိုင် လေ့လာရေး အနှစ်ချုပ်သာ ဖြစ်ပါတယ်။ သင်ရိုးအချက် မှတ်စုနှင့် စစ်ဆေးချက်များကိုလည်း လေ့လာပါ။ တရားဝင် slide သို့မဟုတ် စာမေးပွဲစာရွက် မဟုတ်ပါ။")),recapObjectiveLinks(r[3]));block.append(inner);return block;
 }
 function openModuleRecap(num){

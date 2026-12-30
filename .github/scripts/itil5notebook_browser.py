@@ -151,6 +151,7 @@ with sync_playwright() as p:
     for language in ["en","my"]:
         if page.locator("html").get_attribute("lang")!=language:
             ensure_toolbar(page);page.locator("#tools .language").click()
+        cue_ids=[]
         for module in range(1,11):
             ensure_toolbar(page);page.locator("#tools button").first.click()
             assert page.locator(".toc-recap").count()==10
@@ -162,6 +163,13 @@ with sync_playwright() as p:
             assert page.evaluate("(n)=>document.querySelector('.spread').dataset.objective===window.NOTEBOOK_CONTENT.chapters.find(c=>c[0]===n)[3].at(-1)",module)
             assert recap.locator(".module-recap-points li").count()>0
             assert recap.locator(".module-recap-check p").first.is_visible()
+            assert recap.locator(".module-all-cues").get_attribute("open") is None
+            recap.locator(".module-all-cues > summary").click()
+            expected=page.evaluate("(n)=>window.NOTEBOOK_CONTENT.chapters.find(c=>c[0]===n)[3]",module)
+            found=recap.locator(".module-objective-cue").evaluate_all("els=>els.map(e=>e.dataset.cueObjective)")
+            assert found==expected
+            cue_ids.extend(found)
+            assert recap.locator(".module-objective-cue p").first.is_visible()
             if module==6:
                 assert recap.locator(".module-lifecycle-part").count()==10
                 recap.locator(".module-lifecycle-part").first.locator("summary").first.click()
@@ -174,7 +182,8 @@ with sync_playwright() as p:
                 recap.locator(".module-activity-example > summary").click()
                 assert recap.locator(".module-activity-step").count()==(4 if module==1 else 7)
             else:assert recap.locator(".module-learning-activity").count()==0
-        print(engine,language,"ten module recap links and content PASS",flush=True)
+        assert len(cue_ids)==95 and len(set(cue_ids))==95
+        print(engine,language,"ten module recap links, all 95 memory cues and content PASS",flush=True)
     ensure_toolbar(page);page.locator("#tools button").first.click()
     page.locator(".toc-search").fill("1.1.4")
     assert page.locator(".toc-recap").count()==0 and page.locator(".toc-page").count()==1
