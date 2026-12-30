@@ -3,17 +3,43 @@ import os
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from threading import Thread
 from playwright.sync_api import sync_playwright
-server=ThreadingHTTPServer(("127.0.0.1",0),SimpleHTTPRequestHandler)
+# Simulate a previously installed cache-first release on the same origin and scope.
+legacy=False
+legacy_html=b'<meta charset="utf-8"><link rel="stylesheet" href="notebook.css"><main id="old-shell">OLD NOTEBOOK</main><script src="notebook.js"></script>'
+legacy_worker=b"""const CACHE='itil5notebook-shell-v3';self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','./index.html','./notebook.css','./notebook.js'])).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('fetch',e=>{if(e.request.url.startsWith(self.registration.scope))e.respondWith(caches.match(e.request,{cacheName:CACHE}).then(x=>x||fetch(e.request)))})"""
+class Handler(SimpleHTTPRequestHandler):
+    def do_GET(self):
+        if legacy:
+            body_type={
+                "/itil5notebook/":(legacy_html,"text/html"),
+                "/itil5notebook/index.html":(legacy_html,"text/html"),
+                "/itil5notebook/notebook.css":(b"body{background:red}","text/css"),
+                "/itil5notebook/notebook.js":(b"navigator.serviceWorker.register('sw.js');","application/javascript"),
+                "/itil5notebook/sw.js":(legacy_worker,"application/javascript"),
+            }.get(self.path)
+            if body_type:
+                body,kind=body_type
+                self.send_response(200);self.send_header("Content-Type",kind);self.send_header("Content-Length",str(len(body)));self.end_headers();self.wfile.write(body);return
+        return super().do_GET()
+server=ThreadingHTTPServer(("127.0.0.1",0),Handler)
 Thread(target=server.serve_forever,daemon=True).start()
 Path("notebook-qa").mkdir(exist_ok=True)
 url=f"http://127.0.0.1:{server.server_port}/itil5notebook/"
+def ensure_toolbar(page):
+    if page.locator(".deskbar").get_attribute("data-hidden")=="true":
+        page.locator("#reveal-tools").click()
+
 with sync_playwright() as p:
     engine=os.environ.get("NOTEBOOK_BROWSER","chromium")
     browser=getattr(p,engine).launch()
     for width,height in [(320,640),(390,844),(768,1024),(844,390),(1024,768),(1366,900)]:
         ctx=browser.new_context(viewport={"width":width,"height":height},reduced_motion="reduce")
         page=ctx.new_page(); errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
-        page.goto(url)
+        page.goto(url+"?v=4")
+        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="4"
+        if engine=="chromium":
+            page.evaluate("navigator.serviceWorker.ready")
+            page.wait_for_function("navigator.serviceWorker.controller !== null")
         # Existing notebook places and legacy progress must remain intact.
         page.evaluate("""()=>{localStorage.removeItem('itil5-notebook-v1');localStorage.setItem('svc-learning-public-v1',JSON.stringify({bookObjectiveId:'1.1.2',history:[123],exam:{x:1}}))}""")
         page.reload()
@@ -36,22 +62,27 @@ with sync_playwright() as p:
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.3"
         page.locator(".answer summary").click();assert page.locator(".answer p").is_visible()
         page.locator(".diagram summary").click();assert page.locator(".visual-node").count()>0
+        ensure_toolbar(page)
         page.locator("#tools .language").click();assert page.locator("html").get_attribute("lang")=="my"
+        ensure_toolbar(page)
         page.locator("#tools button").first.click()
         page.locator('[data-theme="night"].paper-tag').click()
         assert page.locator("html").get_attribute("data-theme")=="night"
         assert page.locator('[data-theme="night"].paper-tag').get_attribute("aria-pressed")=="true"
         assert page.locator("dialog").is_visible()
+        assert "Notebook v4" in page.locator(".release-label").inner_text()
         assert page.locator(".chapter").count()==10
         page.screenshot(path=f"notebook-qa/tree-{width}.png")
         page.locator(".toc-search").fill("1.1.4");assert page.locator(".toc-page").count()==1
         page.locator(".toc-page").click();assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
         # Exact iPhone report: English, 1.1.4, translation expanded, active recall below.
+        ensure_toolbar(page)
         page.locator("#tools .language").click()
         page.locator(".translation summary").click()
         if width<height:
             assert page.evaluate("""()=>{const q=s=>document.querySelector(s).getBoundingClientRect();return q('.translation').bottom<=q('.recall').top+1&&q('.translation p').bottom<=q('.recall h2').top+1}"""),"translation overlaps recall"
         page.screenshot(path=f"notebook-qa/expanded-translation-{width}.png")
+        ensure_toolbar(page)
         page.locator("#tools .language").click()
         page.set_viewport_size({"width":height,"height":width})
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
@@ -61,6 +92,7 @@ with sync_playwright() as p:
         assert dimensions["scrollWidth"]<=width and dimensions["scrollHeight"]<=height,dimensions
         assert page.evaluate("()=>[...document.querySelectorAll('button:not([disabled])')].filter(b=>b.getClientRects().length).every(b=>b.getBoundingClientRect().height>=43.9)")
         # Drawer remains the place to access the optional physical cover.
+        ensure_toolbar(page)
         page.locator("#tools button").first.click()
         page.locator(".drawer-action").first.click()
         assert page.locator(".physical-cover").is_visible()
@@ -70,7 +102,7 @@ with sync_playwright() as p:
         if engine=="chromium":
             page.evaluate("navigator.serviceWorker.ready")
             page.wait_for_function("navigator.serviceWorker.controller !== null")
-            assert page.evaluate("async()=>{const c=await caches.open('itil5notebook-shell-v3');return (await c.keys()).length===10}")
+            assert page.evaluate("async()=>{const c=await caches.open('itil5notebook-shell-v4');return (await c.keys()).length===11}")
             ctx.set_offline(True)
         page.reload()
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
@@ -80,15 +112,32 @@ with sync_playwright() as p:
         assert set(page.evaluate("Object.keys(JSON.parse(localStorage.getItem('itil5-notebook-v1')))"))=={"id","lang","theme"}
         assert not errors,errors
         ctx.close();print(engine,width,height,"PASS",flush=True)
+    # Actual idle auto-hide and reveal control; keep keyboard and pointer entry available.
+    ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
+    page=ctx.new_page();page.goto(url+"?v=4")
+    page.wait_for_function("document.querySelector('.deskbar').dataset.hidden==='true'",timeout=10000)
+    assert page.locator("#reveal-tools").is_visible()
+    assert not page.locator(".deskbar").is_visible()
+    page.locator("#reveal-tools").tap()
+    assert page.locator(".deskbar").is_visible()
+    assert page.locator("#tools > button").count()==2
+    assert not page.locator("#reveal-tools").is_visible()
+    page.wait_for_function("document.querySelector('.deskbar').dataset.hidden==='true'",timeout=10000)
+    page.locator(".leaf h1").tap()
+    assert page.locator(".deskbar").is_visible()
+    ctx.close()
+    print(engine,"idle toolbar / tap reveal PASS",flush=True)
     # Exhaustive portrait expansion: check every objective in each language at 390px.
     ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
     page=ctx.new_page();page.goto(url)
     ids=page.evaluate("window.NOTEBOOK_CONTENT.chapters.flatMap(c=>c[3])")
     for language in ["en","my"]:
+        ensure_toolbar(page)
         page.locator("#tools button").first.click()
         page.locator(".toc-search").fill(ids[0])
         page.locator(".toc-page").click()
         if page.locator("html").get_attribute("lang")!=language:
+            ensure_toolbar(page)
             page.locator("#tools .language").click()
         for j,objective in enumerate(ids):
             assert page.locator(".spread").get_attribute("data-objective")==objective
@@ -97,5 +146,31 @@ with sync_playwright() as p:
             if j+1<len(ids):page.locator(".page-nav button").last.click()
         print(engine,language,len(ids),"expanded portrait pages PASS",flush=True)
     ctx.close()
+    if engine=="chromium":
+        legacy=True
+        ctx=browser.new_context(viewport={"width":390,"height":844})
+        page=ctx.new_page();page.goto(url)
+        assert page.locator("#old-shell").is_visible()
+        page.evaluate("navigator.serviceWorker.ready")
+        page.wait_for_function("navigator.serviceWorker.controller !== null")
+        page.evaluate("""()=>localStorage.setItem('itil5-notebook-v1',JSON.stringify({id:'1.1.4',lang:'en',theme:'night'}))""")
+        page.reload();assert page.locator("#old-shell").is_visible()
+        legacy=False
+        # This query must bypass the old cached index and versioned JS/CSS must bypass old assets.
+        page.goto(url+"?v=4")
+        page.wait_for_function("""async()=>{const keys=await caches.keys();return keys.includes('itil5notebook-shell-v4')&&!keys.includes('itil5notebook-shell-v3')}""")
+        # Cache deletion precedes clients.claim; wait for the actual controlling worker's response.
+        page.wait_for_function("""()=>new Promise(resolve=>{const worker=navigator.serviceWorker.controller;if(!worker){resolve(false);return}const channel=new MessageChannel();const timer=setTimeout(()=>{channel.port1.close();resolve(false)},250);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data.release==='4')};worker.postMessage({type:'notebook-version'},[channel.port2])})""")
+        page.wait_for_load_state("load")
+        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="4"
+        assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
+        assert page.locator("html").get_attribute("data-theme")=="night"
+        assert page.locator(".reader-dock,.binding").count()==0
+        assert page.locator(".leaf").first.evaluate("el=>getComputedStyle(el).fontFamily").lower().find("system-ui")>=0
+        page.goto(url);assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
+        ctx.set_offline(True);page.goto(url+"?v=4")
+        assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
+        print("chromium stale v3 install → versioned v4 → normal online → offline PASS",flush=True)
+        ctx.close()
     browser.close()
 server.shutdown()

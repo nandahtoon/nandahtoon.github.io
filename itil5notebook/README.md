@@ -7,3 +7,8 @@ Starts at the saved objective. Portrait presents the entire objective on a singl
 Portrait uses regular block-flow sections inside a single scrollable leaf, so expanded translation, recall and diagram text cannot overlap. Desktop landscape preserves the two independently scrollable leaves. Swipe and keyboard page turns remain available.
 
 Reader typography is a restrained system sans stack with native Myanmar font fallbacks, moderate heading weights, readable size and line spacing. No decorative binding rings; a quiet page seam on landscape only.
+
+## Release refresh
+The v4 entry is ./?v=4. Versioned asset URLs bypass earlier cache-first workers; navigation attempts a fresh network response before falling back to the complete cached release. The browser checks for the updated worker without interrupting an open reading session; the versioned entry already loads the current assets. Saved id/language/theme remain unchanged. The Contents drawer footer displays the active release number. No user needs to clear browser storage.
+
+Top controls automatically hide after ~4 seconds of idle reading. Tap the page or subtle top handle to restore; keyboard focus and open contents drawer keep controls accessible. No layout shifts or new fixed bottom bar.
