@@ -1,7 +1,7 @@
 "use strict";
 const CACHE="itil5notebook-shell-v5";
 const ROOT=new URL(self.registration.scope);
-const FILES=["./","./index.html","./?v=5","./notebook.css?v=5","./notebook.js?v=5","./content.js?v=5","./diagram.js?v=5","./exam-category4.js?v=5","./exam-other.js?v=5","./manifest.webmanifest?v=5","./icon.svg","./icon-192.png","./icon-512.png"];
+const FILES=["./","./index.html","./?v=5","./notebook.css?v=5","./notebook.js?v=5","./content.js?v=5","./diagram.js?v=5","./exam-focus-category4.js?v=5","./exam-focus-other.js?v=5","./manifest.webmanifest?v=5","./icon.svg","./icon-192.png","./icon-512.png"];
 // A release is activated only after its complete, versioned offline shell was fetched fresh.
 self.addEventListener("install",event=>event.waitUntil(
   caches.open(CACHE).then(cache=>cache.addAll(FILES.map(path=>new Request(new URL(path,ROOT),{cache:"reload"})))).then(()=>self.skipWaiting())
