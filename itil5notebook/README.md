@@ -15,3 +15,6 @@ Top controls automatically hide after ~4 seconds of idle reading. Tap the page o
 \n\nExam focus supplements all 95 independent objective notes with bilingual original memory cues, traps and rationale-led self-checks. Self-ratings use `itil5-notebook-exam-focus-v1` only, remain local, and do not measure or change formal exam readiness or Learning Lab progress.\n
 ## V6 contents tree
 Compact iPhone-style drawer header, accessible paper swatches, explicit expand/collapse chevrons, aligned objective IDs and titles, scroll-to-current topic, single normal-browsing chapter open, and compact icon footer. Search and exam filters still expand matching chapters; full disclaimer remains in About this notebook. Reader pages, 95 study/exam rows, 36 presentations and saved state remain unchanged. Versioned v6 entry and offline cache.
+
+## V7 module recaps
+Ten chapter-ending module recaps reuse original public Learning Lab training recaps, cases, eight activity-focused lifecycle subunits plus 6.1–6.2, 34 practice names, and two original activities. The drawer offers a distinct recap link on normal browsing only; no change to numbered objectives, learner or exam state. No official PDF text or diagrams reproduced. The v7 versioned shell precaches the recap data.
