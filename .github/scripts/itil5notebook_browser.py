@@ -1,4 +1,5 @@
 from pathlib import Path
+import os
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from threading import Thread
 from playwright.sync_api import sync_playwright
@@ -7,7 +8,8 @@ Thread(target=server.serve_forever,daemon=True).start()
 Path("notebook-qa").mkdir(exist_ok=True)
 url=f"http://127.0.0.1:{server.server_port}/itil5notebook/"
 with sync_playwright() as p:
-    browser=p.chromium.launch()
+    engine=os.environ.get("NOTEBOOK_BROWSER","chromium")
+    browser=getattr(p,engine).launch()
     for width,height in [(320,640),(390,844),(768,1024),(844,390),(1024,768),(1366,900)]:
         ctx=browser.new_context(viewport={"width":width,"height":height},reduced_motion="reduce")
         page=ctx.new_page(); errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
@@ -17,12 +19,16 @@ with sync_playwright() as p:
         page.reload()
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.2"
         assert page.locator("#tools > button").count()==2
-        assert page.locator(".binding i").count()==9
+        assert page.locator(".binding").count()==0
+        assert page.locator(".leaf h1").evaluate("el=>parseFloat(getComputedStyle(el).fontSize)")>=20
+        assert page.locator(".explanation").evaluate("el=>parseFloat(getComputedStyle(el).fontSize)")>=16
         assert "pinch-zoom" in page.locator(".spread").evaluate("el=>getComputedStyle(el).touchAction")
+        assert page.locator(".reader-dock").count()==0
+        assert page.locator(".page-nav").evaluate("el=>getComputedStyle(el).position")=="static"
         assert page.evaluate("()=>{const c=window.NOTEBOOK_CONTENT;return c.notes.length===95&&c.chapters.length===10&&c.visuals.length===36&&new Set(c.chapters.flatMap(c=>c[3])).size===95&&new Set(c.visuals.flatMap(s=>s.objectives)).size===95}")
         bounds=page.locator(".spread").bounding_box()
         assert abs(bounds["width"]-width)<=1 and abs(bounds["height"]-height)<=1, bounds
-        assert page.locator(".spread").evaluate("el=>getComputedStyle(el).gridTemplateColumns.split(' ').length")== (1 if width<height else 2)
+        assert page.locator(".spread").evaluate("el=>getComputedStyle(el).display")== ("block" if width<height else "grid")
         a,b=page.locator(".lesson").bounding_box(),page.locator(".recall").bounding_box()
         assert (abs(a["x"]-b["x"])<1 and b["y"]>=a["y"]+a["height"]-1) if width<height else (b["x"]>a["x"] and abs(a["y"]-b["y"])<1)
         page.screenshot(path=f"notebook-qa/reader-{width}.png")
@@ -31,18 +37,25 @@ with sync_playwright() as p:
         page.locator(".answer summary").click();assert page.locator(".answer p").is_visible()
         page.locator(".diagram summary").click();assert page.locator(".visual-node").count()>0
         page.locator("#tools .language").click();assert page.locator("html").get_attribute("lang")=="my"
+        page.locator("#tools button").first.click()
         page.locator('[data-theme="night"].paper-tag').click()
         assert page.locator("html").get_attribute("data-theme")=="night"
         assert page.locator('[data-theme="night"].paper-tag').get_attribute("aria-pressed")=="true"
-        page.screenshot(path=f"notebook-qa/night-myanmar-{width}.png")
-        page.locator("#tools button").first.click();assert page.locator("dialog").is_visible()
+        assert page.locator("dialog").is_visible()
         assert page.locator(".chapter").count()==10
         page.screenshot(path=f"notebook-qa/tree-{width}.png")
-        page.locator(".toc-search").fill("1.4.1");assert page.locator(".toc-page").count()==1
-        page.locator(".toc-page").click();assert page.locator(".spread").get_attribute("data-objective")=="1.4.1"
+        page.locator(".toc-search").fill("1.1.4");assert page.locator(".toc-page").count()==1
+        page.locator(".toc-page").click();assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
+        # Exact iPhone report: English, 1.1.4, translation expanded, active recall below.
+        page.locator("#tools .language").click()
+        page.locator(".translation summary").click()
+        if width<height:
+            assert page.evaluate("""()=>{const q=s=>document.querySelector(s).getBoundingClientRect();return q('.translation').bottom<=q('.recall').top+1&&q('.translation p').bottom<=q('.recall h2').top+1}"""),"translation overlaps recall"
+        page.screenshot(path=f"notebook-qa/expanded-translation-{width}.png")
+        page.locator("#tools .language").click()
         page.set_viewport_size({"width":height,"height":width})
-        assert page.locator(".spread").get_attribute("data-objective")=="1.4.1"
-        assert page.locator(".spread").evaluate("el=>getComputedStyle(el).gridTemplateColumns.split(' ').length")== (1 if height<width else 2)
+        assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
+        assert page.locator(".spread").evaluate("el=>getComputedStyle(el).display")== ("block" if height<width else "grid")
         page.set_viewport_size({"width":width,"height":height})
         dimensions=page.evaluate("()=>({width:innerWidth,height:innerHeight,scrollWidth:document.documentElement.scrollWidth,scrollHeight:document.documentElement.scrollHeight})")
         assert dimensions["scrollWidth"]<=width and dimensions["scrollHeight"]<=height,dimensions
@@ -52,17 +65,37 @@ with sync_playwright() as p:
         page.locator(".drawer-action").first.click()
         assert page.locator(".physical-cover").is_visible()
         page.locator(".cover-open").click()
-        assert page.locator(".spread").get_attribute("data-objective")=="1.4.1"
-        page.evaluate("navigator.serviceWorker.ready")
-        page.wait_for_function("navigator.serviceWorker.controller !== null")
-        assert page.evaluate("async()=>{const c=await caches.open('itil5notebook-shell-v2');return (await c.keys()).length===10}")
-        ctx.set_offline(True);page.reload()
-        assert page.locator(".spread").get_attribute("data-objective")=="1.4.1"
+        assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
+        # Chromium verifies install/offline. WebKit verifies rendering and persistence in its engine.
+        if engine=="chromium":
+            page.evaluate("navigator.serviceWorker.ready")
+            page.wait_for_function("navigator.serviceWorker.controller !== null")
+            assert page.evaluate("async()=>{const c=await caches.open('itil5notebook-shell-v3');return (await c.keys()).length===10}")
+            ctx.set_offline(True)
+        page.reload()
+        assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
         assert page.locator("html").get_attribute("data-theme")=="night"
         assert page.locator("html").get_attribute("lang")=="my"
         assert page.evaluate("JSON.parse(localStorage.getItem('svc-learning-public-v1')).history[0]")==123
         assert set(page.evaluate("Object.keys(JSON.parse(localStorage.getItem('itil5-notebook-v1')))"))=={"id","lang","theme"}
         assert not errors,errors
-        ctx.close();print(width,height,"PASS")
+        ctx.close();print(engine,width,height,"PASS",flush=True)
+    # Exhaustive portrait expansion: check every objective in each language at 390px.
+    ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
+    page=ctx.new_page();page.goto(url)
+    ids=page.evaluate("window.NOTEBOOK_CONTENT.chapters.flatMap(c=>c[3])")
+    for language in ["en","my"]:
+        page.locator("#tools button").first.click()
+        page.locator(".toc-search").fill(ids[0])
+        page.locator(".toc-page").click()
+        if page.locator("html").get_attribute("lang")!=language:
+            page.locator("#tools .language").click()
+        for j,objective in enumerate(ids):
+            assert page.locator(".spread").get_attribute("data-objective")==objective
+            geometry=page.evaluate("""()=>{document.querySelectorAll('.leaf details').forEach(d=>d.open=true);const rect=s=>document.querySelector(s).getBoundingClientRect();const spread=document.querySelector('.spread');const lesson=rect('.lesson'),recall=rect('.recall'),translation=rect('.translation'),answer=rect('.answer'),nav=rect('.page-nav');return {lessonToRecall:recall.top-lesson.bottom,translationToRecall:recall.top-translation.bottom,answerToNav:nav.top-answer.bottom,inside:spread.scrollHeight-(recall.bottom-spread.getBoundingClientRect().top+spread.scrollTop),width:spread.scrollWidth-spread.clientWidth}}""")
+            assert all(geometry[k]>=-1 for k in ("lessonToRecall","translationToRecall","answerToNav","inside")) and geometry["width"]<=1,(engine,language,objective,geometry)
+            if j+1<len(ids):page.locator(".page-nav button").last.click()
+        print(engine,language,len(ids),"expanded portrait pages PASS",flush=True)
+    ctx.close()
     browser.close()
 server.shutdown()
