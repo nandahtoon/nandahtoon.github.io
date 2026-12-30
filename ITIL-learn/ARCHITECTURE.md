@@ -32,3 +32,6 @@ Visual presentations use original inline SVG concept symbols and CSS layout conn
 
 ### Icon action primitives
 `actionButton(kind, label, handler, className)` and `setActionIcon` in `ui.js` render original SVG paths, preserve localized accessible names/title, and use 44px targets. Use text for answers, objective/slide cards, counts, non-obvious ratings/filters and destructive/submit decisions. Navigation and ordinary actions are icon-first; language shows its active code. The presentation toolbar uses the same primitives.
+
+### Visual objective coverage
+The deck contains 36 independent bilingual presentations, exactly one primary mapping per each of the 95 verified syllabus objectives, grouped by the 10 existing training modules. `objectives` are primary instructional links, not evidence of mastery or official slides. `visualObjectiveIds`, `visualMappedCount`, module filter, exact objective search and node/recall view share those IDs. Bookmark IDs remain stable across reordering; mapped objective links open the full existing unit without marking it remembered. All 143 unique visual terms have semantic SVG paths.

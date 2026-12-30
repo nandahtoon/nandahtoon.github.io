@@ -32,3 +32,15 @@ for (const name of styles) assert.ok(shell.includes("./"+name), "Offline stylesh
 for (const item of shell) if (item !== "./") assert.ok(fs.existsSync(path.join(root,item)), "Missing shell file: "+item);
 for (const required of ["./", "./index.html", "./style.css", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"]) assert.ok(shell.includes(required));
 console.log("Architecture, script load order, syntax and offline shell parity PASS (" + scripts.length + " scripts)");
+
+// Exact coverage and stable bookmark IDs, using existing official-syllabus metadata crosswalk.
+const context = {window:{}};vm.runInNewContext(read("syllabus.js")+"\n"+read("coverage.js")+"\n"+read("visual-data.js")+"\n"+read("visual-diagram.js")+"\nwindow.VISUAL_ICON_MAP=VISUAL_TERM_SYMBOLS;window.VISUAL_ICON_PATHS=VISUAL_SYMBOLS;",context);
+const {VISUAL_SLIDES:slides,SYLLABUS_PLAN:plan,TRAINING_RECAPS:recaps,VISUAL_ICON_MAP:icons,VISUAL_ICON_PATHS:paths}=context.window;
+assert.equal(slides.length,36);assert.equal(new Set(slides.map(s=>s.id)).size,36);
+for(const old of ["value-output","service-roles","value-system","governance","guiding-principles","lifecycle-activities","activity-practice","value-stream","continual-improvement","four-dimensions","ai-capabilities","complementary-frameworks"])assert.ok(slides.some(s=>s.id===old),"Lost stable bookmark: "+old);
+const objectiveIds=slides.flatMap(s=>s.objectives);assert.equal(objectiveIds.length,95);assert.equal(new Set(objectiveIds).size,95);
+assert.equal([...objectiveIds].sort().join(","),plan.map(r=>r[0]).sort().join(","),"Visual objective crosswalk differs from syllabus");
+assert.ok(slides.every((s,i)=>Array.isArray(s.objectives)&&s.objectives.length&&s.objectives.every(id=>recaps.find(r=>r[0]===s.module)[3].includes(id))&&(i===0||s.module>=slides[i-1].module)),"Module mapping or ordering incorrect");
+for(const slide of slides)for(const [term] of slide.nodes)assert.ok(paths[icons[term]],"Missing semantic icon path: "+term);
+for(const recap of recaps){const actual=slides.filter(s=>s.module===recap[0]).flatMap(s=>s.objectives);assert.equal([...actual].sort().join(","),[...recap[3]].sort().join(","),"Module crosswalk incomplete: "+recap[0]);}
+console.log("All 95 objective mappings exact; 36 presentations, ten training modules, 12 stable bookmarks and all SVG terms PASS");
