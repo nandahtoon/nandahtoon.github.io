@@ -245,8 +245,8 @@ with sync_playwright() as p:
     page.evaluate("navigator.serviceWorker.ready")
     page.evaluate("""async()=>{let k='svc-learning-public-v1',s=JSON.parse(localStorage.getItem(k)||'{}');s.read=['value'];s.language='en';s.learningMode='topic';localStorage.setItem(k,JSON.stringify(s));let old=await caches.open('public-learning-v5');await old.put('/learning/',new Response('legacy shell'));await navigator.serviceWorker.register('/learning/sw.js',{scope:'/learning/'});}""")
     page.wait_for_function("async()=>!(await caches.keys()).includes('public-learning-v5')")
-    assert page.evaluate("async()=> (await caches.keys()).includes('itil-learn-shell-v20')")
-    assert page.evaluate("""async()=>{const cache=await caches.open('itil-learn-shell-v20'),assets=[...document.querySelectorAll('script[src]')].map(s=>s.src).concat([...document.querySelectorAll('link[rel=stylesheet]')].map(l=>l.href));return (await Promise.all(assets.map(src=>cache.match(src)))).every(Boolean)}"""), "Every loaded module must be available offline"
+    assert page.evaluate("async()=> (await caches.keys()).includes('itil-learn-shell-v21')")
+    assert page.evaluate("""async()=>{const cache=await caches.open('itil-learn-shell-v21'),assets=[...document.querySelectorAll('script[src]')].map(s=>s.src).concat([...document.querySelectorAll('link[rel=stylesheet]')].map(l=>l.href));return (await Promise.all(assets.map(src=>cache.match(src)))).every(Boolean)}"""), "Every loaded module must be available offline"
     page.goto(url.replace("/ITIL-learn/","/learning/")+"?from=legacy#main")
     page.wait_for_url(url+"?from=legacy#main")
     assert page.get_by_text("1/98",exact=True).is_visible()
@@ -801,7 +801,11 @@ with sync_playwright() as p:
         c=b.new_context(viewport={"width":width,"height":height},reduced_motion="reduce")
         page=c.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
         page.goto(url);page.evaluate("navigator.serviceWorker.ready")
+        assert page.locator("main").evaluate("el=>el.firstElementChild.classList.contains('notebook-entry')")
+        assert page.locator(".notebook-cover-art").is_visible()
         page.get_by_role("button",name="Open study notebook",exact=True).click()
+        assert page.evaluate("location.hash==='#notebook'")
+        assert page.locator(".notebook-binding .notebook-loop").count()==8
         assert page.locator("#notebook-picker option").count()==95
         assert page.locator("#notebook-picker optgroup").count()==10
         ids=page.locator("#notebook-picker option").evaluate_all("els=>els.map(e=>e.value)")
@@ -829,7 +833,6 @@ with sync_playwright() as p:
             page.screenshot(path=f"learning-qa/notebook-{width}-{lang}.png",full_page=True)
         assert page.evaluate("state.read.length===0&&Object.keys(state.syllabusRecall).length===0&&state.answeredIds.length===0&&state.history.length===0&&state.examHistory.length===0")
         c.set_offline(True);page.reload()
-        page.get_by_role("button",name="မှတ်စုစာအုပ် ဖွင့်ရန်",exact=True).click()
         assert page.locator("#notebook-picker").input_value()==ids[-1]
         page.evaluate("startExam()");page.evaluate("go('book')")
         assert page.locator("#exam-clock").is_visible() and page.locator(".notebook-spread").count()==0
@@ -845,8 +848,25 @@ with sync_playwright() as p:
         assert page.locator(".notebook-main").evaluate("e=>getComputedStyle(e).animationName")==("notebook-mobile-turn" if width<=1000 else "notebook-forward")
         page.keyboard.press("ArrowLeft")
         assert page.locator(".notebook-spread").get_attribute("class").endswith("notebook-backward")
-        assert page.locator(".notebook-notes").evaluate("e=>getComputedStyle(e).animationName")==("notebook-mobile-turn" if width<=1000 else "notebook-backward")
+        assert page.locator(".notebook-main" if width<=1000 else ".notebook-notes").evaluate("e=>getComputedStyle(e).animationName")==("notebook-mobile-back" if width<=1000 else "notebook-backward")
         c.close()
+    # Link opens the notebook directly; swipes change pages, not vertical gestures.
+    c=b.new_context(viewport={"width":390,"height":844},has_touch=True)
+    page=c.new_page();page.goto(url+"#notebook")
+    assert page.locator(".notebook-spread").is_visible()
+    first=page.locator("#notebook-picker").input_value()
+    page.evaluate("""()=>{const el=document.querySelector('.notebook-spread');for(const [type,x,y] of [['pointerdown',300,200],['pointerup',120,207]]) el.dispatchEvent(new PointerEvent(type,{pointerType:'touch',isPrimary:true,pointerId:42,bubbles:true,clientX:x,clientY:y}))}""")
+    second=page.locator("#notebook-picker").input_value()
+    assert first!=second
+    page.evaluate("""()=>{const el=document.querySelector('.notebook-spread');for(const [type,x,y] of [['pointerdown',250,200],['pointerup',220,430]]) el.dispatchEvent(new PointerEvent(type,{pointerType:'touch',isPrimary:true,pointerId:43,bubbles:true,clientX:x,clientY:y}))}""")
+    assert page.locator("#notebook-picker").input_value()==second
+    page.locator('nav button[data-view=learn]').click()
+    assert page.evaluate("location.hash===''")
+    page.evaluate("startExam()")
+    page.goto(url+"#notebook");page.reload()
+    assert page.locator("#exam-clock").is_visible() and page.locator(".notebook-spread").count()==0
+    c.close()
+    print("Notebook deep link, visible front cover, horizontal touch vs scroll and timed guard PASS")
     # Real backup, reset and import preserve the notebook bookmark only.
     c=b.new_context(viewport={"width":390,"height":844},accept_downloads=True)
     page=c.new_page();page.goto(url)

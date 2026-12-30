@@ -15,12 +15,12 @@ function openNotebook(index){
 }
 function notebookEntry(){
  const pages=notebookPages(),page=pages[notebookIndex()];
- return put(node("article","card next-card notebook-entry"),
-  put(node("div","next-icon"),icon("notebook")),
+ const cover=put(node("div","notebook-cover-art"),node("span","cover-edition","FOUNDATION"),node("strong","cover-name","ITIL"),node("span","cover-edition","STUDY NOTES"),node("span","cover-rule"));cover.setAttribute("aria-hidden","true");
+ return put(node("article","notebook-entry"),cover,
   put(node("div","next-copy"),node("div","eyebrow",t("READ & REMEMBER","စာဖတ်၍ မှတ်မိရန်")),
    node("h2","",t("Study notebook","လေ့လာရေး မှတ်စုစာအုပ်")),
    node("p","muted",state.bookObjectiveId?t("Continue page ","ဆက်ဖတ်ရန် စာမျက်နှာ ")+(notebookIndex()+1)+"/"+pages.length+" · "+t(page.row[3],page.row[4]):t("95 bilingual pages · 10 chapters · saved reading position","နှစ်ဘာသာ စာမျက်နှာ ၉၅ · အခန်း ၁၀ · ဖတ်လက်စနေရာ သိမ်းထားနိုင်သည်"))),
-  actionButton("notebook",t("Open study notebook","မှတ်စုစာအုပ် ဖွင့်ရန်"),()=>openNotebook(),"ghost"));
+  actionButton("play",t("Open study notebook","မှတ်စုစာအုပ် ဖွင့်ရန်"),()=>openNotebook(),"primary notebook-open"));
 }
 function notebookNav(index,total,cls){
  const back=actionButton("prev",t("Previous notebook page","ယခင်စာမျက်နှာ"),()=>openNotebook(index-1),"ghost");
@@ -31,7 +31,7 @@ function notebookNav(index,total,cls){
 }
 function notebookPage(){
  const pages=notebookPages(),index=notebookIndex(),{module,row}=pages[index],id=row[0],note=OBJECTIVE_NOTE_MAP.get(id);
- section(t("Study notebook","လေ့လာရေး မှတ်စုစာအုပ်"),t("Read a page, recall the idea and turn to the next. Your place is saved automatically, without recording a score.","စာမျက်နှာဖတ်၊ အဓိကအချက် ပြန်စဉ်းစားပြီး နောက်တစ်မျက်နှာသို့ လှန်ပါ။ ဖတ်လက်စနေရာသာ သိမ်းသည်၊ အမှတ်မတွက်ပါ။"));
+ const readerTitle=put(node("div","notebook-heading"),put(node("div","notebook-heading-copy"),node("div","eyebrow",t("ITIL FOUNDATION · STUDY EDITION","ITIL FOUNDATION · လေ့လာရေးစာအုပ်")),node("h1","",t("Study notebook","လေ့လာရေး မှတ်စုစာအုပ်"))),put(node("span","notebook-saved"),icon("check"),node("span","",t("Place saved","ဖတ်လက်စ သိမ်းထားသည်"))));main.append(readerTitle);
  const picker=node("select","notebook-picker");picker.id="notebook-picker";picker.setAttribute("aria-label",t("Choose notebook chapter and page","အခန်းနှင့် စာမျက်နှာ ရွေးပါ"));
  for(const [num] of window.TRAINING_RECAPS){
   const g=node("optgroup");g.label=t("Chapter ","အခန်း ")+num+" · "+trainingModuleName(num);
@@ -58,7 +58,10 @@ function notebookPage(){
   figure.append(put(node("div","notebook-link-row"),actionButton("slides",t("Open related visual presentation","ဆက်စပ်ပုံပြချက် ဖွင့်ရန်"),()=>selectVisual(visualIndex),"ghost"),node("small","",t("Open the diagram and example","Diagram နှင့် ဥပမာ ကြည့်ရန်"))));right.append(figure);
  }
  right.append(put(node("div","notebook-link-row"),actionButton("learn",t("Open full syllabus objective","သင်ရိုးအချက် အပြည့်အစုံ ဖွင့်ရန်"),()=>recapObjective(id),"ghost"),node("small","",t("Full lesson and practice links","သင်ခန်းစာ အပြည့်နှင့် လေ့ကျင့်ရန်"))),node("div","notebook-folio",t("Recall note","ပြန်မှတ်ရန် မှတ်စု")+" · "+(index+1)));
- spread.append(left,right);main.append(toolbar,spread,notebookNav(index,pages.length,"notebook-bottom-nav"),node("p","notebook-disclaimer muted",t("Independent study notes · 95 syllabus objectives; reading position is not mastery or an exam score.","ကိုယ်ပိုင်လေ့လာရေးမှတ်စု · သင်ရိုးအချက် ၉၅ ခု။ ဖတ်လက်စနေရာသည် ကျွမ်းကျင်မှု သို့ စာမေးပွဲအမှတ် မဟုတ်ပါ။")));
+ const binding=node("div","notebook-binding");binding.setAttribute("aria-hidden","true");for(let i=0;i<8;i++)binding.append(node("i","notebook-loop"));spread.append(left,right,binding);
+ // Horizontal touch gestures only, never steal scrolling or interactive controls.
+ let swipe=null;spread.addEventListener("pointerdown",e=>{if(e.pointerType!=="touch"||!e.isPrimary||e.target.closest("button,a,summary,details,input,select,textarea"))return;swipe={x:e.clientX,y:e.clientY,id:e.pointerId}});spread.addEventListener("pointercancel",()=>{swipe=null});spread.addEventListener("pointerup",e=>{if(!swipe||e.pointerId!==swipe.id)return;const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;swipe=null;if(Math.abs(dx)>72&&Math.abs(dx)>1.7*Math.abs(dy)&&!window.getSelection()?.toString())openNotebook(index+(dx<0?1:-1))});
+ main.append(toolbar,spread,notebookNav(index,pages.length,"notebook-bottom-nav"),node("p","notebook-disclaimer muted",t("Swipe sideways or use the arrows to turn pages. Independent study notes · 95 objectives · not an exam score.","ဘေးတိုက်ပွတ်၍ သို့ မြားနှိပ်၍ စာမျက်နှာလှန်နိုင်သည်။ ကိုယ်ပိုင်လေ့လာရေးမှတ်စု · သင်ရိုးအချက် ၉၅ ခု · စာမေးပွဲအမှတ် မဟုတ်ပါ။")));
 }
 document.addEventListener("keydown",event=>{
  if(view!=="book"||state.exam||document.querySelector("dialog[open]")||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||event.defaultPrevented||event.repeat||event.target?.closest?.("input,select,textarea,button,a,summary,[contenteditable]"))return;

@@ -48,6 +48,8 @@ function go(requestedView) {
 }
 
 function render() {
+  if(view==='book'&&location.hash!=='#notebook')history.replaceState(null,'','#notebook');
+  else if(view!=='book'&&location.hash==='#notebook')history.replaceState(null,'',location.pathname+location.search);
   syncVisualFocus();
   heading();
   main.replaceChildren();
@@ -82,4 +84,4 @@ $("#language").onclick = () => {
   save();
   render();
 };
-render();
+if(location.hash==='#notebook')openNotebook();else render();
