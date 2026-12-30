@@ -25,9 +25,10 @@ jobs:
       - name: Check original data and scripts
         run: |
           node --check learning/app.js
+          node --check learning/exam.js
           node --check learning/data.js
           node --check learning/sw.js
-          node -e 'global.window={};require("./learning/data.js");let r=window.LESSONS;if(r.length!==20||new Set(r.map(x=>x[0])).size!==20||r.some(x=>x.length!==10||x[8].length!==4||new Set(x[8]).size!==4||!Number.isInteger(x[9])||x[9]<0||x[9]>3))process.exit(1)'
+          node -e 'global.window={};require("./learning/data.js");let r=window.LESSONS;if(r.length!==50||new Set(r.map(x=>x[0])).size!==50||r.some(x=>x.length!==10||x[8].length!==4||new Set(x[8]).size!==4||!Number.isInteger(x[9])||x[9]<0||x[9]>3))process.exit(1)'
       - name: Keep visual QA evidence
         if: always()
         uses: actions/upload-artifact@v4

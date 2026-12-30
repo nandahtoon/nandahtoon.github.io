@@ -28,13 +28,13 @@ with sync_playwright() as p:
         assert page.get_by_role("button",name="Read & continue").count()==1
         page.locator('nav button[data-view=home]').click()
         page.locator('nav button[data-view=learn]').click()
-        page.locator('input[type=search]').fill('incident')
+        page.locator('input[type=search]').fill('Incident management')
         assert page.locator('main article').count()==1
         page.get_by_role("button",name="Study concept").click()
         page.get_by_role("button",name="Mark as read").click()
         assert page.get_by_role("button",name="Read ✓").count()==1
         page.locator('nav button[data-view=home]').click()
-        assert "1/20" in page.locator("main").inner_text()
+        assert "1/50" in page.locator("main").inner_text()
         page.locator('nav button[data-view=review]').click()
         page.get_by_role("button",name="Review due cards").click()
         for i in range(5):
@@ -75,16 +75,69 @@ with sync_playwright() as p:
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         page.reload()
         assert page.evaluate("document.documentElement.lang")=="my"
-        assert "1/20" in page.locator("main").inner_text()
+        assert "1/50" in page.locator("main").inner_text()
         c.set_offline(True)
         page.reload()
-        assert "1/20" in page.locator("main").inner_text()
+        assert "1/50" in page.locator("main").inner_text()
         assert page.evaluate("document.documentElement.lang")=="my"
         assert page.get_by_role("button",name="ဆက်ဖြေမယ်",exact=True).count()==1
         page.get_by_role("button",name="ဆက်ဖြေမယ်",exact=True).click()
         assert page.locator(".choices button").count()==4
         assert not errors,errors
         print(f"{width}x{height}: learning, rating, quiz, persistence, bilingual overflow PASS")
+        c.close()
+    # The exam timer/flags/answer secrecy and memory features are exercised separately.
+    for width,height in [(390,844),(1366,900)]:
+        c=b.new_context(viewport={"width":width,"height":height})
+        page=c.new_page()
+        errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
+        page.goto(url)
+        page.evaluate("navigator.serviceWorker.ready")
+        page.get_by_role("button",name="Open memory lab").click()
+        assert page.get_by_role("button",name="Reveal memory cue").count()==10
+        page.get_by_role("button",name="Reveal memory cue").first.click()
+        assert page.get_by_text("What job does it do? Can it do that job reliably?",exact=True).is_visible()
+        page.get_by_role("searchbox",name="Search glossary").fill("Utility and warranty")
+        assert page.locator(".glossary-entry").count()==1
+        page.locator('nav button[data-view=home]').click()
+        page.get_by_role("button",name="Start 40-question timed practice").click()
+        assert page.locator(".question-grid button").count()==40
+        assert page.locator("#exam-clock").is_visible()
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        exam=page.evaluate("JSON.parse(localStorage.getItem('svc-learning-public-v1')).exam")
+        assert len(set(i["id"] for i in exam["items"]))==40
+        assert exam["deadline"]-exam["started"]==3600000
+        for n in range(2):
+            q=page.locator("main article h2").first.inner_text()
+            answer=page.evaluate("q=>{let r=window.LESSONS.find(x=>x[6]===q);return r[8][r[9]]}",q)
+            next(b for b in page.locator(".choices button").all() if b.inner_text()[3:]==answer).click()
+            assert page.locator(".selected-answer").count()==1
+            assert page.locator(".choices .correct,.choices .wrong,.feedback").count()==0
+            if n==0:
+                page.get_by_role("button",name="Flag / not sure").click()
+                page.get_by_role("button",name="Next question").click()
+                page.reload()
+                page.get_by_role("button",name="Resume timed practice").click()
+                assert page.locator(".question-grid .answered").count()==1
+                new_exam=page.evaluate("JSON.parse(localStorage.getItem('svc-learning-public-v1')).exam")
+                assert new_exam["deadline"]==exam["deadline"]
+                assert len(new_exam["flags"])==1
+        page.screenshot(path=f"learning-qa/exam-{width}.png",full_page=True)
+        page.once("dialog",lambda d:d.accept())
+        page.get_by_role("button",name="Submit timed practice").click()
+        assert page.locator(".result-score").inner_text()=="2 / 40"
+        assert page.get_by_role("button",name="Drill missed & uncertain").is_visible()
+        history=page.evaluate("JSON.parse(localStorage.getItem('svc-learning-public-v1')).examHistory")
+        assert len(history)==1 and history[0]["score"]==2 and len(history[0]["flags"])==1
+        page.locator('nav button[data-view=home]').click()
+        page.get_by_role("button",name="Start 40-question timed practice").click()
+        # Force a consistent expired deadline in test storage only; reload must score once.
+        page.evaluate("""()=>{const k='svc-learning-public-v1',s=JSON.parse(localStorage.getItem(k));s.exam.started=Date.now()-3601000;s.exam.deadline=s.exam.started+3600000;localStorage.setItem(k,JSON.stringify(s))}""")
+        page.reload()
+        page.wait_for_function("JSON.parse(localStorage.getItem('svc-learning-public-v1')).exam===null")
+        assert page.evaluate("JSON.parse(localStorage.getItem('svc-learning-public-v1')).examHistory.length") == 2
+        assert not errors,errors
+        print(f"{width}x{height}: memory glossary, 40 unique items, timer, flag, resume, withheld answers, score and expiry PASS")
         c.close()
     b.close()
 server.shutdown()
