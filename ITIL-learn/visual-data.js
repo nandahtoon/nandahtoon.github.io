@@ -85,8 +85,8 @@ window.VISUAL_SLIDES=[
       ]
     ],
     "note": [
-      "Roles may be held by the same person. A vendor may supply products or services to a provider.",
-      "လူတစ်ဦးတည်းက တာဝန်အမျိုးမျိုး ယူနိုင်တယ်။ Vendor ကလည်း Provider ကို ထုတ်ကုန် သို့ ဝန်ဆောင်မှု ပံ့ပိုးနိုင်တယ်။"
+      "Roles may be held by the same person. A digital product vendor creates and continually improves digital products and related offerings.",
+      "လူတစ်ဦးတည်းက တာဝန်အမျိုးမျိုး ယူနိုင်တယ်။ Digital Product Vendor က Digital Product နဲ့ ဆက်စပ်ကမ်းလှမ်းမှုတွေ ဖန်တီးပြီး စဉ်ဆက်မပြတ် တိုးတက်အောင်လုပ်တယ်။"
     ],
     "example": [
       "An IT director approves a laptop budget, a department manager specifies needs, and the analyst uses the laptop. They may be different people.",
@@ -109,8 +109,8 @@ window.VISUAL_SLIDES=[
     ],
     "layout": "map",
     "explain": [
-      "The ITIL Value System is the overall system for enabling value. Its components work together rather than acting as independent departments.",
-      "ITIL Value System က တန်ဖိုးဖန်တီးနိုင်ဖို့ အစိတ်အပိုင်းတွေ စုပေါင်းအလုပ်လုပ်တဲ့ စနစ်တစ်ခုလုံးပါ။ သီးသန့်ဌာနတွေလို ခွဲပြီး မကြည့်သင့်ပါဘူး။"
+      "The ITIL Value System models how an organization's components and activities work together to enable value. The components are connected rather than independent departments.",
+      "ITIL Value System က အဖွဲ့အစည်းရဲ့ အစိတ်အပိုင်းနဲ့ လုပ်ဆောင်မှုတွေ တန်ဖိုးဖန်တီးနိုင်အောင် ဘယ်လိုပေါင်းစပ်အလုပ်လုပ်သလဲ ပြတဲ့ မော်ဒယ်ပါ။ သီးသန့်ဌာနတွေလို ခွဲပြီး မကြည့်သင့်ပါဘူး။"
     ],
     "nodes": [
       [
@@ -637,6 +637,11 @@ window.VISUAL_SLIDES=[
         "PRINCE2",
         "Structured project management and control",
         "စီမံကိန်းကို စနစ်တကျ စီမံထိန်းချုပ်"
+      ],
+      [
+        "PRINCE2 Agile",
+        "Project governance with adaptable delivery",
+        "Project Governance ထိန်းပြီး အခြေအနေအလိုက် Delivery ညှိ"
       ],
       [
         "DevOps",
