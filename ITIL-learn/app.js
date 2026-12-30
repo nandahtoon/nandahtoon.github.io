@@ -1,6 +1,6 @@
 "use strict";
 /* Application composition: navigation and one render entry point. */
-const LEARNING_DETAIL_VIEWS = ["memory", "syllabus", "topics", "examfocus", "recap"];
+const LEARNING_DETAIL_VIEWS = ["memory", "syllabus", "topics", "examfocus", "recap", "visual"];
 let view = "home";
 quiz = restoreQuiz();
 
@@ -60,6 +60,7 @@ function render() {
     case "memory": memoryPage(); break;
     case "syllabus": syllabusPage(); break;
     case "recap": recapPage(); break;
+    case "visual": visualPage(); break;
     default: progress();
   }
   if (!persist) main.append(node("p", "feedback bad", t(

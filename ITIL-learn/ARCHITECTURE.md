@@ -6,10 +6,10 @@ A build-free, offline-first static learning app. The public edition contains ori
 
 | Area | Files |
 |---|---|
-| Content and syllabus metadata | `data.js`, `syllabus.js`, `coverage.js` |
+| Content and syllabus metadata | `data.js`, `syllabus.js`, `coverage.js`, `visual-data.js` |
 | Local state and compatibility | `state.js` |
 | Shared DOM and translation | `ui.js`, `style.css`, `theme.js` |
-| Study experience | `home.js`, `study.js`, `syllabus-view.js`, `coverage-view.js`, `training.js`, `modes.js`, `memory.js` |
+| Study experience | `home.js`, `study.js`, `syllabus-view.js`, `coverage-view.js`, `training.js`, `modes.js`, `memory.js`, `visual-lessons.js` |
 | Practice and assessment | `flashcards.js`, `practice.js`, `exam.js`, `exam-view.js` |
 | Progress and backups | `progress.js` |
 | App composition | `app.js` |

@@ -244,7 +244,7 @@ with sync_playwright() as p:
     page.evaluate("navigator.serviceWorker.ready")
     page.evaluate("""async()=>{let k='svc-learning-public-v1',s=JSON.parse(localStorage.getItem(k)||'{}');s.read=['value'];s.language='en';s.learningMode='topic';localStorage.setItem(k,JSON.stringify(s));let old=await caches.open('public-learning-v5');await old.put('/learning/',new Response('legacy shell'));await navigator.serviceWorker.register('/learning/sw.js',{scope:'/learning/'});}""")
     page.wait_for_function("async()=>!(await caches.keys()).includes('public-learning-v5')")
-    assert page.evaluate("async()=> (await caches.keys()).includes('itil-learn-shell-v14')")
+    assert page.evaluate("async()=> (await caches.keys()).includes('itil-learn-shell-v15')")
     assert page.evaluate("""async()=>{const cache=await caches.open('itil-learn-shell-v14'),scripts=[...document.querySelectorAll('script[src]')].map(s=>s.src);return (await Promise.all(scripts.map(src=>cache.match(src)))).every(Boolean)}"""), "Every loaded module must be available offline"
     page.goto(url.replace("/ITIL-learn/","/learning/")+"?from=legacy#main")
     page.wait_for_url(url+"?from=legacy#main")
@@ -629,6 +629,51 @@ with sync_playwright() as p:
                 if mode=="learn":page.screenshot(path=f"learning-qa/layout-{width}-{lang}.png",full_page=True)
             assert not errors,errors
         print(f"{width}x{height}: EN/MM Home, Learn, Quiz card geometry and navigation PASS")
+        c.close()
+    # Visual presentations: every slide, both languages, five widths and no scoring.
+    for width,height in [(320,640),(390,844),(768,700),(1024,600),(1366,900)]:
+        c=b.new_context(viewport={"width":width,"height":height})
+        page=c.new_page()
+        errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
+        page.goto(url);page.evaluate("navigator.serviceWorker.ready")
+        page.get_by_role("button",name="Open visual presentations",exact=True).click()
+        assert page.locator("#main .visual-slide").count()==1
+        assert page.locator(".visual-picker option").count()==12
+        assert page.get_by_role("button",name="Previous slide",exact=True).is_disabled()
+        assert page.locator('nav button[data-view=learn]').get_attribute("aria-current")=="page"
+        page.get_by_role("button",name="Next slide",exact=True).click()
+        assert page.locator(".visual-picker").input_value()=="1"
+        for lang in ["en","my"]:
+            if page.evaluate("document.documentElement.lang")!=lang: page.locator("#language").click()
+            for i in range(12):
+                page.locator(".visual-picker").select_option(str(i))
+                assert page.evaluate("i=>document.querySelector('.visual-slide h2').textContent===window.VISUAL_SLIDES[i].title[document.documentElement.lang==='my'?1:0]",i)
+                assert page.evaluate("i=>document.querySelectorAll('.visual-node').length===window.VISUAL_SLIDES[i].nodes.length",i)
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),(width,lang,i)
+                assert page.locator(".visual-answer").get_attribute("open") is None
+                assert page.locator(".visual-example").is_visible()
+                assert page.evaluate("""()=>{const main=document.querySelector('main').getBoundingClientRect();return [...document.querySelectorAll('.visual-controls button,.visual-node,.visual-explanation')].every(e=>{const r=e.getBoundingClientRect();return r.left>=main.left-1&&r.right<=main.right+1&&r.width>0})}"""),(width,lang,i)
+            assert page.locator(".visual-controls button").last.is_disabled()
+            page.locator(".visual-answer summary").click()
+            assert page.locator(".visual-answer").get_attribute("open") is not None
+            page.locator(".visual-picker").select_option("5")
+            page.screenshot(path=f"learning-qa/visual-{width}-{lang}.png",full_page=True)
+        assert page.evaluate("Object.keys(state.syllabusRecall).length===0 && state.answeredIds.length===0 && state.history.length===0")
+        page.locator(".visual-recall .actions button").first.click()
+        assert page.locator('.recap-unit[data-recap="6"]').get_attribute("open") is not None
+        page.locator('.recap-unit[data-recap="6"] .recap-body > button').click()
+        assert page.locator(".visual-picker").input_value()=="5"
+        c.set_offline(True);page.reload()
+        page.locator("#language").click()
+        page.get_by_role("button",name="Open visual presentations",exact=True).click()
+        assert page.locator(".visual-picker option").count()==12
+        assert page.locator(".visual-node").count()==4
+        page.evaluate("startExam()")
+        page.evaluate("go('visual')")
+        assert page.locator("#exam-clock").is_visible()
+        assert page.locator(".visual-slide").count()==0
+        assert not errors,errors
+        print(f"{width}x{height}: 12 visual slides, EN/MM, navigation, no overflow, offline and exam guard PASS")
         c.close()
     b.close()
 server.shutdown()
