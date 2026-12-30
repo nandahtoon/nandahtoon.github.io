@@ -159,6 +159,8 @@ with sync_playwright() as p:
         # This query must bypass the old cached index and versioned JS/CSS must bypass old assets.
         page.goto(url+"?v=4")
         page.wait_for_function("""async()=>{const keys=await caches.keys();return keys.includes('itil5notebook-shell-v4')&&!keys.includes('itil5notebook-shell-v3')}""")
+        # Cache deletion precedes clients.claim; wait for the actual controlling worker's response.
+        page.wait_for_function("""()=>new Promise(resolve=>{const worker=navigator.serviceWorker.controller;if(!worker){resolve(false);return}const channel=new MessageChannel();const timer=setTimeout(()=>{channel.port1.close();resolve(false)},250);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data.release==='4')};worker.postMessage({type:'notebook-version'},[channel.port2])})""")
         page.wait_for_load_state("load")
         assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="4"
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"

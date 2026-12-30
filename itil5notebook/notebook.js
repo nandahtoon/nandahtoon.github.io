@@ -24,8 +24,8 @@ function showTopBar(){
 revealTools.addEventListener("click",e=>{showTopBar();if(e.detail===0)tools.querySelector("button")?.focus();else book.focus({preventScroll:true})});
 topbar.addEventListener("focusin",showTopBar);
 topbar.addEventListener("focusout",()=>queueMicrotask(()=>{if(topbar.dataset.hidden!=="true"&&!topbar.contains(document.activeElement))showTopBar()}));
-topbar.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")clearTimeout(toolbarTimer)});
-topbar.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")showTopBar()});
+topbar.addEventListener("pointerenter",()=>{if(topbar.dataset.hidden!=="true")showTopBar()});
+topbar.addEventListener("pointerleave",()=>{if(topbar.dataset.hidden!=="true")showTopBar()});
 toc.addEventListener("close",showTopBar);
 book.addEventListener("click",e=>{if(!e.target.closest("button,a,summary,details,input,select,textarea")&&!window.getSelection()?.toString())showTopBar()});
 function node(tag,cls,value){const x=document.createElement(tag);if(cls)x.className=cls;if(value!==undefined)x.textContent=value;return x}

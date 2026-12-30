@@ -27,3 +27,5 @@ self.addEventListener("fetch",event=>{
   if(event.request.mode==="navigate"){event.respondWith(navigation(event.request));return}
   event.respondWith(caches.open(CACHE).then(cache=>cache.match(event.request)).then(response=>response||fetch(event.request)));
 });
+
+self.addEventListener("message",event=>{if(event.data?.type==="notebook-version")event.ports[0]?.postMessage({release:"4"})});
