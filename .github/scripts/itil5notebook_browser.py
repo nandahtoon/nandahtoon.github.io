@@ -44,7 +44,8 @@ with sync_playwright() as p:
         assert page.locator(".spread").get_attribute("data-objective")=="1.4.1"
         assert page.locator(".spread").evaluate("el=>getComputedStyle(el).gridTemplateColumns.split(' ').length")== (1 if height<width else 2)
         page.set_viewport_size({"width":width,"height":height})
-        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth && document.documentElement.scrollHeight<=innerHeight"),width
+        dimensions=page.evaluate("()=>({width:innerWidth,height:innerHeight,scrollWidth:document.documentElement.scrollWidth,scrollHeight:document.documentElement.scrollHeight})")
+        assert dimensions["scrollWidth"]<=width and dimensions["scrollHeight"]<=height,dimensions
         assert page.evaluate("()=>[...document.querySelectorAll('button:not([disabled])')].filter(b=>b.getClientRects().length).every(b=>b.getBoundingClientRect().height>=43.9)")
         # Drawer remains the place to access the optional physical cover.
         page.locator("#tools button").first.click()
