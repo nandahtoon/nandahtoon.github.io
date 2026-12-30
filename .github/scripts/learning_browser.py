@@ -862,6 +862,9 @@ with sync_playwright() as p:
     assert page.locator("#notebook-picker").input_value()==second
     page.locator('nav button[data-view=learn]').click()
     assert page.evaluate("location.hash===''")
+    page.evaluate("location.hash='notebook'")
+    page.wait_for_selector(".notebook-spread")
+    page.locator('nav button[data-view=learn]').click()
     page.evaluate("startExam()")
     page.goto(url+"#notebook");page.reload()
     assert page.locator("#exam-clock").is_visible() and page.locator(".notebook-spread").count()==0

@@ -84,4 +84,5 @@ $("#language").onclick = () => {
   save();
   render();
 };
+window.addEventListener('hashchange',()=>{if(location.hash==='#notebook'&&view!=='book')openNotebook()});
 if(location.hash==='#notebook')openNotebook();else render();
