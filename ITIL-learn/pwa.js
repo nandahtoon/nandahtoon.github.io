@@ -1,6 +1,6 @@
 "use strict";
 let installEvent=null,workerRegistration=null,offlineReady=false,installState=false,requestReload=false;
-const SHELL_CACHE="itil-learn-shell-v13",SHELL_PATHS=["./","./index.html","./app.js","./data.js","./exam.js","./syllabus.js","./coverage.js","./modes.js","./pwa.js","./theme.js","./style.css","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png"];
+const SHELL_CACHE="itil-learn-shell-v14",SHELL_PATHS=["./","./index.html","./theme.js","./data.js","./syllabus.js","./coverage.js","./syllabus-view.js","./exam.js","./coverage-view.js","./training.js","./modes.js","./state.js","./ui.js","./home.js","./study.js","./flashcards.js","./practice.js","./exam-view.js","./memory.js","./progress.js","./pwa.js","./app.js","./style.css","./icon.svg","./icon-192.png","./icon-512.png","./manifest.webmanifest"];
 function standalone(){return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true||installState}
 function updatePwaUI(){
  const el=document.querySelector("#offline-status"),install=document.querySelector("#install-app"),update=document.querySelector("#update-app");

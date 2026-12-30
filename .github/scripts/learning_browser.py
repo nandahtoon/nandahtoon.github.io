@@ -244,7 +244,8 @@ with sync_playwright() as p:
     page.evaluate("navigator.serviceWorker.ready")
     page.evaluate("""async()=>{let k='svc-learning-public-v1',s=JSON.parse(localStorage.getItem(k)||'{}');s.read=['value'];s.language='en';s.learningMode='topic';localStorage.setItem(k,JSON.stringify(s));let old=await caches.open('public-learning-v5');await old.put('/learning/',new Response('legacy shell'));await navigator.serviceWorker.register('/learning/sw.js',{scope:'/learning/'});}""")
     page.wait_for_function("async()=>!(await caches.keys()).includes('public-learning-v5')")
-    assert page.evaluate("async()=> (await caches.keys()).includes('itil-learn-shell-v13')")
+    assert page.evaluate("async()=> (await caches.keys()).includes('itil-learn-shell-v14')")
+    assert page.evaluate("""async()=>{const cache=await caches.open('itil-learn-shell-v14'),scripts=[...document.querySelectorAll('script[src]')].map(s=>s.src);return (await Promise.all(scripts.map(src=>cache.match(src)))).every(Boolean)}"""), "Every loaded module must be available offline"
     page.goto(url.replace("/ITIL-learn/","/learning/")+"?from=legacy#main")
     page.wait_for_url(url+"?from=legacy#main")
     assert page.get_by_text("1/98",exact=True).is_visible()
