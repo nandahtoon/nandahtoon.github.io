@@ -1,1 +1,29 @@
-"use strict";const CACHE="itil5notebook-shell-v3",FILES=["./","./index.html","./notebook.css","./notebook.js","./content.js","./diagram.js","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png"];self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("itil5notebook-shell-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener("fetch",e=>{if(e.request.method!=="GET"||!e.request.url.startsWith(self.registration.scope))return;e.respondWith(caches.match(e.request,{cacheName:CACHE}).then(c=>c||fetch(e.request)))});
+"use strict";
+const CACHE="itil5notebook-shell-v4";
+const ROOT=new URL(self.registration.scope);
+const FILES=["./","./index.html","./?v=4","./notebook.css?v=4","./notebook.js?v=4","./content.js?v=4","./diagram.js?v=4","./manifest.webmanifest?v=4","./icon.svg","./icon-192.png","./icon-512.png"];
+// A release is activated only after its complete, versioned offline shell was fetched fresh.
+self.addEventListener("install",event=>event.waitUntil(
+  caches.open(CACHE).then(cache=>cache.addAll(FILES.map(path=>new Request(new URL(path,ROOT),{cache:"reload"})))).then(()=>self.skipWaiting())
+));
+self.addEventListener("activate",event=>event.waitUntil(
+  caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith("itil5notebook-shell-")&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())
+));
+// A new navigation must try the live page instead of getting stuck on an old cached shell.
+// The exact release's precached index is a stable offline fallback.
+async function navigation(request){
+  const abort=new AbortController();
+  const timer=setTimeout(()=>abort.abort(),2800);
+  try{
+    const response=await fetch(request,{cache:"no-store",signal:abort.signal});
+    if(response.ok)return response;
+    throw new Error("Navigation unavailable");
+  }catch{
+    return (await caches.open(CACHE)).match(new URL("./index.html",ROOT)).then(response=>response||Response.error());
+  }finally{clearTimeout(timer)}
+}
+self.addEventListener("fetch",event=>{
+  if(event.request.method!=="GET"||!event.request.url.startsWith(ROOT.href))return;
+  if(event.request.mode==="navigate"){event.respondWith(navigation(event.request));return}
+  event.respondWith(caches.open(CACHE).then(cache=>cache.match(event.request)).then(response=>response||fetch(event.request)));
+});
