@@ -4,10 +4,10 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from threading import Thread
 from functools import partial
 from playwright.sync_api import sync_playwright
-root=Path(__file__).resolve().parents[2]/"learning"
+root=Path(__file__).resolve().parents[2]/"ITIL-learn"
 server=ThreadingHTTPServer(("127.0.0.1",0),partial(SimpleHTTPRequestHandler,directory=str(root.parent)))
 Thread(target=server.serve_forever,daemon=True).start()
-url=f"http://127.0.0.1:{server.server_port}/learning/"
+url=f"http://127.0.0.1:{server.server_port}/ITIL-learn/"
 Path("learning-qa").mkdir(exist_ok=True)
 with sync_playwright() as p:
     kwargs={"headless":True,"args":["--no-sandbox"]}
@@ -229,6 +229,25 @@ with sync_playwright() as p:
     assert set(i["id"] for i in retry["items"])==set(i["id"] for i in session["items"])
     assert not errors,errors
     print("Three modes: topic and module bounded paths, focus study, 4/6 priority mix, persisted weak-concept drill PASS")
+    c.close()
+    # Canonical-case URL, previous-link redirect and same-origin V5 state/cache migration.
+    c=b.new_context(viewport={"width":390,"height":844})
+    page=c.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
+    page.goto(url)
+    page.evaluate("navigator.serviceWorker.ready")
+    page.evaluate("""async()=>{let k='svc-learning-public-v1',s=JSON.parse(localStorage.getItem(k)||'{}');s.read=['value'];s.language='en';s.learningMode='topic';localStorage.setItem(k,JSON.stringify(s));let old=await caches.open('public-learning-v5');await old.put('/learning/',new Response('legacy shell'));await navigator.serviceWorker.register('/learning/sw.js',{scope:'/learning/'});}""")
+    page.wait_for_function("async()=>!(await caches.keys()).includes('public-learning-v5')")
+    assert page.evaluate("async()=> (await caches.keys()).includes('itil-learn-shell-v1')")
+    page.goto(url.replace("/ITIL-learn/","/learning/")+"?from=legacy#main")
+    page.wait_for_url(url+"?from=legacy#main")
+    assert page.get_by_text("1/98",exact=True).is_visible()
+    assert page.get_by_role("button",name="Learn with Topic").is_visible()
+    assert page.evaluate("JSON.parse(localStorage.getItem('svc-learning-public-v1')).learningMode")=="topic"
+    assert page.evaluate("async()=> (await navigator.serviceWorker.ready).scope.endsWith('/ITIL-learn/')")
+    c.set_offline(True);page.reload()
+    assert page.get_by_text("1/98",exact=True).is_visible()
+    assert not errors,errors
+    print("Canonical ITIL-learn route, legacy redirect, old-cache retirement, prior progress and offline reload PASS")
     c.close()
     b.close()
 server.shutdown()

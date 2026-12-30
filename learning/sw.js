@@ -1,5 +1,4 @@
-const CACHE="public-learning-v5";
-const FILES=["./","./index.html","./data.js","./app.js","./exam.js","./syllabus.js","./modes.js","./style.css","./icon.svg","./manifest.webmanifest"];
-self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
-self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("public-learning-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.method!=="GET"||u.origin!==location.origin||!u.pathname.startsWith(new URL(self.registration.scope).pathname))return;e.respondWith(fetch(e.request).catch(()=>caches.match(e.request).then(r=>r||(e.request.mode==="navigate"?caches.match("./index.html"):Response.error()))))});
+/* Retire the legacy /learning/ service worker when a browser is online.
+   The canonical ITIL-learn cache and localStorage progress are untouched. */
+self.addEventListener("install",event=>event.waitUntil(self.skipWaiting()));
+self.addEventListener("activate",event=>event.waitUntil((async()=>{await self.clients.claim();const keys=await caches.keys();await Promise.all(keys.filter(key=>/^public-learning-v[1-5]$/.test(key)).map(key=>caches.delete(key)));await self.registration.unregister()})()));
