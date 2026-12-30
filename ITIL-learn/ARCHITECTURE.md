@@ -38,3 +38,5 @@ The deck contains 36 independent bilingual presentations, exactly one primary ma
 
 ### Notebook reader
 `book.js` and `book.css` render the existing 95 original objective notes in training-module order, with separate recall and visual cues. The stable `bookObjectiveId` is validated, persisted and exported using the existing state key. A page turn is only navigation; no recall or exam record is modified. Desktop uses a two-leaf spread, narrow screens a continuous single leaf, and reduced-motion mode disables the turn animation. Both assets are in the offline shell.
+
+V21 places an illustrated notebook cover at the top of Home and Learn, provides a direct #notebook link with active exam guard, and uses bounded horizontal touch turns plus accessible arrows/keyboard. The reader keeps its validated bookmark and existing local state unchanged. The physical binding and warm paper style adapt to dark and light modes; reduced motion remains respected.
