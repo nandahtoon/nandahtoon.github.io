@@ -3,12 +3,13 @@
 const rows=window.LESSONS.map(([id,group,en,mm,ex,exmm,q,qmm,options,correct])=>({id,group,en,mm,ex,exmm,q,qmm,options,correct}));
 const key="svc-learning-public-v1";
 const groupsForResume={"Foundations":1,"Working smarter":1,"Systems and delivery":1,"Practical operations":1};
-const blank=()=>({language:"en",cards:{},read:[],history:[],goal:5,lastLesson:null,activeQuiz:null,exam:null,examHistory:[],syllabusRecall:{},moduleSelected:1,learningMode:null,resume:null,reviewGaps:Object.create(null),answeredIds:[],visualSlideId:null});
+const blank=()=>({language:"en",cards:{},read:[],history:[],goal:5,lastLesson:null,activeQuiz:null,exam:null,examHistory:[],syllabusRecall:{},moduleSelected:1,learningMode:null,resume:null,reviewGaps:Object.create(null),answeredIds:[],visualSlideId:null,bookObjectiveId:null});
 let persist=true, state=blank();
 function clean(raw){
   const s=blank();if(!raw||typeof raw!=="object")return s;
   s.language=raw.language==="mm"?"mm":"en";
   s.visualSlideId=typeof raw.visualSlideId==="string"&&window.VISUAL_SLIDES.some(slide=>slide.id===raw.visualSlideId)?raw.visualSlideId:null;
+  s.bookObjectiveId=typeof raw.bookObjectiveId==="string"&&window.SYLLABUS_PLAN.some(row=>row[0]===raw.bookObjectiveId)?raw.bookObjectiveId:null;
   s.read=Array.isArray(raw.read)?[...new Set(raw.read.filter(id=>rows.some(r=>r.id===id)))]:[];
   for(const r of rows){const c=raw.cards?.[r.id];if(c&&Number.isInteger(c.level)&&c.level>=0&&c.level<=4&&Number.isFinite(c.due))s.cards[r.id]={level:c.level,due:c.due,lastCorrectDay:typeof c.lastCorrectDay==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(c.lastCorrectDay)?c.lastCorrectDay:""};}
   s.history=Array.isArray(raw.history)?raw.history.filter(h=>h&&Number.isInteger(h.score)&&Number.isInteger(h.total)&&h.total>0&&h.total<=rows.length&&h.score>=0&&h.score<=h.total&&Number.isFinite(h.time)).slice(-50):[];

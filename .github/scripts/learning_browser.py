@@ -245,8 +245,8 @@ with sync_playwright() as p:
     page.evaluate("navigator.serviceWorker.ready")
     page.evaluate("""async()=>{let k='svc-learning-public-v1',s=JSON.parse(localStorage.getItem(k)||'{}');s.read=['value'];s.language='en';s.learningMode='topic';localStorage.setItem(k,JSON.stringify(s));let old=await caches.open('public-learning-v5');await old.put('/learning/',new Response('legacy shell'));await navigator.serviceWorker.register('/learning/sw.js',{scope:'/learning/'});}""")
     page.wait_for_function("async()=>!(await caches.keys()).includes('public-learning-v5')")
-    assert page.evaluate("async()=> (await caches.keys()).includes('itil-learn-shell-v19')")
-    assert page.evaluate("""async()=>{const cache=await caches.open('itil-learn-shell-v19'),assets=[...document.querySelectorAll('script[src]')].map(s=>s.src).concat([...document.querySelectorAll('link[rel=stylesheet]')].map(l=>l.href));return (await Promise.all(assets.map(src=>cache.match(src)))).every(Boolean)}"""), "Every loaded module must be available offline"
+    assert page.evaluate("async()=> (await caches.keys()).includes('itil-learn-shell-v20')")
+    assert page.evaluate("""async()=>{const cache=await caches.open('itil-learn-shell-v20'),assets=[...document.querySelectorAll('script[src]')].map(s=>s.src).concat([...document.querySelectorAll('link[rel=stylesheet]')].map(l=>l.href));return (await Promise.all(assets.map(src=>cache.match(src)))).every(Boolean)}"""), "Every loaded module must be available offline"
     page.goto(url.replace("/ITIL-learn/","/learning/")+"?from=legacy#main")
     page.wait_for_url(url+"?from=legacy#main")
     assert page.get_by_text("1/98",exact=True).is_visible()
@@ -796,5 +796,81 @@ with sync_playwright() as p:
             page.screenshot(path=f"learning-qa/icons-{width}-{lang}.png",full_page=True)
         c.close()
         print(f"{width}x{height}: EN/MM icon-only actions, SVG, accessible names, touch targets, choices and exam safety PASS")
+    # Notebook: all 95 objectives in both languages at narrow phone and desktop widths.
+    for width,height in [(320,640),(390,844),(768,700),(1024,768),(1366,900)]:
+        c=b.new_context(viewport={"width":width,"height":height},reduced_motion="reduce")
+        page=c.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
+        page.goto(url);page.evaluate("navigator.serviceWorker.ready")
+        page.get_by_role("button",name="Open study notebook",exact=True).click()
+        assert page.locator("#notebook-picker option").count()==95
+        assert page.locator("#notebook-picker optgroup").count()==10
+        ids=page.locator("#notebook-picker option").evaluate_all("els=>els.map(e=>e.value)")
+        assert len(set(ids))==95
+        assert page.locator(".notebook-spread").get_attribute("data-book-objective")==ids[0]
+        assert page.evaluate("""()=>{const a=document.querySelector('.notebook-main').getBoundingClientRect(),b=document.querySelector('.notebook-notes').getBoundingClientRect();return innerWidth>1000?Math.abs(a.top-b.top)<2&&b.left>=a.right-2:b.top>=a.bottom-2&&Math.abs(a.left-b.left)<2}""")
+        assert page.locator(".notebook-nav button[data-action-icon=prev]").is_disabled()
+        page.locator(".notebook-nav button[data-action-icon=next]").click()
+        assert page.locator(".notebook-spread").get_attribute("data-book-objective")==ids[1]
+        assert page.locator(".notebook-main").evaluate("e=>getComputedStyle(e).animationName")=="none"
+        for lang in ["en","my"]:
+            if page.evaluate("document.documentElement.lang")!=lang:page.locator("#language").click()
+            for id in (ids if width in [390,1366] else [ids[0],ids[17],ids[59],ids[-1]]):
+                page.locator("#notebook-picker").select_option(id)
+                assert page.locator(".notebook-spread").get_attribute("data-book-objective")==id
+                assert page.locator(".notebook-explanation").inner_text().strip()
+                assert page.locator(".notebook-translation p").get_attribute("lang")==("my" if lang=="en" else "en")
+                assert page.locator(".notebook-question").inner_text().strip()
+                assert page.locator(".notebook-recall summary").count()==1
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),(width,lang,id)
+                assert page.evaluate("""()=>[...document.querySelectorAll('.notebook-spread,.notebook-leaf,.notebook-picker')].every(e=>e.scrollWidth<=e.clientWidth+2)"""),(width,lang,id)
+            page.locator(".notebook-recall summary").click()
+            assert page.locator(".notebook-recall").get_attribute("open") is not None
+            assert page.locator(".notebook-nav button[data-action-icon=next]").is_disabled()
+            page.screenshot(path=f"learning-qa/notebook-{width}-{lang}.png",full_page=True)
+        assert page.evaluate("state.read.length===0&&Object.keys(state.syllabusRecall).length===0&&state.answeredIds.length===0&&state.history.length===0&&state.examHistory.length===0")
+        c.set_offline(True);page.reload()
+        page.get_by_role("button",name="မှတ်စုစာအုပ် ဖွင့်ရန်",exact=True).click()
+        assert page.locator("#notebook-picker").input_value()==ids[-1]
+        page.evaluate("startExam()");page.evaluate("go('book')")
+        assert page.locator("#exam-clock").is_visible() and page.locator(".notebook-spread").count()==0
+        assert not errors,errors
+        c.close()
+        print(f"{width}px notebook: bilingual pages, stable IDs, reduced motion, mobile layout, offline resume and exam guard PASS")
+    # Actual animation names and scoped keyboard navigation with normal motion.
+    for width,height in [(390,844),(1366,900)]:
+        c=b.new_context(viewport={"width":width,"height":height},reduced_motion="no-preference")
+        page=c.new_page();page.goto(url);page.get_by_role("button",name="Open study notebook",exact=True).click()
+        page.keyboard.press("ArrowRight")
+        assert page.locator(".notebook-spread").get_attribute("class").endswith("notebook-forward")
+        assert page.locator(".notebook-main").evaluate("e=>getComputedStyle(e).animationName")==("notebook-mobile-turn" if width<=1000 else "notebook-forward")
+        page.keyboard.press("ArrowLeft")
+        assert page.locator(".notebook-spread").get_attribute("class").endswith("notebook-backward")
+        assert page.locator(".notebook-notes").evaluate("e=>getComputedStyle(e).animationName")==("notebook-mobile-turn" if width<=1000 else "notebook-backward")
+        c.close()
+    # Real backup, reset and import preserve the notebook bookmark only.
+    c=b.new_context(viewport={"width":390,"height":844},accept_downloads=True)
+    page=c.new_page();page.goto(url)
+    page.get_by_role("button",name="Open study notebook",exact=True).click()
+    page.locator("#notebook-picker").select_option("4.4.11")
+    assert page.evaluate("clean({}).bookObjectiveId===null && clean({bookObjectiveId:'bogus'}).bookObjectiveId===null && clean({bookObjectiveId:'4.4.11'}).bookObjectiveId==='4.4.11'")
+    page.locator('nav button[data-view=progress]').click()
+    with page.expect_download() as capture:
+        page.get_by_role("button",name="Export backup",exact=True).click()
+    backup=capture.value.path()
+    assert json.loads(Path(backup).read_text())["progress"]["bookObjectiveId"]=="4.4.11"
+    page.once("dialog",lambda d:d.accept());page.get_by_role("button",name="Reset progress",exact=True).click()
+    assert page.evaluate("state.bookObjectiveId===null")
+    page.once("dialog",lambda d:d.accept());page.locator('input[type=file]').set_input_files(backup)
+    page.wait_for_function("state.bookObjectiveId==='4.4.11'")
+    page.locator('nav button[data-view=home]').click();page.get_by_role("button",name="Open study notebook",exact=True).click()
+    assert page.locator("#notebook-picker").input_value()=="4.4.11"
+    page.get_by_role("button",name="Open related visual presentation",exact=True).click()
+    assert page.locator(".visual-slide").is_visible()
+    page.locator('nav button[data-view=learn]').click();page.get_by_role("button",name="Open study notebook",exact=True).click()
+    page.get_by_role("button",name="Open full syllabus objective",exact=True).click()
+    assert page.locator('[data-objective-id="4.4.11"] .objective-guide').is_visible()
+    assert page.evaluate("Object.keys(state.syllabusRecall).length===0 && state.answeredIds.length===0 && state.history.length===0")
+    c.close()
+    print("Notebook backup, reset/import, visual and full lesson links PASS")
     b.close()
 server.shutdown()
