@@ -18,3 +18,6 @@ Compact iPhone-style drawer header, accessible paper swatches, explicit expand/c
 
 ## V7 module recaps
 Ten chapter-ending module recaps reuse original public Learning Lab training recaps, cases, eight activity-focused lifecycle subunits plus 6.1–6.2, 34 practice names, and two original activities. The drawer offers a distinct recap link on normal browsing only; no change to numbered objectives, learner or exam state. No official PDF text or diagrams reproduced. The v7 versioned shell precaches the recap data.
+
+## V8 visible KLPs and original practice
+The first objective of every module displays key learning points without expansion. Every objective has a direct inline recap link; the normal contents branch puts its recap first. Chapter-end recap opens by default. Ten original case studies provide four bilingual choice checks per module with explicit rationale reveal. Responses never alter stored exam or learning progress; they are independent practice, not official exam questions.

@@ -95,10 +95,43 @@ function recapObjectiveLinks(ids){
  return links;
 }
 function recapAnswer(question,answer){return put(node("section","module-recap-check"),node("h3","",t("Reflect and check","ပြန်လည်စဉ်းစားပြီး စစ်ဆေးရန်")),node("p","",question),put(node("details","module-recap-answer"),node("summary","",t("Reveal suggested answer","နမူနာအဖြေ ကြည့်ရန်")),node("p","",answer)))}
+// Case practice is deliberately transient and independent of formal exam scoring.
+const casebook=Array.isArray(window.NOTEBOOK_CASEBOOK)?window.NOTEBOOK_CASEBOOK:[];
+const validPair=p=>Array.isArray(p)&&p.length===2&&p.every(x=>typeof x==="string"&&x.trim());
+const caseRows=new Map(casebook.filter(c=>{
+ const chapter=content.chapters.find(r=>r[0]===c?.module);
+ return !!chapter&&validPair(c.title)&&validPair(c.scenario)&&Array.isArray(c.walkthrough)&&c.walkthrough.length>0&&c.walkthrough.every(validPair)&&Array.isArray(c.questions)&&c.questions.length===4&&c.questions.every(q=>Array.isArray(q)&&q.length===4&&chapter[3].includes(q[0])&&validPair(q[1])&&Number.isInteger(q[2])&&q[2]>=0&&q[2]<4&&Array.isArray(q[3])&&q[3].length===4&&q[3].every(a=>Array.isArray(a)&&a.length===4&&a.every(v=>typeof v==="string"&&v.trim())));
+}).map(c=>[c.module,c]));
+function moduleKLPs(num){
+ const recap=recapRows.get(num);if(!recap)return null;
+ const section=put(node("section","module-klps"),node("h2","",t("Key learning points (KLPs)","အဓိက သင်ယူရမည့်အချက်များ (KLPs)")));
+ section.dataset.klpModule=String(num);const list=node("ul","");for(const pair of recap[4])list.append(node("li","",t(...pair)));section.append(list);return section;
+}
+function casePractice(num){
+ const c=caseRows.get(num);if(!c)return null;
+ const block=put(node("details","module-casebook"),node("summary","",t("Apply what you learned","သင်ယူထားသည်ကို လက်တွေ့အသုံးချပါ")+" ("+c.questions.length+")"));
+ block.append(node("h3","",t(...c.title)),node("p","case-scenario",t(...c.scenario)),node("p","case-disclaimer",t("Original practice only, not official PeopleCert questions or an exam score.","ကိုယ်ပိုင် လေ့ကျင့်မှုသာ ဖြစ်ပြီး PeopleCert တရားဝင် မေးခွန်း သို့မဟုတ် စာမေးပွဲအမှတ် မဟုတ်ပါ။")));
+ const walkthrough=put(node("details","case-walkthrough"),node("summary","",t("Worked reasoning","လက်တွေ့ စဉ်းစားပုံ ကြည့်ရန်")));for(const step of c.walkthrough)walkthrough.append(node("p","",t(...step)));block.append(walkthrough);
+ for(const [i,q] of c.questions.entries()){
+  const [id,stem,correct,choices]=q;
+  const item=put(node("section","case-question"),node("h4","",t("Question ","မေးခွန်း ")+(i+1)+" · "+id),node("p","case-stem",t(...stem)));
+  item.dataset.caseObjective=id;
+  const options=node("div","case-options");options.setAttribute("role","group");options.setAttribute("aria-label",t("Choose one answer","အဖြေတစ်ခု ရွေးပါ"));
+  let selected=-1;const answer=node("div","case-feedback");answer.setAttribute("role","status");answer.hidden=true;
+  const check=button(t("Check answer","အဖြေစစ်ပါ"),()=>{
+   if(selected<0)return;answer.replaceChildren(node("strong","",selected===correct?t("Correct","မှန်ပါတယ်"):t("Review this answer","အဖြေကို ပြန်ကြည့်ပါ")),node("p","",t("Your choice: ","သင်ရွေးချယ်မှု: ")+String.fromCharCode(65+selected)+" · "+t(choices[selected][2],choices[selected][3])));
+   if(selected!==correct)answer.append(node("p","",t("Best answer: ","အကောင်းဆုံးအဖြေ: ")+String.fromCharCode(65+correct)+" · "+t(choices[correct][0],choices[correct][1])+" — "+t(choices[correct][2],choices[correct][3])));
+   answer.hidden=false;
+  },"case-check");check.disabled=true;
+  choices.forEach((a,j)=>{const b=button(String.fromCharCode(65+j)+". "+t(a[0],a[1]),()=>{selected=j;for(const option of options.querySelectorAll("button"))option.setAttribute("aria-pressed",String(Number(option.dataset.choice)===j));check.disabled=false;answer.hidden=true;answer.replaceChildren()},"case-choice");b.dataset.choice=String(j);b.setAttribute("aria-pressed","false");options.append(b)});
+  item.append(options,check,answer);block.append(item);
+ }
+ return block;
+}
 function moduleRecap(num){
  const r=recapRows.get(num);if(!r)return null;
  const block=put(node("details","module-recap"),node("summary","",t("Module recap","သင်ခန်းစာ အနှစ်ချုပ်")+" · M"+num));
- block.dataset.recapModule=String(num);
+ block.dataset.recapModule=String(num);block.open=true;
  const inner=put(node("div","module-recap-body"),node("h2","",t(r[1],r[2])),node("h3","",t("Key learning points","အဓိက သင်ယူရမည့် အချက်များ")));
  const points=node("ul","module-recap-points");for(const pair of r[4])points.append(node("li","",t(...pair)));inner.append(points,recapAnswer(t(r[5],r[6]),t(r[7],r[8])));
  for(const e of recapData.enrichment.filter(x=>x[0]===num)){inner.append(put(node("details","module-recap-case"),node("summary","",t(e[1],e[2])),node("p","",t(e[4],e[5])),recapObjectiveLinks(e[3])))}
@@ -114,6 +147,7 @@ function moduleRecap(num){
   const cues=put(node("details","module-all-cues"),node("summary","",t("All objective memory cues","သင်ရိုးအချက်အားလုံး မှတ်ဉာဏ်ကူ")+" ("+r[3].length+")"));
   for(const id of r[3]){const row=byId.get(id),exam=examRows.get(id);if(!row||!exam)continue;const entry=put(node("section","module-objective-cue"),put(node("div","module-cue-head"),recapObjectiveLinks([id]),node("h3","",t(row[3],row[4]))),node("p","",t(exam[2],exam[3])));entry.dataset.cueObjective=id;cues.append(entry)}inner.append(cues);
  }
+ const practice=casePractice(num);if(practice)inner.append(practice);
  inner.append(node("p","module-recap-note",t("Original independent study recap; use the objective notes and checks as well. Not an official slide or exam paper.","ကိုယ်ပိုင် လေ့လာရေး အနှစ်ချုပ်သာ ဖြစ်ပါတယ်။ သင်ရိုးအချက် မှတ်စုနှင့် စစ်ဆေးချက်များကိုလည်း လေ့လာပါ။ တရားဝင် slide သို့မဟုတ် စာမေးပွဲစာရွက် မဟုတ်ပါ။")),recapObjectiveLinks(r[3]));block.append(inner);return block;
 }
 function openModuleRecap(num){
@@ -123,7 +157,7 @@ function openModuleRecap(num){
  const recap=book.querySelector(".module-recap");if(!recap)return;recap.open=true;
  const summary=recap.querySelector("summary");summary.focus({preventScroll:true});requestAnimationFrame(()=>summary.scrollIntoView({block:"start",inline:"nearest",behavior:"auto"}));
 }
-function reader(direction){const i=index(),p=pages[i],r=p.row,n=p.note,s=p.slide;const running=put(node("div","running"),node("span","",t("CHAPTER ","အခန်း ")+String(p.chapter[0]).padStart(2,"0")+" · "+t(p.chapter[1],p.chapter[2])),node("span","",r[0]+" · BL"+r[2]));const alt=node("p","",t(n[2],n[1]));alt.lang=t("my","en");const left=put(node("section","leaf lesson"),running,node("h1","",t(r[3],r[4])),node("p","kicker",t("KEY IDEA","အဓိကအယူအဆ")),node("p","explanation",t(n[1],n[2])),put(node("details","translation"),node("summary","",t("Read in Myanmar","English ဖြင့် ဖတ်ရန်")),alt),node("div","leaf-footer",t("Study notes","လေ့လာမှု မှတ်စု")+" · "+(i+1)));
+function reader(direction){const i=index(),p=pages[i],r=p.row,n=p.note,s=p.slide;const running=put(node("div","running"),node("span","",t("CHAPTER ","အခန်း ")+String(p.chapter[0]).padStart(2,"0")+" · "+t(p.chapter[1],p.chapter[2])),node("span","",r[0]+" · BL"+r[2]));const alt=node("p","",t(n[2],n[1]));alt.lang=t("my","en");const recapAccess=recapRows.has(p.chapter[0])?button(t("Module KLPs & recap","Module KLP များနှင့် အနှစ်ချုပ်"),()=>openModuleRecap(p.chapter[0]),"module-recap-access"):null;const firstKLP=r[0]===p.chapter[3][0]?moduleKLPs(p.chapter[0]):null;const left=put(node("section","leaf lesson"),running,...(recapAccess?[recapAccess]:[]),node("h1","",t(r[3],r[4])),...(firstKLP?[firstKLP]:[]),node("p","kicker",t("KEY IDEA","အဓိကအယူအဆ")),node("p","explanation",t(n[1],n[2])),put(node("details","translation"),node("summary","",t("Read in Myanmar","English ဖြင့် ဖတ်ရန်")),alt),node("div","leaf-footer",t("Study notes","လေ့လာမှု မှတ်စု")+" · "+(i+1)));
 const right=put(node("section","leaf recall"),node("p","kicker",t("ACTIVE RECALL","မကြည့်ဘဲ ပြန်မှတ်ရန်")),node("h2","",t(n[3],n[4])),node("p","hint",t("Explain without looking, then check the suggested answer.","မကြည့်ဘဲ ပြန်ရှင်းပြီးမှ နမူနာအဖြေကို စစ်ပါ။")),put(node("details","answer"),node("summary","",t("Reveal answer","အဖြေ ကြည့်ရန်")),node("p","",t(n[5],n[6]))));
 if(s){const fig=put(node("details","diagram"),node("summary","",t("Visual memory aid","ပုံဖြင့် မှတ်ဉာဏ်ကူ")+" · "+t(...s.title)),visualDiagram(s),node("h3","",t("Workplace example","လုပ်ငန်းခွင် ဥပမာ")),node("p","",t(...s.example)));right.append(fig)}const focus=examFocus(r[0]);if(focus)right.append(focus);if(r[0]===p.chapter[3][p.chapter[3].length-1]){const recap=moduleRecap(p.chapter[0]);if(recap)right.append(recap)}right.append(put(node("div","leaf-footer reader-footer"),nav(i,"page-nav")));
 const spread=put(node("article","spread"+(direction?" turn-"+direction:"")),left,right);spread.dataset.objective=r[0];spread.setAttribute("aria-label",t("Open notebook","ဖွင့်ထားသော မှတ်စုစာအုပ်"));book.append(spread);
@@ -157,7 +191,7 @@ function fillToc(){
         if(examReady&&examRatings[p.row[0]])b.append(node("small","toc-rating",examRatings[p.row[0]]==="review"?t("Review","ပြန်လေ့လာ"):t("Confident","နားလည်ပြီ")));
         d.append(b);
       }
-      if(!q&&examFilter==="all"&&recapRows.has(c[0])){const recap=button("",()=>openModuleRecap(c[0]),"toc-recap");recap.dataset.recapModule=String(c[0]);recap.setAttribute("aria-label",t("Module recap","သင်ခန်းစာ အနှစ်ချုပ်")+" · M"+c[0]+" · "+t(c[1],c[2]));recap.append(node("span","toc-recap-icon",""),node("span","",t("Module recap","သင်ခန်းစာ အနှစ်ချုပ်")));d.append(recap)}
+      if(!q&&examFilter==="all"&&recapRows.has(c[0])){const recap=button("",()=>openModuleRecap(c[0]),"toc-recap");recap.dataset.recapModule=String(c[0]);recap.setAttribute("aria-label",t("Module recap","သင်ခန်းစာ အနှစ်ချုပ်")+" · M"+c[0]+" · "+t(c[1],c[2]));recap.append(node("span","toc-recap-icon",""),node("span","",t("Module recap","သင်ခန်းစာ အနှစ်ချုပ်")));d.insertBefore(recap,d.children[1]||null)}
       list.append(d);
     }
     if(!list.children.length)list.append(node("p","toc-empty",t("No matching pages","ကိုက်ညီသော စာမျက်နှာ မတွေ့ပါ။")));
@@ -183,7 +217,7 @@ function fillToc(){
     const fullscreen=control("fullscreen",document.fullscreenElement?t("Exit full screen","မျက်နှာပြင်အပြည့်မှ ထွက်ရန်"):t("Full screen","မျက်နှာပြင်အပြည့်"),async()=>{toc.close();try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}});
     fullscreen.classList.add("drawer-action");extras.append(fullscreen);
   }
-  extras.append(node("small","release-label","Notebook v7 · Module recaps"));
+  extras.append(node("small","release-label","Notebook v8 · KLPs & practice"));
   toc.append(extras);fill();
 }
 function showToc(){
