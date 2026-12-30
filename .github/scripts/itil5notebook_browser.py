@@ -25,6 +25,10 @@ server=ThreadingHTTPServer(("127.0.0.1",0),Handler)
 Thread(target=server.serve_forever,daemon=True).start()
 Path("notebook-qa").mkdir(exist_ok=True)
 url=f"http://127.0.0.1:{server.server_port}/itil5notebook/"
+def ensure_toolbar(page):
+    if page.locator(".deskbar").get_attribute("data-hidden")=="true":
+        page.locator("#reveal-tools").click()
+
 with sync_playwright() as p:
     engine=os.environ.get("NOTEBOOK_BROWSER","chromium")
     browser=getattr(p,engine).launch()
@@ -58,7 +62,9 @@ with sync_playwright() as p:
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.3"
         page.locator(".answer summary").click();assert page.locator(".answer p").is_visible()
         page.locator(".diagram summary").click();assert page.locator(".visual-node").count()>0
+        ensure_toolbar(page)
         page.locator("#tools .language").click();assert page.locator("html").get_attribute("lang")=="my"
+        ensure_toolbar(page)
         page.locator("#tools button").first.click()
         page.locator('[data-theme="night"].paper-tag').click()
         assert page.locator("html").get_attribute("data-theme")=="night"
@@ -70,11 +76,13 @@ with sync_playwright() as p:
         page.locator(".toc-search").fill("1.1.4");assert page.locator(".toc-page").count()==1
         page.locator(".toc-page").click();assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
         # Exact iPhone report: English, 1.1.4, translation expanded, active recall below.
+        ensure_toolbar(page)
         page.locator("#tools .language").click()
         page.locator(".translation summary").click()
         if width<height:
             assert page.evaluate("""()=>{const q=s=>document.querySelector(s).getBoundingClientRect();return q('.translation').bottom<=q('.recall').top+1&&q('.translation p').bottom<=q('.recall h2').top+1}"""),"translation overlaps recall"
         page.screenshot(path=f"notebook-qa/expanded-translation-{width}.png")
+        ensure_toolbar(page)
         page.locator("#tools .language").click()
         page.set_viewport_size({"width":height,"height":width})
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
@@ -84,6 +92,7 @@ with sync_playwright() as p:
         assert dimensions["scrollWidth"]<=width and dimensions["scrollHeight"]<=height,dimensions
         assert page.evaluate("()=>[...document.querySelectorAll('button:not([disabled])')].filter(b=>b.getClientRects().length).every(b=>b.getBoundingClientRect().height>=43.9)")
         # Drawer remains the place to access the optional physical cover.
+        ensure_toolbar(page)
         page.locator("#tools button").first.click()
         page.locator(".drawer-action").first.click()
         assert page.locator(".physical-cover").is_visible()
@@ -103,15 +112,32 @@ with sync_playwright() as p:
         assert set(page.evaluate("Object.keys(JSON.parse(localStorage.getItem('itil5-notebook-v1')))"))=={"id","lang","theme"}
         assert not errors,errors
         ctx.close();print(engine,width,height,"PASS",flush=True)
+    # Actual idle auto-hide and reveal control; keep keyboard and pointer entry available.
+    ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
+    page=ctx.new_page();page.goto(url+"?v=4")
+    page.wait_for_function("document.querySelector('.deskbar').dataset.hidden==='true'",timeout=10000)
+    assert page.locator("#reveal-tools").is_visible()
+    assert not page.locator(".deskbar").is_visible()
+    page.locator("#reveal-tools").tap()
+    assert page.locator(".deskbar").is_visible()
+    assert page.locator("#tools > button").count()==2
+    assert not page.locator("#reveal-tools").is_visible()
+    page.wait_for_function("document.querySelector('.deskbar').dataset.hidden==='true'",timeout=10000)
+    page.locator(".leaf h1").tap()
+    assert page.locator(".deskbar").is_visible()
+    ctx.close()
+    print(engine,"idle toolbar / tap reveal PASS",flush=True)
     # Exhaustive portrait expansion: check every objective in each language at 390px.
     ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
     page=ctx.new_page();page.goto(url)
     ids=page.evaluate("window.NOTEBOOK_CONTENT.chapters.flatMap(c=>c[3])")
     for language in ["en","my"]:
+        ensure_toolbar(page)
         page.locator("#tools button").first.click()
         page.locator(".toc-search").fill(ids[0])
         page.locator(".toc-page").click()
         if page.locator("html").get_attribute("lang")!=language:
+            ensure_toolbar(page)
             page.locator("#tools .language").click()
         for j,objective in enumerate(ids):
             assert page.locator(".spread").get_attribute("data-objective")==objective

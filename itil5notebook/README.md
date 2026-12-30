@@ -10,3 +10,5 @@ Reader typography is a restrained system sans stack with native Myanmar font fal
 
 ## Release refresh
 The v4 entry is ./?v=4. Versioned asset URLs bypass earlier cache-first workers; navigation attempts a fresh network response before falling back to the complete cached release. The browser checks for the updated worker without interrupting an open reading session; the versioned entry already loads the current assets. Saved id/language/theme remain unchanged. The Contents drawer footer displays the active release number. No user needs to clear browser storage.
+
+Top controls automatically hide after ~4 seconds of idle reading. Tap the page or subtle top handle to restore; keyboard focus and open contents drawer keep controls accessible. No layout shifts or new fixed bottom bar.
