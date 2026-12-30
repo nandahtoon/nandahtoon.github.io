@@ -867,8 +867,11 @@ with sync_playwright() as p:
     page.wait_for_selector(".notebook-spread")
     page.locator('nav button[data-view=learn]').click()
     page.evaluate("startExam()")
-    page.goto(url+"#notebook");page.reload()
-    assert page.locator("#exam-clock").is_visible() and page.locator(".notebook-spread").count()==0
+    page.goto(url+"#notebook");page.wait_for_selector("#exam-clock")
+    assert page.locator(".notebook-spread").count()==0 and page.evaluate("location.hash!=='#notebook'")
+    # A fresh document with explicit deep-link must also resume the timed attempt.
+    page.goto(url+"?reader-check=1#notebook");page.wait_for_selector("#exam-clock")
+    assert page.locator(".notebook-spread").count()==0 and page.evaluate("location.hash!=='#notebook'")
     c.close()
     print("Notebook deep link, visible front cover, horizontal touch vs scroll and timed guard PASS")
     # Real backup, reset and import preserve the notebook bookmark only.
