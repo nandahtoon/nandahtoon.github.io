@@ -127,3 +127,19 @@ dialog[open]{display:flex;flex-direction:column;gap:6px}dialog::backdrop{backgro
 #toc .toc-extras .release-label{flex:1 1 auto;text-align:right;font-size:.72rem;line-height:1.4;color:var(--muted)}
 html[lang=my] #toc .chapter-title,html[lang=my] #toc .toc-title{line-height:1.65}
 @media(orientation:landscape) and (max-height:500px){#toc{gap:3px}#toc .toc-head,#toc .toc-extras{min-height:44px}#toc .toc-list{padding:0}}
+
+/* Chapter-ending recaps: study in the same notebook leaf, never a separate dashboard. */
+.leaf .module-recap{border-left:3px solid var(--accent);scroll-margin-top:var(--top);padding:7px 12px}
+.module-recap>summary{font-weight:700;scroll-margin-top:var(--top)}
+.module-recap-body h2{margin:9px 0 11px}.module-recap-body h3{font-size:.9rem;line-height:1.6;color:var(--accent);margin:12px 0 5px}
+.module-recap-points,.practice-roster-part ul{padding-inline-start:20px;margin:8px 0 16px;line-height:1.75}
+.module-recap-points li,.practice-roster-part li{margin-bottom:7px;overflow-wrap:anywhere}
+.module-recap-body .module-recap-check p,.module-recap-body .module-recap-note{font-size:.92rem}
+.module-recap-note{color:var(--muted)}
+.module-recap-links{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.recap-objective-link{min-height:44px;min-width:44px;font:650 .8rem system-ui,sans-serif;color:var(--accent);border:1px solid var(--rule);border-radius:6px;background:var(--paper);padding:5px 10px}
+.toc-recap{display:flex;gap:8px;align-items:center;min-height:44px;width:calc(100% - 16px);margin-left:16px;padding:7px 8px;border:0;border-left:1px solid var(--rule);border-top:1px dashed var(--rule);background:var(--paper);color:var(--accent);text-align:left;font-weight:700;font-size:.83rem}
+.toc-recap-icon{width:16px;height:19px;flex:0 0 16px;border:1.5px solid currentColor;border-radius:2px;position:relative}.toc-recap-icon:before,.toc-recap-icon:after{content:"";position:absolute;left:3px;right:3px;height:1px;background:currentColor;top:5px}.toc-recap-icon:after{top:10px}
+@media(max-width:420px){.leaf .module-recap{padding:6px 8px}.module-recap-body details{padding:6px 8px}}
+
+.module-objective-cue{border-bottom:1px dashed var(--rule);padding:6px 0}.module-objective-cue:last-child{border-bottom:0}.module-cue-head{display:flex;gap:7px;align-items:center}.module-cue-head .module-recap-links{flex-shrink:0;margin:0}.module-cue-head h3{margin:0;min-width:0;font-size:.85rem}.module-objective-cue p{font-size:.92rem;margin:5px 0}
