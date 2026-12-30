@@ -23,7 +23,7 @@ function showTopBar(){
 }
 revealTools.addEventListener("click",e=>{showTopBar();if(e.detail===0)tools.querySelector("button")?.focus();else book.focus({preventScroll:true})});
 topbar.addEventListener("focusin",showTopBar);
-topbar.addEventListener("focusout",()=>queueMicrotask(()=>{if(!topbar.contains(document.activeElement))showTopBar()}));
+topbar.addEventListener("focusout",()=>queueMicrotask(()=>{if(topbar.dataset.hidden!=="true"&&!topbar.contains(document.activeElement))showTopBar()}));
 topbar.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")clearTimeout(toolbarTimer)});
 topbar.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")showTopBar()});
 toc.addEventListener("close",showTopBar);
