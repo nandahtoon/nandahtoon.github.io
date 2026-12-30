@@ -40,12 +40,13 @@ function notebookPage(){
  picker.value=id;picker.onchange=()=>openNotebook(pages.findIndex(p=>p.row[0]===picker.value));
  const toolbar=put(node("div","notebook-toolbar"),actionButton("back",t("Back to learning modes","လေ့လာနည်းများသို့ ပြန်ရန်"),()=>go("learn"),"ghost"),picker,notebookNav(index,pages.length,"notebook-nav"));
  const spread=node("article","notebook-spread"+(notebookDirection?" notebook-"+notebookDirection:""));notebookDirection="";spread.dataset.bookObjective=id;
+ const opposite=node("p","",t(note[2],note[1]));opposite.lang=t("my","en");
  const left=put(node("section","notebook-leaf notebook-main"),node("div","notebook-running",t("CHAPTER ","အခန်း ")+String(module).padStart(2,"0")+" · "+trainingModuleName(module)),
   put(node("div","notebook-meta"),node("span","notebook-id",id),node("span","notebook-bl",row[2]===1?t("Remember","မှတ်မိရန်"):t("Understand","နားလည်ရန်"))),
   node("h2","notebook-title",t(row[3],row[4])),
   node("div","notebook-label",t("Key idea","အဓိကအယူအဆ")),
   node("p","notebook-explanation",t(note[1],note[2])),
-  put(node("details","notebook-translation"),node("summary","",t("မြန်မာလို ဖတ်ရန်","Read in English")),node("p","",t(note[2],note[1]))),
+  put(node("details","notebook-translation"),node("summary","",t("မြန်မာလို ဖတ်ရန်","Read in English")),opposite),
   node("div","notebook-folio",t("Study note","လေ့လာမှု မှတ်စု")+" · "+(index+1)));
  const recall=put(node("details","notebook-recall"),node("summary","",t("Check my explanation","မိမိရှင်းပြချက် စစ်ရန်")),node("p","",t(note[5],note[6])));
  const right=put(node("section","notebook-leaf notebook-notes"),node("div","notebook-running",t("ACTIVE RECALL","မကြည့်ဘဲ ပြန်မှတ်ရန်")),

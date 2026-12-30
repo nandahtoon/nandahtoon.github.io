@@ -807,6 +807,7 @@ with sync_playwright() as p:
         ids=page.locator("#notebook-picker option").evaluate_all("els=>els.map(e=>e.value)")
         assert len(set(ids))==95
         assert page.locator(".notebook-spread").get_attribute("data-book-objective")==ids[0]
+        assert page.evaluate("""()=>{const a=document.querySelector('.notebook-main').getBoundingClientRect(),b=document.querySelector('.notebook-notes').getBoundingClientRect();return innerWidth>1000?Math.abs(a.top-b.top)<2&&b.left>=a.right-2:b.top>=a.bottom-2&&Math.abs(a.left-b.left)<2}""")
         assert page.locator(".notebook-nav button[data-action-icon=prev]").is_disabled()
         page.locator(".notebook-nav button[data-action-icon=next]").click()
         assert page.locator(".notebook-spread").get_attribute("data-book-objective")==ids[1]
@@ -817,6 +818,7 @@ with sync_playwright() as p:
                 page.locator("#notebook-picker").select_option(id)
                 assert page.locator(".notebook-spread").get_attribute("data-book-objective")==id
                 assert page.locator(".notebook-explanation").inner_text().strip()
+                assert page.locator(".notebook-translation p").get_attribute("lang")==("my" if lang=="en" else "en")
                 assert page.locator(".notebook-question").inner_text().strip()
                 assert page.locator(".notebook-recall summary").count()==1
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),(width,lang,id)
@@ -834,6 +836,17 @@ with sync_playwright() as p:
         assert not errors,errors
         c.close()
         print(f"{width}px notebook: bilingual pages, stable IDs, reduced motion, mobile layout, offline resume and exam guard PASS")
+    # Actual animation names and scoped keyboard navigation with normal motion.
+    for width,height in [(390,844),(1366,900)]:
+        c=b.new_context(viewport={"width":width,"height":height},reduced_motion="no-preference")
+        page=c.new_page();page.goto(url);page.get_by_role("button",name="Open study notebook",exact=True).click()
+        page.keyboard.press("ArrowRight")
+        assert page.locator(".notebook-spread").get_attribute("class").endswith("notebook-forward")
+        assert page.locator(".notebook-main").evaluate("e=>getComputedStyle(e).animationName")==("notebook-mobile-turn" if width<=1000 else "notebook-forward")
+        page.keyboard.press("ArrowLeft")
+        assert page.locator(".notebook-spread").get_attribute("class").endswith("notebook-backward")
+        assert page.locator(".notebook-notes").evaluate("e=>getComputedStyle(e).animationName")==("notebook-mobile-turn" if width<=1000 else "notebook-backward")
+        c.close()
     # Real backup, reset and import preserve the notebook bookmark only.
     c=b.new_context(viewport={"width":390,"height":844},accept_downloads=True)
     page=c.new_page();page.goto(url)
