@@ -63,9 +63,9 @@ with sync_playwright() as p:
         assert page.locator(".exam-focus").count()==1
         page.locator(".exam-focus summary").first.click()
         assert page.locator(".exam-cue p").is_visible() and page.locator(".exam-trap p").is_visible() and page.locator(".exam-check p").is_visible()
-        assert not page.locator(".exam-rationale p").is_visible()
+        assert not page.locator(".exam-rationale-text").is_visible()
         page.locator(".exam-rationale summary").click()
-        assert page.locator(".exam-rationale p").is_visible()
+        assert page.locator(".exam-rationale-text").is_visible()
         page.locator("[data-rating=review]").click()
         assert page.locator("[data-rating=review]").get_attribute("aria-pressed")=="true"
         assert page.evaluate("JSON.parse(localStorage.getItem(\"itil5-notebook-exam-focus-v1\"))[\"1.1.3\"]")== "review"
@@ -160,7 +160,7 @@ with sync_playwright() as p:
             assert page.locator(".spread").get_attribute("data-objective")==objective
             assert page.locator(".exam-focus").get_attribute("data-exam-objective")==objective
             assert page.locator(".exam-area-note").text_content().strip()
-            assert page.locator(".exam-cue p").text_content().strip() and page.locator(".exam-trap p").text_content().strip() and page.locator(".exam-check p").text_content().strip() and page.locator(".exam-rationale p").text_content().strip()
+            assert page.locator(".exam-cue p").text_content().strip() and page.locator(".exam-trap p").text_content().strip() and page.locator(".exam-check p").text_content().strip() and page.locator(".exam-rationale-text").text_content().strip()
             geometry=page.evaluate("""()=>{document.querySelectorAll('.leaf details').forEach(d=>d.open=true);const rect=s=>document.querySelector(s).getBoundingClientRect();const spread=document.querySelector('.spread');const lesson=rect('.lesson'),recall=rect('.recall'),translation=rect('.translation'),answer=rect('.answer'),nav=rect('.page-nav');return {lessonToRecall:recall.top-lesson.bottom,translationToRecall:recall.top-translation.bottom,answerToNav:nav.top-answer.bottom,inside:spread.scrollHeight-(recall.bottom-spread.getBoundingClientRect().top+spread.scrollTop),width:spread.scrollWidth-spread.clientWidth}}""")
             assert all(geometry[k]>=-1 for k in ("lessonToRecall","translationToRecall","answerToNav","inside")) and geometry["width"]<=1,(engine,language,objective,geometry)
             if j+1<len(ids):page.locator(".page-nav button").last.click()

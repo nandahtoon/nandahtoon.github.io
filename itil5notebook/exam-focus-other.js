@@ -148,8 +148,8 @@ window.NOTEBOOK_EXAM_OTHER = [
   [
     "1.3.2",
     1,
-    "Cost is money; risk is uncertainty that can affect objectives.",
-    "Cost က ငွေကုန်ကျမှု၊ Risk က ရည်ရွယ်ချက် ထိခိုက်နိုင်ခြေပါ။",
+    "Cost is money; risk is a possible event that could cause harm, loss or obstruct objectives.",
+    "Cost က ငွေကုန်ကျမှု၊ Risk က ထိခိုက်မှု၊ ဆုံးရှုံးမှု သို့မဟုတ် ရည်ရွယ်ချက်တားဆီးမှု ဖြစ်စေနိုင်တဲ့ ဖြစ်ရပ်ပါ။",
     "Risk is not only an actual incident.",
     "Risk ဆိုတာ တကယ်ဖြစ်ပြီးသား Incident တစ်ခုတည်း မဟုတ်ပါ။",
     "A backup subscription costs $200, but a failed restore is possible. Label both.",
@@ -208,8 +208,8 @@ window.NOTEBOOK_EXAM_OTHER = [
   [
     "1.4.1",
     1,
-    "Organization roles depend on the relationship: provider, consumer, vendor.",
-    "Organization ရဲ့ Role က ဆက်ဆံရေးအလိုက် Provider၊ Consumer၊ Vendor ဖြစ်နိုင်ပါတယ်။",
+    "Organization: a person or group with responsibility, authority and working relationships for objectives; provider, consumer and vendor are context-specific roles.",
+    "Organization က ရည်ရွယ်ချက်ရဖို့ တာဝန်၊ လုပ်ပိုင်ခွင့်နဲ့ အလုပ်ဆက်ဆံရေး စီထားတဲ့ လူ သို့မဟုတ် အဖွဲ့ပါ။ Provider၊ Consumer၊ Vendor က အခြေအနေအလိုက် Role တွေပါ။",
     "An organization can occupy more than one role.",
     "အဖွဲ့တစ်ခုတည်း Role အများကြီး ယူနိုင်ပါတယ်။",
     "A university buys software and offers login service to students. Identify both roles.",
