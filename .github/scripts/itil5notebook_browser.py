@@ -147,6 +147,7 @@ with sync_playwright() as p:
     # All ten module recap entry points, both languages and no interference with objective search.
     ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
     page=ctx.new_page();page.goto(url+"?v=8")
+    assert page.evaluate("""()=>{const c=window.NOTEBOOK_CASEBOOK,plan=window.NOTEBOOK_CONTENT.plan,by=new Map(plan.map(p=>[p[0],p[1]])),qs=c.flatMap(x=>x.questions),w=[12,4,4,16,2,1,1];return c.length===10&&qs.length===40&&w.every((n,i)=>qs.filter(q=>by.get(q[0])===i+1).length===n)&&new Set(qs.map(q=>q[1][0])).size===40}""")
     assert page.evaluate("""()=>{const r=window.NOTEBOOK_MODULE_RECAPS;return r.recaps.length===10&&r.recaps.reduce((n,x)=>n+x[4].length,0)===25&&new Set(r.recaps.flatMap(x=>x[3])).size===95&&r.enrichment.length===9&&r.lifecycle.length===10&&r.practice.reduce((n,x)=>n+x[2].length,0)===34&&r.activities.length===2}""")
     assert page.evaluate("""()=>{const c=window.NOTEBOOK_CASEBOOK;return c.length===10&&c.reduce((n,r)=>n+r.questions.length,0)===40}""")
     for language in ["en","my"]:
@@ -191,8 +192,9 @@ with sync_playwright() as p:
             practice=recap.locator(".module-casebook")
             assert practice.get_attribute("open") is None
             practice.locator(":scope > summary").click()
-            assert practice.locator(".case-question").count()==4
-            for j in range(4):
+            expected_questions=page.evaluate("(m)=>window.NOTEBOOK_CASEBOOK.find(c=>c.module===m).questions.length",module)
+            assert practice.locator(".case-question").count()==expected_questions
+            for j in range(expected_questions):
                 question=practice.locator(".case-question").nth(j)
                 correct=page.evaluate("([m,j])=>window.NOTEBOOK_CASEBOOK.find(c=>c.module===m).questions[j][2]",[module,j])
                 choice=question.locator(".case-choice")
@@ -201,11 +203,13 @@ with sync_playwright() as p:
                 choice.nth((correct+1)%4).click()
                 assert not question.locator(".case-feedback").is_visible()
                 question.locator(".case-check").click()
-                assert question.locator(".case-feedback p").count()==2
+                assert question.locator(".case-feedback > p").count()==2
+                assert question.locator(".case-choice-reason").count()==4
+                assert question.locator(".case-all-reasoning").get_attribute("open") is None
                 choice.nth(correct).click()
                 assert not question.locator(".case-feedback").is_visible()
                 question.locator(".case-check").click()
-                assert question.locator(".case-feedback p").count()==1
+                assert question.locator(".case-feedback > p").count()==1
                 assert question.locator(".case-feedback").is_visible()
             # Navigating directly to the final objective must expose the recap without extra disclosure.
             page.evaluate("(n)=>openPage(pages.findIndex(p=>p.row[0]===content.chapters.find(c=>c[0]===n)[3].at(-1)))",module)

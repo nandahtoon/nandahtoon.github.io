@@ -100,15 +100,18 @@ const casebook=Array.isArray(window.NOTEBOOK_CASEBOOK)?window.NOTEBOOK_CASEBOOK:
 const validPair=p=>Array.isArray(p)&&p.length===2&&p.every(x=>typeof x==="string"&&x.trim());
 const caseRows=new Map(casebook.filter(c=>{
  const chapter=content.chapters.find(r=>r[0]===c?.module);
- return !!chapter&&validPair(c.title)&&validPair(c.scenario)&&Array.isArray(c.walkthrough)&&c.walkthrough.length>0&&c.walkthrough.every(validPair)&&Array.isArray(c.questions)&&c.questions.length===4&&c.questions.every(q=>Array.isArray(q)&&q.length===4&&chapter[3].includes(q[0])&&validPair(q[1])&&Number.isInteger(q[2])&&q[2]>=0&&q[2]<4&&Array.isArray(q[3])&&q[3].length===4&&q[3].every(a=>Array.isArray(a)&&a.length===4&&a.every(v=>typeof v==="string"&&v.trim())));
+ return !!chapter&&validPair(c.title)&&validPair(c.scenario)&&Array.isArray(c.walkthrough)&&c.walkthrough.length>0&&c.walkthrough.every(validPair)&&Array.isArray(c.questions)&&c.questions.length>0&&c.questions.every(q=>Array.isArray(q)&&q.length===4&&chapter[3].includes(q[0])&&validPair(q[1])&&Number.isInteger(q[2])&&q[2]>=0&&q[2]<4&&Array.isArray(q[3])&&q[3].length===4&&q[3].every(a=>Array.isArray(a)&&a.length===4&&a.every(v=>typeof v==="string"&&v.trim())));
 }).map(c=>[c.module,c]));
+// The forty independent practice questions follow verified February category weights.
+// They are module study questions, not an official mock or timed readiness measure.
+const casebookReady=casebook.length===10&&caseRows.size===10&&[...caseRows.values()].reduce((n,c)=>n+c.questions.length,0)===40&&examAreas.every(([area,,,marks])=>[...caseRows.values()].flatMap(c=>c.questions).filter(q=>byId.get(q[0])?.[1]===area).length===marks);
 function moduleKLPs(num){
  const recap=recapRows.get(num);if(!recap)return null;
  const section=put(node("section","module-klps"),node("h2","",t("Key learning points (KLPs)","အဓိက သင်ယူရမည့်အချက်များ (KLPs)")));
  section.dataset.klpModule=String(num);const list=node("ul","");for(const pair of recap[4])list.append(node("li","",t(...pair)));section.append(list);return section;
 }
 function casePractice(num){
- const c=caseRows.get(num);if(!c)return null;
+ const c=casebookReady?caseRows.get(num):null;if(!c)return null;
  const block=put(node("details","module-casebook"),node("summary","",t("Apply what you learned","သင်ယူထားသည်ကို လက်တွေ့အသုံးချပါ")+" ("+c.questions.length+")"));
  block.append(node("h3","",t(...c.title)),node("p","case-scenario",t(...c.scenario)),node("p","case-disclaimer",t("Original practice only, not official PeopleCert questions or an exam score.","ကိုယ်ပိုင် လေ့ကျင့်မှုသာ ဖြစ်ပြီး PeopleCert တရားဝင် မေးခွန်း သို့မဟုတ် စာမေးပွဲအမှတ် မဟုတ်ပါ။")));
  const walkthrough=put(node("details","case-walkthrough"),node("summary","",t("Worked reasoning","လက်တွေ့ စဉ်းစားပုံ ကြည့်ရန်")));for(const step of c.walkthrough)walkthrough.append(node("p","",t(...step)));block.append(walkthrough);
@@ -121,7 +124,9 @@ function casePractice(num){
   const check=button(t("Check answer","အဖြေစစ်ပါ"),()=>{
    if(selected<0)return;answer.replaceChildren(node("strong","",selected===correct?t("Correct","မှန်ပါတယ်"):t("Review this answer","အဖြေကို ပြန်ကြည့်ပါ")),node("p","",t("Your choice: ","သင်ရွေးချယ်မှု: ")+String.fromCharCode(65+selected)+" · "+t(choices[selected][2],choices[selected][3])));
    if(selected!==correct)answer.append(node("p","",t("Best answer: ","အကောင်းဆုံးအဖြေ: ")+String.fromCharCode(65+correct)+" · "+t(choices[correct][0],choices[correct][1])+" — "+t(choices[correct][2],choices[correct][3])));
-   answer.hidden=false;
+   const reasoning=put(node("details","case-all-reasoning"),node("summary","",t("Why each choice fits or does not","အဖြေတစ်ခုစီ ဘာကြောင့် ကိုက်/မကိုက် ရှင်းလင်းချက်")));
+   choices.forEach((a,j)=>reasoning.append(put(node("section","case-choice-reason"),node("strong","",String.fromCharCode(65+j)+". "+t(a[0],a[1])+(j===correct?t(" · Best answer"," · အကောင်းဆုံးအဖြေ"):"")),node("p","",t(a[2],a[3])))));
+   answer.append(reasoning);answer.hidden=false;
   },"case-check");check.disabled=true;
   choices.forEach((a,j)=>{const b=button(String.fromCharCode(65+j)+". "+t(a[0],a[1]),()=>{selected=j;for(const option of options.querySelectorAll("button"))option.setAttribute("aria-pressed",String(Number(option.dataset.choice)===j));check.disabled=false;answer.hidden=true;answer.replaceChildren()},"case-choice");b.dataset.choice=String(j);b.setAttribute("aria-pressed","false");options.append(b)});
   item.append(options,check,answer);block.append(item);
@@ -157,7 +162,7 @@ function openModuleRecap(num){
  const recap=book.querySelector(".module-recap");if(!recap)return;recap.open=true;
  const summary=recap.querySelector("summary");summary.focus({preventScroll:true});requestAnimationFrame(()=>summary.scrollIntoView({block:"start",inline:"nearest",behavior:"auto"}));
 }
-function reader(direction){const i=index(),p=pages[i],r=p.row,n=p.note,s=p.slide;const running=put(node("div","running"),node("span","",t("CHAPTER ","အခန်း ")+String(p.chapter[0]).padStart(2,"0")+" · "+t(p.chapter[1],p.chapter[2])),node("span","",r[0]+" · BL"+r[2]));const alt=node("p","",t(n[2],n[1]));alt.lang=t("my","en");const recapAccess=recapRows.has(p.chapter[0])?button(t("Module KLPs & recap","Module KLP များနှင့် အနှစ်ချုပ်"),()=>openModuleRecap(p.chapter[0]),"module-recap-access"):null;const firstKLP=r[0]===p.chapter[3][0]?moduleKLPs(p.chapter[0]):null;const left=put(node("section","leaf lesson"),running,...(recapAccess?[recapAccess]:[]),node("h1","",t(r[3],r[4])),...(firstKLP?[firstKLP]:[]),node("p","kicker",t("KEY IDEA","အဓိကအယူအဆ")),node("p","explanation",t(n[1],n[2])),put(node("details","translation"),node("summary","",t("Read in Myanmar","English ဖြင့် ဖတ်ရန်")),alt),node("div","leaf-footer",t("Study notes","လေ့လာမှု မှတ်စု")+" · "+(i+1)));
+function reader(direction){const i=index(),p=pages[i],r=p.row,n=p.note,s=p.slide;const running=put(node("div","running"),node("span","",t("CHAPTER ","အခန်း ")+String(p.chapter[0]).padStart(2,"0")+" · "+t(p.chapter[1],p.chapter[2])),node("span","",r[0]+" · BL"+r[2]));const alt=node("p","",t(n[2],n[1]));alt.lang=t("my","en");const recapAccess=recapRows.has(p.chapter[0])?button(t("Key learning points & module recap","KLPs နှင့် Module အနှစ်ချုပ်"),()=>openModuleRecap(p.chapter[0]),"module-recap-access"):null;const firstKLP=r[0]===p.chapter[3][0]?moduleKLPs(p.chapter[0]):null;const left=put(node("section","leaf lesson"),running,...(recapAccess?[recapAccess]:[]),node("h1","",t(r[3],r[4])),...(firstKLP?[firstKLP]:[]),node("p","kicker",t("KEY IDEA","အဓိကအယူအဆ")),node("p","explanation",t(n[1],n[2])),put(node("details","translation"),node("summary","",t("Read in Myanmar","English ဖြင့် ဖတ်ရန်")),alt),node("div","leaf-footer",t("Study notes","လေ့လာမှု မှတ်စု")+" · "+(i+1)));
 const right=put(node("section","leaf recall"),node("p","kicker",t("ACTIVE RECALL","မကြည့်ဘဲ ပြန်မှတ်ရန်")),node("h2","",t(n[3],n[4])),node("p","hint",t("Explain without looking, then check the suggested answer.","မကြည့်ဘဲ ပြန်ရှင်းပြီးမှ နမူနာအဖြေကို စစ်ပါ။")),put(node("details","answer"),node("summary","",t("Reveal answer","အဖြေ ကြည့်ရန်")),node("p","",t(n[5],n[6]))));
 if(s){const fig=put(node("details","diagram"),node("summary","",t("Visual memory aid","ပုံဖြင့် မှတ်ဉာဏ်ကူ")+" · "+t(...s.title)),visualDiagram(s),node("h3","",t("Workplace example","လုပ်ငန်းခွင် ဥပမာ")),node("p","",t(...s.example)));right.append(fig)}const focus=examFocus(r[0]);if(focus)right.append(focus);if(r[0]===p.chapter[3][p.chapter[3].length-1]){const recap=moduleRecap(p.chapter[0]);if(recap)right.append(recap)}right.append(put(node("div","leaf-footer reader-footer"),nav(i,"page-nav")));
 const spread=put(node("article","spread"+(direction?" turn-"+direction:"")),left,right);spread.dataset.objective=r[0];spread.setAttribute("aria-label",t("Open notebook","ဖွင့်ထားသော မှတ်စုစာအုပ်"));book.append(spread);

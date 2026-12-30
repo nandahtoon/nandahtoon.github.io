@@ -158,3 +158,5 @@ html[lang=my] #toc .chapter-title,html[lang=my] #toc .toc-title{line-height:1.65
 .case-feedback{margin:9px 0;padding:9px;background:var(--veil);border-radius:4px;overflow-wrap:anywhere}
 .case-feedback[hidden]{display:none}.case-feedback p,.leaf .case-disclaimer{font-size:.88rem;line-height:1.65;margin:6px 0}
 @media(max-width:420px){.module-klps{padding:9px}.case-options{gap:6px}}
+
+.case-all-reasoning{margin-top:9px}.case-choice-reason{padding:7px 0;border-bottom:1px dashed var(--rule)}.case-choice-reason strong{font-size:.86rem;color:var(--ink)}.case-choice-reason p{margin:3px 0;line-height:1.55}
