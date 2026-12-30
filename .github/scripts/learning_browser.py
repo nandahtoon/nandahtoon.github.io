@@ -854,6 +854,7 @@ with sync_playwright() as p:
     c=b.new_context(viewport={"width":390,"height":844},has_touch=True)
     page=c.new_page();page.goto(url+"#notebook")
     assert page.locator(".notebook-spread").is_visible()
+    assert "pinch-zoom" in page.locator(".notebook-spread").evaluate("e=>getComputedStyle(e).touchAction")
     first=page.locator("#notebook-picker").input_value()
     page.evaluate("""()=>{const el=document.querySelector('.notebook-spread');for(const [type,x,y] of [['pointerdown',300,200],['pointerup',120,207]]) el.dispatchEvent(new PointerEvent(type,{pointerType:'touch',isPrimary:true,pointerId:42,bubbles:true,clientX:x,clientY:y}))}""")
     second=page.locator("#notebook-picker").input_value()
