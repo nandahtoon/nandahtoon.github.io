@@ -1,0 +1,30 @@
+name: Public learning app QA
+on:
+  pull_request:
+    paths: ['learning/**', '.github/workflows/public-learning-qa.yml', '.github/scripts/learning_browser.py']
+  push:
+    branches: [main]
+    paths: ['learning/**', '.github/workflows/public-learning-qa.yml', '.github/scripts/learning_browser.py']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser test runner
+        run: |
+          pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+      - name: Check mobile and desktop learning flow
+        run: python .github/scripts/learning_browser.py
+      - name: Check original data and scripts
+        run: |
+          node --check learning/app.js
+          node --check learning/data.js
+          node --check learning/sw.js
+          node -e 'global.window={};require("./learning/data.js");let r=window.LESSONS;if(r.length!==20||new Set(r.map(x=>x[0])).size!==20||r.some(x=>x.length!==10||x[8].length!==4||new Set(x[8]).size!==4||!Number.isInteger(x[9])||x[9]<0||x[9]>3))process.exit(1)'
