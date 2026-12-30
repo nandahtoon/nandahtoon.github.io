@@ -244,7 +244,7 @@ with sync_playwright() as p:
     page.evaluate("navigator.serviceWorker.ready")
     page.evaluate("""async()=>{let k='svc-learning-public-v1',s=JSON.parse(localStorage.getItem(k)||'{}');s.read=['value'];s.language='en';s.learningMode='topic';localStorage.setItem(k,JSON.stringify(s));let old=await caches.open('public-learning-v5');await old.put('/learning/',new Response('legacy shell'));await navigator.serviceWorker.register('/learning/sw.js',{scope:'/learning/'});}""")
     page.wait_for_function("async()=>!(await caches.keys()).includes('public-learning-v5')")
-    assert page.evaluate("async()=> (await caches.keys()).includes('itil-learn-shell-v10')")
+    assert page.evaluate("async()=> (await caches.keys()).includes('itil-learn-shell-v11')")
     page.goto(url.replace("/ITIL-learn/","/learning/")+"?from=legacy#main")
     page.wait_for_url(url+"?from=legacy#main")
     assert page.get_by_text("1/98",exact=True).is_visible()
@@ -551,5 +551,52 @@ with sync_playwright() as p:
         assert not errors,errors
         print(f"{width}: original bilingual recaps, reveal, mapping, no mastery credit, and offline PASS")
         c.close()
+    # Training-module practice is not a weighted syllabus checkpoint, and local evidence survives offline.
+    c=b.new_context(viewport={"width":390,"height":844})
+    page=c.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
+    page.goto(url);page.evaluate("navigator.serviceWorker.ready")
+    assert page.evaluate("window.TRAINING_RECAPS.every(x=>trainingQuestionIds(x[0]).length>0)")
+    page.get_by_role("button",name="Open course recaps",exact=True).click()
+    page.locator('.recap-unit[data-recap="4"] > summary').click()
+    section=page.locator('.recap-unit[data-recap="4"] .training-checkpoint')
+    assert section.locator(".training-stat strong").all_text_contents()==["0/2","0/2","0/2"]
+    section.get_by_role("button",name="Start module practice · 2",exact=True).click()
+    assert page.locator(".training-session-label").is_visible()
+    assert page.evaluate("JSON.parse(localStorage.getItem('svc-learning-public-v1')).activeQuiz.trainingModule")==4
+    assert page.evaluate("JSON.parse(localStorage.getItem('svc-learning-public-v1')).activeQuiz.module") is None
+    # Deliberately miss the first question; use a synthetic isolated test session, never learner data.
+    wrong=page.evaluate("quiz.items[0].opts.findIndex(o=>o.index!==quiz.items[0].r.correct)")
+    page.locator(".choices button").nth(wrong).click()
+    page.get_by_role("button",name="Next question",exact=True).click()
+    c.set_offline(True);page.reload()
+    page.get_by_role("button",name="Open course recaps",exact=True).click()
+    page.locator('.recap-unit[data-recap="4"] > summary').click()
+    page.get_by_role("button",name="Resume training checkpoint",exact=True).click()
+    assert page.evaluate("quiz.pos")==1 and page.evaluate("quiz.trainingModule")==4
+    correct=page.evaluate("quiz.items[1].opts.findIndex(o=>o.index===quiz.items[1].r.correct)")
+    page.locator(".choices button").nth(correct).click()
+    page.get_by_role("button",name="See results",exact=True).click()
+    assert page.evaluate("state.history.at(-1).score")==1 and page.evaluate("state.history.at(-1).trainingModule")==4
+    assert page.evaluate("Object.keys(state.syllabusRecall).length")==0
+    assert page.evaluate("state.history.at(-1).module") is None
+    page.get_by_role("button",name="Return to training module",exact=True).click()
+    assert page.locator('.recap-unit[data-recap="4"]').get_attribute("open") is not None
+    assert section.locator(".training-stat strong").all_text_contents()==["0/2","0/2","2/2"]
+    assert "1/2" in section.locator(".training-latest").inner_text()
+    section.get_by_role("button",name="Retry last missed",exact=True).click()
+    assert page.evaluate("quiz.items.length===1 && quiz.trainingModule===4")
+    correct=page.evaluate("quiz.items[0].opts.findIndex(o=>o.index===quiz.items[0].r.correct)")
+    page.locator(".choices button").nth(correct).click()
+    page.get_by_role("button",name="See results",exact=True).click()
+    assert page.evaluate("state.history.at(-1).score===1 && state.history.at(-1).trainingModule===4")
+    assert page.evaluate("Object.keys(state.syllabusRecall).length===0")
+    page.get_by_role("button",name="Return to training module",exact=True).click()
+    page.locator("#language").click()
+    page.locator('.recap-unit[data-recap="4"] > summary').click()
+    assert page.locator('.recap-unit[data-recap="4"] .training-checkpoint').is_visible()
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    assert not errors,errors
+    print("Training checkpoint: separate tag, offline resume, retry, per-module results, no mastery credit, Myanmar PASS")
+    c.close()
     b.close()
 server.shutdown()
