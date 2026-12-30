@@ -24,6 +24,8 @@ with sync_playwright() as p:
         assert page.locator(".study-ring").count()==1
         assert page.locator(".path-card").count()==4
         assert page.locator(".mode-tile").count()==3
+        assert page.locator(".roadmap-item").count()==7
+        assert page.locator(".course-dashboard").count()==1
         page.screenshot(path=f"learning-qa/home-{width}.png",full_page=True)
         page.get_by_role("button",name="Continue learning").click()
         assert page.locator(".mode-tile").count()==3
@@ -242,7 +244,7 @@ with sync_playwright() as p:
     page.evaluate("navigator.serviceWorker.ready")
     page.evaluate("""async()=>{let k='svc-learning-public-v1',s=JSON.parse(localStorage.getItem(k)||'{}');s.read=['value'];s.language='en';s.learningMode='topic';localStorage.setItem(k,JSON.stringify(s));let old=await caches.open('public-learning-v5');await old.put('/learning/',new Response('legacy shell'));await navigator.serviceWorker.register('/learning/sw.js',{scope:'/learning/'});}""")
     page.wait_for_function("async()=>!(await caches.keys()).includes('public-learning-v5')")
-    assert page.evaluate("async()=> (await caches.keys()).includes('itil-learn-shell-v2')")
+    assert page.evaluate("async()=> (await caches.keys()).includes('itil-learn-shell-v3')")
     page.goto(url.replace("/ITIL-learn/","/learning/")+"?from=legacy#main")
     page.wait_for_url(url+"?from=legacy#main")
     assert page.get_by_text("1/98",exact=True).is_visible()
@@ -293,5 +295,40 @@ with sync_playwright() as p:
     assert not errors,errors
     print("PWA: manifest, 192/512px icons, installation guide, cache ready, guided recall, exact resume, offline module flow PASS")
     c.close()
+    # Course-first dashboard and objective queue: direct module entry, filtering and live progress.
+    for width,height in [(320,700),(1366,900)]:
+        c=b.new_context(viewport={"width":width,"height":height})
+        page=c.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
+        page.goto(url)
+        assert page.locator(".roadmap-item").count()==7
+        page.get_by_role("button",name="Open module 7: Complementary frameworks",exact=True).click()
+        assert page.locator(".syllabus-card").count()==4
+        assert page.locator(".module-tab.chosen").inner_text().lower().startswith("module 7")
+        page.get_by_role("button",name="Remembered only · 0").click()
+        assert page.locator(".syllabus-card").count()==0
+        assert page.get_by_text("No objectives marked remembered yet.",exact=False).is_visible()
+        page.get_by_role("button",name="Study next objective").click()
+        assert page.locator(".syllabus-card").count()==4
+        assert page.locator(".cue-note").count()>=1
+        assert page.evaluate("document.activeElement.classList.contains('syllabus-card')")
+        page.get_by_role("button",name="Remembered",exact=True).first.click()
+        assert page.locator(".syllabus-card").count()==3
+        page.get_by_role("button",name="Remembered only · 1").click()
+        assert page.locator(".syllabus-card").count()==1
+        page.get_by_role("button",name="All · 4").click()
+        assert page.locator(".syllabus-card").count()==4
+        assert page.locator(".rating.good").count()==1
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        page.screenshot(path=f"learning-qa/course-module-{width}.png",full_page=True)
+        page.locator('nav button[data-view=home]').click()
+        assert "1/4" in page.locator(".roadmap-item").nth(6).inner_text()
+        page.reload()
+        assert "1/4" in page.locator(".roadmap-item").nth(6).inner_text()
+        assert "1/95" in page.locator("#nav-course-progress").text_content()
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        page.screenshot(path=f"learning-qa/course-dashboard-{width}.png",full_page=True)
+        assert not errors,errors
+        print(f"{width}: course roadmap, direct module, review queue, next objective and persistent progress PASS")
+        c.close()
     b.close()
 server.shutdown()
