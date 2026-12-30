@@ -7,12 +7,12 @@ quiz = restoreQuiz();
 function heading() {
   document.body.dataset.view = view;
   document.documentElement.lang = state.language === "mm" ? "my" : "en";
-  $("#language").textContent = t("မြန်မာ", "English");
+  setActionIcon($("#language"), "globe", t("Switch language to Myanmar", "English ဘာသာသို့ ပြောင်းရန်"), t("EN","MM"));
   if (typeof updatePwaUI === "function") updatePwaUI();
   if (typeof updateAppearanceLabels === "function") updateAppearanceLabels();
   const activeNav = view === "exam" ? "quiz" : LEARNING_DETAIL_VIEWS.includes(view) ? "learn" : view;
   document.querySelectorAll("nav button").forEach((b, i) => {
-    b.replaceChildren(icon(b.dataset.view), node("span", "nav-label", t(...labels[i])));
+    setActionIcon(b,b.dataset.view,t(...labels[i]));
     if (b.dataset.view === activeNav) b.setAttribute("aria-current", "page");
     else b.removeAttribute("aria-current");
   });
@@ -21,7 +21,8 @@ function heading() {
   const reviewed = Object.values(state.syllabusRecall).filter(v => v === 1 || v === 2).length;
   $("#nav-course-progress").replaceChildren(
     node("span", "nav-course-kicker", t("YOUR COURSE", "သင်ယူမှု")),
-    node("strong", "", reviewed + "/95 " + t("objectives reviewed", "သင်ရိုးအချက် ပြန်လည်စစ်ဆေးပြီး")),
+    node("strong", "", reviewed + "/95"),
+    node("small", "nav-progress-label", t("objectives reviewed", "သင်ရိုးအချက် ပြန်လည်စစ်ဆေးပြီး")),
     bar(reviewed, 95),
     node("small", "", t("Your progress stays on this device.", "မှတ်တမ်း ဒီစက်တွင်သာ ရှိပါသည်။"))
   );

@@ -245,8 +245,8 @@ with sync_playwright() as p:
     page.evaluate("navigator.serviceWorker.ready")
     page.evaluate("""async()=>{let k='svc-learning-public-v1',s=JSON.parse(localStorage.getItem(k)||'{}');s.read=['value'];s.language='en';s.learningMode='topic';localStorage.setItem(k,JSON.stringify(s));let old=await caches.open('public-learning-v5');await old.put('/learning/',new Response('legacy shell'));await navigator.serviceWorker.register('/learning/sw.js',{scope:'/learning/'});}""")
     page.wait_for_function("async()=>!(await caches.keys()).includes('public-learning-v5')")
-    assert page.evaluate("async()=> (await caches.keys()).includes('itil-learn-shell-v17')")
-    assert page.evaluate("""async()=>{const cache=await caches.open('itil-learn-shell-v17'),assets=[...document.querySelectorAll('script[src]')].map(s=>s.src).concat([...document.querySelectorAll('link[rel=stylesheet]')].map(l=>l.href));return (await Promise.all(assets.map(src=>cache.match(src)))).every(Boolean)}"""), "Every loaded module must be available offline"
+    assert page.evaluate("async()=> (await caches.keys()).includes('itil-learn-shell-v18')")
+    assert page.evaluate("""async()=>{const cache=await caches.open('itil-learn-shell-v18'),assets=[...document.querySelectorAll('script[src]')].map(s=>s.src).concat([...document.querySelectorAll('link[rel=stylesheet]')].map(l=>l.href));return (await Promise.all(assets.map(src=>cache.match(src)))).every(Boolean)}"""), "Every loaded module must be available offline"
     page.goto(url.replace("/ITIL-learn/","/learning/")+"?from=legacy#main")
     page.wait_for_url(url+"?from=legacy#main")
     assert page.get_by_text("1/98",exact=True).is_visible()
@@ -740,5 +740,37 @@ with sync_playwright() as p:
     assert page.evaluate("Object.keys(state.syllabusRecall).length===0 && state.answeredIds.length===0 && state.history.length===0")
     print("Presentation bookmark: stable ID validation, real export/import, reset and exact resume PASS")
     c.close()
+    # Icon actions: exact accessible names remain testable without visible word labels.
+    for width,height in [(320,640),(390,844),(768,700),(1024,600),(1366,900)]:
+        c=b.new_context(viewport={"width":width,"height":height})
+        page=c.new_page();page.goto(url);page.evaluate("navigator.serviceWorker.ready")
+        for lang in ["en","my"]:
+            if page.evaluate("document.documentElement.lang")!=lang: page.locator("#language").click()
+            for mode in ["home","learn","review","quiz","progress"]:
+                page.locator('nav button[data-view='+mode+']').click()
+                assert page.locator("nav button.icon-action").count()==5
+                assert page.locator("header button.icon-action").count()==3
+                assert page.evaluate("""()=>[...document.querySelectorAll('button.icon-action')].filter(b=>b.getClientRects().length).every(b=>{
+                    const r=b.getBoundingClientRect();return r.width>=43.9&&r.height>=43.9&&b.title===b.getAttribute('aria-label')&&b.title.trim().length>0&&b.querySelector('svg.icon[aria-hidden=true] path')&&(!b.textContent.trim()||b.id==='language')})"""),(width,lang,mode)
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),(width,lang,mode)
+            page.locator('nav button[data-view=home]').click()
+            page.get_by_role("button",name="Open visual presentations" if lang=="en" else "ပုံဖြင့် သင်ခန်းစာ ဖွင့်ရန်",exact=True).click()
+            assert page.locator(".visual-controls button.icon-action").count()==3
+            assert page.locator(".visual-browse.icon-action").count()==1
+            page.locator(".visual-picker").select_option("0")
+            page.locator(".visual-controls button.icon-action[data-action-icon=next]").click()
+            assert page.locator(".visual-picker").input_value()=="1"
+            page.locator('nav button[data-view=quiz]').click()
+            page.evaluate("startExam()")
+            assert page.locator(".choices button").first.inner_text().startswith("A. ")
+            assert page.locator(".question-grid button").count()==40
+            assert page.locator("button[data-action-icon=flag]").count()==1
+            assert page.get_by_role("button",name="Submit timed practice" if lang=="en" else "Timed practice တင်မယ်",exact=True).inner_text().strip()
+            page.once("dialog",lambda d:d.accept())
+            page.get_by_role("button",name="Discard attempt" if lang=="en" else "ဒီအကြိမ် ဖျက်မယ်",exact=True).click()
+            page.locator('nav button[data-view=home]').click()
+            page.screenshot(path=f"learning-qa/icons-{width}-{lang}.png",full_page=True)
+        c.close()
+        print(f"{width}x{height}: EN/MM icon-only actions, SVG, accessible names, touch targets, choices and exam safety PASS")
     b.close()
 server.shutdown()

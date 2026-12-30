@@ -451,3 +451,40 @@ html[lang="my"] .roadmap-info strong,html[lang="my"] .module-tab strong,html[lan
 
 /* At laptop widths the dashboard's left track is narrow: stack long action labels rather than squeezing the explanation. */
 @media(min-width:951px) and (max-width:1100px){.dashboard-main>.next-card{grid-template-columns:38px minmax(0,1fr)}.dashboard-main>.next-card>button{grid-column:2;justify-self:start}}
+
+/* Icon-first action system. Content-bearing choices, ratings, filters and
+   irreversible actions intentionally retain words/numbers. */
+button.icon-action{display:inline-flex;position:relative;align-items:center;justify-content:center;gap:3px;width:44px;min-width:44px;height:44px;min-height:44px;max-width:100%;padding:0;flex:0 0 auto;text-decoration:none;line-height:1}
+button.icon-action[hidden]{display:none}
+button.icon-action>.icon{width:21px;height:21px;pointer-events:none}
+button.icon-action[aria-pressed="true"]{background:var(--tint);color:var(--accent-text);border-color:var(--tint-line)}
+button.icon-action[data-action-icon="flag"][aria-pressed="true"] .icon path{fill:currentColor;fill-opacity:.18}
+button.icon-action[data-action-icon="bookDone"]{color:var(--accent-text);background:var(--tint);border-color:var(--tint-line)}
+button.icon-action .icon-badge{font-size:.65rem;font-weight:750;letter-spacing:0}
+.header-actions button.icon-action{width:44px;min-width:44px;height:44px;min-height:44px;padding:0}
+.header-actions #language.icon-action{width:60px;min-width:60px}
+.header-actions #language.icon-action .icon{width:19px;height:19px}
+.actions:has(>.icon-action){display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.actions>.icon-action,.lesson-actions>.icon-action,.hero .actions>.icon-action{width:44px;min-width:44px;max-width:44px;flex:0 0 44px}
+.mode-tile>button.icon-action,.dashboard-main .mode-tile>button.icon-action,.next-card>button.icon-action,.lesson-row>button.icon-action,.dashboard-aside .next-card>button.icon-action{width:44px;min-width:44px;max-width:44px;justify-self:end;align-self:center}
+@media(min-width:721px){
+ .layout{grid-template-columns:80px minmax(0,1fr);gap:18px}
+ nav{align-items:center;padding:8px;gap:7px}
+ nav button.icon-action{width:54px;min-width:54px;height:48px;min-height:48px;justify-content:center;padding:0;border-left:3px solid transparent}
+ nav button.icon-action[aria-current="page"]{border-left-color:var(--accent)}
+ nav .nav-course-heading{display:none}
+ nav .nav-course-progress{width:100%;padding:9px 4px;margin:5px 0 0;text-align:center;gap:5px}
+ nav .nav-course-progress .nav-course-kicker,nav .nav-course-progress small{display:none}
+ nav .nav-course-progress strong{font-size:.78rem}
+}
+@media(max-width:720px){
+ nav button.icon-action{width:100%;min-width:44px;max-width:none;height:52px;min-height:52px;border:0;border-top:3px solid transparent;padding:0}
+ nav button.icon-action[aria-current="page"]{border-top-color:var(--accent);border-left:0}
+ nav button.icon-action>.icon{width:24px;height:24px}
+ .header-actions{gap:4px}
+ .header-actions #language.icon-action{width:56px;min-width:56px}
+}
+@media(max-width:420px){
+ .next-card>button.icon-action,.lesson-row>button.icon-action,.dashboard-aside .next-card>button.icon-action,.dashboard-main .mode-tile>button.icon-action{grid-column:2;justify-self:end}
+ .next-card:has(>.next-copy:first-child)>button.icon-action{grid-column:1;justify-self:end}
+}
