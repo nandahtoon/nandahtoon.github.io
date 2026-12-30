@@ -1,0 +1,30 @@
+# ITIL Learn architecture
+
+A build-free, offline-first static learning app. The public edition contains original bilingual instructional content, not official textbook or exam-bank material.
+
+## File ownership
+
+| Area | Files |
+|---|---|
+| Content and syllabus metadata | `data.js`, `syllabus.js`, `coverage.js` |
+| Local state and compatibility | `state.js` |
+| Shared DOM and translation | `ui.js`, `style.css`, `theme.js` |
+| Study experience | `home.js`, `study.js`, `syllabus-view.js`, `coverage-view.js`, `training.js`, `modes.js`, `memory.js` |
+| Practice and assessment | `flashcards.js`, `practice.js`, `exam.js`, `exam-view.js` |
+| Progress and backups | `progress.js` |
+| App composition | `app.js` |
+| Offline/install/update | `pwa.js`, `sw.js`, `manifest.webmanifest` |
+
+## Startup and persistence
+
+The HTML loads classic scripts in dependency order: content, validation/feature declarations, state restoration, shared UI, feature renderers, PWA, and lastly app composition. Feature declarations don't start rendering at import time. The app keeps the original browser-local storage key and backup format; public learning progress stays on this device. There are no runtime network dependencies for the study experience after installation.
+
+Maintain the same script order in HTML and complete module coverage in both offline shell declarations. On changes to the offline shell, advance both cache versions together. Do not clear existing learner storage during upgrades. A timed practice must retain its deadline and selections.
+
+## Quality gates
+
+- `node .github/scripts/learning_structure.cjs`: dependency order, duplicate globals, syntax, loaded module completeness and synchronized precache/readiness.
+- `python .github/scripts/learning_browser.py`: responsive EN/MM UI, layout geometry, navigation, topic/syllabus/recap progression, ratings, quiz/exam, review gaps, history migration, backup, offline installation and restoration.
+- Existing syllabus and content validators: 95 criterion IDs, 98 original topics/questions, 10 training modules and 34 factual practice names.
+
+Maintain the public/private boundary. Structural and browser checks do not establish exam readiness or replace human content review.

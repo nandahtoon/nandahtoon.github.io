@@ -1,138 +1,80 @@
 "use strict";
-const rows=window.LESSONS.map(([id,group,en,mm,ex,exmm,q,qmm,options,correct])=>({id,group,en,mm,ex,exmm,q,qmm,options,correct}));
-const key="svc-learning-public-v1";
-const groupsForResume={"Foundations":1,"Working smarter":1,"Systems and delivery":1,"Practical operations":1};
-const blank=()=>({language:"en",cards:{},read:[],history:[],goal:5,lastLesson:null,activeQuiz:null,exam:null,examHistory:[],syllabusRecall:{},moduleSelected:1,learningMode:null,resume:null,reviewGaps:Object.create(null),answeredIds:[]});
-let persist=true, state=blank();
-function clean(raw){
-  const s=blank();if(!raw||typeof raw!=="object")return s;
-  s.language=raw.language==="mm"?"mm":"en";
-  s.read=Array.isArray(raw.read)?[...new Set(raw.read.filter(id=>rows.some(r=>r.id===id)))]:[];
-  for(const r of rows){const c=raw.cards?.[r.id];if(c&&Number.isInteger(c.level)&&c.level>=0&&c.level<=4&&Number.isFinite(c.due))s.cards[r.id]={level:c.level,due:c.due,lastCorrectDay:typeof c.lastCorrectDay==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(c.lastCorrectDay)?c.lastCorrectDay:""};}
-  s.history=Array.isArray(raw.history)?raw.history.filter(h=>h&&Number.isInteger(h.score)&&Number.isInteger(h.total)&&h.total>0&&h.total<=rows.length&&h.score>=0&&h.score<=h.total&&Number.isFinite(h.time)).slice(-50):[];
-  s.history=s.history.map(h=>{const missed=Array.isArray(h.missed)?[...new Set(h.missed.filter(id=>rows.some(r=>r.id===id)))]:[];const validAttempted=Array.isArray(h.attempted)&&h.attempted.length===h.total&&new Set(h.attempted).size===h.total&&h.attempted.every(id=>rows.some(r=>r.id===id))&&missed.every(id=>h.attempted.includes(id))&&h.score===h.total-missed.length;
-  return {score:h.score,total:h.total,time:h.time,missed,module:Number.isInteger(h.module)&&h.module>=1&&h.module<=7?h.module:null,...(validAttempted?{attempted:h.attempted.slice()}:{ }),...(validAttempted&&!h.module&&validTrainingTag(h.trainingModule,h.attempted)?{trainingModule:h.trainingModule}:{})};
+/* Application composition: navigation and one render entry point. */
+const LEARNING_DETAIL_VIEWS = ["memory", "syllabus", "topics", "examfocus", "recap"];
+let view = "home";
+quiz = restoreQuiz();
+
+function heading() {
+  document.body.dataset.view = view;
+  document.documentElement.lang = state.language === "mm" ? "my" : "en";
+  $("#language").textContent = t("မြန်မာ", "English");
+  if (typeof updatePwaUI === "function") updatePwaUI();
+  if (typeof updateAppearanceLabels === "function") updateAppearanceLabels();
+  const activeNav = view === "exam" ? "quiz" : LEARNING_DETAIL_VIEWS.includes(view) ? "learn" : view;
+  document.querySelectorAll("nav button").forEach((b, i) => {
+    b.replaceChildren(icon(b.dataset.view), node("span", "nav-label", t(...labels[i])));
+    if (b.dataset.view === activeNav) b.setAttribute("aria-current", "page");
+    else b.removeAttribute("aria-current");
   });
-  s.lastLesson=rows.some(r=>r.id===raw.lastLesson)?raw.lastLesson:null;
-  const q=raw.activeQuiz; if(q&&Array.isArray(q.items)&&q.items.length>0&&q.items.length<=rows.length&&new Set(q.items.map(i=>i?.id)).size===q.items.length&&q.items.every(i=>i&&rows.some(r=>r.id===i.id)&&Array.isArray(i.order)&&i.order.length===4&&new Set(i.order).size===4&&i.order.every(x=>Number.isInteger(x)&&x>=0&&x<4))&&Number.isInteger(q.pos)&&q.pos>=0&&q.pos<q.items.length&&Array.isArray(q.selections)&&q.selections.length>=q.pos&&q.selections.length<=q.pos+1&&q.selections.every(x=>Number.isInteger(x)&&x>=0&&x<4)){s.activeQuiz={items:q.items.map(i=>({id:i.id,order:i.order.slice()})),pos:q.pos,selections:q.selections.slice(),module:Number.isInteger(q.module)&&q.module>=1&&q.module<=7?q.module:null,...(!q.module&&validTrainingTag(q.trainingModule,q.items.map(i=>i.id))?{trainingModule:q.trainingModule}:{})};}
-  s.exam=cleanExam(raw.exam);s.examHistory=cleanExamHistory(raw.examHistory);s.answeredIds=validIds([...(Array.isArray(raw.answeredIds)?raw.answeredIds:[]),...s.history.flatMap(h=>h.attempted||h.missed),...s.examHistory.flatMap(h=>h.ids.filter((id,i)=>h.answers[i]!==null))]);s.reviewGaps=cleanReviewGaps(raw.reviewGaps,s.examHistory,s.history);s.syllabusRecall=syllabusStatus(raw.syllabusRecall);s.moduleSelected=Number.isInteger(raw.moduleSelected)&&raw.moduleSelected>=1&&raw.moduleSelected<=7?raw.moduleSelected:1;s.learningMode=["module","topic","exam"].includes(raw.learningMode)?raw.learningMode:null;s.goal=[3,5,10].includes(raw.goal)?raw.goal:5;const resume=raw.resume;if(resume&&rows.some(r=>r.id===resume.id)&&["syllabus","topics","examfocus","memory"].includes(resume.origin)&&Array.isArray(resume.trail)&&resume.trail.length<=rows.length&&resume.trail.includes(resume.id)&&new Set(resume.trail).size===resume.trail.length&&resume.trail.every(id=>rows.some(r=>r.id===id)))s.resume={id:resume.id,origin:resume.origin,trail:resume.trail.slice(),module:Number.isInteger(resume.module)&&resume.module>=1&&resume.module<=7?resume.module:1,filter:typeof resume.filter==="string"?resume.filter.slice(0,120):"",group:Object.hasOwn(groupsForResume,resume.group)?resume.group:""};return s;
+  $("#nav-course-label").textContent = t("MY COURSE", "သင်တန်း");
+  $("#nav-course-method").textContent = t("Study • Recall • Practice", "လေ့လာ • ပြန်မှတ် • ဖြေဆို");
+  const reviewed = Object.values(state.syllabusRecall).filter(v => v === 1 || v === 2).length;
+  $("#nav-course-progress").replaceChildren(
+    node("span", "nav-course-kicker", t("YOUR COURSE", "သင်ယူမှု")),
+    node("strong", "", reviewed + "/95 " + t("objectives reviewed", "သင်ရိုးအချက် ပြန်လည်စစ်ဆေးပြီး")),
+    bar(reviewed, 95),
+    node("small", "", t("Your progress stays on this device.", "မှတ်တမ်း ဒီစက်တွင်သာ ရှိပါသည်။"))
+  );
 }
-try{state=clean(JSON.parse(localStorage.getItem(key)||"null"))}catch{persist=false}
-function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{persist=false}}
-const t=(a,b)=>state.language==="mm"?b:a;
-const order=["home","learn","review","quiz","progress"];
-const labels=[["Today","ယနေ့"],["Learn","လေ့လာ"],["Flashcards","ကတ်များ"],["Exam prep","စာမေးပွဲ"],["Progress","တိုးတက်မှု"]];
-const groups={"Foundations":"အခြေခံ","Working smarter":"အလုပ်တိုးတက်ရေး","Systems and delivery":"စနစ်နှင့်ပေးအပ်မှု","Practical operations":"လက်တွေ့ IT လုပ်ငန်း"};
-let view="home",filter="",group="",activeLesson=null,moduleOrigin=false,lessonOrigin="topics",lessonTrail=[],cardQueue=[],cardPos=0,revealed=false,quiz=null;
-const $=s=>document.querySelector(s);const main=$("#main");
-const ICONS={home:"M3 12 12 3l9 9v9h-6v-6H9v6H3z",learn:"M4 4h7a3 3 0 0 1 3 3v14a4 4 0 0 0-3-2H4z M14 7a3 3 0 0 1 3-3h3v15h-3a4 4 0 0 0-3 2",review:"M6 4h12v12H6z M3 8v12h13",quiz:"M5 3h14v18H5z M8 8h8 M8 12h8 M8 16h5",progress:"M4 20V4 M4 20h16 M8 16v-5 M12 16V7 M16 16v-8 M20 16V3",check:"m5 12 4 4L19 6",next:"m9 5 7 7-7 7"};
-function icon(name){const v=document.createElementNS("http://www.w3.org/2000/svg","svg");v.setAttribute("viewBox","0 0 24 24");v.setAttribute("aria-hidden","true");v.setAttribute("class","icon");const p=document.createElementNS(v.namespaceURI,"path");p.setAttribute("d",ICONS[name]||ICONS.learn);p.setAttribute("fill","none");p.setAttribute("stroke","currentColor");p.setAttribute("stroke-width","1.8");p.setAttribute("stroke-linejoin","round");p.setAttribute("stroke-linecap","round");v.append(p);return v}
-function restoreQuiz(){const q=state.activeQuiz;if(!q)return null;const items=q.items.map(i=>{const r=rows.find(x=>x.id===i.id);return {r,opts:i.order.map(index=>({text:r.options[index],index}))}});return {items,pos:q.pos,answers:q.selections.map((selected,i)=>({r:items[i].r,selected,correct:selected===items[i].r.correct})),finished:false,module:q.module||null,trainingModule:q.trainingModule||null}}
-function stashQuiz(){state.activeQuiz=quiz&&!quiz.finished?{items:quiz.items.map(i=>({id:i.r.id,order:i.opts.map(o=>o.index)})),pos:quiz.pos,selections:quiz.answers.map(a=>a.selected),module:quiz.module||null,...(quiz.trainingModule?{trainingModule:quiz.trainingModule}:{})}:null;save()}
-quiz=restoreQuiz();
-function openLesson(id,fromModule=false){if(state.exam){go("exam");return}const r=rows.find(x=>x.id===id);if(!r)return;
- if(!(view==="learn"&&activeLesson&&!fromModule)){lessonOrigin=fromModule?"syllabus":view==="examfocus"?"examfocus":view==="memory"?"memory":"topics";lessonTrail=lessonOrigin==="syllabus"?moduleLessonIds(moduleSelected):lessonOrigin==="examfocus"?focusLessonIds():lessonOrigin==="topics"&&view==="topics"?topicRows().map(x=>x.id):rows.map(x=>x.id);if(!lessonTrail.includes(id))lessonTrail.unshift(id)}
- moduleOrigin=lessonOrigin==="syllabus";if(lessonOrigin==="syllabus")state.learningMode="module";else if(lessonOrigin==="examfocus")state.learningMode="exam";else if(lessonOrigin==="topics")state.learningMode="topic";
- view="learn";activeLesson=id;state.lastLesson=id;state.resume={id,origin:lessonOrigin,trail:lessonTrail.slice(),module:state.moduleSelected,filter,group};save();render();window.scrollTo(0,0);main.focus({preventScroll:true})}
-function returnLearningPath(){const origin=lessonOrigin;state.resume=null;save();activeLesson=null;moduleOrigin=false;if(origin==="syllabus")selectModule(moduleSelected);else go(origin)}
-function nextPathLesson(mark=false){if(!activeLesson)return;if(mark)markRead(activeLesson);const index=lessonTrail.indexOf(activeLesson);if(index>=0&&index<lessonTrail.length-1)openLesson(lessonTrail[index+1]);else returnLearningPath()}
-function resumeExactLesson(){if(state.exam){go("exam");return}const s=state.resume;if(!s){resumeLearning();return}activeLesson=s.id;lessonOrigin=s.origin;lessonTrail=s.trail.slice();moduleOrigin=s.origin==="syllabus";if(moduleOrigin){moduleSelected=s.module;state.moduleSelected=s.module}filter=s.filter;group=s.group;view="learn";render();window.scrollTo(0,0);main.focus({preventScroll:true})}
-function nextUnread(){return rows.find(r=>r.id===state.lastLesson&&!state.read.includes(r.id))||rows.find(r=>!state.read.includes(r.id))||rows[0]}
-function markRead(id){if(!state.read.includes(id))state.read.push(id);save()}
-function titleRow(title,extra){return put(node("div","section-title"),node("h2","",title),extra||node("span"))}
-function node(tag,cls,value){const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n}
-function put(parent,...items){parent.append(...items);return parent}
-function button(label,fn,cls=""){const b=node("button",cls,label);b.type="button";b.onclick=fn;return b}
-function section(title,desc){put(main,put(node("div","page-intro"),node("h1","",title),node("p","muted",desc)))}
-function metric(value,label,kind="learn"){return put(node("div","metric"),put(node("div","metric-symbol"),icon(kind)),put(node("div","metric-copy"),node("strong","num",value),node("div","label",label)))}
-function bar(n,total){const b=put(node("div","progress"),node("span"));b.setAttribute("role","progressbar");b.setAttribute("aria-label",t("Study progress","လေ့လာမှု တိုးတက်မှု"));b.setAttribute("aria-valuemin","0");b.setAttribute("aria-valuemax",String(total));b.setAttribute("aria-valuenow",String(n));b.firstChild.style.width=(total?Math.min(100,n/total*100):0)+"%";return b}
-function due(){return rows.filter(r=>!state.cards[r.id]||state.cards[r.id].due<=Date.now())}
-function loc(r){return t(r.en,r.mm)}
-function groupName(g){return t(g,groups[g])}
-function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function rollup(){return Object.values(state.cards).filter(x=>x.level>=3).length}
-function heading(){document.body.dataset.view=view;document.documentElement.lang=state.language==="mm"?"my":"en";$("#language").textContent=t("မြန်မာ","English");if(typeof updatePwaUI==="function")updatePwaUI();if(typeof updateAppearanceLabels==="function")updateAppearanceLabels();document.querySelectorAll("nav button").forEach((b,i)=>{b.replaceChildren(icon(b.dataset.view),node("span","nav-label",t(...labels[i])));if(b.dataset.view===view||view==="exam"&&b.dataset.view==="quiz"||(["memory","syllabus","topics","examfocus","recap"].includes(view))&&b.dataset.view==="learn")b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});$("#nav-course-label").textContent=t("MY COURSE","သင်တန်း");$("#nav-course-method").textContent=t("Study • Recall • Practice","လေ့လာ • ပြန်မှတ် • ဖြေဆို");const course=$("#nav-course-progress"),reviewed=Object.values(state.syllabusRecall).filter(v=>v===1||v===2).length;course.replaceChildren(node("span","nav-course-kicker",t("YOUR COURSE","သင်ယူမှု")),node("strong","",reviewed+"/95 "+t("objectives reviewed","သင်ရိုးအချက် ပြန်လည်စစ်ဆေးပြီး")),bar(reviewed,95),node("small","",t("Your progress stays on this device.","မှတ်တမ်း ဒီစက်တွင်သာ ရှိပါသည်။")))}
-function go(v){if(state.exam&&["learn","review","memory","syllabus","topics","examfocus","recap"].includes(v))v="exam";if(v==="topics"||v==="examfocus"){state.learningMode=v==="topics"?"topic":"exam";save()}view=v;activeLesson=null;if(v!=="review"){cardQueue=[];cardPos=0;revealed=false}render();window.scrollTo(0,0);main.focus({preventScroll:true})}
-function render(){heading();main.replaceChildren();if(view==="home")home();else if(view==="learn"){if(activeLesson)learn();else learnHub()}else if(view==="topics")learn();else if(view==="examfocus")examFocusPage();else if(view==="review")review();else if(view==="quiz")practice();else if(view==="exam")examPage();else if(view==="memory")memoryPage();else if(view==="syllabus")syllabusPage();else if(view==="recap")recapPage();else progress();if(!persist)put(main,node("p","feedback bad",t("Browser storage unavailable. Progress will not survive closing this page.","Browser မှတ်ဉာဏ် မရနိုင်ပါ။ စာမျက်နှာပိတ်လျှင် တိုးတက်မှု မသိမ်းနိုင်ပါ။")));armTimer()}
-function courseRoadmap(){
- const panel=put(node("section","course-roadmap"),node("p","muted",t("Seven modules cover the syllabus. Tap any module to learn or revisit it.","Module ၇ ခုက syllabus အပိုင်းများကို လွှမ်းခြုံပါတယ်။ လေ့လာရန် module ကို ရွေးပါ။")));
- const grid=node("div","roadmap-grid");
- for(const m of window.SYLLABUS_MODULES){const cat=Number(m[0]),c=moduleCounts(cat),all=c.remembered===c.total,chosen=state.moduleSelected===cat,chip=put(node("span","roadmap-number "+(all?"done":"")),all?icon("check"):node("span","",String(cat).padStart(2,"0")));
- const b=button("",()=>selectModule(cat),"roadmap-item"+(chosen?" roadmap-current":""));b.setAttribute("aria-label",t("Open module ","Module ဖွင့်ပါ ")+cat+": "+moduleName(cat));const info=put(node("span","roadmap-info"),node("strong","",moduleName(cat)),node("span","roadmap-meta",c.reviewed+"/"+c.total+" "+t("reviewed","ပြန်စစ်ပြီး")+" · "+m[3]+"/40 "+t("marks","အမှတ်")),bar(c.reviewed,c.total));b.append(chip,info,icon("next"));grid.append(b)}
- panel.append(grid,put(node("div","roadmap-content-badge"),node("strong","",coverageData().notes+"/"+coverageData().total+" "+t("objective lessons included","Objective သင်ခန်းစာ ပါဝင်")),node("p","muted",t("Each objective includes an explanation and active recall check.","သင်ရိုးအချက်တိုင်းမှာ ရှင်းလင်းချက်နဲ့ မကြည့်ဘဲ ပြန်လည်ဖြေဆိုနိုင်ဖို့ မေးခွန်း ပါဝင်ပါတယ်။"))));return panel;
-}
-function home(){
- const pending=due(),next=nextUnread(),complete=state.read.length===rows.length,pct=Math.round(state.read.length/rows.length*100);
- const hero=node("section","hero");const intro=put(node("div","hero-copy"),node("div","eyebrow",t("Course overview","သင်ရိုး အနှစ်ချုပ်")),node("h1","",t("ITIL Foundation 5","ITIL Foundation 5")),node("p","",t("Study the 95 syllabus objectives, recall key terms and track your exam preparation.","Syllabus objective ၉၅ ခု လေ့လာ၊ ဝေါဟာရများ ပြန်မှတ်၍ စာမေးပွဲပြင်ဆင်မှု တိုးတက်မှုကို ကြည့်ပါ။")),put(node("div","actions"),button(complete?t("Revisit concepts","ပြန်လေ့လာမယ်"):t("Continue learning","ဆက်လေ့လာမယ်"),()=>resumeLearning(),"primary"),button(t("Start today's cards","ယနေ့ ကတ်များ စမယ်"),()=>{go("review");startReview(!pending.length)},"hero-secondary")));
- const ring=put(node("div","study-ring"),node("strong","",pct+"%"),node("span","",t("Read","ဖတ်ပြီး")));ring.style.setProperty("--pct",pct+"%");ring.setAttribute("aria-label",pct+"% "+t("lessons read","ဖတ်ပြီး"));const side=put(node("div","hero-status"),ring,node("strong","",state.read.length+" / "+rows.length),node("small","",t("Concepts explored","လေ့လာပြီး အယူအဆများ")));put(hero,intro,side);
- const stats=put(node("div","metrics"),metric(state.read.length+"/"+rows.length,t("Lessons read","ဖတ်ပြီး"),"learn"),metric(pending.length,t("Due to study","လေ့လာရန်"),"review"),metric(rollup(),t("Repeated well","မှတ်မိမှုကောင်း"),"progress"));
- const focus=put(node("article","card next-card"),put(node("div","next-icon"),icon("learn")),put(node("div","next-copy"),node("div","eyebrow",t("NEXT CONCEPT","နောက်သင်ခန်းစာ")),node("h2","",loc(next)),node("p","muted",groupName(next.group))),button(t("Open lesson","ဖွင့်မယ်"),()=>openLesson(next.id),"primary"));
- const practiceTile=put(node("article","card next-card"),put(node("div","next-icon purple"),icon("quiz")),put(node("div","next-copy"),node("div","eyebrow",quiz&&!quiz.finished?t("SESSION SAVED","မှတ်တမ်းသိမ်းထားသည်"):t("QUICK PRACTICE","အမြန်လေ့ကျင့်")),node("h2","",quiz&&!quiz.finished?t("Resume practice","ဆက်ဖြေမယ်"):t("Scenario challenge","လက်တွေ့မေးခွန်း")),node("p","muted",quiz&&!quiz.finished?(quiz.pos+1)+" / "+quiz.items.length:t("10 original questions · instant feedback","မေးခွန်း ၁၀ ခု · ချက်ချင်းအဖြေစစ်"))),button(quiz&&!quiz.finished?t("Resume practice","ဆက်ဖြေမယ်"):t("Take 10-question practice","မေးခွန်း ၁၀ ခု လေ့ကျင့်"),()=>{go("quiz");if(!quiz||quiz.finished)startQuiz(10)},"ghost"));
- put(main,hero,stats);
- if(state.resume&&!state.exam){const last=rows.find(r=>r.id===state.resume.id);put(main,put(node("article","card resume-card"),put(node("div","next-copy"),node("div","eyebrow",t("PICK UP WHERE YOU LEFT OFF","ရပ်ထားတဲ့နေရာမှ ဆက်မယ်")),node("h2","",loc(last)),node("p","muted",t("Return to the exact lesson and learning path.","နောက်ဆုံးသင်ခန်းစာနဲ့ လေ့လာလမ်းကြောင်းကို ပြန်ဖွင့်ပါ။"))),button(t("Resume lesson","သင်ခန်းစာ ဆက်မယ်"),resumeExactLesson,"primary")))}
 
- const memoryTile=put(node("article","card next-card"),put(node("div","next-icon"),icon("review")),put(node("div","next-copy"),node("div","eyebrow",t("MEMORIZE","မှတ်မိအောင်")),node("h2","",t("Terms & memory cues","ဝေါဟာရနှင့် မှတ်ဉာဏ်ကူ")),node("p","muted",t("98 terms · 12 comparison and recall sets","ဝေါဟာရ ၉၈ · နှိုင်းယှဉ် မှတ်ဉာဏ်ကူ ၁၂ ခု"))),button(t("Open memory lab","မှတ်ဉာဏ်လေ့ကျင့်"),()=>go("memory"),"ghost"));
- const dashboard=put(node("div","course-dashboard"),
- put(node("div","dashboard-main"),titleRow(t("Your course roadmap","သင်ယူမှု လမ်းကြောင်း")),courseRoadmap(),recapEntry(),titleRow(t("Three ways to learn","လေ့လာနည်း သုံးမျိုး")),modeGrid()),
- put(node("aside","dashboard-aside"),titleRow(t("Your next steps","နောက်တစ်ဆင့်")),put(node("div","stack"),focus,practiceTile,memoryTile),titleRow(t("Exam preparation","စာမေးပွဲ ပြင်ဆင်မှု")),examIntro()));
- main.append(dashboard,titleRow(t("Explore by topic","Topic အလိုက် စူးစမ်း"),button(t("All topics","အားလုံး"),()=>{filter="";group="";go("topics")},"text-button")));
+function go(requestedView) {
+  let next = requestedView;
+  if (state.exam && ["learn", "review", ...LEARNING_DETAIL_VIEWS].includes(next)) next = "exam";
+  if (next === "topics" || next === "examfocus") {
+    state.learningMode = next === "topics" ? "topic" : "exam";
+    save();
+  }
+  view = next;
+  activeLesson = null;
+  if (next !== "review") {
+    cardQueue = [];
+    cardPos = 0;
+    revealed = false;
+  }
+  render();
+  window.scrollTo(0, 0);
+  main.focus({preventScroll: true});
+}
 
- const grid=node("div","path-grid");const colors=["teal","indigo","blue","orange"];Object.keys(groups).forEach((g,i)=>{const items=rows.filter(r=>r.group===g),done=items.filter(r=>state.read.includes(r.id)).length;const tile=put(node("article","card path-card"),put(node("div","path-top"),put(node("div","path-icon "+colors[i]),icon(["learn","check","home","quiz"][i])),node("span","chip",done+" / "+items.length)),node("h3","",groupName(g)),bar(done,items.length),button(t("Explore","လေ့လာမယ်"),()=>{group=g;filter="";go("topics")},"text-button"));grid.append(tile)});main.append(grid);
+function render() {
+  heading();
+  main.replaceChildren();
+  switch (view) {
+    case "home": home(); break;
+    case "learn": activeLesson ? learn() : learnHub(); break;
+    case "topics": learn(); break;
+    case "examfocus": examFocusPage(); break;
+    case "review": review(); break;
+    case "quiz": practice(); break;
+    case "exam": examPage(); break;
+    case "memory": memoryPage(); break;
+    case "syllabus": syllabusPage(); break;
+    case "recap": recapPage(); break;
+    default: progress();
+  }
+  if (!persist) main.append(node("p", "feedback bad", t(
+    "Browser storage unavailable. Progress will not survive closing this page.",
+    "Browser မှတ်ဉာဏ် မရနိုင်ပါ။ စာမျက်နှာပိတ်လျှင် တိုးတက်မှု မသိမ်းနိုင်ပါ။"
+  )));
+  armTimer();
 }
-function learn(){
- if(activeLesson){
- const r=rows.find(x=>x.id===activeLesson),position=lessonTrail.indexOf(r.id)+1,total=lessonTrail.length;
- const path=t(lessonOrigin==="syllabus"?"Module "+moduleSelected:lessonOrigin==="examfocus"?"Exam focus":lessonOrigin==="memory"?"Memory lab":"Topic path",lessonOrigin==="syllabus"?"Module "+moduleSelected:lessonOrigin==="examfocus"?"Exam focus":lessonOrigin==="memory"?"မှတ်ဉာဏ်ကူ":"Topic လမ်းကြောင်း");
- section(loc(r),path+" · "+groupName(r.group));
- const steps=put(node("div","lesson-journey"),node("span","journey-now",t("1 · Understand","၁ · နားလည်")),node("span","",t("2 · Recall","၂ · မှတ်မိ")),node("span","",t("3 · Check","၃ · စစ်ဆေး")));main.append(steps);
- const c=put(node("article","card guided-lesson"),put(node("div","lesson-position"),node("span","chip",t("Key idea","အဓိကအချက်")),node("span","muted",t("Lesson ","သင်ခန်းစာ ")+position+" / "+total)),bar(position,total),node("h2","",r.en),node("p","concept-explanation",t(r.ex,r.exmm)));
- const examMeta=window.QUESTION_META[r.id];if(examMeta?.cat>0){c.append(put(node("div","exam-cue"),node("strong","",t("Exam connection","စာမေးပွဲ ဆက်စပ်မှု")),node("p","",moduleName(examMeta.cat)+" · "+(examMeta.bl===1?t("Recall the meaning and purpose.","အဓိပ္ပါယ်နဲ့ ရည်ရွယ်ချက်ကို မှတ်မိပါ။"):t("Understand how and why the concept applies in a scenario.","အခြေအနေတစ်ခုတွင် ဘာကြောင့် ဘယ်လိုသုံးမလဲ နားလည်ပါ။")))))}else{c.append(node("p","exam-cue",t("Supporting concept · not directly weighted in the practice blueprint.","အထောက်အကူပြု concept · လေ့ကျင့်မှု အမှတ်သတ်မှတ်ချက်တွင် တိုက်ရိုက်မပါပါ။")))}
- const det=node("details","translation");put(det,node("summary","",t("မြန်မာလို ရှင်းလင်းချက်","English explanation")),node("p","",t(r.exmm,r.ex)));c.append(det);
- const recall=put(node("section","recall-panel"),node("h3","",t("Recall before checking","အဖြေမကြည့်ဘဲ ပြန်မှတ်ပါ")),node("p","",t("Explain this term in your own words, then answer the question below.","ကိုယ့်စကားနဲ့ အယူအဆကို ပြန်ရှင်းပြပြီး အောက်က မေးခွန်းကို ဖြေကြည့်ပါ။")),node("p","scenario",t(r.q,r.qmm)));
- const check=node("details","self-check");put(check,node("summary","",t("Reveal best answer & explanation","အကောင်းဆုံးအဖြေနဲ့ ရှင်းပြချက် ကြည့်မယ်")),node("p","answer-key",r.options[r.correct]),node("p","",t(r.ex,r.exmm)),node("p","muted",t("If you guessed, reopen this concept from Flashcards or Exam Focus.","ခန့်မှန်းဖြေခဲ့ရင် Flashcards သို့ Exam Focus မှာ ပြန်လေ့လာပါ။")));check.addEventListener("toggle",()=>{steps.children[0].classList.toggle("journey-now",!check.open);steps.children[2].classList.toggle("journey-now",check.open)});recall.append(check);c.append(recall);
- const actions=put(node("div","actions lesson-actions"),button(t("Read & continue","ဖတ်ပြီး ဆက်မယ်"),()=>nextPathLesson(true),"primary"),button(state.read.includes(r.id)?t("Read ✓","ဖတ်ပြီး ✓"):t("Mark as read","ဖတ်ပြီး မှတ်မယ်"),()=>{markRead(r.id);render()},"ghost"),button(lessonOrigin==="syllabus"?t("Back to module","Module သို့ ပြန်"):lessonOrigin==="examfocus"?t("Back to Exam Focus","Exam Focus သို့ ပြန်"):lessonOrigin==="memory"?t("Back to memory lab","မှတ်ဉာဏ်ကူ ပြန်"):t("Back to topics","အကြောင်းအရာများ"),()=>returnLearningPath(),"ghost"),button(t("Next lesson","နောက် သင်ခန်းစာ"),()=>nextPathLesson(false)));
- if(position>1)actions.append(button(t("Previous lesson","ယခင် သင်ခန်းစာ"),()=>openLesson(lessonTrail[position-2]),"ghost"));
- c.append(actions);main.append(c);return;}
 
- section(t("Learn with Topic","Topic အလိုက် လေ့လာ"),t("98 original bite-size lessons. Search English or Myanmar, or filter by topic.","သင်ခန်းစာတို ၉၈။ English သို့ မြန်မာလို ရှာပါ။"));
- main.append(put(node("div","actions"),button(t("All learning modes","လေ့လာနည်း အားလုံး"),()=>go("learn"),"ghost"),button(t("Memory lab: terms & cues","မှတ်ဉာဏ်လေ့ကျင့်: ဝေါဟာရများ"),()=>go("memory"),"ghost")));const list=node("div","lesson-list");const input=node("input");input.type="search";input.placeholder=t("Search concepts…","အကြောင်းအရာ ရှာပါ…");input.setAttribute("aria-label",t("Search concepts","အကြောင်းအရာ ရှာပါ"));input.value=filter;
- const select=node("select");select.setAttribute("aria-label",t("Filter topics","အုပ်စုရွေး"));const all=node("option","",t("All topics","အားလုံး"));all.value="";select.append(all);for(const g of Object.keys(groups)){const op=node("option","",groupName(g));op.value=g;select.append(op)}select.value=group;
- function fill(){list.replaceChildren();const result=topicRows();for(const r of result){const done=state.read.includes(r.id);put(list,put(node("article","card lesson-row"),put(node("div","lesson-number "+(done?"done":"")),done?icon("check"):node("span","",String(rows.indexOf(r)+1).padStart(2,"0"))),put(node("div","lesson-copy"),node("div","eyebrow",groupName(r.group)),node("h2","",loc(r)),node("p","muted",t(r.ex,r.exmm))),button(t("Study concept","လေ့လာမယ်"),()=>openLesson(r.id),"ghost")))}if(!result.length)put(list,node("p","muted",t("No matching topics.","ကိုက်ညီတာ မတွေ့ပါ။")))}
- input.oninput=()=>{filter=input.value;fill()};select.onchange=()=>{group=select.value;fill()};put(main,put(node("div","filters"),input,select),list);fill();
-}
-function startReview(all){if(state.exam){go("exam");return}cardQueue=(all?shuffle(rows):due().slice().sort((a,b)=>(state.cards[a.id]?.level||0)-(state.cards[b.id]?.level||0))).slice(0,state.goal);cardPos=0;revealed=false;render()}
-function review(){
- section(t("Recall cards","ပြန်မှတ်မိရန် ကတ်များ"),t("Try explaining aloud before revealing the answer. Be honest when rating.","အဖြေမကြည့်ခင် အသံထွက် ရှင်းပြကြည့်ပါ။ ကိုယ်တိုင် မှန်ကန်စွာ အဆင့်သတ်မှတ်ပါ။"));
- if(!cardQueue.length||cardPos>=cardQueue.length){put(main,put(node("article","card"),node("h2","",cardQueue.length?t("Session complete","ဒီအပိုင်း ပြီးပါပြီ"):t("Ready to recall?","အသင့်ဖြစ်ပြီလား။")),node("p","",t(due().length+" cards due · daily target "+state.goal,"ပြန်လေ့လာရန် ကတ် "+due().length+" ခု · နေ့စဉ် "+state.goal+" ခု")),put(node("div","actions"),button(t("Review due cards","လိုအပ်တာ ပြန်လေ့လာ"),()=>{if(due().length)startReview(false);else alert(t("No cards due right now. Try any cards or come back tomorrow.","အခု လေ့လာရန် ကတ်မရှိပါ။ ကတ်အားလုံးမှ စမ်းပါ၊ သို့မဟုတ် မနက်ဖြန် ပြန်လာပါ။"))},"primary"),button(t("Review any cards","ကတ်အားလုံးမှ ပြန်လေ့လာ"),()=>startReview(true)))));return}
- const r=cardQueue[cardPos];const c=put(node("article","card"),node("div","eyebrow",(cardPos+1)+" / "+cardQueue.length+" · "+groupName(r.group)),bar(cardPos,cardQueue.length),node("h2","",loc(r)),node("p","muted",t("What does this mean in a real IT service?","လက်တွေ့ IT service မှာ ဒီအယူအဆက ဘာကိုဆိုလိုလဲ။")));
- if(!revealed)put(c,button(t("Reveal answer","အဖြေပြပါ"),()=>{revealed=true;render();main.focus({preventScroll:true})},"primary"));
- else{put(c,node("div","feedback",t(r.ex,r.exmm)),node("p","muted",t("How well did you remember?","ဘယ်လောက် မှတ်မိသလဲ။")),put(node("div","actions"),button(t("Again","ပြန်လေ့လာ"),()=>rate(r,0)),button(t("Partial","တစ်စိတ်တစ်ပိုင်း"),()=>rate(r,1)),button(t("Correct","မှန်တယ်"),()=>rate(r,2),"primary")))}
- put(main,c);
-}
-function rate(r,v){const old=state.cards[r.id]||{level:0,lastCorrectDay:""};const prev=old.level;const day=new Date().toISOString().slice(0,10);const level=v===0?0:v===1?Math.max(0,prev-1):old.lastCorrectDay===day?Math.max(1,prev):Math.min(4,prev+1);const days=v===0?0:v===1?0:[0,1,3,7,14][level];state.cards[r.id]={level,due:Date.now()+days*86400000,lastCorrectDay:v===2?day:""};save();cardPos++;revealed=false;render();main.focus({preventScroll:true})}
-function recordAnswered(ids){state.answeredIds=validIds([...state.answeredIds,...ids])}
-function coverageOrder(pool){const seen=new Set(state.answeredIds);return [...shuffle(pool.filter(r=>!seen.has(r.id))),...shuffle(pool.filter(r=>seen.has(r.id)))]}
-function questionCoverageCard(){const answered=state.answeredIds.length,remaining=rows.length-answered;return put(node("article","card"),node("h2","",t("Question coverage","ဖြေဆိုဖူးသော မေးခွန်းအရေအတွက်")),node("p","",answered+" / "+rows.length+" · "+remaining+" "+t("not yet answered","ခု မဖြေဖူးသေးပါ")),bar(answered,rows.length),node("p","muted",t("Counts distinct questions answered in completed short or timed practice. Older records may be incomplete. New short practice prioritizes unseen questions; coverage is not mastery.","ပြီးမြောက်ခဲ့တဲ့ လေ့ကျင့်မှုတိုနှင့် အချိန်သတ်မှတ် လေ့ကျင့်မှုများတွင် ဖြေဖူးသည့် မေးခွန်းကို တစ်ကြိမ်သာ ရေတွက်ပါသည်။ မှတ်တမ်းဟောင်း အချို့ မပြည့်စုံနိုင်ပါ။ လေ့ကျင့်မှုအသစ်တွင် မဖြေဖူးသော မေးခွန်းများကို ဦးစားပေးပါမည်။ အားလုံးဖြေဖူးခြင်းက ကျွမ်းကျင်ပြီဟု မဆိုလိုပါ။")))}
-function startQuiz(n,pool=rows,module=null,trainingModule=null){if(state.exam){go("exam");return}if(quiz&&!quiz.finished)return;quiz={items:coverageOrder(pool).slice(0,n).map(r=>({r,opts:shuffle(r.options.map((text,index)=>({text,index})))})),pos:0,answers:[],finished:false,module,trainingModule:module?null:trainingModule};if(!quiz.items.length){quiz=null;return}stashQuiz();render()}
-function practice(){
- section(t("Exam preparation","စာမေးပွဲ ပြင်ဆင်မှု"),t("Original learning checks, not official exam questions or a predictive mock exam. Options stay in English for terminology practice.","ကိုယ်ပိုင် လေ့ကျင့်မေးခွန်းများသာ ဖြစ်ပြီး official mock exam မဟုတ်ပါ။ ဝေါဟာရလေ့ကျင့်ရန် ရွေးချယ်စရာများကို English ဖြင့်ထားထားသည်။"));
- if(state.exam){main.append(examIntro());return}if(!quiz){main.append(syllabusSummary(),questionCoverageCard(),examIntro(),put(node("article","card exam-strategy"),node("h2","",t("40/40 study strategy","၄၀/၄၀ ပြင်ဆင်မှု မဟာဗျူဟာ")),node("p","",t("Learn the terms and compare concepts. Recall without looking. Practice mixed scenarios; log every wrong or guessed answer. Then sit a fresh authorized mock under timed, closed-book conditions.","ဝေါဟာရနဲ့ concept ကွာခြားချက် လေ့လာ၊ မကြည့်ဘဲ ပြန်ပြော၊ mixed scenario ဖြေပါ။ မှားတာနဲ့ ခန့်မှန်းတာ မှတ်ပါ။ ပြီးမှ ခွင့်ပြုထားတဲ့ မဖြေဖူးတဲ့ mock ကို အချိန်ကန့်သတ်၊ စာအုပ်မကြည့်ဘဲ ဖြေပါ။")),node("p","muted",t("Pacing: 45 minutes first pass, 10 minutes flagged review, 5 minutes final check. The passing benchmark is 26/40; aim higher without guesses. Repeated practice scores alone do not establish readiness.","အချိန်: ပထမအကြိမ် ၄၅ မိနစ်၊ မှတ်ထားတာပြန်စစ် ၁၀ မိနစ်၊ နောက်ဆုံး ၅ မိနစ်။ အောင်မှတ် ၂၆/၄၀ ဖြစ်ပေမယ့် မခန့်မှန်းဘဲ ပိုမြင့်အောင် ရည်မှန်းပါ။ ထပ်ဖြေထားတဲ့အမှတ်တစ်ခုတည်းနဲ့ exam readiness မသတ်မှတ်ပါ။")),button(t("Study memory cues","မှတ်ဉာဏ်ကူ လေ့လာ"),()=>go("memory"),"ghost")));const choices=node("div","path-grid");for(const [n,label,mm,desc,descmm] of [[5,"Quick warm-up","အမြန်စမ်း","5 questions · short session","မေးခွန်း ၅ ခု"],[10,"Standard practice","ပုံမှန်လေ့ကျင့်","10 questions · mixed topics","မေးခွန်း ၁၀ ခု"],[20,"Extended practice","ပိုမိုလေ့ကျင့်","20 mixed questions","မေးခွန်း ၂၀ ခု"]]){put(choices,put(node("article","card path-card"),put(node("div","path-icon "+(n===10?"teal":"indigo")),icon("quiz")),node("h2","",t(label,mm)),node("p","muted",t(desc,descmm)),button(n===5?t("5 questions","၅ ခု"):n===10?t("10 questions","၁၀ ခု"):t("20 questions","၂၀ ခု"),()=>startQuiz(n),n===10?"primary":"ghost")))}put(main,choices);const missed=state.history.at(-1)?.missed||[];if(missed.length)put(main,put(node("article","card next-card"),put(node("div","next-icon purple"),icon("review")),put(node("div","next-copy"),node("h2","",t("Target your last mistakes","နောက်ဆုံး မှားခဲ့တာများ")),node("p","muted",missed.length+" "+t("questions to revisit","ခု ပြန်ဖြေပါ"))),button(t("Retry missed","မှားတာ ထပ်ဖြေ"),()=>startQuiz(missed.length,rows.filter(r=>missed.includes(r.id))),"primary")));return}
- if(quiz.finished){const correct=quiz.answers.filter(a=>a.correct).length;const missed=quiz.answers.filter(a=>!a.correct);const box=put(node("article","card"),node("div","eyebrow",t("Practice complete","လေ့ကျင့်မှု ပြီးပါပြီ")),node("h2","",correct+" / "+quiz.items.length),bar(correct,quiz.items.length),node("p","muted",t("This is a learning score, not an official exam result.","ဒီအမှတ်က လေ့ကျင့်မှုအမှတ်သာ ဖြစ်ပါတယ်။")),button(t("Start another session","ထပ်လေ့ကျင့်မယ်"),()=>{quiz=null;stashQuiz();render()},"primary"));if(state.learningMode==="exam"&&!quiz.module&&!quiz.trainingModule)put(box,node("p","gap-result",gapCountLabel(weakestIds().length)),button(t("Return to Exam Focus","Exam Focus သို့ ပြန်"),()=>go("examfocus"),"primary"));if(quiz.module)put(box,button(t("Return to module","Module သို့ ပြန်"),()=>selectModule(quiz.module),"ghost"));if(quiz.trainingModule){const num=quiz.trainingModule;put(box,node("p","training-result",t("Training module ","သင်တန်း Module ")+num+" · "+trainingModuleName(num)),button(t("Return to training module","သင်တန်း Module သို့ ပြန်ရန်"),()=>openTrainingRecap(num),"ghost"))}if(missed.length)put(box,button(t("Retry missed","မှားတာ ထပ်ဖြေ"),()=>startQuiz(missed.length,missed.map(a=>a.r),quiz.module||null,quiz.trainingModule||null),"ghost"));put(main,box);if(missed.length){put(main,node("h2","",t("Revisit missed concepts","မှားတဲ့ အယူအဆများ")));for(const a of missed){put(main,put(node("article","card"),node("h3","",loc(a.r)),node("p","",t(a.r.ex,a.r.exmm)),node("small","",t("Best answer: ","အကောင်းဆုံးအဖြေ: ")+a.r.options[a.r.correct])))}}return}
- const item=quiz.items[quiz.pos],r=item.r,answered=quiz.answers[quiz.pos];if(quiz.trainingModule)main.append(put(node("div","training-session-label"),node("strong","",t("Training module ","သင်တန်း Module ")+quiz.trainingModule+" · "+trainingModuleName(quiz.trainingModule)),node("small","muted",t("Targeted short practice, not a weighted exam.","သီးခြား Module လေ့ကျင့်မှု၊ စာမေးပွဲအမှတ်အလေးချိန်အတိုင်း မဟုတ်ပါ။"))));const c=put(node("article","card"),node("div","eyebrow",(quiz.pos+1)+" / "+quiz.items.length),bar(quiz.pos,quiz.items.length),node("h2","",t(r.q,r.qmm)));
- if(state.language==="mm")c.append(put(node("details","question-language"),node("summary","","English မေးခွန်းမူရင်းကို ကြည့်ရန်"),node("p","",r.q)));
- const choices=node("div","choices");for(const [i,o] of item.opts.entries()){const b=button(String.fromCharCode(65+i)+". "+o.text,()=>{if(quiz.answers[quiz.pos])return;quiz.answers.push({r,selected:o.index,correct:o.index===r.correct});stashQuiz();render();main.focus({preventScroll:true})},answered?(o.index===r.correct?"correct":o.index===answered.selected?"wrong":""):"");b.disabled=!!answered;choices.append(b)}put(c,choices);
- if(answered){const feedback=put(node("div",answered.correct?"feedback":"feedback bad"),node("strong","",answered.correct?t("Correct","မှန်ပါတယ်"):t("Not quite","မမှန်သေးပါ")),node("p","",t(r.ex,r.exmm)));feedback.setAttribute("role","status");put(c,feedback,button(quiz.pos===quiz.items.length-1?t("See results","ရလဒ်ကြည့်"):t("Next question","နောက်မေးခွန်း"),()=>{if(quiz.pos===quiz.items.length-1){quiz.finished=true;const result={score:quiz.answers.filter(a=>a.correct).length,total:quiz.items.length,time:Date.now(),missed:quiz.answers.filter(a=>!a.correct).map(a=>a.r.id),attempted:quiz.items.map(i=>i.r.id),module:quiz.module||null,...(quiz.trainingModule?{trainingModule:quiz.trainingModule}:{})};recordAnswered(result.attempted);state.history.push(result);state.history=state.history.slice(-50);applyShortEvidence(state.reviewGaps,result)}else quiz.pos++;stashQuiz();render();main.focus({preventScroll:true})},"primary"))}put(main,c);
-}
-function progress(){
- section(t("Your learning progress","သင်ယူမှု တိုးတက်မှု"),t("Only this browser stores your results. They are not sent to a server.","ဒီ browser ထဲမှာသာ အမှတ်တွေ သိမ်းတယ်။ Server ကို မပို့ပါ။"));
- put(main,syllabusSummary(),put(node("div","metrics"),metric(state.read.length+"/"+rows.length,t("Read","ဖတ်ပြီး")),metric(rollup(),t("Repeated well","မှတ်မိမှုကောင်း")),metric(state.history.length,t("Recent practice sessions","လတ်တလော လေ့ကျင့်မှု"))));
- put(main,questionCoverageCard());
- const goal=put(node("article","card"),node("h2","",t("Daily card target","နေ့စဉ် ကတ်ပန်းတိုင်")));const g=node("select");g.setAttribute("aria-label",t("Daily card target","နေ့စဉ် ကတ်ပန်းတိုင်"));for(const n of [3,5,10]){const o=node("option","",String(n));o.value=String(n);g.append(o)}g.value=String(state.goal);g.onchange=()=>{state.goal=Number(g.value);save()};put(goal,g);put(main,goal);
- const h=put(node("article","card"),node("h2","",t("Recent practice","လတ်တလော လေ့ကျင့်မှု")));
- if(!state.history.length)put(h,node("p","muted",t("No completed practice sessions yet.","မေးခွန်းလေ့ကျင့်မှု မပြီးသေးပါ။")));else for(const item of state.history.slice(-5).reverse())put(h,node("p","",new Date(item.time).toLocaleDateString()+" · "+item.score+"/"+item.total+(item.trainingModule?" · "+t("Training module ","သင်တန်း Module ")+item.trainingModule:"")));
- put(main,h);const timed=put(node("article","card"),node("h2","",t("Timed 40/40 practice history","၄၀/၄၀ အချိန်နှင့် လေ့ကျင့်မှု မှတ်တမ်း")));if(!state.examHistory.length)timed.append(node("p","muted",t("No timed sessions completed yet.","အချိန်နှင့် လေ့ကျင့်မှု မပြီးသေးပါ။")));else for(const item of state.examHistory.slice(-5).reverse()){timed.append(put(node("div","history-row"),node("span","",new Date(item.time).toLocaleDateString()+" · "+item.score+"/40 · "+item.flags.length+" "+t("flagged","မသေချာ")),button(t("Review result","ရလဒ်ကြည့်"),()=>{timedResult=item;go("exam")},"ghost")))}main.append(timed,coveragePanel());const data=put(node("article","card"),node("h2","",t("Manage local progress","မှတ်တမ်း စီမံ")),node("p","muted",t("Export a private backup if you want to move to another device. Do not share the file publicly.","အခြားစက်သို့ ပြောင်းလိုပါက ကိုယ်ပိုင် backup ယူထားပါ။ Public မမျှဝေပါနဲ့။")));
- const upload=node("input");upload.type="file";upload.accept=".json,application/json";upload.hidden=true;upload.onchange=async()=>{const f=upload.files[0];if(!f)return;try{if(f.size>100000)throw Error();const p=JSON.parse(await f.text());if(p.format!=="learning-lab-public-v1"||!p.progress||typeof p.progress!=="object")throw Error();if(confirm(t("Replace local progress with this backup?","လက်ရှိ မှတ်တမ်းကို backup နဲ့ အစားထိုးမလား။"))){state=clean(p.progress);timedResult=null;quiz=restoreQuiz();cardQueue=[];cardPos=0;revealed=false;activeLesson=null;save();render()}}catch{alert(t("Invalid backup file.","Backup ဖိုင် မမှန်ပါ။"))}upload.value=""};
- put(data,put(node("div","actions"),button(t("Export backup","Backup ထုတ်"),()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({format:"learning-lab-public-v1",progress:state})],{type:"application/json"}));const a=node("a");a.href=url;a.download="learning-lab-progress.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}),button(t("Import backup","Backup ယူ"),()=>upload.click()),button(t("Reset progress","မှတ်တမ်းဖျက်"),()=>{if(confirm(t("Delete all local learning progress?","ဒီစက်ထဲက လေ့လာမှုမှတ်တမ်း အားလုံးဖျက်မလား။"))){const lang=state.language;state=blank();state.language=lang;quiz=null;timedResult=null;cardQueue=[];cardPos=0;revealed=false;activeLesson=null;save();render()}})),upload);put(main,data);
-}
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.view));$("#language").onclick=()=>{state.language=t("mm","en");save();render()};render();
-
+document.querySelectorAll("nav button").forEach(b => {
+  b.onclick = () => go(b.dataset.view);
+});
+$("#language").onclick = () => {
+  state.language = t("mm", "en");
+  save();
+  render();
+};
+render();
