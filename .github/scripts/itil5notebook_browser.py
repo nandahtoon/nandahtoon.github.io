@@ -170,7 +170,8 @@ with sync_playwright() as p:
         mp.evaluate("navigator.serviceWorker.ready")
         mp.wait_for_function("navigator.serviceWorker.controller !== null")
         assert mp.locator('meta[name="notebook-release"]').get_attribute("content")=="39"
-        prev_result={"schema":"itil5-readiness-summary-v1","attempts":[{"id":"synthetic-migration","source":"Synthetic fixture","label":"Migration check","date":"2026-01-01","total":40,"correct":40,"incorrect":1,"skipped":0,"unanswered":0,"minutes":40,"threshold":None,"exposure":"unverified","gaps":[{"id":"4.4.11","reason":"wrong"}]}]}
+        prev_result={"schema":"itil5-readiness-summary-v1","attempts":[{"id":"synthetic-migration","source":"Synthetic fixture","label":"Migration check","date":"2026-01-01","total":40,"correct":39,"incorrect":1,"skipped":0,"unanswered":0,"minutes":40,"threshold":None,"exposure":"unverified","gaps":[{"id":"4.4.11","reason":"wrong"}]}]}
+        assert prev_result['attempts'][0]['correct']+prev_result['attempts'][0]['incorrect']==prev_result['attempts'][0]['total']
         mp.evaluate("""fixture=>{localStorage.setItem('itil5-notebook-v1',JSON.stringify({id:'4.4.11',lang:'en',theme:'night'}));localStorage.setItem('itil5-notebook-external-readiness-v1',JSON.stringify(fixture))}""",prev_result)
         mp.reload()
         ensure_toolbar(mp);mp.locator("#tools button").first.click();mp.locator(".readiness-access").click()
