@@ -271,7 +271,7 @@ function casePractice(num){
  return block;
 }
 
-function questionCard(q,num,i,seed,heading){
+function questionCard(q,num,i,seed,heading,onChecked=null){
   const [id,stem,correct,choices]=q;
   const order=practicePermutation(seed,num,i,id,choices.length),letter=sourceIndex=>String.fromCharCode(65+order.indexOf(sourceIndex));
   const item=put(node("section","case-question"),node("h4","",heading+" · "+id+" · BL"+byId.get(id)[2]),node("p","case-stem",t(...stem)));
@@ -283,7 +283,7 @@ function questionCard(q,num,i,seed,heading){
    if(selected!==correct)answer.append(node("p","",t("Best answer: ","အကောင်းဆုံးအဖြေ: ")+letter(correct)+" · "+t(choices[correct][0],choices[correct][1])+" — "+t(choices[correct][2],choices[correct][3])));
    const reasoning=put(node("details","case-all-reasoning"),node("summary","",t("Why each choice fits or does not","အဖြေတစ်ခုစီ ဘာကြောင့် ကိုက်/မကိုက် ရှင်းလင်းချက်")));
    order.forEach(j=>{const a=choices[j],reason=put(node("section","case-choice-reason"),node("strong","",letter(j)+". "+t(a[0],a[1])+(j===correct?t(" · Best answer"," · အကောင်းဆုံးအဖြေ"):"")),node("p","",t(a[2],a[3])));reason.dataset.choice=String(j);reasoning.append(reason)});
-   answer.append(reasoning);answer.hidden=false;
+   answer.append(reasoning);answer.hidden=false;if(typeof onChecked==="function")onChecked(selected===correct);
   },"case-check");check.disabled=true;
   order.forEach(j=>{const a=choices[j];const b=button(letter(j)+". "+t(a[0],a[1]),()=>{selected=j;for(const option of options.querySelectorAll("button"))option.setAttribute("aria-pressed",String(Number(option.dataset.choice)===j));check.disabled=false;answer.hidden=true;answer.replaceChildren()},"case-choice");b.dataset.choice=String(j);b.dataset.choiceId=num+":"+i+":"+id+":"+j;b.dataset.choiceLetter=letter(j);b.setAttribute("aria-pressed","false");options.append(b)});
   item.append(options,check,answer);return item;
@@ -460,7 +460,7 @@ function showReadiness(trigger=null){
  beginReference(trigger);toc.dataset.view="readiness";toc.replaceChildren();
  const title=node("h2","",t("Exam readiness","စာမေးပွဲ အဆင်သင့်ဖြစ်မှု"));title.id="toc-title";title.tabIndex=-1;
  const head=referencePageHeader("readiness-head",control("back",referenceBackLabel(),returnReference),title,control("close",t("Close exam readiness","စာမေးပွဲ အဆင်သင့်ဖြစ်မှု ပိတ်ရန်"),closeReference));
- const content=window.NOTEBOOK_READINESS.build({lang:state.lang,openObjective:id=>{const i=pages.findIndex(p=>p.row[0]===id);if(i>=0){toc.close();openPage(i)}},openTimed:()=>{toc.close();clearTimeout(toolbarTimer);window.NOTEBOOK_TIMED.open(id=>{const i=pages.findIndex(p=>p.row[0]===id);if(i>=0)openPage(i)})}});
+ const content=window.NOTEBOOK_READINESS.build({lang:state.lang,renderDrill:(id,onChecked)=>{if(!objectiveQuestionsReady||!objectiveQuestionRows.has(id))return null;const {q,module,ordinal}=objectiveQuestionRows.get(id);return questionCard(q,module,ordinal,getPracticeSeed(module),t("Learning check","လေ့ကျင့်စစ်ဆေးချက်"),onChecked)},openObjective:id=>{const i=pages.findIndex(p=>p.row[0]===id);if(i>=0){toc.close();openPage(i)}},openTimed:()=>{toc.close();clearTimeout(toolbarTimer);window.NOTEBOOK_TIMED.open(id=>{const i=pages.findIndex(p=>p.row[0]===id);if(i>=0)openPage(i)})}});
  toc.append(head,content);if(!toc.open)toc.showModal();clearTimeout(toolbarTimer);title.focus({preventScroll:true});
 }
 function showDailyStudy(trigger=null){
@@ -765,7 +765,7 @@ function fillToc(){
     fullscreen.classList.add("drawer-action");extras.append(fullscreen);
   }
   const sources=button(t("About","အကြောင်း"),()=>{const panel=list.querySelector(".toc-about");if(!panel)return;panel.open=true;const summary=panel.querySelector("summary");summary.focus({preventScroll:true});summary.scrollIntoView({block:"start",inline:"nearest",behavior:"auto"})},"source-access");extras.append(sources);
-  extras.append(node("small","release-label","Notebook v33 · Exam readiness"));
+  extras.append(node("small","release-label","Notebook v34 · Exam readiness"));
   toc.append(extras);fill();
 }
 function showToc(){
