@@ -236,5 +236,16 @@
    return {form:latest.session.form,finishedAt:latest.session.finishedAt,previouslyExposed:latest.session.previouslyExposed,gaps};
   }catch{return null}
  }
- window.NOTEBOOK_TIMED={ready,open,recentGaps};
+ // Read-only validated outcomes, not answer keys. Active sessions are excluded.
+ function readinessEvidence(){
+  if(!ready)return [];
+  try{
+   const raw=JSON.parse(localStorage.getItem(key)||"null");
+   return getHistory(raw).sort((a,b)=>b.session.finishedAt-a.session.finishedAt).map(r=>{
+    const s=r.session,sameBlueprint=s.fingerprint===fingerprint[s.form]&&r.evidence.every(e=>byId.has(e.objective)&&byId.get(e.objective)[1]===e.category&&byId.get(e.objective)[2]===e.bl);
+    return {form:s.form,finishedAt:s.finishedAt,minutes:Math.round((s.finishedAt-s.startedAt)/60000),previouslyExposed:s.previouslyExposed,priorCompleted:s.priorCompleted,sameBlueprint,summary:r.summary,gaps:sameBlueprint?r.evidence.filter(e=>e.selected!==e.correct||e.flagged).map(e=>({id:e.objective,reason:e.selected===null?"skipped":e.selected!==e.correct?"wrong":"uncertain"})):[]};
+   });
+  }catch{return []}
+ }
+ window.NOTEBOOK_TIMED={ready,open,recentGaps,readinessEvidence};
 })();
