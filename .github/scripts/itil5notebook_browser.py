@@ -118,7 +118,7 @@ with sync_playwright() as p:
     # Single canonical-content audit per browser, separate from viewport interaction checks.
     content_ctx=browser.new_context()
     content_page=content_ctx.new_page()
-    content_page.goto(url+"?v=32")
+    content_page.goto(url+"?v=33")
     consistency=content_page.evaluate("""()=>{
  const c=window.NOTEBOOK_CONTENT,plan=new Map(c.plan.map(r=>[r[0],r[2]]));
  const setMatches=ids=>new Set(ids).size===plan.size&&ids.every(id=>plan.has(id));
@@ -161,7 +161,7 @@ with sync_playwright() as p:
     # Independent synthetic import fixture: never commit personal results or paid assessment content.
     import json
     ready_ctx=browser.new_context(viewport={"width":390,"height":844})
-    ready_page=ready_ctx.new_page();ready_page.goto(url+"?v=32")
+    ready_page=ready_ctx.new_page();ready_page.goto(url+"?v=33")
     ensure_toolbar(ready_page);ready_page.locator("#tools button").first.click();ready_page.locator(".readiness-access").click()
     check_reference_page(ready_page,"readiness")
     assert "No completed timed attempts yet" in ready_page.locator(".readiness-native").inner_text()
@@ -202,7 +202,7 @@ with sync_playwright() as p:
     # Dated recall stays independent of timed scores and preserves legacy ratings.
     recall_ctx=browser.new_context(viewport={"width":390,"height":844})
     recall_page=recall_ctx.new_page()
-    recall_page.goto(url+"?v=32")
+    recall_page.goto(url+"?v=33")
     recall_page.evaluate("""()=>{localStorage.setItem('itil5-notebook-v1',JSON.stringify({id:'1.1.3',lang:'en',theme:'parchment'}));localStorage.setItem('itil5-notebook-exam-focus-v1',JSON.stringify({'1.1.3':'confident','1.1.4':'review','1.1.5':'confident'}));localStorage.setItem('itil5-notebook-recall-v1',JSON.stringify({'1.1.5':{days:99,ratedAt:1,dueAt:9999999999999},'unknown':{days:1,ratedAt:1,dueAt:86400001}}));}""")
     recall_page.reload()
     timed_before=recall_page.evaluate("localStorage.getItem('itil5-notebook-timed-v1')")
@@ -247,7 +247,7 @@ with sync_playwright() as p:
     recall_ctx.close()
     # A clean browser has no detected exam gaps; it receives sequential, unrated objectives only.
     daily_ctx=browser.new_context(viewport={"width":390,"height":844})
-    daily_page=daily_ctx.new_page();daily_page.goto(url+"?v=32")
+    daily_page=daily_ctx.new_page();daily_page.goto(url+"?v=33")
     ensure_toolbar(daily_page);daily_page.locator("#tools button").first.click()
     before_daily=daily_page.evaluate("JSON.stringify(localStorage)")
     daily_page.locator(".daily-access").click();check_reference_page(daily_page,"daily-study")
@@ -291,8 +291,8 @@ with sync_playwright() as p:
     for width,height in [(320,640),(390,844),(768,1024),(844,390),(1024,768),(1366,900)]:
         ctx=browser.new_context(viewport={"width":width,"height":height},reduced_motion="reduce")
         page=ctx.new_page(); errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
-        page.goto(url+"?v=32")
-        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="32"
+        page.goto(url+"?v=33")
+        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="33"
         if engine=="chromium":
             page.evaluate("navigator.serviceWorker.ready")
             page.wait_for_function("navigator.serviceWorker.controller !== null")
@@ -391,7 +391,7 @@ with sync_playwright() as p:
         if width in (390,844,1366):page.screenshot(path=f"notebook-qa/reference-index-{width}.png")
         page.locator(".timed-access").click()
         timed=page.locator("#timed-practice")
-        assert timed.is_visible() and timed.locator(".timed-form").count()==3
+        assert timed.is_visible() and timed.locator(".timed-form").count()==7
         timed_bounds=timed.bounding_box()
         assert abs(timed_bounds["x"])<=1 and abs(timed_bounds["y"])<=1 and abs(timed_bounds["width"]-width)<=1 and abs(timed_bounds["height"]-height)<=1,timed_bounds
         assert_paper_surface(timed)
@@ -434,7 +434,7 @@ with sync_playwright() as p:
         assert page.locator("html").get_attribute("data-theme")=="night"
         assert page.locator('[data-theme="night"].paper-tag').get_attribute("aria-pressed")=="true"
         assert page.locator("#toc").is_visible()
-        assert "Notebook v32" in page.locator(".release-label").inner_text()
+        assert "Notebook v33" in page.locator(".release-label").inner_text()
         assert page.locator(".chapter").count()==10
         # A reference Back returns the exact in-session Contents context, not a reset search/tree.
         page.locator(".exam-filter").select_option("area-1")
@@ -632,7 +632,7 @@ with sync_playwright() as p:
         if engine=="chromium":
             page.evaluate("navigator.serviceWorker.ready")
             page.wait_for_function("navigator.serviceWorker.controller !== null")
-            assert page.evaluate("async()=>{const c=await caches.open('itil5notebook-shell-v32');return (await c.keys()).length===30}")
+            assert page.evaluate("async()=>{const c=await caches.open('itil5notebook-shell-v33');return (await c.keys()).length===31}")
             ctx.set_offline(True)
         page.reload()
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
@@ -698,7 +698,7 @@ with sync_playwright() as p:
         ctx.close();print(engine,width,height,"PASS including value-stream lab",flush=True)
     # All ten module recap entry points, both languages and no interference with objective search.
     ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
-    page=ctx.new_page();page.goto(url+"?v=32")
+    page=ctx.new_page();page.goto(url+"?v=33")
     assert page.evaluate("""()=>{const c=window.NOTEBOOK_CASEBOOK,plan=window.NOTEBOOK_CONTENT.plan,by=new Map(plan.map(p=>[p[0],p[1]])),qs=c.flatMap(x=>x.questions),w=[12,4,4,16,2,1,1];return c.length===10&&qs.length===40&&w.every((n,i)=>qs.filter(q=>by.get(q[0])===i+1).length===n)&&new Set(qs.map(q=>q[1][0])).size===40}""")
     assert page.evaluate("""()=>{const r=window.NOTEBOOK_MODULE_RECAPS;return r.recaps.length===10&&r.recaps.reduce((n,x)=>n+x[4].length,0)===25&&new Set(r.recaps.flatMap(x=>x[3])).size===95&&r.enrichment.length===9&&r.lifecycle.length===10&&r.practice.reduce((n,x)=>n+x[2].length,0)===34&&r.activities.length===2}""")
     assert page.evaluate("""()=>{const c=window.NOTEBOOK_CASEBOOK;return c.length===10&&c.reduce((n,r)=>n+r.questions.length,0)===40}""")
@@ -724,7 +724,7 @@ with sync_playwright() as p:
                 assert "95/95" in guide.locator("p").first.text_content() or "၉၅/၉၅" in guide.locator("p").first.text_content()
                 count_note=guide.locator("p").first.text_content()
                 if language=="en":
-                    assert "95 objective checks in total (40 module casebook questions + 55 supplemental checks)" in count_note and "three separate 40-question" in count_note
+                    assert "95 objective checks in total (40 module casebook questions + 55 supplemental checks)" in count_note and "seven separate 40-question" in count_note
                 else:
                     assert "Module Casebook မေးခွန်း ၄၀" in count_note and "Objective Check ၅၅" in count_note and "စုစုပေါင်း ၉၅" in count_note and "မေးခွန်း ၄၀ စီပါသော" in count_note
                 assert guide.locator(".readiness-link").get_attribute("href")=="/ITIL-learn/"
@@ -956,7 +956,7 @@ with sync_playwright() as p:
     ctx.close()
     # Actual idle auto-hide and reveal control; keep keyboard and pointer entry available.
     ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
-    page=ctx.new_page();page.goto(url+"?v=32")
+    page=ctx.new_page();page.goto(url+"?v=33")
     page.wait_for_function("document.querySelector('.deskbar').dataset.hidden==='true'",timeout=10000)
     assert page.locator("#reveal-tools").is_visible()
     assert not page.locator(".deskbar").is_visible()
@@ -1083,18 +1083,20 @@ with sync_playwright() as p:
         print(engine,language,len(ids),"expanded portrait pages / keyed objective MCQs PASS",flush=True)
     ctx.close()
 
-    # Independent timed engine: all 80 data rows; real UI starts, reload, result and wall-clock expiry.
+    # Independent timed engine: all 280 data rows; real UI starts, reload, result and wall-clock expiry.
     ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
-    page=ctx.new_page();page.goto(url+"?v=32")
+    page=ctx.new_page();page.goto(url+"?v=33")
     forms=page.evaluate("window.NOTEBOOK_TIMED_FORMS")
     plan=page.evaluate("window.NOTEBOOK_CONTENT.plan")
     lookup={r[0]:r for r in plan}
-    assert set(forms)=={"A","B","C"}
-    assert page.evaluate("""()=>{const hash=s=>{let h=2166136261;for(const ch of s)h=Math.imul(h^ch.charCodeAt(0),16777619)>>>0;return h};return hash(JSON.stringify(window.NOTEBOOK_TIMED_FORMS.A))===2424839374&&hash(JSON.stringify(window.NOTEBOOK_TIMED_FORMS.B))===359912380}""")
-    assert [sum(q["correct"]==i for q in forms["C"]) for i in range(4)]==[10,10,10,10]
-    assert [q["id"] for q in forms["C"]]==["C-"+str(i).zfill(2) for i in range(1,41)]
-    assert len({q["id"] for form in forms.values() for q in form})==120
-    assert len({q["stem"].strip().lower() for form in forms.values() for q in form})==120
+    assert set(forms)=={"A","B","C","D","E","F","G"}
+    assert page.evaluate("""()=>{const hash=s=>{let h=2166136261;for(const ch of s)h=Math.imul(h^ch.charCodeAt(0),16777619)>>>0;return h};return hash(JSON.stringify(window.NOTEBOOK_TIMED_FORMS.A))===2424839374&&hash(JSON.stringify(window.NOTEBOOK_TIMED_FORMS.B))===359912380&&hash(JSON.stringify(window.NOTEBOOK_TIMED_FORMS.C))===139736626}""")
+    for letter in "CDEFG":
+        assert [sum(q["correct"]==i for q in forms[letter]) for i in range(4)]==[10,10,10,10]
+        assert [q["id"] for q in forms[letter]]==[letter+"-"+str(i).zfill(2) for i in range(1,41)]
+    assert len({q["id"] for form in forms.values() for q in form})==280
+    assert len({q["stem"].strip().lower() for form in forms.values() for q in form})==280
+    assert {q["objective"] for form in forms.values() for q in form}==set(lookup) and len(lookup)==95
     for form,qs in forms.items():
         assert len(qs)==40 and len({q["objective"] for q in qs})==40
         assert [sum(lookup[q["objective"]][1]==i for q in qs) for i in range(1,8)]==[12,4,4,16,2,1,1]
@@ -1193,7 +1195,7 @@ with sync_playwright() as p:
     gap_ids={e["objective"] for e in h[0]["evidence"] if e["selected"]!=e["correct"] or e["flagged"]}
     due_ids=[row[0] for row in lookup.values() if row[0] not in gap_ids][:2]
     mixed_ctx=browser.new_context(viewport={"width":844,"height":390})
-    mixed_page=mixed_ctx.new_page();mixed_page.goto(url+"?v=32")
+    mixed_page=mixed_ctx.new_page();mixed_page.goto(url+"?v=33")
     mixed_page.evaluate("""([r,ids])=>{localStorage.setItem('itil5-notebook-timed-v1',JSON.stringify(r));localStorage.setItem('itil5-notebook-exam-focus-v1',JSON.stringify(Object.fromEntries(ids.map(id=>[id,'review']))));}""",[saved_timed(),due_ids])
     mixed_page.reload()
     before_mixed=mixed_page.evaluate("localStorage.getItem('itil5-notebook-timed-v1')")
@@ -1260,11 +1262,12 @@ with sync_playwright() as p:
     migrated=saved_timed()
     assert migrated["revision"]==2 and len(migrated["history"])==1 and migrated["counts"]["A"]=={"started":1,"completed":1}
     assert migrated["history"][0]["session"]==migrated["session"] and migrated["counts"]["C"]=={"started":0,"completed":0}
+    assert all(migrated["counts"][f]=={"started":0,"completed":0} for f in "DEFG")
     timed.locator(".timed-close").click();page.reload();timed=open_timed()
     assert len(saved_timed()["history"])==1 and saved_timed()["counts"]==migrated["counts"]
     timed.locator(".timed-history-access").click()
     assert timed.locator(".timed-history-entry").count()==1
-    assert timed.locator(".timed-form-scorecard").count()==3
+    assert timed.locator(".timed-form-scorecard").count()==7
     timed.locator(".timed-history-review").click()
     assert timed.locator(".timed-score").inner_text()=="38/40"
     timed.locator(".timed-another").click()
@@ -1379,9 +1382,36 @@ with sync_playwright() as p:
     assert study.locator('.timed-study-item[data-plan-evidence="correct-flagged"]').count()==1
     assert study.locator(".timed-study-item").count()==1
     timed.locator(".timed-history-access").click()
-    assert timed.locator(".timed-form-scorecard").count()==3 and timed.locator(".timed-history-entry").count()==12
+    assert timed.locator(".timed-form-scorecard").count()==7 and timed.locator(".timed-history-entry").count()==12
     timed.locator(".timed-close").click()
-    print(engine,"120 timed questions / active A/B migration / Form C 40 keyed answers / reload / submit / history / bilingual review / repeat / discard / expiry / bounded history PASS",flush=True)
+    # Exercise every new form in a disposable browser: no real learner score is produced.
+    frozen_counts={k:finished_c["counts"][k] for k in "ABC"}
+    for letter in "DEFG":
+        before=saved_timed()
+        timed=open_timed();timed.locator(".timed-another").click()
+        assert timed.locator(f'[data-form="{letter}"] .timed-form-start').is_visible()
+        timed.locator(f'[data-form="{letter}"] .timed-form-start').click()
+        assert saved_timed()["counts"][letter]=={"started":1,"completed":0}
+        bank={q["id"]:q for q in forms[letter]};seen=set()
+        for i in range(40):
+            qid=timed.locator(".timed-question").get_attribute("data-question-id");q=bank[qid];seen.add(qid)
+            assert timed.locator(".timed-stem").inner_text()==q["stem"]
+            order=timed.locator(".timed-choice").evaluate_all("els=>els.map(x=>Number(x.dataset.choice))")
+            assert sorted(order)==[0,1,2,3] and timed.locator(".timed-choice").all_text_contents()==[chr(65+j)+". "+q["options"][src] for j,src in enumerate(order)]
+            timed.locator(f'.timed-choice[data-choice="{q["correct"]}"]').click()
+            assert timed.locator(".timed-rationale,.timed-score,.timed-review-item").count()==0
+            if i<39:timed.locator(".timed-next").click()
+        assert seen==set(bank)
+        timed.locator(".timed-submit").click();timed.locator(".timed-confirm-action").click()
+        assert timed.locator(".timed-score").inner_text()=="40/40"
+        after=saved_timed()
+        assert after["counts"][letter]=={"started":1,"completed":1}
+        assert {k:after["counts"][k] for k in "ABC"}==frozen_counts
+        assert after["history"][1:]==before["history"][:11]
+        assert after["history"][0]["summary"]["overall"]["correct"]==40
+        timed.locator(".timed-close").click()
+    assert all(saved_timed()["counts"][k]=={"started":1,"completed":1} for k in "DEFG")
+    print(engine,"280 timed questions / all four new 40-question forms / active A/B migration / Form C keyed answers / reload / submit / history / bilingual review / repeat / discard / expiry / bounded history PASS",flush=True)
     ctx.close()
     if engine=="chromium":
         legacy=True
@@ -1394,18 +1424,18 @@ with sync_playwright() as p:
         page.reload();assert page.locator("#old-shell").is_visible()
         legacy=False
         # This query must bypass the old cached index and versioned JS/CSS must bypass old assets.
-        page.goto(url+"?v=32")
-        page.wait_for_function("""async()=>{const keys=await caches.keys();return keys.includes('itil5notebook-shell-v32')&&!keys.includes('itil5notebook-shell-v3')}""")
+        page.goto(url+"?v=33")
+        page.wait_for_function("""async()=>{const keys=await caches.keys();return keys.includes('itil5notebook-shell-v33')&&!keys.includes('itil5notebook-shell-v3')}""")
         # Cache deletion precedes clients.claim; wait for the actual controlling worker's response.
-        page.wait_for_function("""()=>new Promise(resolve=>{const worker=navigator.serviceWorker.controller;if(!worker){resolve(false);return}const channel=new MessageChannel();const timer=setTimeout(()=>{channel.port1.close();resolve(false)},250);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data.release==='32')};worker.postMessage({type:'notebook-version'},[channel.port2])})""")
+        page.wait_for_function("""()=>new Promise(resolve=>{const worker=navigator.serviceWorker.controller;if(!worker){resolve(false);return}const channel=new MessageChannel();const timer=setTimeout(()=>{channel.port1.close();resolve(false)},250);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data.release==='33')};worker.postMessage({type:'notebook-version'},[channel.port2])})""")
         page.wait_for_load_state("load")
-        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="32"
+        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="33"
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
         assert page.locator("html").get_attribute("data-theme")=="night"
         assert page.locator(".reader-dock,.binding").count()==0
         assert page.locator(".leaf").first.evaluate("el=>getComputedStyle(el).fontFamily").lower().find("system-ui")>=0
         page.goto(url);assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
-        ctx.set_offline(True);page.goto(url+"?v=32")
+        ctx.set_offline(True);page.goto(url+"?v=33")
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
         ensure_toolbar(page)
         page.locator("#tools button").first.click();page.locator(".glossary-access").click()
@@ -1494,7 +1524,7 @@ with sync_playwright() as p:
         ensure_toolbar(page);page.locator("#tools button").first.click();page.locator(".readiness-access").click()
         assert page.locator(".readiness-native").is_visible() and page.locator(".readiness-external").is_visible()
         page.locator(".readiness-head .icon-control").last.click()
-        print("chromium stale v3 install → versioned v32 → offline glossary + atlas + deep lesson + objective practice + timed history + applied exercises + precision clinic PASS",flush=True)
+        print("chromium stale v3 install → versioned v33 → offline glossary + atlas + deep lesson + objective practice + timed history + applied exercises + precision clinic PASS",flush=True)
         ctx.close()
     browser.close()
 server.shutdown()

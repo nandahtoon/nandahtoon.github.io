@@ -544,7 +544,7 @@ function openModuleRecap(num){
 }
 function readinessGuide(){
  const panel=put(node("details","readiness-guide"),node("summary","",t("40/40 study readiness","၄၀/၄၀ ရည်မှန်းချက်အတွက် ပြင်ဆင်မှု")));
- panel.append(node("p","",t("95/95 mapped objectives means coverage, not proven mastery. Study with 95 objective checks in total (40 module casebook questions + 55 supplemental checks), plus three separate 40-question timed practice forms. These are original learning and practice materials, not official exams.","သင်ရိုးအချက် ၉၅/၉၅ ချိတ်ဆက်ထားခြင်းသည် အကြောင်းအရာ လွှမ်းခြုံမှုဖြစ်ပြီး ကျွမ်းကျင်မှုကို သက်သေမပြပါ။ Module Casebook မေးခွန်း ၄၀ နှင့် ထပ်ဆောင်း Objective Check ၅၅ ခု ပေါင်း၍ လေ့လာရေးစစ်ဆေးချက် စုစုပေါင်း ၉၅ ခု ရှိပါတယ်။ ထို့အပြင် မေးခွန်း ၄၀ စီပါသော အချိန်သတ်မှတ် လေ့ကျင့်ခန်း သုံးစောင် သီးခြားရှိပါတယ်။ ၎င်းတို့သည် ကိုယ်ပိုင်သင်ယူရေး လေ့ကျင့်ခန်းများသာဖြစ်ပြီး တရားဝင်စာမေးပွဲ မဟုတ်ပါ။")));
+ panel.append(node("p","",t("95/95 mapped objectives means coverage, not proven mastery. Study with 95 objective checks in total (40 module casebook questions + 55 supplemental checks), plus seven separate 40-question timed practice forms. These are original learning and practice materials, not official exams.","သင်ရိုးအချက် ၉၅/၉၅ ချိတ်ဆက်ထားခြင်းသည် အကြောင်းအရာ လွှမ်းခြုံမှုဖြစ်ပြီး ကျွမ်းကျင်မှုကို သက်သေမပြပါ။ Module Casebook မေးခွန်း ၄၀ နှင့် ထပ်ဆောင်း Objective Check ၅၅ ခု ပေါင်း၍ လေ့လာရေးစစ်ဆေးချက် စုစုပေါင်း ၉၅ ခု ရှိပါတယ်။ ထို့အပြင် မေးခွန်း ၄၀ စီပါသော အချိန်သတ်မှတ် လေ့ကျင့်ခန်း ခုနစ်စောင် သီးခြားရှိပါတယ်။ ၎င်းတို့သည် ကိုယ်ပိုင်သင်ယူရေး လေ့ကျင့်ခန်းများသာဖြစ်ပြီး တရားဝင်စာမေးပွဲ မဟုတ်ပါ။")));
  const steps=node("ol","readiness-steps");
  for(const [en,mm] of [["Study all seven syllabus areas and explain every objective without notes. Review missed or guessed answers by category.","သင်ရိုးအပိုင်း ခုနစ်ခုလုံး လေ့လာပြီး မှတ်စုမကြည့်ဘဲ သင်ရိုးအချက်တိုင်း ရှင်းပြပါ။ မှားသော သို့မဟုတ် ခန့်မှန်းသောအဖြေများကို အပိုင်းလိုက် ပြန်လေ့လာပါ။"],["Try 40 questions in 60 minutes without notes. Official pass mark: 26/40. Your stretch goal: 40/40 with no uncertain/flagged answers on a genuinely unseen attempt.","မှတ်စုမကြည့်ဘဲ မေးခွန်း ၄၀ ကို မိနစ် ၆၀ အတွင်း ဖြေပါ။ တရားဝင် အောင်မှတ် ၂၆/၄၀ ဖြစ်ပါတယ်။ ကိုယ်ပိုင် ရည်မှန်းချက်မှာ မတွေ့ဖူးသော မေးခွန်းများကို မသေချာ/မှတ်သားထားသော အဖြေမရှိဘဲ ၄၀/၄၀ ဖြေရန် ဖြစ်ပါတယ်။"],["Use genuinely fresh questions for repeat attempts. A small study pool cannot guarantee disjoint fresh mocks; a repeated score does not prove readiness.","ထပ်မံ စမ်းဖြေရာတွင် တကယ်မတွေ့ဖူးသေးသော မေးခွန်းများ သုံးပါ။ မေးခွန်းရေ အကန့်အသတ်ရှိသော စုစည်းမှုဖြင့် လုံးဝမထပ်သော mock များကို အာမမခံနိုင်ပါ။ ထပ်ဖြေသော အမှတ်က အဆင်သင့်ဖြစ်ကြောင်း မသက်သေပြပါ။"]])steps.append(node("li","",t(en,mm)));
  const a=node("a","readiness-link",t("Open Learning Lab → Exam prep tab","Learning Lab ဖွင့်ပြီး Exam prep အပိုင်းသို့ ဝင်ပါ"));a.href="/ITIL-learn/";
@@ -748,7 +748,7 @@ function fillToc(){
     fullscreen.classList.add("drawer-action");extras.append(fullscreen);
   }
   const sources=button(t("About","အကြောင်း"),()=>{const panel=list.querySelector(".toc-about");if(!panel)return;panel.open=true;const summary=panel.querySelector("summary");summary.focus({preventScroll:true});summary.scrollIntoView({block:"start",inline:"nearest",behavior:"auto"})},"source-access");extras.append(sources);
-  extras.append(node("small","release-label","Notebook v32 · Exam readiness"));
+  extras.append(node("small","release-label","Notebook v33 · Seven mock exams"));
   toc.append(extras);fill();
 }
 function showToc(){

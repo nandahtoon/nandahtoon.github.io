@@ -4,8 +4,8 @@
  const forms=window.NOTEBOOK_TIMED_FORMS,plan=window.NOTEBOOK_CONTENT?.plan||[],byId=new Map(plan.map(r=>[r[0],r]));
  const weights=[12,4,4,16,2,1,1],areas=["Core terms and relationships","Four dimensions","Product/service lifecycle","Value system and principles","Value stream management","AI and governance","Complementary frameworks"];
  const validForm=(label,rows)=>Array.isArray(rows)&&rows.length===40&&new Set(rows.map(q=>q?.id)).size===40&&new Set(rows.map(q=>q?.objective)).size===40&&new Set(rows.map(q=>q?.stem)).size===40&&rows.every(q=>q&&typeof q.id==="string"&&q.id.startsWith(label+"-")&&byId.has(q.objective)&&q.bl===byId.get(q.objective)[2]&&typeof q.stem==="string"&&q.stem.trim()&&Array.isArray(q.options)&&q.options.length===4&&new Set(q.options).size===4&&q.options.every(x=>typeof x==="string"&&x.trim())&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4&&Array.isArray(q.rationales)&&q.rationales.length===4&&q.rationales.every(a=>Array.isArray(a)&&a.length===2&&a.every(x=>typeof x==="string"&&x.trim())))&&weights.every((w,i)=>rows.filter(q=>byId.get(q.objective)[1]===i+1).length===w)&&rows.filter(q=>q.bl===1).length===16&&rows.filter(q=>q.bl===2).length===24;
- const formLabels=["A","B","C"];
- const ready=!!forms&&formLabels.every(label=>validForm(label,forms[label]))&&new Set(formLabels.flatMap(label=>forms[label]).map(q=>q.id)).size===120&&new Set(formLabels.flatMap(label=>forms[label]).map(q=>q.stem.trim().toLowerCase())).size===120;
+ const formLabels=["A","B","C","D","E","F","G"];
+ const ready=!!forms&&formLabels.every(label=>validForm(label,forms[label]))&&new Set(formLabels.flatMap(label=>forms[label]).map(q=>q.id)).size===formLabels.length*40&&new Set(formLabels.flatMap(label=>forms[label]).map(q=>q.stem.trim().toLowerCase())).size===formLabels.length*40;
  const key="itil5-notebook-timed-v1",duration=60*60*1000;
  const panel=document.getElementById("timed-practice");
  const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
@@ -66,7 +66,7 @@
  function header(title){const h=el("h2","",title);h.id="timed-title";h.tabIndex=-1;return put(el("header","timed-head"),h,btn("Close",()=>panel.close(),"timed-close"))}
  function message(text){return el("p","timed-note",text)}
  function menu(){
-  const content=put(el("section","timed-menu"),el("h3","","Three original practice forms"),message("40 English questions · 60 minutes · closed-book practice. Official pass threshold: 26/40. Personal stretch goal: 40/40 with no flagged uncertainty. These are independently authored forms, not official exam papers or a guarantee."));
+  const content=put(el("section","timed-menu"),el("h3","","Seven original practice forms"),message("40 English questions · 60 minutes · closed-book practice. Official pass threshold: 26/40. Personal stretch goal: 40/40 with no flagged uncertainty. These are independently authored forms, not official exam papers or a guarantee."));
   content.append(btn("Completed practice history ("+record.history.length+")",()=>{view="history";selectedHistory=null;render(true)},"timed-history-access"));
   if(!record.history.length)content.append(studySession());
   content.append(message("Leave all notes closed. The timer continues when you leave, reload or close this app. It uses this device's wall clock and is not a proctored exam. Exposure is tracked only in this browser."));
@@ -164,7 +164,7 @@
   }
   panel.append(list,message(t("One short session: read the linked note, close it and retrieve the idea, try its independent check, explain why the alternatives are wrong, then revisit after a break or on a later day. Revisit the other syllabus areas too.","လေ့လာချိန်တိုတစ်ကြိမ်တွင် ချိတ်ထားသော မှတ်စုဖတ်၊ ပိတ်ပြီး အယူအဆကို ပြန်မှတ်၊ ကိုယ်ပိုင် Check ဖြေ၊ အခြားအဖြေများ ဘာကြောင့် မှားသည်ကို ရှင်းပြီး နားပြီးနောက် သို့မဟုတ် နောက်ရက်တွင် ပြန်လေ့လာပါ။ အခြားသင်ရိုးအပိုင်းများကိုလည်း ပြန်လေ့လာပါ။")));
   const unused=formLabels.filter(form=>record.counts[form].started===0);
-  panel.append(message(unused.length?t("After study, consider Form "+unused.join(" or ")+" (not started in this browser). Unseen status is not verified. Practice closed-book; flag uncertainty.","လေ့လာပြီးနောက် ဤ Browser တွင် မစဖူးသေးသော Form "+unused.join(" သို့မဟုတ် ")+" ကို စဉ်းစားပါ။ မတွေ့ဖူးသေးကြောင်း အတည်မပြုနိုင်ပါ။ မှတ်စုမကြည့်ဘဲ ဖြေပြီး မသေချာလျှင် Flag ထားပါ။"):t("All three forms have been opened here. Seek genuinely new practice where available; repeat forms are for learning, not fresh readiness evidence.","Form သုံးခုလုံး ဤ Browser တွင် ဖွင့်ဖူးသည်။ ရနိုင်ပါက တကယ်အသစ်ဖြစ်သော Practice မေးခွန်း ရှာပါ။ ထပ်ဖြေခြင်းသည် သင်ယူမှုအတွက်သာ ဖြစ်ပြီး Readiness သက်သေအသစ် မဟုတ်ပါ။")));
+  panel.append(message(unused.length?t("After study, consider Form "+unused.join(" or ")+" (not started in this browser). Unseen status is not verified. Practice closed-book; flag uncertainty.","လေ့လာပြီးနောက် ဤ Browser တွင် မစဖူးသေးသော Form "+unused.join(" သို့မဟုတ် ")+" ကို စဉ်းစားပါ။ မတွေ့ဖူးသေးကြောင်း အတည်မပြုနိုင်ပါ။ မှတ်စုမကြည့်ဘဲ ဖြေပြီး မသေချာလျှင် Flag ထားပါ။"):t("All seven forms have been opened here. Seek genuinely new practice where available; repeat forms are for learning, not fresh readiness evidence.","Form ခုနစ်ခုလုံး ဤ Browser တွင် ဖွင့်ဖူးသည်။ ရနိုင်ပါက တကယ်အသစ်ဖြစ်သော Practice မေးခွန်း ရှာပါ။ ထပ်ဖြေခြင်းသည် သင်ယူမှုအတွက်သာ ဖြစ်ပြီး Readiness သက်သေအသစ် မဟုတ်ပါ။")));
   return panel;
  }
 
