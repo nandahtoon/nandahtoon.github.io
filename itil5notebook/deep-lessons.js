@@ -750,8 +750,8 @@ window.NOTEBOOK_DEEP_LESSONS = [
   ],
   [
     "5.3.1",
-    "Begin mapping with a clear stream boundary and outcome, then document actual steps and evidence with participants. Identify waiting, rework and dependencies, envision a better flow and test prioritized changes. Continue measuring the end-to-end outcome after improvement.",
-    "Stream စမှတ်၊ ဆုံးမှတ်နှင့် ရလဒ်ကို ရှင်းလင်းသတ်မှတ်ပြီး လက်တွေ့ပါဝင်သူများနှင့် အတူ အမှန်တကယ် ဆောင်ရွက်ပုံကို မှတ်တမ်းရေးပါ။ စောင့်ဆိုင်းမှု၊ ပြန်လုပ်ရမှုနှင့် မှီခိုမှုကို ရှာ၊ ပိုကောင်းသော Flow ရည်မှန်း၊ ဦးစားပေး ပြောင်းလဲမှုကို စမ်းသပ်ပြီး အစအဆုံး ရလဒ်ကို ဆက်တိုင်းပါ။",
+    "Mapping makes actual end-to-end work visible, including waiting, rework and dependencies, so participants can identify opportunities to improve. Value stream management uses evidence to coordinate, test and sustain better outcomes. Current and future maps are useful tools, not a mandatory linear procedure.",
+    "Mapping က အစအဆုံး လက်တွေ့အလုပ်၊ စောင့်ဆိုင်းမှု၊ ပြန်လုပ်ရမှုနှင့် မှီခိုမှုတွေကို မြင်သာစေပြီး တိုးတက်ရေးအခွင့်အလမ်း ရှာနိုင်စေပါတယ်။ Value Stream Management က အထောက်အထားကိုသုံးပြီး ပိုကောင်းတဲ့ ရလဒ်အတွက် ညှိနှိုင်း၊ စမ်းသပ်၊ ဆက်ထိန်းပါတယ်။ လက်ရှိနဲ့ ရည်မှန်း Flow Map များက အသုံးဝင်တဲ့ ကိရိယာတွေဖြစ်ပြီး မဖြစ်မနေ အစဉ်လိုက်လုပ်ရတဲ့ နည်းလမ်း မဟုတ်ပါ။",
     "For account onboarding, map the request, verification, approval, provisioning and confirmation steps. Find where requests wait and test one approved simplification while monitoring user readiness and security.",
     "Account Onboarding အတွက် Request၊ Verification၊ Approval၊ Account ဖွင့်ပေးမှုနှင့် အတည်ပြုမှုကို Map ရေးပါ။ စောင့်ဆိုင်းရသည့် နေရာကို ရှာပြီး User အဆင်သင့်ဖြစ်မှုနှင့် Security တိုင်းတာလျက် ခွင့်ပြုထားသော ရိုးရှင်းမှုတစ်ခု စမ်းပါ။",
     "A future-state map is a hypothesis to validate, not proof that the desired improvement has already occurred.",

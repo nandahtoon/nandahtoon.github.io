@@ -720,8 +720,8 @@ window.NOTEBOOK_CONTENT={
    "Goods ဆိုတာ ပိုင်ဆိုင်မှု လွှဲပေးနိုင်တဲ့ ရုပ်ဝတ္ထုပစ္စည်းတွေပါ။ ပိုင်ဆိုင်မှုလွှဲရင် အဲဒီပစ္စည်းနဲ့ ဆိုင်တဲ့ အခွင့်အရေး၊ တာဝန်တွေလည်း လွှဲပါတယ်။ ခဏသုံးခွင့်ပေးတာနဲ့ အပြီးပိုင်ရတာ မတူပါ။",
    "A company buys a laptop outright. What offering component is it?",
    "ကုမ္ပဏီတစ်ခုက Laptop ကို အပြီးပိုင်ဝယ်လိုက်တယ်။ Service Offering ရဲ့ ဘယ်အစိတ်အပိုင်းနဲ့ ကိုက်ညီသလဲ။",
-   "Transfer of goods.",
-   "ပစ္စည်းပိုင်ဆိုင်မှုလွှဲပြောင်းခြင်း (Transfer of Goods) ဖြစ်ပါတယ်။"
+   "Goods: the tangible laptop transferred into consumer ownership.",
+   "Goods ဖြစ်ပါတယ်။ Laptop ဆိုတဲ့ ရုပ်ဝတ္ထုပစ္စည်းကို Consumer ထံ ပိုင်ဆိုင်မှုလွှဲပေးထားပါတယ်။"
   ],
   [
    "1.1.7",
@@ -824,7 +824,7 @@ window.NOTEBOOK_CONTENT={
   ],
   [
    "1.4.1",
-   "An organization is a person or group whose responsibilities, authority and working relationships are arranged to achieve objectives. Organizations can occupy several roles: provider delivers and supports a service; consumer obtains and uses it; digital product vendor owns the creation and continual evolution of products and related offerings. The same organization can perform more than one role.",
+   "An organization is a person or group whose responsibilities, authority and working relationships are arranged to achieve objectives. Organizations can occupy several roles: provider delivers and supports a service; consumer obtains and uses it; digital product vendor is responsible for creating and continually improving digital products and related offerings. The same organization can perform more than one role.",
    "Organization ဆိုတာ ရည်ရွယ်ချက်အောင်မြင်ဖို့ တာဝန်၊ လုပ်ပိုင်ခွင့်နဲ့ အလုပ်ဆက်ဆံရေး ချိတ်ဆက်ထားတဲ့ လူတစ်ဦး သို့မဟုတ် လူအစုအဖွဲ့ပါ။ အဖွဲ့အစည်းတစ်ခုက တာဝန်မျိုးစုံယူနိုင်ပါတယ်။ Provider က Service ပေးပြီး ပံ့ပိုးတယ်။ Consumer က Service ရယူအသုံးပြုတယ်။ Digital Product Vendor က Product နဲ့ ဆက်စပ် Offering ဖန်တီး၊ ဆက်တိုက်တိုးတက်အောင်လုပ်တဲ့ တာဝန်ယူပါတယ်။ အဖွဲ့အစည်းတစ်ခုတည်းမှာ Role မျိုးစုံရှိနိုင်ပါတယ်။",
    "A cloud identity supplier licenses software to an IT team, which supports staff. Identify supplier role.",
    "Identity Software ကုမ္ပဏီက IT ဌာနကို License ပေးတယ်။ IT ဌာနက ဝန်ထမ်းတွေကို ဝန်ဆောင်မှုပေးတယ်။ Software ကုမ္ပဏီရဲ့ Role က ဘာလဲ။",
@@ -1418,8 +1418,8 @@ window.NOTEBOOK_CONTENT={
   ],
   [
    "5.3.1",
-   "Mapping starts by selecting a value stream, representing its current actual flow, studying where value is lost, describing a better future flow, then planning and testing improvements. Management sustains end-to-end progress rather than improving one team's speed alone.",
-   "Mapping က Stream ရွေး၊ လက်ရှိလက်တွေ့ Flow (As-is) ဖော်ပြ၊ ဘယ်နေရာမှာ တန်ဖိုးဆုံးရှုံးသလဲ စစ်၊ လိုချင်တဲ့ Flow (To-be) ဖော်ပြ၊ ပြင်ဆင်ချက်စီစဉ်စမ်းသပ်တဲ့ အဆင့်တွေပါ။ Management က Team တစ်ခုမြန်ဖို့မဟုတ်ဘဲ အစအဆုံး တိုးတက်မှု ဆက်ထိန်းပါတယ်။",
+   "Value stream mapping makes actual end-to-end work, waiting, handoffs and waste visible to guide improvement. Value stream management uses this evidence to coordinate and improve end-to-end outcomes continuously; mapping and improvement activities can recur.",
+   "Value Stream Mapping က အစအဆုံး လက်တွေ့အလုပ်စီးဆင်းမှု၊ စောင့်ချိန်၊ လွှဲပြောင်းမှုနဲ့ ဖြုန်းတီးမှုကို မြင်သာစေပြီး တိုးတက်ရေးကို လမ်းညွှန်ပါတယ်။ Value Stream Management က အဲဒီအထောက်အထားကို သုံးပြီး အစအဆုံး ရလဒ်ကို ဆက်လက်ညှိနှိုင်း တိုးတက်စေပါတယ်။ Map ရေးခြင်းနဲ့ တိုးတက်ရေးလုပ်ငန်းတွေ ပြန်ဆောင်ရွက်နိုင်ပါတယ်။",
    "Four days elapse but work takes forty minutes. What should mapping reveal?",
    "အလုပ်တစ်ခုက လေးရက်ကြာပေမယ့် အမှန်လုပ်တဲ့အချိန် မိနစ် ၄၀ ပဲရှိတယ်။ Mapping လုပ်တဲ့အခါ ဘာပေါ်လွင်သင့်လဲ။",
    "Where waiting, queues and handoffs consume elapsed time.",
@@ -1499,8 +1499,8 @@ window.NOTEBOOK_CONTENT={
   ],
   [
    "7.1.2",
-   "Across the lifecycle, DevOps teams can design, build, test, transition and operate with shared feedback and reliability goals. ITIL connects that work to consumer outcomes, service support, practices and improvement after release.",
-   "Lifecycle တစ်လျှောက် DevOps အဖွဲ့တွေက Design၊ Build၊ Test၊ Transition နဲ့ Operate တို့ကို တာဝန်မျှဝေပြီး ရလဒ်အကြံပြုချက် မြန်မြန်ရယူကာ ယုံကြည်စိတ်ချရမှုကို ထိန်းနိုင်ပါတယ်။ ITIL က အဲဒီလုပ်ဆောင်မှုတွေကို ဖောက်သည်အကျိုးရလဒ်၊ Service Support၊ Practices နဲ့ Release ပြီးနောက် ဆက်လက်တိုးတက်မှုတို့နဲ့ ချိတ်ဆက်ပေးပါတယ်။",
+   "Across the lifecycle, DevOps teams can collaborate across Design, Build, Transition and Operate, including testing where appropriate, with shared feedback and reliability goals. ITIL connects that work to consumer outcomes, service support, practices and improvement after release.",
+   "Lifecycle တစ်လျှောက် DevOps အဖွဲ့တွေက Design၊ Build၊ Transition နဲ့ Operate တို့မှာ ပူးပေါင်းပြီး သင့်တော်ရာတွင် စမ်းသပ်မှုများပါ ဆောင်ရွက်ကာ ရလဒ်အကြံပြုချက် မြန်မြန်ရယူကာ ယုံကြည်စိတ်ချရမှုကို ထိန်းနိုင်ပါတယ်။ ITIL က အဲဒီလုပ်ဆောင်မှုတွေကို ဖောက်သည်အကျိုးရလဒ်၊ Service Support၊ Practices နဲ့ Release ပြီးနောက် ဆက်လက်တိုးတက်မှုတို့နဲ့ ချိတ်ဆက်ပေးပါတယ်။",
    "A pipeline ships rapidly but user outcomes deteriorate. What ITIL/DevOps response is appropriate?",
    "အလိုအလျောက် Software ပေးအပ်တဲ့ Pipeline က မြန်ပေမယ့် သုံးစွဲသူရဲ့ အကျိုးရလဒ် ဆိုးလာပါတယ်။ ITIL နဲ့ DevOps ပူးတွဲချဉ်းကပ်မှုအရ ဘာလုပ်သင့်သလဲ။",
    "Use joint feedback, reliability and consumer outcome measures to adjust delivery.",
@@ -1944,8 +1944,8 @@ window.NOTEBOOK_CONTENT={
     ],
     [
      "Risk",
-     "Potential harm, loss or obstruction of objectives",
-     "ထိခိုက်၊ ဆုံးရှုံး သို့ ရည်မှန်းချက် မရနိုင်ခြေ"
+     "Possible event that could cause harm, loss or obstruct objectives",
+     "ထိခိုက်မှု၊ ဆုံးရှုံးမှု ဖြစ်စေနိုင်သော သို့မဟုတ် ရည်မှန်းချက်ကို တားဆီးနိုင်သော ဖြစ်ရပ်"
     ],
     [
      "Value judgement",
@@ -3089,8 +3089,8 @@ window.NOTEBOOK_CONTENT={
     ]
    ],
    "note": [
-    "A numeric target is not itself the essential capability; choose measures that indicate the condition.",
-    "ကိန်းဂဏန်း Target ကို မရှိမဖြစ်စွမ်းရည်နဲ့ မရောပါနှင့်။ အခြေအနေ ဖော်ပြနိုင်တဲ့ တိုင်းတာချက် ရွေးပါ။"
+    "A target is a desired numerical level; a measured value is the observed result. Neither is the essential capability itself.",
+    "Target က ရည်မှန်းထားတဲ့ ကိန်းဂဏန်းအဆင့်၊ Measured Value က လက်တွေ့တိုင်းတာရရှိတဲ့ ရလဒ်ပါ။ နှစ်ခုစလုံးက မရှိမဖြစ်စွမ်းရည်ကိုယ်တိုင် မဟုတ်ပါ။"
    ],
    "example": [
     "For a support service, restoring critical service quickly is essential; median recovery time and business impact are useful metrics.",
@@ -3664,13 +3664,13 @@ window.NOTEBOOK_CONTENT={
     ],
     [
      "Design",
-     "Clarification and Cognition: compare designs and assumptions",
-     "Clarification၊ Cognition: Design နဲ့ ယူဆချက်များ နှိုင်းယှဉ်"
+     "Cognition: compare design options; Clarification: explain assumptions",
+     "Cognition: Design ရွေးချယ်စရာများ နှိုင်းယှဉ်၊ Clarification: ယူဆချက်များ ရှင်းပြ"
     ],
     [
      "Acquire",
-     "Curation: organize and compare supplier evidence",
-     "Curation: Supplier အထောက်အထား စုစည်းနှိုင်းယှဉ်"
+     "Curation: organize supplier evidence; Cognition: compare options",
+     "Curation: Supplier အထောက်အထား စုစည်း၊ Cognition: ရွေးချယ်စရာများ နှိုင်းယှဉ်"
     ],
     [
      "Build",
@@ -3689,8 +3689,8 @@ window.NOTEBOOK_CONTENT={
     ],
     [
      "Deliver",
-     "Communication: explain request next steps",
-     "Communication: Request နောက်အဆင့်များ ရှင်းပြဆက်သွယ်"
+     "Communication: exchange request updates; Clarification: explain next steps",
+     "Communication: Request အခြေအနေ ဖလှယ်၊ Clarification: ဆက်လုပ်ရမည့်အဆင့် ရှင်းပြ"
     ],
     [
      "Support",
@@ -3699,8 +3699,8 @@ window.NOTEBOOK_CONTENT={
     ]
    ],
    "note": [
-    "Capability choices depend on the task; AI output is not automatically correct or authorized.",
-    "အလုပ်ပေါ်မူတည်ပြီး Capability ရွေးရပါတယ်။ AI ထွက်ရလဒ်က အလိုအလျောက် မှန်ကန် သို့ ခွင့်ပြုချက်ရှိတာ မဟုတ်ပါ။"
+    "Capability choices depend on the task and can overlap; these examples are not exclusive assignments. AI output is not automatically correct or authorized.",
+    "အလုပ်ပေါ်မူတည်ပြီး Capability ရွေးပါ။ တစ်မျိုးထက်ပို၍ တွဲသုံးနိုင်ပြီး ဥပမာများသည် ပုံသေသတ်မှတ်ချက် မဟုတ်ပါ။ AI ရလဒ်က အလိုအလျောက် မှန်ကန် သို့မဟုတ် ခွင့်ပြုချက်ရှိတာ မဟုတ်ပါ။"
    ],
    "example": [
     "During Operate, AI detects unusual patterns. During Support, it organizes reports to help staff identify the user's real issue.",
@@ -3783,8 +3783,8 @@ window.NOTEBOOK_CONTENT={
    ],
    "layout": "compare",
    "explain": [
-    "ITIL focuses on ongoing product/service value, governance, service capabilities, support and improvement. DevOps combines development and operations through shared responsibility, automation and fast feedback across design, build, test, transition and operate. Project management coordinates temporary work toward a defined result; PRINCE2 controls project decisions and responsibilities, and PRINCE2 Agile adds adaptable delivery. Project success alone does not establish ongoing services' benefits.",
-    "ITIL က Product/Service တန်ဖိုး၊ Governance၊ ဝန်ဆောင်မှုစွမ်းရည်၊ Support နဲ့ Improvement ကို ရေရှည်အာရုံစိုက်တယ်။ DevOps က Development နဲ့ Operations ကို တာဝန်မျှဝေ၊ Automation၊ မြန်ဆန်တဲ့ Feedback နဲ့ Design၊ Build၊ Test၊ Transition၊ Operate အထိ ပေါင်းစပ်တယ်။ Project Management က သတ်မှတ်ရလဒ်အတွက် ယာယီအလုပ် ညှိနှိုင်းတာပါ။ PRINCE2 က Project ဆုံးဖြတ်ချက်/တာဝန် ထိန်းပြီး PRINCE2 Agile က ပြောင်းလဲညှိနှိုင်းနိုင်တဲ့ Delivery ထပ်ဖြည့်တယ်။ Project အောင်မြင်ရုံနဲ့ ဝန်ဆောင်မှု ရေရှည်အကျိုး အာမခံမရပါ။"
+    "ITIL focuses on ongoing product/service value, governance, service capabilities, support and improvement. DevOps combines development and operations through shared responsibility, automation and fast feedback across Design, Build, Transition and Operate, including testing where appropriate. Project management coordinates temporary work toward a defined result; PRINCE2 controls project decisions and responsibilities, and PRINCE2 Agile adds adaptable delivery. Project success alone does not establish ongoing services' benefits.",
+    "ITIL က Product/Service တန်ဖိုး၊ Governance၊ ဝန်ဆောင်မှုစွမ်းရည်၊ Support နဲ့ Improvement ကို ရေရှည်အာရုံစိုက်တယ်။ DevOps က Development နဲ့ Operations ကို တာဝန်မျှဝေ၊ Automation၊ မြန်ဆန်တဲ့ Feedback နဲ့ Design၊ Build၊ Transition၊ Operate တို့တွင် ပူးပေါင်းကာ သင့်တော်ရာတွင် စမ်းသပ်မှုများ ဆောင်ရွက်တယ်။ Project Management က သတ်မှတ်ရလဒ်အတွက် ယာယီအလုပ် ညှိနှိုင်းတာပါ။ PRINCE2 က Project ဆုံးဖြတ်ချက်/တာဝန် ထိန်းပြီး PRINCE2 Agile က ပြောင်းလဲညှိနှိုင်းနိုင်တဲ့ Delivery ထပ်ဖြည့်တယ်။ Project အောင်မြင်ရုံနဲ့ ဝန်ဆောင်မှု ရေရှည်အကျိုး အာမခံမရပါ။"
    ],
    "nodes": [
     [

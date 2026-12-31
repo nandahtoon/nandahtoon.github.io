@@ -139,8 +139,8 @@ window.NOTEBOOK_APPLIED_EXERCISES=[
       "5.3.3"
     ],
     "scenario": [
-      "A regional maintenance service introduces a mobile inspection form. Field staff enter results faster, but a contracted reviewer must retype data into another system before repairs can be approved. Some field staff have poor connectivity. A new record-retention requirement also changes the service's obligations.",
-      "ဒေသတွင်း Maintenance Service က Mobile Inspection Form မိတ်ဆက်ပါတယ်။ ကွင်းဆင်းဝန်ထမ်းတွေ Result ဖြည့်ရတာ ပိုမြန်သော်လည်း Repair အတည်မပြုမီ ပြင်ပ Reviewer က Data ကို အခြားစနစ်ထဲ ပြန်ရိုက်ရပါတယ်။ ဝန်ထမ်းအချို့ Internet အားနည်းပါတယ်။ မှတ်တမ်းထိန်းသိမ်းမှု စည်းကမ်းအသစ်က Service တာဝန်များကိုလည်း ပြောင်းလဲစေပါတယ်။"
+      "A regional maintenance service introduces a mobile inspection form. Field staff enter results faster, but a contracted reviewer must retype data into another system before repairs can be approved. Some field locations have poor coverage from the regional external network infrastructure. A new record-retention requirement also changes the service's obligations.",
+      "ဒေသတွင်း Maintenance Service က Mobile Inspection Form မိတ်ဆက်ပါတယ်။ ကွင်းဆင်းဝန်ထမ်းတွေ Result ဖြည့်ရတာ ပိုမြန်သော်လည်း Repair အတည်မပြုမီ ပြင်ပ Reviewer က Data ကို အခြားစနစ်ထဲ ပြန်ရိုက်ရပါတယ်။ ကွင်းဆင်းနေရာအချို့မှာ ဒေသတွင်း ပြင်ပ Network Infrastructure ရဲ့ Coverage အားနည်းပါတယ်။ မှတ်တမ်းထိန်းသိမ်းမှု စည်းကမ်းအသစ်က Service တာဝန်များကိုလည်း ပြောင်းလဲစေပါတယ်။"
     ],
     "task": [
       "Diagnose the issue using the four dimensions, identify the external PESTLE factor, and select an outcome measure before declaring success.",
@@ -164,8 +164,8 @@ window.NOTEBOOK_APPLIED_EXERCISES=[
         "Value Streams and Processes — Inspection မှ Repair အတည်ပြုသည်အထိ လက်တွေ့ Flow ကို Map ရေးပါ။ စောင့်ချိန်၊ အလုပ်လုပ်ချိန်နှင့် Data ပြန်ရိုက်မှုကို ခွဲပါ။"
       ],
       [
-        "Legal is the direct retention requirement factor; technological connectivity conditions may compound it. Assess both across relevant dimensions.",
-        "Record Retention စည်းကမ်းက Legal Factor ဖြစ်ပါတယ်။ နည်းပညာဆိုင်ရာ Connectivity အခြေအနေများက ထပ်မံသက်ရောက်နိုင်ပါတယ်။ သက်ဆိုင်ရာ Dimension များတွင် နှစ်မျိုးလုံး သုံးသပ်ပါ။"
+        "Legal is the direct retention requirement factor; regional external network infrastructure is a technological PESTLE influence. Internal integration/tools are information and technology dimension concerns.",
+        "Record Retention စည်းကမ်းက Legal Factor ဖြစ်ပါတယ်။ ဒေသတွင်း ပြင်ပ Network Infrastructure က Technological PESTLE Factor ဖြစ်ပြီး အတွင်းပိုင်း Data Integration နဲ့ Tool များက Information and Technology Dimension နဲ့ သက်ဆိုင်ပါတယ်။"
       ],
       [
         "Measure elapsed inspection-to-repair approval time together with accuracy and compliance evidence; an improved entry time alone is insufficient.",
@@ -408,8 +408,8 @@ window.NOTEBOOK_APPLIED_EXERCISES=[
       "5.2.1"
     ],
     "scenario": [
-      "A college IT team handles four situations in one afternoon: a routine mailbox reset, a new intermittent timetable-sync fault with unclear patterns, an active campus access outage, and a vague message that 'everything is slow' without enough information. A junior engineer hesitates to report a possible connection because a previous warning was dismissed.",
-      "College IT Team က နေ့လယ်တစ်ချိန်ထဲ အခြေအနေလေးမျိုးကို ကြုံတွေ့ပါတယ်။ ပုံမှန် Mailbox Reset၊ Pattern မရှင်းသော Timetable Sync ပြတ်တောင်းပြတ်တောင်း Fault အသစ်၊ လက်တွေ့ဖြစ်နေသော Campus Access Outage နှင့် အချက်အလက်မလုံလောက်ဘဲ 'အားလုံးနှေးနေတယ်' ဆိုသော မက်ဆေ့ချ် ဖြစ်ပါတယ်။ ယခင် Warning တစ်ခု ငြင်းပယ်ခံခဲ့ရဖူးလို့ Engineer အငယ်တစ်ယောက်က ဆက်စပ်နိုင်ခြေကို မတင်ပြရဲပါ။"
+      "A college IT team handles four situations in one afternoon: a routine mailbox reset, a new intermittent timetable-sync fault with unclear patterns, a rapidly escalating campus access outage with no reliable control yet, and a vague message that 'everything is slow' without enough information. A junior engineer hesitates to report a possible connection because a previous warning was dismissed.",
+      "College IT Team က နေ့လယ်တစ်ချိန်ထဲ အခြေအနေလေးမျိုးကို ကြုံတွေ့ပါတယ်။ ပုံမှန် Mailbox Reset၊ Pattern မရှင်းသော Timetable Sync ပြတ်တောင်းပြတ်တောင်း Fault အသစ်၊ လျင်မြန်စွာ ဆိုးလာပြီး ယုံကြည်ရသော ထိန်းချုပ်မှု မရှိသေးသည့် Campus Access Outage နှင့် အချက်အလက်မလုံလောက်ဘဲ 'အားလုံးနှေးနေတယ်' ဆိုသော မက်ဆေ့ချ် ဖြစ်ပါတယ်။ ယခင် Warning တစ်ခု ငြင်းပယ်ခံခဲ့ရဖူးလို့ Engineer အငယ်တစ်ယောက်က ဆက်စပ်နိုင်ခြေကို မတင်ပြရဲပါ။"
     ],
     "task": [
       "Distinguish ordered, complex, chaotic and confused contexts. Select safe next actions and describe how leadership can create a culture of speaking up and learning.",
@@ -629,12 +629,12 @@ window.NOTEBOOK_APPLIED_EXERCISES=[
         "ရိုးရှင်းသော Storage အတွက် စံသတ်မှတ် Offering လုံလောက်နိုင်ပါတယ်။ Recovery Support နှင့် ပူးတွဲ Improvement ညှိနှိုင်းရန် လိုလျှင် Cooperative Terms သင့်တော်နိုင်ပါတယ်။ Collaborative Strategy/Innovation မှာ ပိုနက်ရှိုင်းသော ဆုံးဖြတ်မှုများ ပူးတွဲလုပ်ရပြီး ဒီ Service အတွက် အလိုအလျောက် မရွေးသင့်ပါ။"
       ],
       [
-        "The company remains accountable for the responsibilities assigned to it, including editorial requirements, data decisions and user service expectations. An external digital-product vendor may own software evolution; a managed provider may undertake operation and support.",
-        "Company က မိမိထံ ခွဲဝေထားသော တာဝန်များဖြစ်သည့် Editing Requirement၊ Data ဆုံးဖြတ်ချက်နှင့် User Service မျှော်လင့်ချက်အတွက် ဆက်လက်တာဝန်ခံရပါတယ်။ ပြင်ပ Digital Product Vendor က Software Evolution တာဝန်ယူနိုင်ပြီး Managed Provider က Operation နှင့် Support ဆောင်ရွက်နိုင်ပါတယ်။"
+        "The company remains accountable for the responsibilities assigned to it, including editorial requirements, data decisions and user service expectations. An external digital-product vendor is responsible for creating and continually improving digital products and related offerings; a managed provider may undertake operation and support.",
+        "Company က မိမိထံ ခွဲဝေထားသော တာဝန်များဖြစ်သည့် Editing Requirement၊ Data ဆုံးဖြတ်ချက်နှင့် User Service မျှော်လင့်ချက်အတွက် ဆက်လက်တာဝန်ခံရပါတယ်။ ပြင်ပ Digital Product Vendor က Digital Product နဲ့ ဆက်စပ် Offering များ ဖန်တီးပြီး ဆက်လက်တိုးတက်စေရန် တာဝန်ယူကာ Managed Provider က Operation နှင့် Support ဆောင်ရွက်နိုင်ပါတယ်။"
       ],
       [
-        "Acquire arranges internal or external resources; supplier management coordinates dependencies; the operating model assigns capabilities and responsibilities. The organization's value chain can use a subset of activities where other parties provide the remaining work under agreed relationships.",
-        "Acquire က Internal သို့မဟုတ် External Resource ရယူစီစဉ်ပြီး Supplier Management က မှီခိုမှုများ ညှိပါ။ Operating Model က Capability နှင့် တာဝန်ကို ခွဲဝေပါတယ်။ အခြားဖက်များနှင့် သဘောတူထားသည့် Relationship အရ ကျန်သောအလုပ် ပံ့ပိုးလျှင် Organization ၏ Value Chain မှာ Activity အချို့ကိုသာ ကိုယ်တိုင် ဆောင်ရွက်နိုင်ပါတယ်။"
+        "Acquire arranges internal or external resources; supplier management coordinates dependencies; the operating model assigns capabilities and responsibilities. Individual value streams select and may repeat suitable value-chain activities, including contributions from partners under agreed arrangements.",
+        "Acquire က အတွင်း/ပြင်ပ Resource ရယူစီစဉ်ပြီး Supplier Management က မှီခိုမှုများ ညှိပါတယ်။ Operating Model က Capability နဲ့ တာဝန်တွေ ခွဲဝေပါတယ်။ Value Stream တစ်ခုစီက သင့်တော်တဲ့ Value Chain Activity တွေကို ရွေးပြီး လိုသလို ထပ်ဆောင်ရွက်နိုင်ပါတယ်။ Partner တွေရဲ့ သဘောတူထားသော ပံ့ပိုးမှုလည်း ပါဝင်နိုင်ပါတယ်။"
       ],
       [
         "For the publisher as a whole, releasing publications to readers directly supports its purpose; internal storage provision enables that work. From the managed storage provider's perspective a similar storage flow may be core. Improve the actual shared flows by improving work design, practice capabilities and service arrangements.",

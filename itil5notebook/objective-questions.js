@@ -1500,32 +1500,32 @@ window.NOTEBOOK_OBJECTIVE_QUESTIONS = [
   [
     "5.1.3",
     [
-      "In a complex context where cause and effect are uncertain, which approach is generally appropriate?",
-      "အကြောင်းနှင့် အကျိုး ဆက်စပ်ပုံ မသေချာသည့် Complex Context တွင် ယေဘုယျအားဖြင့် ဘယ်နည်းလမ်း သင့်လျော်သလဲ။"
+      "Which description best fits a complex context?",
+      "Complex Context ကို ဘယ်ဖော်ပြချက်က အကိုက်ညီဆုံးလဲ။"
     ],
     2,
     [
       [
-        "Apply a repeatable procedure for known cases",
-        "သိပြီးသား အမှုများအတွက် ထပ်လုပ်နိုင်သော Procedure သုံးခြင်း",
+        "Cause and effect are understood; standard procedures work",
+        "အကြောင်းအကျိုးကို နားလည်ထား၍ စံလုပ်ထုံးလုပ်နည်းကို သုံးနိုင်",
         "Repeatable procedures work best where the context is stable and understood.",
         "တည်ငြိမ်ပြီး နားလည်ထားသော Context တွင် Procedure သုံးခြင်း ပိုသင့်လျော်သည်။"
       ],
       [
-        "Select a definitive cause before trying any response",
-        "တုံ့ပြန်မှု မစမ်းမီ အကြောင်းရင်း အပြီးသတ်ရွေးခြင်း",
+        "Cause and effect can be determined by appropriate expertise",
+        "သင့်တော်သော ကျွမ်းကျင်မှုဖြင့် အကြောင်းအကျိုးကို ဖော်ထုတ်နိုင်",
         "Complexity may prevent confidently determining the cause in advance.",
         "Complexity ကြောင့် အကြောင်းရင်းကို ကြိုတင် ယုံကြည်စွာ ဆုံးဖြတ်ရန် ခက်နိုင်သည်။"
       ],
       [
-        "Try bounded experiments and learn from feedback",
-        "အကန့်အသတ်ဖြင့် စမ်းသပ်ပြီး Feedback မှ သင်ယူခြင်း",
+        "Cause and effect are uncertain; patterns emerge through experimentation",
+        "အကြောင်းအကျိုး မသေချာဘဲ စမ်းသပ်မှုမှ Pattern များ ပေါ်လာနိုင်",
         "Controlled experiments and feedback help discover patterns and adapt.",
         "ထိန်းချုပ်ထားသော စမ်းသပ်မှုနှင့် Feedback က Pattern ရှာပြီး ပြောင်းလဲရန် ကူညီသည်။"
       ],
       [
-        "Prioritize emergency stabilization over all investigation",
-        "ဆန်းစစ်မှုအားလုံးထက် အရေးပေါ် တည်ငြိမ်အောင်လုပ်ခြင်း ဦးစားပေးခြင်း",
+        "The situation is uncontrolled and needs immediate stabilization",
+        "အခြေအနေကို မထိန်းနိုင်ဘဲ ချက်ချင်း တည်ငြိမ်အောင်လုပ်ရန်လို",
         "Emergency stabilization primarily fits an already chaotic or uncontrolled disruption.",
         "အရေးပေါ် တည်ငြိမ်အောင်လုပ်မှုက မထိန်းနိုင်သေးသည့် Chaotic Disruption နှင့် ပိုကိုက်ညီသည်။"
       ]
@@ -1568,8 +1568,8 @@ window.NOTEBOOK_OBJECTIVE_QUESTIONS = [
   [
     "5.3.1",
     [
-      "What is an appropriate starting point when mapping a value stream for improvement?",
-      "တိုးတက်မှုအတွက် Value Stream Mapping စလျှင် သင့်လျော်သော အစက ဘာလဲ။"
+      "What is a primary purpose of value stream mapping?",
+      "Value Stream Mapping ၏ အဓိကရည်ရွယ်ချက်တစ်ခုက ဘာလဲ။"
     ],
     3,
     [
@@ -1592,10 +1592,10 @@ window.NOTEBOOK_OBJECTIVE_QUESTIONS = [
         "တစ်ဦးစီ Target ဖြင့် အစအဆုံး လက်ရှိ Flow ကို မမြင်နိုင်ပါ။"
       ],
       [
-        "Define the outcome and scope, then map actual work",
-        "ရလဒ်နှင့် စမှတ်ဆုံးမှတ် သတ်မှတ်ပြီး အမှန်တကယ် အလုပ်ကို Map ရေးခြင်း",
-        "A clear stream and current-state evidence establish a basis for improvement.",
-        "Stream ရှင်းလင်းမှုနှင့် လက်ရှိအထောက်အထားက တိုးတက်မှုအတွက် အခြေခံဖြစ်သည်။"
+        "Make actual flow and waste visible to guide improvement",
+        "လက်တွေ့ Flow နဲ့ ဖြုန်းတီးမှုကို မြင်သာစေပြီး တိုးတက်ရေး လမ်းညွှန်ခြင်း",
+        "Mapping provides evidence about actual work, waiting and handoffs.",
+        "Mapping က လက်တွေ့အလုပ်၊ စောင့်ချိန်နဲ့ တာဝန်လွှဲပြောင်းမှု အထောက်အထား ရစေပါတယ်။"
       ]
     ]
   ],
@@ -1704,34 +1704,34 @@ window.NOTEBOOK_OBJECTIVE_QUESTIONS = [
   [
     "6.1.3",
     [
-      "During Acquire, a team uses AI to select and organize relevant vendor documents for human evaluation. Which AI capability is most directly demonstrated?",
-      "Acquire လုပ်နေချိန် Team က လူများ အကဲဖြတ်နိုင်ရန် သက်ဆိုင်ရာ Vendor Document များကို AI ဖြင့် ရွေးချယ်စုစည်းသည်။ ဘယ် AI Capability ကို အဓိက ဖော်ပြသလဲ။"
+      "A team must acquire a suitable platform. How should AI support selecting suppliers while retaining accountable human evaluation?",
+      "Team က သင့်တော်တဲ့ Platform ရယူဖို့ လိုပါတယ်။ Supplier ရွေးချယ်ရာမှာ တာဝန်ခံလူသား စစ်ဆေးဆုံးဖြတ်မှုကို ထိန်းထားရင်း AI ကို ဘယ်လို အသုံးချသင့်သလဲ။"
     ],
     0,
     [
       [
-        "Curation",
-        "Curation",
-        "Selecting and organizing existing information is curation.",
-        "ရှိပြီးသား သတင်းအချက်အလက် ရွေးချယ်စုစည်းမှုက Curation ဖြစ်သည်။"
+        "Organize authorized supplier evidence and compare fit against requirements for human validation",
+        "ခွင့်ပြုထားသော Supplier အထောက်အထား စုစည်းပြီး လိုအပ်ချက်နဲ့ ကိုက်ညီမှုကို နှိုင်းယှဉ်ကာ လူက အတည်ပြုစစ်ဆေးရန်",
+        "Curation and cognition support an informed Acquire decision; accountable people verify evidence and decide.",
+        "Curation နဲ့ Cognition က Acquire ဆုံးဖြတ်ချက်ကို ကူညီပြီး တာဝန်ခံသူတွေက အထောက်အထား စစ်ဆေးဆုံးဖြတ်ပါတယ်။"
       ],
       [
-        "Creation",
-        "Creation",
-        "Creation primarily generates new material rather than selecting existing documents.",
-        "Creation က ရှိပြီးသား Document ရွေးခြင်းထက် Content အသစ် ဖန်တီးမှု အဓိက ဖြစ်သည်။"
+        "Generate a prototype before assessing supplier fit",
+        "Supplier ကိုက်ညီမှု မစစ်မီ Prototype ဖန်တီးရန်",
+        "Prototype work can support design or build but misses the immediate acquisition decision.",
+        "Prototype က Design သို့မဟုတ် Build ကို ကူညီနိုင်ပေမယ့် လက်ရှိ Acquire ဆုံးဖြတ်ချက်ကို မဖြေရှင်းပါ။"
       ],
       [
-        "Clarification",
-        "Clarification",
-        "Clarification makes meaning understandable, beyond organizing source documents.",
-        "Clarification က Source Document စုစည်းခြင်းထက် အဓိပ္ပါယ်ကို နားလည်စေခြင်း ဖြစ်သည်။"
+        "Explain the preferred supplier brochure without comparing evidence",
+        "အထောက်အထား မနှိုင်းဘဲ နှစ်သက်ရာ Supplier Brochure ရှင်းပြရန်",
+        "Clarifying material alone does not assess alternative suppliers against requirements.",
+        "အကြောင်းအရာရှင်းပြရုံနဲ့ Supplier အမျိုးမျိုးရဲ့ လိုအပ်ချက်ကိုက်ညီမှုကို မစစ်နိုင်ပါ။"
       ],
       [
-        "Coordination",
-        "Coordination",
-        "Coordination organizes connected tasks or activities, not the information selection itself.",
-        "Coordination က ဆက်စပ် Task သို့မဟုတ် Activity များ ညှိနှိုင်းပေးပြီး အချက်အလက် ကိုယ်တိုင် ရွေးစုခြင်း မဟုတ်ပါ။"
+        "Coordinate rollout tasks before the supplier decision",
+        "Supplier မရွေးမီ Rollout လုပ်ငန်းများ ညှိနှိုင်းရန်",
+        "Coordination can support readiness later, but does not replace evaluating acquisition options.",
+        "Coordination က နောက်ပိုင်း အသင့်ဖြစ်ရေးကူညီနိုင်ပေမယ့် Acquire ရွေးချယ်စရာများ ဆန်းစစ်ခြင်းကို အစားမထိုးပါ။"
       ]
     ]
   ],

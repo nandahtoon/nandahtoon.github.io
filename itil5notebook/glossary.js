@@ -116,8 +116,8 @@ window.NOTEBOOK_GLOSSARY = [
       "1.2.4"
     ],
     "definition": [
-      "Tangible resources for which ownership passes to the consumer.",
-      "Goods ဆိုတာ Consumer ထံ ပိုင်ဆိုင်မှုလွှဲပေးသော မြင်သာထိတွေ့နိုင်သည့် ပစ္စည်းများ ဖြစ်ပါတယ်။"
+      "Tangible resources available for ownership transfer to the consumer.",
+      "Goods ဆိုတာ Consumer ထံ ပိုင်ဆိုင်မှုလွှဲပေးနိုင်တဲ့ မြင်သာထိတွေ့နိုင်သော ပစ္စည်းတွေ ဖြစ်ပါတယ်။"
     ],
     "distinction": [
       "An outright purchased monitor differs from rented equipment.",
@@ -506,8 +506,8 @@ window.NOTEBOOK_GLOSSARY = [
       "1.4.3"
     ],
     "definition": [
-      "The portion of actions visible from one party's perspective in a journey.",
-      "Band of Visibility ဆိုတာ Service Journey အတွင်း တစ်ဖက်စီက မြင်နိုင်သော လုပ်ဆောင်မှုအပိုင်း ဖြစ်ပါတယ်။"
+      "Supplemental study explanation: the part of service-journey actions visible from a participant's perspective; visibility depends on the arrangement.",
+      "ဖြည့်စွက်လေ့လာချက်အရ Service Journey ထဲမှာ ပါဝင်သူတစ်ဖက်က မြင်နိုင်တဲ့ လုပ်ဆောင်မှုအပိုင်းပါ။ ဘယ်အပိုင်းတွေ မြင်နိုင်သလဲဆိုတာ သက်ဆိုင်ရာ သဘောတူညီချက်နဲ့ အခြေအနေပေါ် မူတည်ပါတယ်။"
     ],
     "distinction": [
       "Provider may see internal queue steps that the consumer cannot see.",
