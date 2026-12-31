@@ -126,6 +126,8 @@ function recapAnswer(question,answer){return put(node("section","module-recap-ch
 // Case practice is deliberately transient and independent of formal exam scoring.
 const casebook=Array.isArray(window.NOTEBOOK_CASEBOOK)?window.NOTEBOOK_CASEBOOK:[];
 const validPair=p=>Array.isArray(p)&&p.length===2&&p.every(x=>typeof x==="string"&&x.trim());
+const nextSteps=window.NOTEBOOK_NEXT_STEPS;
+const nextStepsReady=!!nextSteps&&[nextSteps.title,nextSteps.scope,nextSteps.terms?.title,nextSteps.terms?.exercise].every(validPair)&&Array.isArray(nextSteps.terms.items)&&nextSteps.terms.items.length===2&&nextSteps.terms.items.every(validPair)&&Array.isArray(nextSteps.sections)&&nextSteps.sections.length===4&&new Set(nextSteps.sections.map(s=>s?.id)).size===4&&nextSteps.sections.every(s=>s&&typeof s.id==="string"&&s.id.trim()&&[s.title,s.intro].every(validPair)&&Array.isArray(s.points)&&s.points.length&&s.points.every(validPair));
 const caseRows=new Map(casebook.filter(c=>{
  const chapter=content.chapters.find(r=>r[0]===c?.module);
  return !!chapter&&validPair(c.title)&&validPair(c.scenario)&&Array.isArray(c.walkthrough)&&c.walkthrough.length>0&&c.walkthrough.every(validPair)&&Array.isArray(c.questions)&&c.questions.length>0&&c.questions.every(q=>Array.isArray(q)&&q.length===4&&chapter[3].includes(q[0])&&validPair(q[1])&&Number.isInteger(q[2])&&q[2]>=0&&q[2]<4&&Array.isArray(q[3])&&q[3].length===4&&q[3].every(a=>Array.isArray(a)&&a.length===4&&a.every(v=>typeof v==="string"&&v.trim())));
@@ -316,11 +318,9 @@ function lifecycleContextMatrix(inDrawer=false){
  }panel.append(table);return panel;
 }
 
-function appliedSourceLink(){
- const a=node("a","applied-source-link",t("Supplementary Udemy course (third-party)","ထပ်ဆောင်း Udemy သင်တန်း (ပြင်ပရင်းမြစ်)"));a.href=appliedSource.url;return a;
-}
 function appliedAttribution(){
- const info=put(node("section","applied-source"),node("h3","",t("About these exercises","ဤလေ့ကျင့်ခန်းများအကြောင်း")),node("p","",t("Original independent applied reasoning. All 100 video transcripts across 9 sections, 2 resource articles and 16 offered resource files (15 PDFs and 1 XLSX) were reviewed: instructional sections of the 99-page manual and 22-page practice guide, 13 other PDF references (29 text pages), and a 4-sheet mapping worksheet. Mock/self-check items, paid test/quiz questions and answer keys excluded. No course transcript, illustration, worksheet layout, quiz or mock question is reproduced. This is supplementary learning, not an official PeopleCert resource, new syllabus coverage or exam score.","အပိုင်း ၉ ခုလုံးမှ Video Transcript ၁၀၀၊ Resource Article ၂ ခုနှင့် ရရှိနိုင်သော Resource File ၁၆ ခု (PDF ၁၅ ခု၊ XLSX ၁ ခု) ကို လေ့လာထားသည်။ စာမျက်နှာ ၉၉ ရှိ Manual၊ စာမျက်နှာ ၂၂ ရှိ Practice Guide တို့၏ သင်ကြားရေးအပိုင်းများ၊ အခြား PDF Reference ၁၃ ခု (စာသားပါ စာမျက်နှာ ၂၉) နှင့် Sheet ၄ ခုပါ Mapping Worksheet တို့ ပါဝင်သည်။ Mock/Self-check၊ အခပေး Test/Quiz မေးခွန်းများနှင့် အဖြေ Key များ ချန်ထားသည်။ ကိုယ်ပိုင် အသုံးချလေ့ကျင့်ခန်းများသာ ဖန်တီးထားပြီး Transcript၊ သင်တန်းပုံ၊ Worksheet Layout၊ Quiz နှင့် Mock မေးခွန်းများကို ပြန်ကူးယူမထားပါ။ ထပ်ဆောင်း လေ့လာမှုသာဖြစ်ပြီး PeopleCert တရားဝင်ရင်းမြစ်၊ သင်ရိုးအသစ် သို့မဟုတ် စာမေးပွဲအမှတ် မဟုတ်ပါ။")),appliedSourceLink());return info;
+ const text=nextStepsReady?t(...nextSteps.terms.exercise):t("Original fictional examples for independent learning; not scored, not official exam items.","သီးခြား လေ့လာရန် ဖန်တီးထားသော ဖြစ်ရပ်နမူနာများသာ ဖြစ်ပါတယ်။ အမှတ်မပေးပါ၊ တရားဝင်စာမေးပွဲမေးခွန်းများ မဟုတ်ပါ။");
+ return put(node("section","applied-source"),node("h3","",t("About these exercises","ဤလေ့ကျင့်ခန်းများအကြောင်း")),node("p","",text));
 }
 function exercisesForModule(num){
  const chapter=content.chapters.find(c=>c[0]===num);return chapter?appliedExercises.filter(r=>r.objectives.some(id=>chapter[3].includes(id))):[];
@@ -339,7 +339,7 @@ function showAppliedExercises(num=null,trigger=null){
  if(records.some(r=>r.id==="S01")){const matrix=lifecycleContextMatrix(true);if(matrix)list.append(matrix)}
  for(const r of records){
   const panel=put(node("details","applied-exercise"),node("summary","",t(...r.title)));panel.dataset.exerciseId=r.id;
-  panel.append(node("small","applied-topic",t("Supplementary topic: ","ထပ်ဆောင်း အကြောင်းအရာ: ")+r.sourceTopic),node("h3","",t("Scenario","အခြေအနေ နမူနာ")),node("p","applied-scenario",t(...r.scenario)),node("h3","",t("Your task","သင်စဉ်းစားရမည့် အချက်")),node("p","applied-task",t(...r.task)));
+  panel.append(node("small","applied-topic",t("Learning topic: ","လေ့လာရမည့် အကြောင်းအရာ: ")+r.sourceTopic),node("h3","",t("Scenario","အခြေအနေ နမူနာ")),node("p","applied-scenario",t(...r.scenario)),node("h3","",t("Your task","သင်စဉ်းစားရမည့် အချက်")),node("p","applied-task",t(...r.task)));
   const reveal=put(node("details","applied-reveal"),node("summary","",t("Reveal suggested reasoning","နမူနာ စဉ်းစားပုံ ကြည့်ရန်")));
   const steps=node("ol","applied-reasoning");for(const pair of r.reasoning)steps.append(node("li","",t(...pair)));
   reveal.append(steps,node("h3","",t("Takeaway","အဓိက မှတ်သားရန်")),node("p","applied-takeaway",t(...r.takeaway)));panel.append(reveal,node("h3","",t("Related syllabus objectives","ဆက်စပ် သင်ရိုးအချက်များ")));
@@ -350,17 +350,28 @@ function showAppliedExercises(num=null,trigger=null){
 }
 
 function sourceGuide(disclaimer){
- const d=window.NOTEBOOK_SOURCE_GUIDE;const panel=put(node("details","toc-about"),node("summary","",d?t(...d.title):t("About this notebook","မှတ်စုစာအုပ်အကြောင်း")),node("p","",disclaimer));
- if(!d||!Array.isArray(d.sources))return panel;
- panel.append(node("p","source-status",t(...d.status)));
- for(const [title,url,en,mm] of d.sources){
-  const item=put(node("section","source-entry"),node("h3","",title),node("p","",t(en,mm)));
-  if(url){const link=node("a","source-link",t("Official course page","တရားဝင် သင်တန်းစာမျက်နှာ"));link.href=url;item.append(link)}
-  panel.append(item);
- }
- if(appliedReady){const item=put(node("section","source-entry applied-source-entry"),node("h3","",appliedSource.title),node("p","",t("Third-party supplementary course. All 100 video transcripts across 9 sections, 2 resource articles and 16 offered resource files (15 PDFs and 1 XLSX) were reviewed: instructional sections of the 99-page manual and 22-page practice guide, 13 other PDF references (29 text pages), and a 4-sheet mapping worksheet. Mock/self-check items, paid test/quiz questions and answer keys excluded. Exercises independently authored; not official PeopleCert or a syllabus edition.","အပိုင်း ၉ ခုလုံးမှ Video Transcript ၁၀၀၊ Resource Article ၂ ခုနှင့် ရရှိနိုင်သော Resource File ၁၆ ခု (PDF ၁၅ ခု၊ XLSX ၁ ခု) ကို လေ့လာထားသည်။ စာမျက်နှာ ၉၉ ရှိ Manual၊ စာမျက်နှာ ၂၂ ရှိ Practice Guide တို့၏ သင်ကြားရေးအပိုင်းများ၊ အခြား PDF Reference ၁၃ ခု (စာသားပါ စာမျက်နှာ ၂၉) နှင့် Sheet ၄ ခုပါ Mapping Worksheet တို့ ပါဝင်သည်။ Mock/Self-check၊ အခပေး Test/Quiz မေးခွန်းများနှင့် အဖြေ Key များ ချန်ထားသည်။ App လေ့ကျင့်ခန်းများကို ကိုယ်ပိုင်ရေးသားထားသည်။ PeopleCert တရားဝင်ရင်းမြစ် သို့မဟုတ် သင်ရိုး Version မဟုတ်ပါ။")),appliedSourceLink());panel.append(item)}
- panel.append(node("h3","",t("Editorial policy","တည်းဖြတ်ရေးမူဝါဒ")),node("p","",t(...d.policy)),node("h3","",t("Quality checks & reporting","အရည်အသွေး စစ်ဆေးမှုနှင့် အသိပေးခြင်း")),node("p","",t(...d.review)));
+ const terms=nextStepsReady?nextSteps.terms:null;
+ const panel=put(node("details","toc-about"),node("summary","",terms?t(...terms.title):t("Terms & conditions","အသုံးပြုမှု စည်းကမ်းချက်များ")));
+ if(terms){for(const pair of terms.items)panel.append(node("p","terms-item",t(...pair)));if(!storageAvailable)panel.append(node("p","",t("Reading position cannot be saved.","ဖတ်လက်စနေရာ မသိမ်းနိုင်ပါ။")))}
+ else panel.append(node("p","",disclaimer));
+ // Detailed provenance remains in the data and repository documentation, not the reader disclosure.
+ const source=window.NOTEBOOK_SOURCE_GUIDE?.sources?.[0];
+ if(source?.[1]&&source[1].startsWith("https://www.peoplecert.org/")){const official=node("a","source-link",t("Official study information","တရားဝင် သင်ယူမှု အချက်အလက်"));official.href=source[1];panel.append(official)}
  const link=node("a","source-link",t("Project repository","Project Repository"));link.href="https://github.com/nandahtoon/nandahtoon.github.io";panel.append(link);return panel;
+}
+function showNextSteps(trigger=null){
+ if(!nextStepsReady)return;
+ beginReference(trigger);toc.dataset.view="next-steps";toc.replaceChildren();
+ const title=node("h2","",t(...nextSteps.title));title.id="toc-title";title.tabIndex=-1;
+ const back=control("back",referenceBackLabel(),returnReference);
+ const close=control("close",t("Close next steps","ဆက်လက်တိုးတက်ရေး ပိတ်ရန်"),closeReference);
+ const head=put(node("div","toc-head next-steps-head"),back,title,close),list=node("div","toc-list next-steps-list");
+ list.append(node("p","next-steps-scope",t(...nextSteps.scope)));
+ for(const section of nextSteps.sections){
+  const points=node("ul","next-steps-points");for(const pair of section.points)points.append(node("li","",t(...pair)));
+  const card=put(node("section","next-steps-card"),node("h3","",t(...section.title)),node("p","",t(...section.intro)),points);card.dataset.section=section.id;list.append(card);
+ }
+ toc.append(head,list);if(!toc.open)toc.showModal();clearTimeout(toolbarTimer);title.focus({preventScroll:true});
 }
 
 function moduleRecap(num){
@@ -568,6 +579,7 @@ function fillToc(){
   if(window.NOTEBOOK_TIMED?.ready){const timed=button(t("Timed practice","အချိန်သတ်မှတ် လေ့ကျင့်ရန်"),()=>{toc.close();clearTimeout(toolbarTimer);window.NOTEBOOK_TIMED.open(id=>{const i=pages.findIndex(p=>p.row[0]===id);if(i>=0)openPage(i)})},"timed-access");references.append(timed);}
   if(appliedReady){references.append(button(t("Applied exercises","လက်တွေ့ အသုံးချမှု"),e=>showAppliedExercises(null,e.currentTarget),"applied-access"));}
   if(clinicReady)references.append(button(t("Precision clinic","ကွာခြားချက်"),e=>showPrecisionClinic(e.currentTarget),"clinic-access"));
+  if(nextStepsReady)references.append(button(t(...nextSteps.title),e=>showNextSteps(e.currentTarget),"next-steps-access"));
   if(references.children.length)toc.append(references);
   if(examReady){
     const filter=node("select","exam-filter");filter.setAttribute("aria-label",t("Filter by exam area or self-rating","သင်ရိုးအပိုင်း သို့မဟုတ် အကဲဖြတ်မှုအလိုက် စစ်ရန်"));
@@ -586,8 +598,8 @@ function fillToc(){
     const fullscreen=control("fullscreen",document.fullscreenElement?t("Exit full screen","မျက်နှာပြင်အပြည့်မှ ထွက်ရန်"):t("Full screen","မျက်နှာပြင်အပြည့်"),async()=>{toc.close();try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}});
     fullscreen.classList.add("drawer-action");extras.append(fullscreen);
   }
-  const sources=button(t("About & sources","ရင်းမြစ်များ"),()=>{const panel=list.querySelector(".toc-about");if(!panel)return;panel.open=true;const summary=panel.querySelector("summary");summary.focus({preventScroll:true});summary.scrollIntoView({block:"start",inline:"nearest",behavior:"auto"})},"source-access");extras.append(sources);
-  extras.append(node("small","release-label","Notebook v27 · Linked glossary & navigation"));
+  const sources=button(t("Terms & conditions","အသုံးပြုမှု စည်းကမ်းချက်များ"),()=>{const panel=list.querySelector(".toc-about");if(!panel)return;panel.open=true;const summary=panel.querySelector("summary");summary.focus({preventScroll:true});summary.scrollIntoView({block:"start",inline:"nearest",behavior:"auto"})},"source-access");extras.append(sources);
+  extras.append(node("small","release-label","Notebook v29 · Next steps"));
   toc.append(extras);fill();
 }
 function showToc(){
