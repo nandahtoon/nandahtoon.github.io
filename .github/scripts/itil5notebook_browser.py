@@ -6,12 +6,25 @@ from playwright.sync_api import sync_playwright
 # Simulate a previously installed cache-first release on the same origin and scope.
 legacy=False
 stale_index=False
-stale_index_html=b'<!doctype html><meta name="notebook-release" content="35"><main id="stale-index">STALE EDGE INDEX</main>'
+stale_launcher=False
+previous_release=False
+previous_worker="\"use strict\";\nconst CACHE=\"itil5notebook-shell-v36\";\nconst ROOT=new URL(self.registration.scope);\nconst FILES=[\"./\",\"./index.html\",\"./?v=36\",\"./notebook.css?v=36\",\"./notebook.js?v=36\",\"./readiness.js?v=36\",\"./next-steps.js?v=36\",\"./concept-map.js?v=36\",\"./value-stream-lab.js?v=36\",\"./precision-clinic.js?v=36\",\"./applied-exercises.js?v=36\",\"./timed-forms.js?v=36\",\"./timed-practice.js?v=36\",\"./objective-questions.js?v=36\",\"./deep-lessons.js?v=36\",\"./glossary.js?v=36\",\"./source-guide.js?v=36\",\"./practice-atlas.js?v=36\",\"./content.js?v=36\",\"./diagram.js?v=36\",\"./exam-focus-category4.js?v=36\",\"./exam-focus-other.js?v=36\",\"./module-recaps.js?v=36\",\"./module-casebook.js?v=36\",\"./module-visuals.js?v=36\",\"./experience-cases.js?v=36\",\"./manifest.webmanifest?v=36\",\"./icon.svg\",\"./icon-192.png\",\"./icon-512.png\"];\n// A release is activated only after its complete, versioned offline shell was fetched fresh.\nself.addEventListener(\"install\",event=>event.waitUntil(\n  caches.open(CACHE).then(cache=>cache.addAll(FILES.map(path=>new Request(new URL(path,ROOT),{cache:\"reload\"})))).then(()=>self.skipWaiting())\n));\nself.addEventListener(\"activate\",event=>event.waitUntil(\n  caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith(\"itil5notebook-shell-\")&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())\n));\n// A new navigation must try the live page instead of getting stuck on an old cached shell.\n// The exact release's precached index is a stable offline fallback.\nasync function navigation(request){\n  const abort=new AbortController();\n  const timer=setTimeout(()=>abort.abort(),2800);\n  try{\n    const response=await fetch(request,{cache:\"no-store\",signal:abort.signal});\n    if(response.ok)return response;\n    throw new Error(\"Navigation unavailable\");\n  }catch{\n    return (await caches.open(CACHE)).match(new URL(\"./index.html\",ROOT)).then(response=>response||Response.error());\n  }finally{clearTimeout(timer)}\n}\nself.addEventListener(\"fetch\",event=>{\n  if(event.request.method!==\"GET\"||!event.request.url.startsWith(ROOT.href))return;\n  if(event.request.mode===\"navigate\"){event.respondWith(navigation(event.request));return}\n  event.respondWith(caches.open(CACHE).then(cache=>cache.match(event.request)).then(response=>response||fetch(event.request)));\n});\n\nself.addEventListener(\"message\",event=>{if(event.data?.type===\"notebook-version\")event.ports[0]?.postMessage({release:\"36\"})});\n".encode('utf-8')
+stale_index_html=b'<!doctype html><meta name="notebook-release" content="36"><main id="stale-index">STALE EDGE INDEX</main>'
 legacy_html=b'<meta charset="utf-8"><link rel="stylesheet" href="notebook.css"><main id="old-shell">OLD NOTEBOOK</main><script src="notebook.js"></script>'
 legacy_worker=b"""const CACHE='itil5notebook-shell-v3';self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','./index.html','./notebook.css','./notebook.js'])).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('fetch',e=>{if(e.request.url.startsWith(self.registration.scope))e.respondWith(caches.match(e.request,{cacheName:CACHE}).then(x=>x||fetch(e.request)))})"""
 class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
-        if stale_index and self.path=="/itil5notebook/index.html":
+        if previous_release and self.path in ("/itil5notebook/notebook.js?v=36","/itil5notebook/manifest.webmanifest?v=36"):
+            name=self.path.split("/")[-1].split("?")[0];body=Path("itil5notebook",name).read_bytes().replace(b"Notebook v37",b"Notebook v36").replace(b"v=37",b"v=36")
+            kind="application/javascript" if name.endswith(".js") else "application/manifest+json"
+            self.send_response(200);self.send_header("Content-Type",kind);self.send_header("Content-Length",str(len(body)));self.end_headers();self.wfile.write(body);return
+        if previous_release and self.path in ("/itil5notebook/","/itil5notebook/index.html","/itil5notebook/?v=36","/itil5notebook/sw.js"):
+            if self.path.endswith("sw.js"):
+                body,kind=previous_worker,"application/javascript"
+            else:
+                body=Path("itil5notebook/index.html").read_bytes().replace(b"v=37",b"v=36").replace(b'content="37"',b'content="36"');kind="text/html"
+            self.send_response(200);self.send_header("Content-Type",kind);self.send_header("Content-Length",str(len(body)));self.end_headers();self.wfile.write(body);return
+        if (stale_index and self.path=="/itil5notebook/index.html") or (stale_launcher and self.path=="/itil5notebook/?v=37"):
             self.send_response(200);self.send_header("Content-Type","text/html");self.send_header("Content-Length",str(len(stale_index_html)));self.end_headers();self.wfile.write(stale_index_html);return
         if legacy:
             body_type={
@@ -124,25 +137,71 @@ with sync_playwright() as p:
     if engine=="chromium":
         stale_index=True
         edge_ctx=browser.new_context(viewport={"width":390,"height":844})
-        edge_page=edge_ctx.new_page();edge_page.goto(url+"?v=36")
+        edge_page=edge_ctx.new_page();edge_page.goto(url+"?v=37")
         edge_page.evaluate("navigator.serviceWorker.ready")
         edge_page.wait_for_function("navigator.serviceWorker.controller !== null")
-        assert edge_page.locator('meta[name="notebook-release"]').get_attribute("content")=="36"
+        assert edge_page.locator('meta[name="notebook-release"]').get_attribute("content")=="37"
         # Verify the canonical offline fallback after the worker claims the live page.
-        cached_release=edge_page.evaluate("""async()=>{const cache=await caches.open('itil5notebook-shell-v36');const r=await cache.match(new URL('index.html',location.href));if(!r)return null;const text=await r.text();return (text.match(/name="notebook-release" content="(\d+)"/)||[])[1]||null}""")
-        print(engine,"rolling edge cache release",cached_release,flush=True)
-        assert cached_release=="36",f"Installed current worker with stale offline HTML {cached_release}"
+        cached_releases=edge_page.evaluate("""async()=>{const cache=await caches.open('itil5notebook-shell-v37');return Promise.all(['./','index.html','?v=37'].map(async alias=>{const r=await cache.match(new URL(alias,location.href));if(!r)return null;const text=await r.text();return (text.match(/name="notebook-release" content="(\d+)"/)||[])[1]||null}))}""")
+        print(engine,"rolling edge cache releases",cached_releases,flush=True)
+        assert cached_releases==["37","37","37"]
         edge_page.evaluate("""()=>localStorage.setItem('itil5-notebook-v1',JSON.stringify({id:'4.4.11',lang:'mm',theme:'night'}))""")
-        edge_ctx.set_offline(True);edge_page.goto(url+"?v=36")
-        assert edge_page.locator('meta[name="notebook-release"]').get_attribute("content")=="36"
+        # A stale HTTP 200 from the unversioned edge must not downgrade a current worker.
+        edge_page.goto(url+"index.html")
+        assert edge_page.locator('meta[name="notebook-release"]').get_attribute("content")=="37"
         assert edge_page.locator(".spread").get_attribute("data-objective")=="4.4.11"
-        assert edge_page.locator("html").get_attribute("lang")=="my" and edge_page.locator("html").get_attribute("data-theme")=="night"
+        edge_ctx.set_offline(True)
+        for launch in (url+"?v=37",url,url+"index.html"):
+            edge_page.goto(launch)
+            assert edge_page.locator('meta[name="notebook-release"]').get_attribute("content")=="37"
+            assert edge_page.locator(".spread").get_attribute("data-objective")=="4.4.11"
+            assert edge_page.locator("html").get_attribute("lang")=="my" and edge_page.locator("html").get_attribute("data-theme")=="night"
         edge_ctx.close();stale_index=False
-        print(engine,"rolling edge fresh versioned shell / warm offline reading place, language and theme PASS",flush=True)
+        print(engine,"rolling edge fresh versioned shell / stale online rejection / all offline launch aliases / reading place, language and theme PASS",flush=True)
+        # Install the actual previous V36 worker before rolling V37 onto the same origin.
+        previous_release=True
+        migrate_ctx=browser.new_context(viewport={"width":390,"height":844})
+        mp=migrate_ctx.new_page();mp.goto(url+"?v=36")
+        mp.evaluate("navigator.serviceWorker.ready")
+        mp.wait_for_function("navigator.serviceWorker.controller !== null")
+        assert mp.locator('meta[name="notebook-release"]').get_attribute("content")=="36"
+        prev_result={"schema":"itil5-readiness-summary-v1","attempts":[{"id":"synthetic-migration","source":"Synthetic fixture","label":"Migration check","date":"2026-01-01","total":40,"correct":39,"incorrect":1,"skipped":0,"unanswered":0,"minutes":40,"threshold":None,"exposure":"unverified","gaps":[{"id":"4.4.11","reason":"wrong"}]}]}
+        mp.evaluate("""fixture=>{localStorage.setItem('itil5-notebook-v1',JSON.stringify({id:'4.4.11',lang:'en',theme:'night'}));localStorage.setItem('itil5-notebook-external-readiness-v1',JSON.stringify(fixture))}""",prev_result)
+        mp.reload()
+        ensure_toolbar(mp);mp.locator("#tools button").first.click();mp.locator(".readiness-access").click()
+        target=mp.locator(".readiness-targeted")
+        assert target.locator(".targeted-body").get_attribute("data-objective")=="4.4.11"
+        target.locator(".case-choice").first.click();target.locator(".case-check").click()
+        assert "1/1 checked" in target.locator(".targeted-status").inner_text()
+        progress=mp.evaluate("localStorage.getItem('itil5-notebook-targeted-drill-v1')")
+        imported=mp.evaluate("localStorage.getItem('itil5-notebook-external-readiness-v1')")
+        assert progress and imported
+        previous_release=False;stale_index=True;stale_launcher=True
+        # If even the version-qualified launcher is stale, installation must fail and retain V36.
+        rejected=mp.evaluate("""async()=>{const reg=await navigator.serviceWorker.ready;const failed=new Promise(resolve=>{reg.addEventListener('updatefound',()=>{const w=reg.installing;if(!w)return resolve(false);const state=()=>{if(w.state==='redundant')resolve(true);else if(w.state==='activated')resolve(false)};w.addEventListener('statechange',state);state()},{once:true})});await reg.update();return Promise.race([failed,new Promise(resolve=>setTimeout(()=>resolve(false),8000))])}""")
+        assert rejected, "Mismatched versioned launcher must reject installation"
+        assert mp.evaluate("""async()=>{const ks=await caches.keys();return ks.includes('itil5notebook-shell-v36')&&!ks.includes('itil5notebook-shell-v37')}""")
+        migrate_ctx.set_offline(True);mp.goto(url+"?v=36")
+        assert mp.locator('meta[name="notebook-release"]').get_attribute("content")=="36"
+        assert mp.locator(".spread").get_attribute("data-objective")=="4.4.11"
+        migrate_ctx.set_offline(False);stale_launcher=False
+        mp.goto(url+"?v=37")
+        mp.evaluate("navigator.serviceWorker.ready.then(r=>r.update())")
+        mp.wait_for_function("""()=>new Promise(resolve=>{const worker=navigator.serviceWorker.controller;if(!worker){resolve(false);return}const channel=new MessageChannel();const timer=setTimeout(()=>{channel.port1.close();resolve(false)},250);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data.release==='37')};worker.postMessage({type:'notebook-version'},[channel.port2])})""")
+        assert mp.locator('meta[name="notebook-release"]').get_attribute("content")=="37"
+        assert mp.locator(".spread").get_attribute("data-objective")=="4.4.11"
+        assert mp.locator("html").get_attribute("data-theme")=="night"
+        assert mp.evaluate("localStorage.getItem('itil5-notebook-targeted-drill-v1')")==progress
+        assert mp.evaluate("localStorage.getItem('itil5-notebook-external-readiness-v1')")==imported
+        migrate_ctx.set_offline(True);mp.goto(url+"?v=37")
+        ensure_toolbar(mp);mp.locator("#tools button").first.click();mp.locator(".readiness-access").click()
+        assert "1/1 checked" in mp.locator(".targeted-status").inner_text()
+        migrate_ctx.close();stale_index=False
+        print(engine,"actual V36 worker migration / V37 offline targeted review and imported evidence persistence PASS",flush=True)
     # Single canonical-content audit per browser, separate from viewport interaction checks.
     content_ctx=browser.new_context()
     content_page=content_ctx.new_page()
-    content_page.goto(url+"?v=36")
+    content_page.goto(url+"?v=37")
     consistency=content_page.evaluate("""()=>{
  const c=window.NOTEBOOK_CONTENT,plan=new Map(c.plan.map(r=>[r[0],r[2]]));
  const setMatches=ids=>new Set(ids).size===plan.size&&ids.every(id=>plan.has(id));
@@ -185,7 +244,7 @@ with sync_playwright() as p:
     # Independent synthetic import fixture: never commit personal results or paid assessment content.
     import json
     ready_ctx=browser.new_context(viewport={"width":390,"height":844})
-    ready_page=ready_ctx.new_page();ready_page.goto(url+"?v=36")
+    ready_page=ready_ctx.new_page();ready_page.goto(url+"?v=37")
     ensure_toolbar(ready_page);ready_page.locator("#tools button").first.click();ready_page.locator(".readiness-access").click()
     check_reference_page(ready_page,"readiness")
     assert "No completed timed attempts yet" in ready_page.locator(".readiness-native").inner_text()
@@ -243,7 +302,7 @@ with sync_playwright() as p:
     # Dated recall stays independent of timed scores and preserves legacy ratings.
     recall_ctx=browser.new_context(viewport={"width":390,"height":844})
     recall_page=recall_ctx.new_page()
-    recall_page.goto(url+"?v=36")
+    recall_page.goto(url+"?v=37")
     recall_page.evaluate("""()=>{localStorage.setItem('itil5-notebook-v1',JSON.stringify({id:'1.1.3',lang:'en',theme:'parchment'}));localStorage.setItem('itil5-notebook-exam-focus-v1',JSON.stringify({'1.1.3':'confident','1.1.4':'review','1.1.5':'confident'}));localStorage.setItem('itil5-notebook-recall-v1',JSON.stringify({'1.1.5':{days:99,ratedAt:1,dueAt:9999999999999},'unknown':{days:1,ratedAt:1,dueAt:86400001}}));}""")
     recall_page.reload()
     timed_before=recall_page.evaluate("localStorage.getItem('itil5-notebook-timed-v1')")
@@ -288,7 +347,7 @@ with sync_playwright() as p:
     recall_ctx.close()
     # A clean browser has no detected exam gaps; it receives sequential, unrated objectives only.
     daily_ctx=browser.new_context(viewport={"width":390,"height":844})
-    daily_page=daily_ctx.new_page();daily_page.goto(url+"?v=36")
+    daily_page=daily_ctx.new_page();daily_page.goto(url+"?v=37")
     ensure_toolbar(daily_page);daily_page.locator("#tools button").first.click()
     before_daily=daily_page.evaluate("JSON.stringify(localStorage)")
     daily_page.locator(".daily-access").click();check_reference_page(daily_page,"daily-study")
@@ -333,7 +392,7 @@ with sync_playwright() as p:
     # Test both reading languages and representative portrait/landscape widths without reduced motion.
     for vw,vh in ((320,640),(390,844),(844,390)):
         kctx=browser.new_context(viewport={"width":vw,"height":vh},reduced_motion="no-preference")
-        kp=kctx.new_page();kp.goto(url+"?v=36")
+        kp=kctx.new_page();kp.goto(url+"?v=37")
         kp.wait_for_function("document.querySelector('.deskbar').dataset.hidden==='true'",timeout=10000)
         kp.locator("#reveal-tools").focus()
         assert kp.locator("#reveal-tools").evaluate("e=>e===document.activeElement")
@@ -362,7 +421,7 @@ with sync_playwright() as p:
     # Log measured overflow rather than assume an OS/browser text setting equals viewport scaling.
     for vw,vh in ((390,844),(768,1024),(844,390)):
         zctx=browser.new_context(viewport={"width":vw,"height":vh},reduced_motion="reduce")
-        zp=zctx.new_page();zp.goto(url+"?v=36")
+        zp=zctx.new_page();zp.goto(url+"?v=37")
         for lang in ("en","my"):
             if zp.locator("html").get_attribute("lang")!=lang:
                 ensure_toolbar(zp);zp.locator("#tools .language").click()
@@ -409,7 +468,7 @@ with sync_playwright() as p:
         assert before==page.evaluate("()=>JSON.stringify(localStorage)")
         drill.locator(":scope > summary").click()
     wording_ctx=browser.new_context(viewport={"width":390,"height":844})
-    wording_page=wording_ctx.new_page();wording_page.goto(url+"?v=36")
+    wording_page=wording_ctx.new_page();wording_page.goto(url+"?v=37")
     ensure_toolbar(wording_page);wording_page.locator("#tools button").first.click();wording_page.locator(".clinic-access").click()
     check_wording_drills(wording_page,True)
     wording_page.locator(".clinic-head .icon-control").last.click()
@@ -421,8 +480,8 @@ with sync_playwright() as p:
     for width,height in [(320,640),(390,844),(768,1024),(844,390),(1024,768),(1366,900)]:
         ctx=browser.new_context(viewport={"width":width,"height":height},reduced_motion="reduce")
         page=ctx.new_page(); errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
-        page.goto(url+"?v=36")
-        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="36"
+        page.goto(url+"?v=37")
+        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="37"
         if engine=="chromium":
             page.evaluate("navigator.serviceWorker.ready")
             page.wait_for_function("navigator.serviceWorker.controller !== null")
@@ -564,7 +623,7 @@ with sync_playwright() as p:
         assert page.locator("html").get_attribute("data-theme")=="night"
         assert page.locator('[data-theme="night"].paper-tag').get_attribute("aria-pressed")=="true"
         assert page.locator("#toc").is_visible()
-        assert "Notebook v36" in page.locator(".release-label").inner_text()
+        assert "Notebook v37" in page.locator(".release-label").inner_text()
         assert page.locator(".chapter").count()==10
         # A reference Back returns the exact in-session Contents context, not a reset search/tree.
         page.locator(".exam-filter").select_option("area-1")
@@ -763,7 +822,7 @@ with sync_playwright() as p:
         if engine=="chromium":
             page.evaluate("navigator.serviceWorker.ready")
             page.wait_for_function("navigator.serviceWorker.controller !== null")
-            assert page.evaluate("async()=>{const c=await caches.open('itil5notebook-shell-v36');return (await c.keys()).length===30}")
+            assert page.evaluate("async()=>{const c=await caches.open('itil5notebook-shell-v37');return (await c.keys()).length===30}")
             ctx.set_offline(True)
         page.reload()
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
@@ -829,7 +888,7 @@ with sync_playwright() as p:
         ctx.close();print(engine,width,height,"PASS including value-stream lab",flush=True)
     # All ten module recap entry points, both languages and no interference with objective search.
     ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
-    page=ctx.new_page();page.goto(url+"?v=36")
+    page=ctx.new_page();page.goto(url+"?v=37")
     assert page.evaluate("""()=>{const c=window.NOTEBOOK_CASEBOOK,plan=window.NOTEBOOK_CONTENT.plan,by=new Map(plan.map(p=>[p[0],p[1]])),qs=c.flatMap(x=>x.questions),w=[12,4,4,16,2,1,1];return c.length===10&&qs.length===40&&w.every((n,i)=>qs.filter(q=>by.get(q[0])===i+1).length===n)&&new Set(qs.map(q=>q[1][0])).size===40}""")
     assert page.evaluate("""()=>{const r=window.NOTEBOOK_MODULE_RECAPS;return r.recaps.length===10&&r.recaps.reduce((n,x)=>n+x[4].length,0)===25&&new Set(r.recaps.flatMap(x=>x[3])).size===95&&r.enrichment.length===9&&r.lifecycle.length===10&&r.practice.reduce((n,x)=>n+x[2].length,0)===34&&r.activities.length===2}""")
     assert page.evaluate("""()=>{const c=window.NOTEBOOK_CASEBOOK;return c.length===10&&c.reduce((n,r)=>n+r.questions.length,0)===40}""")
@@ -1087,7 +1146,7 @@ with sync_playwright() as p:
     ctx.close()
     # Actual idle auto-hide and reveal control; keep keyboard and pointer entry available.
     ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
-    page=ctx.new_page();page.goto(url+"?v=36")
+    page=ctx.new_page();page.goto(url+"?v=37")
     page.wait_for_function("document.querySelector('.deskbar').dataset.hidden==='true'",timeout=10000)
     assert page.locator("#reveal-tools").is_visible()
     assert not page.locator(".deskbar").is_visible()
@@ -1216,7 +1275,7 @@ with sync_playwright() as p:
 
     # Independent timed engine: all 80 data rows; real UI starts, reload, result and wall-clock expiry.
     ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
-    page=ctx.new_page();page.goto(url+"?v=36")
+    page=ctx.new_page();page.goto(url+"?v=37")
     forms=page.evaluate("window.NOTEBOOK_TIMED_FORMS")
     plan=page.evaluate("window.NOTEBOOK_CONTENT.plan")
     lookup={r[0]:r for r in plan}
@@ -1324,7 +1383,7 @@ with sync_playwright() as p:
     gap_ids={e["objective"] for e in h[0]["evidence"] if e["selected"]!=e["correct"] or e["flagged"]}
     due_ids=[row[0] for row in lookup.values() if row[0] not in gap_ids][:2]
     mixed_ctx=browser.new_context(viewport={"width":844,"height":390})
-    mixed_page=mixed_ctx.new_page();mixed_page.goto(url+"?v=36")
+    mixed_page=mixed_ctx.new_page();mixed_page.goto(url+"?v=37")
     mixed_page.evaluate("""([r,ids])=>{localStorage.setItem('itil5-notebook-timed-v1',JSON.stringify(r));localStorage.setItem('itil5-notebook-exam-focus-v1',JSON.stringify(Object.fromEntries(ids.map(id=>[id,'review']))));}""",[saved_timed(),due_ids])
     mixed_page.reload()
     before_mixed=mixed_page.evaluate("localStorage.getItem('itil5-notebook-timed-v1')")
@@ -1534,18 +1593,18 @@ with sync_playwright() as p:
         page.reload();assert page.locator("#old-shell").is_visible()
         legacy=False
         # This query must bypass the old cached index and versioned JS/CSS must bypass old assets.
-        page.goto(url+"?v=36")
-        page.wait_for_function("""async()=>{const keys=await caches.keys();return keys.includes('itil5notebook-shell-v36')&&!keys.includes('itil5notebook-shell-v3')}""")
+        page.goto(url+"?v=37")
+        page.wait_for_function("""async()=>{const keys=await caches.keys();return keys.includes('itil5notebook-shell-v37')&&!keys.includes('itil5notebook-shell-v3')}""")
         # Cache deletion precedes clients.claim; wait for the actual controlling worker's response.
-        page.wait_for_function("""()=>new Promise(resolve=>{const worker=navigator.serviceWorker.controller;if(!worker){resolve(false);return}const channel=new MessageChannel();const timer=setTimeout(()=>{channel.port1.close();resolve(false)},250);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data.release==='36')};worker.postMessage({type:'notebook-version'},[channel.port2])})""")
+        page.wait_for_function("""()=>new Promise(resolve=>{const worker=navigator.serviceWorker.controller;if(!worker){resolve(false);return}const channel=new MessageChannel();const timer=setTimeout(()=>{channel.port1.close();resolve(false)},250);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data.release==='37')};worker.postMessage({type:'notebook-version'},[channel.port2])})""")
         page.wait_for_load_state("load")
-        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="36"
+        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="37"
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
         assert page.locator("html").get_attribute("data-theme")=="night"
         assert page.locator(".reader-dock,.binding").count()==0
         assert page.locator(".leaf").first.evaluate("el=>getComputedStyle(el).fontFamily").lower().find("system-ui")>=0
         page.goto(url);assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
-        ctx.set_offline(True);page.goto(url+"?v=36")
+        ctx.set_offline(True);page.goto(url+"?v=37")
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
         ensure_toolbar(page)
         page.locator("#tools button").first.click();page.locator(".glossary-access").click()
@@ -1634,7 +1693,7 @@ with sync_playwright() as p:
         ensure_toolbar(page);page.locator("#tools button").first.click();page.locator(".readiness-access").click()
         assert page.locator(".readiness-native").is_visible() and page.locator(".readiness-external").is_visible()
         page.locator(".readiness-head .icon-control").last.click()
-        print("chromium stale v3 install → versioned v36 → offline glossary + atlas + deep lesson + objective practice + timed history + applied exercises + precision clinic PASS",flush=True)
+        print("chromium stale v3 install → versioned v37 → offline glossary + atlas + deep lesson + objective practice + timed history + applied exercises + precision clinic PASS",flush=True)
         ctx.close()
     browser.close()
 server.shutdown()
