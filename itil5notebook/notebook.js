@@ -559,13 +559,611 @@ function openModuleRecap(num){
  const recap=book.querySelector(".module-recap");if(!recap)return;recap.open=true;
  const summary=recap.querySelector("summary");summary.focus({preventScroll:true});requestAnimationFrame(()=>summary.scrollIntoView({block:"start",inline:"nearest",behavior:"auto"}));
 }
+
+// Independently authored extra practice for precisely the objectives not represented in A–C.
+// Separate from the 95 objective checks; never rated, timed, or recorded.
+const gapPracticeRows=[
+ [
+  "1.3.1",
+  [
+   "Which statement describes value co-creation?",
+   "Value Co-creation ကို ဘယ်ဖော်ပြချက်က ရှင်းပြသလဲ။"
+  ],
+  0,
+  [
+   [
+    "Relevant stakeholders contribute to desirable outcomes together",
+    "သက်ဆိုင်သူများက လိုချင်သောရလဒ် ရရှိရန် အတူပါဝင်ခြင်း",
+    "Value is realized with stakeholder contributions.",
+    "Stakeholder များ ပါဝင်မှ အကျိုးတန်ဖိုး ပူးတွဲရရှိပါတယ်။"
+   ],
+   [
+    "A provider finishes all planned outputs",
+    "Provider က စီစဉ်ထားသော Output အားလုံး ပြီးစီးခြင်း",
+    "Outputs alone do not establish perceived value.",
+    "Output ပြီးရုံနဲ့ ခံယူရရှိသော Value ကို မသက်သေပြပါ။"
+   ],
+   [
+    "A supplier reduces its internal cost",
+    "Supplier က အတွင်းပိုင်းစရိတ် လျှော့ခြင်း",
+    "A local saving may not benefit other stakeholders.",
+    "Supplier စရိတ်သက်သာရုံနဲ့ အခြား Stakeholder အကျိုးရမည်ဟု မဆိုနိုင်ပါ။"
+   ],
+   [
+    "A consumer accepts the delivery date",
+    "Consumer က ပေးအပ်မည့်ရက် သဘောတူခြင်း",
+    "Agreement alone does not demonstrate outcomes.",
+    "ရက်သဘောတူရုံနဲ့ Outcome ရရှိကြောင်း မပြပါ။"
+   ]
+  ]
+ ],
+ [
+  "1.4.1",
+  [
+   "Which role is responsible for creating and continually improving digital products and related offerings?",
+   "Digital Product နှင့် ဆက်စပ် Offering များ ဖန်တီးပြီး ဆက်လက်တိုးတက်စေရန် ဘယ် Role က တာဝန်ယူသလဲ။"
+  ],
+  1,
+  [
+   [
+    "Service consumer",
+    "Service Consumer",
+    "A consumer obtains and uses a service.",
+    "Consumer က Service ရယူအသုံးပြုပါတယ်။"
+   ],
+   [
+    "Digital product vendor",
+    "Digital Product Vendor",
+    "This role evolves the product and its related offerings.",
+    "ဒီ Role က Product နဲ့ ဆက်စပ် Offering ကို ဆက်လက်တိုးတက်စေပါတယ်။"
+   ],
+   [
+    "User",
+    "User",
+    "A user uses a service.",
+    "User က Service ကို အသုံးပြုပါတယ်။"
+   ],
+   [
+    "Sponsor",
+    "Sponsor",
+    "A sponsor authorizes spending for consumption.",
+    "Sponsor က Service ရယူအသုံးပြုရေး အသုံးစရိတ်ကို ခွင့်ပြုပါတယ်။"
+   ]
+  ]
+ ],
+ [
+  "1.4.2",
+  [
+   "Which relationship depth emphasizes standardized offerings and efficient routine transactions?",
+   "စံသတ်မှတ်ထားသော Offering နှင့် ထိရောက်သော ပုံမှန် Transaction များကို အဓိကထားသည့် Relationship Depth က ဘာလဲ။"
+  ],
+  2,
+  [
+   [
+    "Cooperative",
+    "Cooperative",
+    "Cooperative relationships coordinate negotiated needs and improvement.",
+    "Cooperative မှာ ညှိနှိုင်းလိုအပ်ချက်နဲ့ တိုးတက်မှု ပါပါတယ်။"
+   ],
+   [
+    "Collaborative",
+    "Collaborative",
+    "Collaborative relationships involve joint strategic decisions.",
+    "Collaborative မှာ မဟာဗျူဟာ ဆုံးဖြတ်ချက်များ ပူးတွဲချမှတ်ပါတယ်။"
+   ],
+   [
+    "Basic",
+    "Basic",
+    "Basic relationships fit standardized offers.",
+    "Basic Relationship က စံသတ်မှတ် Offering နဲ့ ကိုက်ညီပါတယ်။"
+   ],
+   [
+    "Enabling",
+    "Enabling",
+    "Enabling describes a stream role, not relationship depth.",
+    "Enabling က Stream အမျိုးအစားဖြစ်ပြီး Relationship Depth မဟုတ်ပါ။"
+   ]
+  ]
+ ],
+ [
+  "1.4.3",
+  [
+   "Which is a touchpoint in a service journey?",
+   "Service Journey ထဲက Touchpoint ဥပမာ က ဘာလဲ။"
+  ],
+  3,
+  [
+   [
+    "A provider privately forecasts staffing",
+    "Provider က အတွင်းပိုင်း ဝန်ထမ်းလိုအပ်ချက် ခန့်မှန်းခြင်း",
+    "This can support the journey but no interaction is shown.",
+    "Journey ကို ကူညီနိုင်ပေမယ့် နှစ်ဖက်ဆက်သွယ်မှု မပါပါ။"
+   ],
+   [
+    "A vendor compiles internal source code",
+    "Vendor က အတွင်းပိုင်း Source Code Compile လုပ်ခြင်း",
+    "Internal build work alone is not a touchpoint.",
+    "အတွင်းပိုင်း Build အလုပ်တစ်ခုတည်းက Touchpoint မဟုတ်ပါ။"
+   ],
+   [
+    "A consumer independently plans next year's budget",
+    "Consumer က နောက်နှစ် Budget ကို သီးခြားစီစဉ်ခြင်း",
+    "No provider-consumer interaction is shown.",
+    "Provider နဲ့ Consumer ဆက်သွယ်မှု မပြထားပါ။"
+   ],
+   [
+    "A consumer exchanges feedback with the provider",
+    "Consumer နှင့် Provider တို့ Feedback ဖလှယ်ခြင်း",
+    "A touchpoint is an interaction between the parties.",
+    "Touchpoint က နှစ်ဖက် အပြန်အလှန်ဆက်သွယ်သည့် နေရာ သို့မဟုတ် အချိန်ပါ။"
+   ]
+  ]
+ ],
+ [
+  "1.4.5",
+  [
+   "Which item is an example of a service level?",
+   "ဘယ်အရာက Service Level ဥပမာလဲ။"
+  ],
+  0,
+  [
+   [
+    "99.5% availability during agreed hours",
+    "သဘောတူထားသောအချိန်အတွင်း Availability 99.5%",
+    "A quantified availability level expresses an expected quality dimension.",
+    "ကိန်းဂဏန်း Availability က မျှော်လင့်ထားသော Quality ကို ဖော်ပြပါတယ်။"
+   ],
+   [
+    "The provider's list of products",
+    "Provider ရဲ့ Product စာရင်း",
+    "A catalogue is not a quality measure.",
+    "Catalogue က Quality တိုင်းတာချက် မဟုတ်ပါ။"
+   ],
+   [
+    "The service's business purpose",
+    "Service ရဲ့ လုပ်ငန်းရည်ရွယ်ချက်",
+    "Purpose guides measures but is not itself a level.",
+    "Purpose က တိုင်းတာချက်ကို လမ်းညွှန်သော်လည်း Level ကိုယ်တိုင် မဟုတ်ပါ။"
+   ],
+   [
+    "The name of the support team",
+    "Support Team အမည်",
+    "A team label does not express service quality.",
+    "Team အမည်က Service Quality ကို မတိုင်းတာပါ။"
+   ]
+  ]
+ ],
+ [
+  "1.4.7",
+  [
+   "Who coordinates the agreed service resources, delivery and support for a consumer?",
+   "Consumer အတွက် သဘောတူထားသော Service Resource၊ Delivery နှင့် Support ကို ဘယ်သူ ညှိနှိုင်းသလဲ။"
+  ],
+  1,
+  [
+   [
+    "Sponsor of consumption",
+    "Service ရယူမှု Sponsor",
+    "Sponsor authorizes consumption spending.",
+    "Sponsor က Service ရယူအသုံးစရိတ် ခွင့်ပြုပါတယ်။"
+   ],
+   [
+    "Service provider",
+    "Service Provider",
+    "Provider coordinates the agreed service.",
+    "Provider က သဘောတူထားသော Service ကို ညှိနှိုင်းပေးပါတယ်။"
+   ],
+   [
+    "Service user",
+    "Service User",
+    "A user consumes the service.",
+    "User က Service ကို အသုံးပြုပါတယ်။"
+   ],
+   [
+    "Digital product vendor, solely because it supplies software",
+    "Software ပေးရုံနဲ့ Digital Product Vendor",
+    "A vendor role alone does not establish provider responsibility.",
+    "Vendor Role သာဖြစ်ခြင်းက Provider တာဝန် ရှိကြောင်း မပြပါ။"
+   ]
+  ]
+ ],
+ [
+  "3.1.1",
+  [
+   "Which group contains only named ITIL lifecycle activities?",
+   "ဘယ်အစုမှာ ITIL Lifecycle Activity အမည်များသာ ပါသလဲ။"
+  ],
+  2,
+  [
+   [
+    "Design, Test, Operate",
+    "Design၊ Test၊ Operate",
+    "Testing is work, not a separate named activity.",
+    "Testing က အလုပ်ဖြစ်ပြီး သီးခြား Activity အမည် မဟုတ်ပါ။"
+   ],
+   [
+    "Build, Govern, Support",
+    "Build၊ Govern၊ Support",
+    "Governance is a Value System component.",
+    "Governance က Value System အစိတ်အပိုင်းပါ။"
+   ],
+   [
+    "Discover, Transition, Deliver",
+    "Discover၊ Transition၊ Deliver",
+    "All three are among the eight activities.",
+    "သုံးခုလုံး Activity ရှစ်မျိုးထဲ ပါပါတယ်။"
+   ],
+   [
+    "Acquire, Improve, Deliver",
+    "Acquire၊ Improve၊ Deliver",
+    "Continual improvement spans work; Improve is not one of the eight names.",
+    "Continual Improvement က အလုပ်များတစ်လျှောက်ရှိပြီး Improve သည် ရှစ်မျိုးထဲက အမည် မဟုတ်ပါ။"
+   ]
+  ]
+ ],
+ [
+  "3.2.3",
+  [
+   "Which task directly belongs to the purpose of Acquire?",
+   "ဘယ်အလုပ်က Acquire ရဲ့ ရည်ရွယ်ချက်နဲ့ တိုက်ရိုက်သက်ဆိုင်သလဲ။"
+  ],
+  3,
+  [
+   [
+    "Create and integrate product components",
+    "Product Component ဖန်တီး ပေါင်းစပ်ခြင်း",
+    "That is Build work.",
+    "ဒါက Build အလုပ်ပါ။"
+   ],
+   [
+    "Maintain live service reliability",
+    "Live Service Reliability ထိန်းသိမ်းခြင်း",
+    "That is Operate work.",
+    "ဒါက Operate အလုပ်ပါ။"
+   ],
+   [
+    "Restore an interrupted service",
+    "ပြတ်တောက်သော Service ပြန်ရစေခြင်း",
+    "That is Support work.",
+    "ဒါက Support အလုပ်ပါ။"
+   ],
+   [
+    "Allocate suitable internal or external resources",
+    "သင့်တော်သော အတွင်း/ပြင်ပ Resource များ ခွဲဝေခြင်း",
+    "Acquire secures and allocates needed resources.",
+    "Acquire က လိုအပ်တဲ့ Resource ရယူ ခွဲဝေပေးပါတယ်။"
+   ]
+  ]
+ ],
+ [
+  "3.2.6",
+  [
+   "Which work is most characteristic of Operate?",
+   "ဘယ်အလုပ်က Operate နဲ့ အကိုက်ညီဆုံးလဲ။"
+  ],
+  0,
+  [
+   [
+    "Routine backup verification and live performance monitoring",
+    "ပုံမှန် Backup စစ်ဆေးခြင်းနဲ့ Live Performance စောင့်ကြည့်ခြင်း",
+    "These maintain live capability.",
+    "ဒီအလုပ်တွေက Live Capability ကို ထိန်းသိမ်းပါတယ်။"
+   ],
+   [
+    "Compare candidate product designs",
+    "Product Design ရွေးချယ်စရာများ နှိုင်းယှဉ်ခြင်း",
+    "Design explores suitable solutions.",
+    "Design က သင့်တော်တဲ့ Solution ရှာဖွေပါတယ်။"
+   ],
+   [
+    "Obtain additional licenses from a supplier",
+    "Supplier ထံ License ထပ်မံရယူခြင်း",
+    "Acquire obtains resources.",
+    "Acquire က Resource ရယူပါတယ်။"
+   ],
+   [
+    "Assess rollout readiness for a new service",
+    "Service အသစ် Rollout Readiness စစ်ခြင်း",
+    "Transition prepares introduction.",
+    "Transition က စတင်အသုံးချရန် ပြင်ဆင်ပါတယ်။"
+   ]
+  ]
+ ],
+ [
+  "3.2.8",
+  [
+   "Which outcome is most directly associated with Support?",
+   "ဘယ်ရလဒ်က Support နဲ့ တိုက်ရိုက်သက်ဆိုင်ဆုံးလဲ။"
+  ],
+  1,
+  [
+   [
+    "New service request fulfilled as agreed",
+    "Service Request အသစ် သဘောတူချက်အတိုင်း ဖြည့်ဆည်းခြင်း",
+    "Routine requests primarily belong to Deliver.",
+    "ပုံမှန် Request က အဓိက Deliver နဲ့ ဆိုင်ပါတယ်။"
+   ],
+   [
+    "Normal service delivery restored after interruption",
+    "ပြတ်တောက်ပြီးနောက် ပုံမှန် Service Delivery ပြန်ရခြင်း",
+    "Support resolves disruptions and restores service.",
+    "Support က ပြတ်တောက်မှု ဖြေရှင်းပြီး Service ပြန်ရစေပါတယ်။"
+   ],
+   [
+    "New supplier contract agreed",
+    "Supplier Contract အသစ် သဘောတူခြင်း",
+    "Acquisition and supplier arrangements concern resources.",
+    "Supplier သဘောတူချက်နဲ့ ရယူမှုက Resource အတွက်ပါ။"
+   ],
+   [
+    "Product prototype approved for further work",
+    "Product Prototype ကို ဆက်လုပ်ရန် အတည်ပြုခြင်း",
+    "Design evaluates proposed solutions.",
+    "Design က အဆိုပြု Solution ကို စစ်ပါတယ်။"
+   ]
+  ]
+ ],
+ [
+  "4.4.1",
+  [
+   "What is the relationship between a value chain and a value stream?",
+   "Value Chain နဲ့ Value Stream ဆက်စပ်ပုံက ဘာလဲ။"
+  ],
+  2,
+  [
+   [
+    "The chain is one stream for every consumer",
+    "Chain က Consumer အားလုံးအတွက် Stream တစ်ခုတည်း",
+    "Different streams may combine activities differently.",
+    "Stream များက Activity ကို မတူညီစွာ ပေါင်းစပ်နိုင်ပါတယ်။"
+   ],
+   [
+    "A stream defines the five Value System components",
+    "Stream က Value System အစိတ်အပိုင်းငါးခု သတ်မှတ်ခြင်း",
+    "The Value System is broader than one stream.",
+    "Value System က Stream တစ်ခုထက် ကျယ်ပါတယ်။"
+   ],
+   [
+    "A stream selects connected chain activities for a particular outcome",
+    "Stream က သီးခြား Outcome အတွက် Chain Activity တွေကို ဆက်စပ်ရွေးချယ်ခြင်း",
+    "A stream is a particular route through reusable activity categories.",
+    "Stream က ပြန်သုံးနိုင်သော Activity အမျိုးအစားတွေထဲမှ သီးခြားလမ်းကြောင်းပါ။"
+   ],
+   [
+    "A chain is a list of supplier contracts",
+    "Chain က Supplier Contract စာရင်း",
+    "Contracts can support work but do not define a value chain.",
+    "Contract က အလုပ်ကို ပံ့ပိုးနိုင်သော်လည်း Value Chain မဟုတ်ပါ။"
+   ]
+  ]
+ ],
+ [
+  "5.1.1",
+  [
+   "Which definition distinguishes a core value stream?",
+   "Core Value Stream ကို ဘယ်ဖော်ပြချက်က ခွဲခြားသလဲ။"
+  ],
+  3,
+  [
+   [
+    "A flow providing shared capability to another stream",
+    "အခြား Stream အတွက် Shared Capability ပံ့ပိုးသော Flow",
+    "This describes an enabling stream.",
+    "ဒါက Enabling Stream ဖော်ပြချက်ပါ။"
+   ],
+   [
+    "A list of independent management practices",
+    "သီးခြား Management Practice စာရင်း",
+    "A stream is end-to-end work, not a practice list.",
+    "Stream က အစအဆုံး Flow ဖြစ်ပြီး Practice စာရင်း မဟုတ်ပါ။"
+   ],
+   [
+    "A single task that reaches its local target",
+    "ကိုယ်ပိုင် Target ပြည့်မီသော Task တစ်ခု",
+    "A local task alone does not establish an end-to-end stream.",
+    "Task တစ်ခုတည်းက အစအဆုံး Stream မဟုတ်ပါ။"
+   ],
+   [
+    "A flow directly enabling intended consumer value",
+    "ရည်ရွယ်ထားသော Consumer Value ကို တိုက်ရိုက်ပံ့ပိုးသော Flow",
+    "Core streams directly serve the intended consumer outcome.",
+    "Core Stream က ရည်ရွယ် Consumer Outcome ကို တိုက်ရိုက်ပံ့ပိုးပါတယ်။"
+   ]
+  ]
+ ],
+ [
+  "5.1.2",
+  [
+   "Which statement describes value stream management rather than mapping alone?",
+   "Mapping သာမက Value Stream Management ကို ဘယ်ဖော်ပြချက်က ရှင်းပြသလဲ။"
+  ],
+  0,
+  [
+   [
+    "Coordinate and continually improve the flow using outcome evidence",
+    "Outcome Evidence သုံးပြီး Flow ကို ညှိနှိုင်း ဆက်လက်တိုးတက်စေခြင်း",
+    "Management acts on evidence over time.",
+    "Management က အထောက်အထားအရ ဆက်လက်ဆောင်ရွက်ပါတယ်။"
+   ],
+   [
+    "Draw current steps and waiting times",
+    "လက်ရှိအဆင့်များနှင့် စောင့်ချိန်များကို ပုံဆွဲခြင်း",
+    "Mapping represents the flow and delays.",
+    "Mapping က Flow နဲ့ ကြန့်ကြာမှုကို ဖော်ပြပါတယ်။"
+   ],
+   [
+    "Record the handoffs in a flow diagram",
+    "Flow Diagram ထဲမှာ Handoff များ မှတ်တမ်းတင်ခြင်း",
+    "This is mapping evidence.",
+    "ဒါက Mapping အထောက်အထားပါ။"
+   ],
+   [
+    "Document where rework occurs",
+    "ပြန်လုပ်ရသောနေရာ မှတ်တမ်းတင်ခြင်း",
+    "Documentation informs management but alone is mapping.",
+    "မှတ်တမ်းက Management ကို ကူညီပေမယ့် တစ်ခုတည်းဆို Mapping ပါ။"
+   ]
+  ]
+ ],
+ [
+  "5.1.3",
+  [
+   "Which description identifies a confused context?",
+   "Confused Context ကို ဘယ်ဖော်ပြချက်က ခွဲခြားသလဲ။"
+  ],
+  1,
+  [
+   [
+    "Cause and effect are understood and repeatable",
+    "အကြောင်းအကျိုး နားလည်ပြီး ထပ်လုပ်နိုင်ခြင်း",
+    "This fits ordered work.",
+    "ဒါက Ordered Work နဲ့ ကိုက်ညီပါတယ်။"
+   ],
+   [
+    "The nature of the situation is unclear, so it needs clarification",
+    "အခြေအနေ သဘောသဘာဝ မရှင်းလင်းသေး၍ ရှင်းလင်းရန်လိုခြင်း",
+    "Clarify what situation exists before choosing a response.",
+    "တုံ့ပြန်မှုမရွေးမီ ဘယ်လိုအခြေအနေလဲ ရှင်းလင်းပါ။"
+   ],
+   [
+    "Patterns emerge through controlled experiments",
+    "ထိန်းချုပ်စမ်းသပ်မှုမှ Pattern များ ပေါ်လာခြင်း",
+    "This fits complex work.",
+    "ဒါက Complex Work နဲ့ ကိုက်ညီပါတယ်။"
+   ],
+   [
+    "Immediate stabilization is needed because events are uncontrolled",
+    "အခြေအနေ မထိန်းနိုင်၍ ချက်ချင်း တည်ငြိမ်အောင်လုပ်ရန်လိုခြင်း",
+    "This fits chaotic work.",
+    "ဒါက Chaotic Work နဲ့ ကိုက်ညီပါတယ်။"
+   ]
+  ]
+ ],
+ [
+  "6.1.2",
+  [
+   "A library is reviewing feedback to identify unmet accessibility needs during Discover. Which use of AI best supports that work responsibly?",
+   "စာကြည့်တိုက်က Discover မှာ မပြည့်မီသေးသော Accessibility လိုအပ်ချက်တွေ ရှာဖို့ Feedback ပြန်စစ်နေပါတယ်။ AI ကို ဘယ်လို တာဝန်ယူစွာ သုံးသင့်သလဲ။"
+  ],
+  2,
+  [
+   [
+    "Generate deployment scripts from the first complaint",
+    "ပထမ Complaint မှ Deployment Script ဖန်တီးခြင်း",
+    "Deployment work does not establish the needs.",
+    "Deployment အလုပ်က လိုအပ်ချက်တွေကို မဖော်ထုတ်ပါ။"
+   ],
+   [
+    "Approve every new feature requested by the AI",
+    "AI တောင်းဆိုသော Feature အသစ်အားလုံး အတည်ပြုခြင်း",
+    "AI suggestions are not approval evidence.",
+    "AI အကြံပြုချက်က အတည်ပြုအထောက်အထား မဟုတ်ပါ။"
+   ],
+   [
+    "Group approved feedback and highlight possible needs for staff to validate",
+    "ခွင့်ပြု Feedback များ စုစည်းပြီး ဖြစ်နိုင်သော လိုအပ်ချက်တွေကို ဝန်ထမ်းများ စစ်ဆေးနိုင်ရန် ဖော်ထုတ်ခြင်း",
+    "This supports discovery and leaves judgment with responsible people.",
+    "Discover ကို ကူညီပြီး တာဝန်ခံသူများက ဆုံးဖြတ်ပါတယ်။"
+   ],
+   [
+    "Use AI to close support tickets without reviewing feedback",
+    "Feedback မစစ်ဘဲ AI ဖြင့် Support Ticket ပိတ်ခြင်း",
+    "Closing tickets does not identify unmet needs.",
+    "Ticket ပိတ်ခြင်းက မပြည့်မီသေးတဲ့ လိုအပ်ချက်ကို မရှာပေးပါ။"
+   ]
+  ]
+ ],
+ [
+  "6.1.3",
+  [
+   "During Design, two interface prototypes have different accessibility results. Which AI capability best helps compare their tradeoffs for human decision?",
+   "Design မှာ Interface Prototype နှစ်ခုရဲ့ Accessibility ရလဒ် မတူပါ။ လူက ဆုံးဖြတ်ရန် အားသာချက်/အားနည်းချက် နှိုင်းယှဉ်ရာ ဘယ် AI Capability က အကောင်းဆုံး ကူညီသလဲ။"
+  ],
+  3,
+  [
+   [
+    "Curation: collect the two reports without comparing them",
+    "Curation: Report နှစ်ခုကို မနှိုင်းဘဲ စုစည်းခြင်း",
+    "Collection supplies inputs but not comparison.",
+    "စုစည်းခြင်းက Input ရပေမယ့် နှိုင်းယှဉ်သုံးသပ်မှု မဟုတ်ပါ။"
+   ],
+   [
+    "Communication: send the reports to the team",
+    "Communication: Report များ Team ထံ ပို့ခြင်း",
+    "Exchange informs others but does not perform analysis.",
+    "ဖလှယ်မှုက အချက်အလက်ပေးသော်လည်း သုံးသပ်မှု မလုပ်ပါ။"
+   ],
+   [
+    "Coordination: schedule the next design meeting",
+    "Coordination: နောက် Design Meeting စီစဉ်ခြင်း",
+    "Scheduling organizes work rather than comparing evidence.",
+    "အချိန်စီစဉ်ခြင်းက အလုပ်ညှိနှိုင်းတာဖြစ်ပြီး Evidence မနှိုင်းပါ။"
+   ],
+   [
+    "Cognition: analyze the verified results and compare options",
+    "Cognition: စစ်ဆေးထားသော ရလဒ်နဲ့ ရွေးချယ်စရာများ သုံးသပ်နှိုင်းယှဉ်ခြင်း",
+    "Reasoning about evidence and tradeoffs supports Design decisions; humans validate conclusions.",
+    "အထောက်အထားနဲ့ အားသာ/အားနည်းချက် သုံးသပ်မှုက Design ဆုံးဖြတ်ရေးကို ကူညီပြီး လူက ရလဒ်စစ်ပါတယ်။"
+   ]
+  ]
+ ],
+ [
+  "7.1.2",
+  [
+   "A city portal team releases improvements frequently. Residents still abandon applications because the form is confusing. Which response best combines DevOps and ITIL?",
+   "မြို့နယ် Portal Team က မကြာခဏ Release လုပ်ပေမယ့် Form ရှုပ်လို့ နေထိုင်သူများ Application ဆက်မလုပ်တော့ပါ။ DevOps နဲ့ ITIL ပေါင်းစပ်တုံ့ပြန်မှု ဘယ်ဟာ အကောင်းဆုံးလဲ။"
+  ],
+  0,
+  [
+   [
+    "Use shared development/operations feedback to test form changes and measure successful applications",
+    "Development/Operations Feedback အတူသုံးကာ Form ပြင်ဆင်ချက် စမ်းသပ်ပြီး အောင်မြင်သော Application များ တိုင်းတာခြင်း",
+    "Shared feedback and iterative delivery serve measurable consumer outcomes.",
+    "ပူးတွဲ Feedback နဲ့ အဆင့်လိုက် Delivery က တိုင်းတာနိုင်သော Consumer Outcome ကို ပံ့ပိုးပါတယ်။"
+   ],
+   [
+    "Increase release frequency and measure deployments only",
+    "Release ကြိမ်နှုန်း တိုးပြီး Deployment သာ တိုင်းတာခြင်း",
+    "Output volume does not establish improved usability or outcomes.",
+    "Output များရုံနဲ့ အသုံးပြုရလွယ်ကူမှု သို့မဟုတ် Outcome တိုးတက်ကြောင်း မသက်သေပြပါ။"
+   ],
+   [
+    "Transfer all consumer feedback to the service desk and exclude developers",
+    "Consumer Feedback အားလုံး Service Desk ထံလွှဲပြီး Developer မပါစေခြင်း",
+    "Separated feedback weakens shared learning.",
+    "Feedback ခွဲထားရင် ပူးတွဲသင်ယူမှု အားနည်းပါတယ်။"
+   ],
+   [
+    "Stop monitoring outcomes after each release",
+    "Release တစ်ခုပြီးတိုင်း Outcome စောင့်ကြည့်မှု ရပ်ခြင်း",
+    "Value and improvement continue across the lifecycle.",
+    "Lifecycle တစ်လျှောက် Value နဲ့ Improvement ဆက်ရှိပါတယ်။"
+   ]
+  ]
+ ]
+];
+function gapPracticePanel(){
+ const listed=new Set(gapPracticeRows.map(q=>q[0])),timed=new Set(Object.values(window.NOTEBOOK_TIMED_FORMS||{}).flat().map(q=>q.objective));
+ const missing=[...byId.keys()].filter(id=>!timed.has(id));
+ if(missing.length!==17||listed.size!==17||!missing.every(id=>listed.has(id)))return null;
+ const p=put(node("details","gap-practice"),node("summary","",t("17 objectives not covered in timed forms","Timed Form များတွင် မပါသော သင်ရိုးအချက် ၁၇ ခု")));
+ p.append(node("p","",t("Additional original untimed practice, separate from the 95 objective checks. No score, rating, exposure or readiness evidence is recorded.","ရှိပြီးသား Objective Check ၉၅ ခုနဲ့ သီးခြား ကိုယ်ပိုင် အချိန်မသတ်မှတ် လေ့ကျင့်ခန်းများပါ။ အမှတ်၊ Rating၊ Exposure သို့မဟုတ် Readiness အထောက်အထား မသိမ်းပါ။")));
+ for(const [i,q] of gapPracticeRows.entries()){
+  const page=pages.find(x=>x.row[0]===q[0]);if(!page)continue;
+  const d=put(node("details","gap-practice-item"),node("summary","",q[0]+" · "+t(page.row[3],page.row[4])));
+  d.dataset.gapObjective=q[0];
+  d.append(questionCard(q,page.chapter[0],900+i,43,t("Additional learning check","ထပ်ဆောင်း လေ့ကျင့်စစ်ဆေးချက်")));p.append(d);
+ }
+ return p;
+}
+
 function readinessGuide(){
  const panel=put(node("details","readiness-guide"),node("summary","",t("40/40 study readiness","၄၀/၄၀ ရည်မှန်းချက်အတွက် ပြင်ဆင်မှု")));
  panel.append(node("p","",t("95/95 mapped objectives means coverage, not proven mastery. Study with 95 objective checks in total (40 module casebook questions + 55 supplemental checks), plus three separate 40-question timed practice forms. These are original learning and practice materials, not official exams.","သင်ရိုးအချက် ၉၅/၉၅ ချိတ်ဆက်ထားခြင်းသည် အကြောင်းအရာ လွှမ်းခြုံမှုဖြစ်ပြီး ကျွမ်းကျင်မှုကို သက်သေမပြပါ။ Module Casebook မေးခွန်း ၄၀ နှင့် ထပ်ဆောင်း Objective Check ၅၅ ခု ပေါင်း၍ လေ့လာရေးစစ်ဆေးချက် စုစုပေါင်း ၉၅ ခု ရှိပါတယ်။ ထို့အပြင် မေးခွန်း ၄၀ စီပါသော အချိန်သတ်မှတ် လေ့ကျင့်ခန်း သုံးစောင် သီးခြားရှိပါတယ်။ ၎င်းတို့သည် ကိုယ်ပိုင်သင်ယူရေး လေ့ကျင့်ခန်းများသာဖြစ်ပြီး တရားဝင်စာမေးပွဲ မဟုတ်ပါ။")));
  const steps=node("ol","readiness-steps");
  for(const [en,mm] of [["Study all seven syllabus areas and explain every objective without notes. Review missed or guessed answers by category.","သင်ရိုးအပိုင်း ခုနစ်ခုလုံး လေ့လာပြီး မှတ်စုမကြည့်ဘဲ သင်ရိုးအချက်တိုင်း ရှင်းပြပါ။ မှားသော သို့မဟုတ် ခန့်မှန်းသောအဖြေများကို အပိုင်းလိုက် ပြန်လေ့လာပါ။"],["Try 40 questions in 60 minutes without notes. Official pass mark: 26/40. Your stretch goal: 40/40 with no uncertain/flagged answers on a genuinely unseen attempt.","မှတ်စုမကြည့်ဘဲ မေးခွန်း ၄၀ ကို မိနစ် ၆၀ အတွင်း ဖြေပါ။ တရားဝင် အောင်မှတ် ၂၆/၄၀ ဖြစ်ပါတယ်။ ကိုယ်ပိုင် ရည်မှန်းချက်မှာ မတွေ့ဖူးသော မေးခွန်းများကို မသေချာ/မှတ်သားထားသော အဖြေမရှိဘဲ ၄၀/၄၀ ဖြေရန် ဖြစ်ပါတယ်။"],["Use genuinely fresh questions for repeat attempts. A small study pool cannot guarantee disjoint fresh mocks; a repeated score does not prove readiness.","ထပ်မံ စမ်းဖြေရာတွင် တကယ်မတွေ့ဖူးသေးသော မေးခွန်းများ သုံးပါ။ မေးခွန်းရေ အကန့်အသတ်ရှိသော စုစည်းမှုဖြင့် လုံးဝမထပ်သော mock များကို အာမမခံနိုင်ပါ။ ထပ်ဖြေသော အမှတ်က အဆင်သင့်ဖြစ်ကြောင်း မသက်သေပြပါ။"]])steps.append(node("li","",t(en,mm)));
  const a=button(t("Open Notebook timed practice","Notebook အချိန်သတ်မှတ် လေ့ကျင့်မှု ဖွင့်ရန်"),()=>{toc.close();clearTimeout(toolbarTimer);window.NOTEBOOK_TIMED.open(id=>{const i=pages.findIndex(p=>p.row[0]===id);if(i>=0)openPage(i)},timedReviewLearning)},"readiness-link readiness-guide-timed");
- panel.append(steps,node("p","readiness-plan-note",t("Use Timed practice → Next study session for up to five priority concepts. After submitting, review the exact missed concept in each question or use Targeted objective drills below. These study activities do not alter the timed score.","Timed practice → Next study session တွင် ဦးစားပေး အယူအဆ ငါးခုအထိ လေ့လာပါ။ ဖြေဆိုပြီးလျှင် မေးခွန်းတစ်ခုစီရှိ မှားယွင်းခဲ့သော အယူအဆကို ပြန်လေ့လာပါ၊ သို့မဟုတ် အောက်ရှိ Targeted objective drills ကို အသုံးပြုပါ။ ဤလေ့လာမှုများက Timed Score ကို မပြောင်းလဲပါ။")),a,node("small","readiness-note",t("Independent practice. No guaranteed score or certification result.","ကိုယ်ပိုင် လေ့ကျင့်မှုသာ ဖြစ်ပါတယ်။ အမှတ် သို့မဟုတ် အောင်လက်မှတ်ရလဒ် အာမမခံပါ။")));return panel;
+ panel.append(steps,node("p","readiness-plan-note",t("Use Timed practice → Next study session for up to five priority concepts. After submitting, review the exact missed concept in each question or use Targeted objective drills below. These study activities do not alter the timed score.","Timed practice → Next study session တွင် ဦးစားပေး အယူအဆ ငါးခုအထိ လေ့လာပါ။ ဖြေဆိုပြီးလျှင် မေးခွန်းတစ်ခုစီရှိ မှားယွင်းခဲ့သော အယူအဆကို ပြန်လေ့လာပါ၊ သို့မဟုတ် အောက်ရှိ Targeted objective drills ကို အသုံးပြုပါ။ ဤလေ့လာမှုများက Timed Score ကို မပြောင်းလဲပါ။")),a,node("small","readiness-note",t("Independent practice. No guaranteed score or certification result.","ကိုယ်ပိုင် လေ့ကျင့်မှုသာ ဖြစ်ပါတယ်။ အမှတ် သို့မဟုတ် အောင်လက်မှတ်ရလဒ် အာမမခံပါ။")));const gap=gapPracticePanel();if(gap)panel.append(gap);return panel;
 }
 
  // Optional original supplementary explanation; no change to numbered objectives or recall state.
@@ -1253,7 +1851,7 @@ function fillToc(){
     fullscreen.classList.add("drawer-action");extras.append(fullscreen);
   }
   const sources=button(t("About","အကြောင်း"),()=>{const panel=list.querySelector(".toc-about");if(!panel)return;panel.open=true;const summary=panel.querySelector("summary");summary.focus({preventScroll:true});summary.scrollIntoView({block:"start",inline:"nearest",behavior:"auto"})},"source-access");extras.append(sources);
-  extras.append(node("small","release-label","Notebook v42 · Exam readiness"));
+  extras.append(node("small","release-label","Notebook v43 · Exam readiness"));
   toc.append(extras);fill();
 }
 function showToc(){

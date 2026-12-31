@@ -161,3 +161,8 @@ Six reviewed questions refined: A-25 production deployment distinction; A-30 cle
 ## V42 — Scoped reviewer alignment
 
 Refined original bilingual teaching notes, glossary, diagrams, applied cases, decisive wording and five objective checks without changing source keys, syllabus IDs, timed forms or score/exposure behavior. V41 current and legacy timed fingerprints remain exact. 95 mapped checks cover all objectives; three timed forms cover 78 distinct IDs. Recommended follow-on untimed practice: 1.3.1, 1.4.1, 1.4.2, 1.4.3, 1.4.5, 1.4.7, 3.1.1, 3.2.3, 3.2.6, 3.2.8, 4.4.1, 5.1.1, 5.1.2, 5.1.3, 6.1.2, 6.1.3, 7.1.2 (17 objectives not represented in the timed bank; existing learning checks already cover them). No new timed forms or private content. 
+
+
+## V43 — Supplemental untimed timed-gap practice
+
+Exam readiness → 40/40 study readiness → 17 objectives not covered in timed forms. One fresh original bilingual check for each of the 17 objectives not represented in A–C, separate from the existing 95 objective checks (112 untimed checks total). These drills do not record scores, ratings, readiness, history or exposure; 120 timed questions, prior-version compatibility and 18 wording drills unchanged. 14 BL1, 3 BL2; original question keys distributed 5/4/4/4. The timed bank remains 78 distinct objective IDs; complete syllabus coverage belongs to the learning bank.
