@@ -438,3 +438,13 @@ html[lang=my] .lab-intro p,html[lang=my] .lab-method p,html[lang=my] .lab-reflec
 .lab-validation:not(:empty){border-inline-start:2px solid currentColor;padding-inline-start:7px}
 .lab-reset{min-height:44px;max-width:100%;border:1px solid var(--rule);border-radius:6px;background:transparent;color:var(--accent);font-weight:650;font-size:.85rem;padding:6px 10px;overflow-wrap:anywhere}
 .lab-method,.lab-reflection{border-block-start:1px solid var(--rule);margin:12px 0 5px;padding:4px 0}
+
+/* V24 read-only study session recommendations, scoped to existing timed results/menu. */
+.timed-study-session{border-block:1px solid var(--rule);margin:12px 0;padding:6px 2px;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.timed-study-session>summary{min-height:44px;cursor:pointer;line-height:1.55;padding:8px 3px;color:var(--accent);font-weight:650}
+.timed-study-items{list-style:decimal;padding-inline-start:22px;margin:8px 0}
+.timed-study-item{border-block-end:1px solid var(--rule);padding:8px 0 10px;min-width:0}
+.timed-study-reason{color:var(--muted);font-size:.75rem;line-height:1.5;display:block;margin-bottom:4px;overflow-wrap:anywhere}
+#timed-practice .timed-study-link{min-height:44px;max-width:100%;text-align:left;color:var(--accent);border-color:var(--rule);font-weight:650;line-height:1.55;font-size:.9rem}
+.timed-study-method{color:var(--muted);font-size:.86rem;line-height:1.7;margin:6px 0 0;overflow-wrap:anywhere}
+.readiness-plan-note{font-size:.88rem;line-height:1.75;color:var(--muted)}

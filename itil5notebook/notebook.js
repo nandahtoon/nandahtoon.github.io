@@ -367,11 +367,11 @@ function openModuleRecap(num){
 }
 function readinessGuide(){
  const panel=put(node("details","readiness-guide"),node("summary","",t("40/40 study readiness","၄၀/၄၀ ရည်မှန်းချက်အတွက် ပြင်ဆင်မှု")));
- panel.append(node("p","",t("95/95 mapped objectives means coverage, not proven mastery. The 40 Notebook checks are original learning exercises, not a timed or official exam.","သင်ရိုးအချက် ၉၅/၉၅ ချိတ်ဆက်မှုသည် အကြောင်းအရာ ပြည့်စုံမှုဖြစ်ပြီး ကျွမ်းကျင်မှုကို သက်သေမပြပါ။ Notebook မေးခွန်း ၄၀ သည် ကိုယ်ပိုင် လေ့ကျင့်ခန်းများသာ ဖြစ်ပြီး အချိန်သတ်မှတ် သို့မဟုတ် တရားဝင်စာမေးပွဲ မဟုတ်ပါ။")));
+ panel.append(node("p","",t("95/95 mapped objectives means coverage, not proven mastery. The 95 independent objective checks and 40-question module casebook support learning; two separate timed forms are original practice, not official exams.","သင်ရိုးအချက် ၉၅/၉၅ ချိတ်ဆက်မှုသည် အကြောင်းအရာ ပြည့်စုံမှုဖြစ်ပြီး ကျွမ်းကျင်မှုကို သက်သေမပြပါ။ Objective Check ၉၅ ခုနှင့် Module Casebook မေးခွန်း ၄၀ က သင်ယူမှုအတွက် ဖြစ်သည်။ သီးခြား Timed Form နှစ်ခုကလည်း ကိုယ်ပိုင်လေ့ကျင့်ခန်းသာ ဖြစ်ပြီး တရားဝင်စာမေးပွဲ မဟုတ်ပါ။")));
  const steps=node("ol","readiness-steps");
  for(const [en,mm] of [["Study all seven syllabus areas and explain every objective without notes. Review missed or guessed answers by category.","သင်ရိုးအပိုင်း ခုနစ်ခုလုံး လေ့လာပြီး မှတ်စုမကြည့်ဘဲ သင်ရိုးအချက်တိုင်း ရှင်းပြပါ။ မှားသော သို့မဟုတ် ခန့်မှန်းသောအဖြေများကို အပိုင်းလိုက် ပြန်လေ့လာပါ။"],["Try 40 questions in 60 minutes without notes. Official pass mark: 26/40. Your stretch goal: 40/40 with no uncertain/flagged answers on a genuinely unseen attempt.","မှတ်စုမကြည့်ဘဲ မေးခွန်း ၄၀ ကို မိနစ် ၆၀ အတွင်း ဖြေပါ။ တရားဝင် အောင်မှတ် ၂၆/၄၀ ဖြစ်ပါတယ်။ ကိုယ်ပိုင် ရည်မှန်းချက်မှာ မတွေ့ဖူးသော မေးခွန်းများကို မသေချာ/မှတ်သားထားသော အဖြေမရှိဘဲ ၄၀/၄၀ ဖြေရန် ဖြစ်ပါတယ်။"],["Use genuinely fresh questions for repeat attempts. A small study pool cannot guarantee disjoint fresh mocks; a repeated score does not prove readiness.","ထပ်မံ စမ်းဖြေရာတွင် တကယ်မတွေ့ဖူးသေးသော မေးခွန်းများ သုံးပါ။ မေးခွန်းရေ အကန့်အသတ်ရှိသော စုစည်းမှုဖြင့် လုံးဝမထပ်သော mock များကို အာမမခံနိုင်ပါ။ ထပ်ဖြေသော အမှတ်က အဆင်သင့်ဖြစ်ကြောင်း မသက်သေပြပါ။"]])steps.append(node("li","",t(en,mm)));
  const a=node("a","readiness-link",t("Open Learning Lab → Exam prep tab","Learning Lab ဖွင့်ပြီး Exam prep အပိုင်းသို့ ဝင်ပါ"));a.href="/ITIL-learn/";
- panel.append(steps,a,node("small","readiness-note",t("Independent practice. No guaranteed score or certification result.","ကိုယ်ပိုင် လေ့ကျင့်မှုသာ ဖြစ်ပါတယ်။ အမှတ် သို့မဟုတ် အောင်လက်မှတ်ရလဒ် အာမမခံပါ။")));return panel;
+ panel.append(steps,node("p","readiness-plan-note",t("Open Contents → Timed practice → Next study session. Before a completed attempt, it offers concept-first suggestions; after submission, the session uses your actual wrong/skipped/flagged objectives. No new rating or score.","Contents → Timed practice → Next study session ကို ဖွင့်ပါ။ Attempt မပြီးသေးမီ အယူအဆအခြေခံ အကြံပြုချက် ပေးပြီး ပြီးစီးပါက ကိုယ်တိုင် မှား၊ ချန်၊ Flag ထားသော Objective များအပေါ် မူတည်၍ လေ့လာရန် အစီအစဉ် ပေးသည်။ Rating သို့မဟုတ် Score အသစ် မထည့်ပါ။")),a,node("small","readiness-note",t("Independent practice. No guaranteed score or certification result.","ကိုယ်ပိုင် လေ့ကျင့်မှုသာ ဖြစ်ပါတယ်။ အမှတ် သို့မဟုတ် အောင်လက်မှတ်ရလဒ် အာမမခံပါ။")));return panel;
 }
 
  // Optional original supplementary explanation; no change to numbered objectives or recall state.
@@ -528,7 +528,7 @@ function fillToc(){
     fullscreen.classList.add("drawer-action");extras.append(fullscreen);
   }
   const sources=button(t("About & sources","ရင်းမြစ်များ"),()=>{const panel=list.querySelector(".toc-about");if(!panel)return;panel.open=true;const summary=panel.querySelector("summary");summary.focus({preventScroll:true});summary.scrollIntoView({block:"start",inline:"nearest",behavior:"auto"})},"source-access");extras.append(sources);
-  extras.append(node("small","release-label","Notebook v23 · Value-stream lab"));
+  extras.append(node("small","release-label","Notebook v24 · Study session planner"));
   toc.append(extras);fill();
 }
 function showToc(){
