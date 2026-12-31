@@ -552,10 +552,10 @@ window.NOTEBOOK_DEEP_LESSONS = [
   ],
   [
     "4.4.5",
-    "Continuous integration frequently integrates and verifies changes. Continuous delivery maintains a releasable state, with appropriate release decisions still possible. Continuous deployment automatically places eligible verified changes into production. Automation of testing by itself does not establish either continuous delivery or continuous deployment.",
-    "Continuous Integration က Change များ မကြာခဏ ပေါင်းစပ်စစ်ဆေးပါတယ်။ Continuous Delivery က အမြဲထုတ်နိုင်သော အခြေအနေ ထိန်းပြီး Release ဆုံးဖြတ်ချက် ကျန်နိုင်ပါတယ်။ Continuous Deployment က စံနှုန်းပြည့် စစ်ဆေးပြီး Change ကို Production အလိုအလျောက်တင်ပါတယ်။ Test Automation ရုံဖြင့် Delivery/Deployment ပြည့်စုံကြောင်း မဆိုနိုင်ပါ။",
-    "A verified change can always be shipped, but an authorized manager must initiate production rollout: continuous delivery.",
-    "စစ်ပြီး Change အမြဲထုတ်နိုင်ပေမယ့် ခွင့်ပြု Manager က Production Rollout စရလျှင် Continuous Delivery ပါ။",
+    "Continuous integration frequently integrates changes and verifies them, typically with automated checks. Continuous delivery keeps verified changes ready for production deployment; the deployment decision is made case by case. Continuous deployment automatically deploys qualifying verified changes to production without additional individual authorization. Test automation alone does not establish delivery or deployment; release makes an identifiable version available for intended use and can be a separate decision.",
+    "Continuous Integration (CI) က Change များကို မကြာခဏ ပေါင်းစပ်ပြီး ပုံမှန်အားဖြင့် Automated Check များနှင့် စစ်ဆေးပါတယ်။ Continuous Delivery က စစ်ဆေးပြီး Change များကို Production သို့ Deploy လုပ်နိုင်ရန် အသင့်ထားပြီး Deployment လုပ်မည့် ဆုံးဖြတ်ချက်ကို အခြေအနေတစ်ခုချင်းအလိုက် ချမှတ်ပါတယ်။ Continuous Deployment က သတ်မှတ်ချက်ပြည့်မီပြီး စစ်ဆေးထားသည့် Change များကို တစ်ခုချင်း ထပ်အတည်ပြုမှု မလိုဘဲ Production သို့ အလိုအလျောက် Deploy လုပ်ပါတယ်။ Test Automation ရုံနဲ့ Delivery သို့မဟုတ် Deployment ပြည့်စုံကြောင်း မဆိုနိုင်ပါ။ Release က Version ကို ရည်ရွယ်သူများ သုံးနိုင်စေပြီး သီးခြားဆုံးဖြတ်ချက် ဖြစ်နိုင်ပါတယ်။",
+    "A verified build is ready for production deployment, but an authorized manager decides whether to deploy it: continuous delivery.",
+    "စစ်ပြီး Build က Production Deploy ရန် အသင့်ရှိပေမဲ့ Deploy လုပ်မလုပ်ကို ခွင့်ပြု Manager က ဆုံးဖြတ်လျှင် Continuous Delivery ဖြစ်ပါတယ်။",
     "Continuous delivery is not automatically production deployment.",
     "Continuous Delivery ဆိုတာ Production သို့ အလိုအလျောက်တင်ခြင်း မဟုတ်ပါ။"
   ],

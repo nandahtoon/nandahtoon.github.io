@@ -553,8 +553,8 @@ window.NOTEBOOK_MODULE_RECAPS = {
       ],
       "Plan operational readiness, resource and supplier changes, controlled deployment and communication. Verify testing, monitoring, continuity and security controls; retire obsolete resources where needed. Measure transition duration, failed changes and impact on live service; output is ready-for-operation resources.",
       "Operational Readiness၊ Resource/Supplier ပြောင်းလဲမှု၊ ထိန်းချုပ်ထားတဲ့ Deployment နဲ့ ဆက်သွယ်မှု စီစဉ်ပါ။ Test၊ Monitoring၊ Continuity၊ Security စစ်ပြီး မလိုတဲ့ Resource ဖယ်ပါ။ Transition ကြာချိန်၊ Change Failure၊ Live Service သက်ရောက်မှု တိုင်းပါ။ Output က လည်ပတ်ဖို့ အသင့်ဖြစ်တဲ့ Resource ပါ။",
-      "A pipeline makes each verified change ready for production but requires a release decision. Which approach?",
-      "Pipeline က Test အောင်တာတိုင်း Production တင်ဖို့ အသင့်ပြင်ပေမယ့် Release ဆုံးဖြတ်ချက် လိုနေသေးရင် ဘယ်နည်းလမ်းလဲ။",
+      "A pipeline keeps each verified change ready for production deployment but requires a case-by-case deployment decision. Which approach?",
+      "Pipeline က စစ်ပြီး Change တိုင်း Production Deploy ရန် အသင့်ထားပေမဲ့ Deployment လုပ်မလုပ်ကို အခြေအနေတစ်ခုချင်းအလိုက် ဆုံးဖြတ်ရပါတယ်။ ဘယ်နည်းလမ်းလဲ။",
       "Continuous delivery, not automatic continuous deployment.",
       "Continuous Delivery ပါ၊ အလိုအလျောက် Continuous Deployment မဟုတ်ပါ။"
     ],

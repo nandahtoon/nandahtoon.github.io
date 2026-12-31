@@ -433,7 +433,7 @@ window.NOTEBOOK_CONTENT={
    "4.4.5",
    4,
    1,
-   "Integrate frequently; ready to ship; automatically ship",
+   "Integrate and verify; ready for production deployment; deploy automatically",
    "Continuous Integration၊ Delivery၊ Deployment"
   ],
   [
@@ -1220,8 +1220,8 @@ window.NOTEBOOK_CONTENT={
   ],
   [
    "4.4.5",
-   "Continuous integration frequently merges and checks changes. Continuous delivery maintains a releasable state, usually allowing a release decision. Continuous deployment automatically puts eligible verified changes into the production environment.",
-   "Continuous Integration (CI) က Code အပြောင်းအလဲတွေကို မကြာခဏ ပေါင်းစပ်ပြီး အလိုအလျောက်စစ်ဆေးတာပါ။ Continuous Delivery က စစ်ပြီးသား အပြောင်းအလဲတွေကို လိုအပ်သည့်အခါ ထုတ်သုံးနိုင်အောင် အမြဲအသင့်ထားတာ ဖြစ်ပါတယ်။ Continuous Deployment က သတ်မှတ်ချက်အောင်မြင်တဲ့ အပြောင်းအလဲတွေကို Production ထဲ အလိုအလျောက် တင်ပေးတာ ဖြစ်ပါတယ်။",
+   "Continuous integration frequently integrates changes and verifies them, typically with automated checks. Continuous delivery keeps verified changes ready for production deployment; the deployment decision is made case by case. Continuous deployment automatically deploys qualifying verified changes to production without additional individual authorization.",
+   "Continuous Integration (CI) က Change များကို မကြာခဏ ပေါင်းစပ်ပြီး ပုံမှန်အားဖြင့် Automated Check များနှင့် စစ်ဆေးပါတယ်။ Continuous Delivery က စစ်ဆေးပြီး Change များကို Production သို့ Deploy လုပ်နိုင်ရန် အသင့်ထားပြီး Deployment လုပ်မည့် ဆုံးဖြတ်ချက်ကို အခြေအနေတစ်ခုချင်းအလိုက် ချမှတ်ပါတယ်။ Continuous Deployment က သတ်မှတ်ချက်ပြည့်မီပြီး စစ်ဆေးထားသည့် Change များကို တစ်ခုချင်း ထပ်အတည်ပြုမှု မလိုဘဲ Production သို့ အလိုအလျောက် Deploy လုပ်ပါတယ်။",
    "Tests pass and the change is ready, but a human approves production. Which approach?",
    "Change စမ်းသပ်ချက်အားလုံးအောင်ပြီး Production တင်ဖို့ အသင့်ဖြစ်တယ်။ ဒါပေမယ့် လူက အတည်ပြုပြီးမှ တင်တယ်။ ဘယ်နည်းလမ်းလဲ။",
    "Continuous delivery, not necessarily continuous deployment.",
@@ -2766,8 +2766,8 @@ window.NOTEBOOK_CONTENT={
    ],
    "layout": "compare",
    "explain": [
-    "Continuous integration merges and checks changes frequently. Continuous delivery maintains a releasable state, typically retaining a release decision. Continuous deployment puts eligible, verified changes into production automatically.",
-    "Continuous Integration က ပြောင်းလဲမှုများကို မကြာခဏ ပေါင်းစပ်စစ်ဆေးတယ်။ Continuous Delivery က Release လုပ်နိုင်တဲ့ အနေအထားကို ထိန်းထားပြီး အများအားဖြင့် Release ချမည့် ဆုံးဖြတ်ချက် ရှိသေးတယ်။ Continuous Deployment က စစ်ဆေးအောင်တဲ့ သင့်တော်သော ပြောင်းလဲမှုကို အလိုအလျောက် Production ဆီ တင်တယ်။"
+    "Continuous integration frequently integrates changes and verifies them, typically with automated checks. Continuous delivery keeps verified changes ready for production deployment; the deployment decision is made case by case. Continuous deployment automatically deploys qualifying verified changes to production without additional individual authorization.",
+    "Continuous Integration (CI) က Change များကို မကြာခဏ ပေါင်းစပ်ပြီး ပုံမှန်အားဖြင့် Automated Check များနှင့် စစ်ဆေးပါတယ်။ Continuous Delivery က စစ်ဆေးပြီး Change များကို Production သို့ Deploy လုပ်နိုင်ရန် အသင့်ထားပြီး Deployment လုပ်မည့် ဆုံးဖြတ်ချက်ကို အခြေအနေတစ်ခုချင်းအလိုက် ချမှတ်ပါတယ်။ Continuous Deployment က သတ်မှတ်ချက်ပြည့်မီပြီး စစ်ဆေးထားသည့် Change များကို တစ်ခုချင်း ထပ်အတည်ပြုမှု မလိုဘဲ Production သို့ အလိုအလျောက် Deploy လုပ်ပါတယ်။"
    ],
    "nodes": [
     [
@@ -2777,8 +2777,8 @@ window.NOTEBOOK_CONTENT={
     ],
     [
      "Continuous delivery",
-     "Keep a tested change ready for release",
-     "စစ်ပြီးသား Change ကို Release လုပ်နိုင်အောင် အသင့်ထား"
+     "Keep a verified change ready for production deployment",
+     "စစ်ဆေးပြီး Change ကို Production Deploy အသင့်ထား"
     ],
     [
      "Continuous deployment",
@@ -2791,8 +2791,8 @@ window.NOTEBOOK_CONTENT={
     "Delivery နဲ့ Deployment က Production တင်ဖို့ ဆုံးဖြတ်မှုကို အလိုအလျောက် လုပ်ခြင်း မလုပ်ခြင်းမှာ ကွာပါတယ်။"
    ],
    "example": [
-    "Every pull request runs tests. Approved builds are ready to ship, but a release manager initiates production rollout. That is integration plus delivery rather than automatic deployment.",
-    "Pull Request တိုင်း Test လည်ပြီး Build အောင်လျှင် ထုတ်ဖို့ အသင့်ဖြစ်တယ်။ Release Manager ကသာ Production တင်ခိုင်းလျှင် Integration နဲ့ Delivery ဖြစ်ပြီး Automatic Deployment မဟုတ်သေးပါ။"
+    "Every pull request runs tests. Verified builds remain ready for production deployment, but an authorized person decides whether to deploy each change. This illustrates integration plus delivery rather than automatic production deployment.",
+    "Pull Request တိုင်း Test လည်ပါတယ်။ စစ်ပြီး Build များကို Production Deploy ရန် အသင့်ထားပေမဲ့ Change တစ်ခုချင်း Deploy လုပ်မလုပ်ကို ခွင့်ပြုထားသူက ဆုံးဖြတ်ပါတယ်။ ဒါက Integration နှင့် Delivery ဖြစ်ပြီး အလိုအလျောက် Production Deployment မဟုတ်ပါ။"
    ],
    "question": [
     "Which approach deploys eligible verified changes without a separate manual trigger?",

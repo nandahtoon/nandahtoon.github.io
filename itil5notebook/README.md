@@ -67,3 +67,6 @@ The original illustrative lifecycle context matrix adds eight linked activity ro
 
 ## V21 original precision clinic
 Sixteen optional original bilingual distinction and recall notes (13 core, 3 contextual enrichment) clarify verified core syllabus concepts or label contextual enrichment separately. Linked from matching objective pages and Contents, with core/enrichment filtering, native answer disclosure and exact objective navigation. Informed by the complete instructional source review; no course transcript, paid exam item, score or learner state copied or altered. V21 offline shell versions the additional data.
+
+## V22 terminology consistency
+Harmonizes the original continuous integration, continuous delivery, continuous deployment and release distinctions across matching objective notes, deeper explanation, visual, glossary, training recall, exam cue and non-keyed practice rationales. Delivery keeps verified changes ready for production deployment, with case-by-case deployment decisions; deployment automatically deploys qualifying changes without additional individual authorization; release makes a version available for intended use and can be separate. Existing numbered objectives, scored questions, choices, answer keys, timed forms, source fingerprints, histories and progress are unchanged. V22 shell versioned.

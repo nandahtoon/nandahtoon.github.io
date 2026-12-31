@@ -208,8 +208,8 @@ window.NOTEBOOK_EXAM_CATEGORY4 = [
   [
     "4.4.5",
     1,
-    "CI integrate/check; delivery ready; deployment automatic",
-    "CI = ပေါင်းစပ်စစ်၊ Delivery = ထုတ်ရန်အသင့်၊ Deployment = အလိုအလျောက် Production တင်",
+    "CI integrate/check; delivery ready for production deploy; deployment automatic",
+    "CI = ပေါင်းစပ်စစ်၊ Delivery = Production Deploy အသင့်/တစ်ခုချင်း ဆုံးဖြတ်၊ Deployment = အလိုအလျောက် Production တင်",
     "CI alone does not imply automatic production.",
     "CI ရှိရုံ Production အလိုအလျောက်မတင်ပါ။",
     "Pipeline always ready, manager approves rollout. Which approach?",

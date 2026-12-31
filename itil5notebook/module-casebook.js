@@ -1008,20 +1008,20 @@ window.NOTEBOOK_CASEBOOK = [
           [
             "Continuous integration only",
             "Continuous Integration တစ်ခုသာ",
-            "Frequent integration and testing alone do not establish the continuously releasable state described.",
-            "ပေါင်းစပ်စစ်ရုံဖြင့် အမြဲ Release အသင့်ဖြစ်မှုကို မဖော်ပြပါ။"
+            "Frequent integration and testing alone do not establish readiness for production deployment at any suitable time.",
+            "မကြာခဏ ပေါင်းစပ်စမ်းသပ်ရုံဖြင့် သင့်တော်ချိန်တိုင်း Production Deploy လုပ်နိုင်ရန် အသင့်ရှိကြောင်း မဆိုနိုင်ပါ။"
           ],
           [
             "Continuous delivery",
             "Continuous Delivery",
-            "Changes are kept releasable while retaining a production decision.",
-            "Change တွေ ထုတ်ရန်အသင့်ရှိပြီး Production ဆုံးဖြတ်ချက် ကျန်ပါတယ်။"
+            "Verified changes are kept ready for production deployment, with a case-by-case decision to deploy.",
+            "စစ်ပြီး Change များကို Production Deploy ရန် အသင့်ထားပြီး Deploy လုပ်မလုပ်ကို အခြေအနေတစ်ခုချင်းအလိုက် ဆုံးဖြတ်ပါတယ်။"
           ],
           [
             "Scheduled batch release",
             "ရက်သတ်မှတ် Batch Release",
-            "A periodic release window alone does not demonstrate the continuous preparation described.",
-            "ရက်သတ်မှတ် Release တစ်ခုတည်းနဲ့ အမြဲထုတ်ရန်အသင့်ဖြစ်မှု မပြပါ။"
+            "A periodic release window alone does not establish that verified changes are continuously ready for production deployment.",
+            "သတ်မှတ် Release အချိန်တစ်ခုတည်းဖြင့် စစ်ပြီး Change များ Production Deploy လုပ်ရန် ဆက်လက်အသင့်ရှိကြောင်း မသက်သေပြပါ။"
           ]
         ]
       ],
