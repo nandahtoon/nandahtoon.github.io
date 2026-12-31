@@ -1,0 +1,119 @@
+"use strict";
+// The browser stores independent practice attempts, not credentials or official exam records.
+(()=>{
+ const forms=window.NOTEBOOK_TIMED_FORMS,plan=window.NOTEBOOK_CONTENT?.plan||[],byId=new Map(plan.map(r=>[r[0],r]));
+ const weights=[12,4,4,16,2,1,1],areas=["Core terms and relationships","Four dimensions","Product/service lifecycle","Value system and principles","Value stream management","AI and governance","Complementary frameworks"];
+ const validForm=(label,rows)=>Array.isArray(rows)&&rows.length===40&&new Set(rows.map(q=>q?.id)).size===40&&new Set(rows.map(q=>q?.objective)).size===40&&new Set(rows.map(q=>q?.stem)).size===40&&rows.every(q=>q&&typeof q.id==="string"&&q.id.startsWith(label+"-")&&byId.has(q.objective)&&q.bl===byId.get(q.objective)[2]&&typeof q.stem==="string"&&q.stem.trim()&&Array.isArray(q.options)&&q.options.length===4&&new Set(q.options).size===4&&q.options.every(x=>typeof x==="string"&&x.trim())&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4&&Array.isArray(q.rationales)&&q.rationales.length===4&&q.rationales.every(a=>Array.isArray(a)&&a.length===2&&a.every(x=>typeof x==="string"&&x.trim())))&&weights.every((w,i)=>rows.filter(q=>byId.get(q.objective)[1]===i+1).length===w)&&rows.filter(q=>q.bl===1).length===16&&rows.filter(q=>q.bl===2).length===24;
+ const ready=!!forms&&validForm("A",forms.A)&&validForm("B",forms.B)&&new Set([...forms.A,...forms.B].map(q=>q.id)).size===80&&new Set([...forms.A,...forms.B].map(q=>q.stem.trim().toLowerCase())).size===80;
+ const key="itil5-notebook-timed-v1",duration=60*60*1000;
+ const panel=document.getElementById("timed-practice");
+ const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
+ const put=(n,...children)=>{n.append(...children);return n};
+ const btn=(txt,fn,cls="")=>{const n=el("button",cls,txt);n.type="button";n.addEventListener("click",fn);return n};
+ const hash=s=>{let h=2166136261;for(const ch of s)h=Math.imul(h^ch.charCodeAt(0),16777619)>>>0;return h};
+ const fingerprint=ready?{A:hash(JSON.stringify(forms.A)),B:hash(JSON.stringify(forms.B))}:{};
+ const permute=(values,seed,salt)=>{const items=[...values];let x=(seed^hash(salt))>>>0;for(let i=items.length-1;i>0;i--){x=(x+0x6d2b79f5)>>>0;let z=x;z=Math.imul(z^(z>>>15),z|1);z^=z+Math.imul(z^(z>>>7),z|61);const j=((z^(z>>>14))>>>0)%(i+1);[items[i],items[j]]=[items[j],items[i]]}return items};
+ const questions=s=>permute(forms[s.form],s.seed,"question-order");
+ const options=(s,q)=>permute([0,1,2,3],s.seed,q.id);
+ const validCount=n=>Number.isInteger(n)&&n>=0;
+ const fresh=()=>({revision:1,counts:{A:{started:0,completed:0},B:{started:0,completed:0}},session:null});
+ const getCounts=raw=>{const counts=fresh().counts;for(const f of ["A","B"]){const x=raw?.counts?.[f];if(validCount(x?.started)&&validCount(x?.completed)&&x.completed<=x.started)counts[f]={started:x.started,completed:x.completed}}return counts};
+ const validSession=s=>{
+  if(!ready||!s||!["A","B"].includes(s.form)||s.fingerprint!==fingerprint[s.form]||typeof s.token!=="string"||!Number.isInteger(s.seed)||s.seed<0||s.seed>0xffffffff||!Number.isFinite(s.startedAt)||s.deadline!==s.startedAt+duration||!Number.isInteger(s.current)||s.current<0||s.current>=40||!["active","submitted"].includes(s.status)||typeof s.previouslyExposed!=="boolean"||!Number.isInteger(s.priorCompleted)||s.priorCompleted<0)return false;
+  const ids=new Set(forms[s.form].map(q=>q.id));
+  if(!s.answers||!s.flags||Object.keys(s.answers).some(id=>!ids.has(id)||!Number.isInteger(s.answers[id])||s.answers[id]<0||s.answers[id]>3)||Object.keys(s.flags).some(id=>!ids.has(id)||s.flags[id]!==true))return false;
+  return s.status==="active"||(Number.isFinite(s.finishedAt)&&s.finishedAt>=s.startedAt&&["manual","expired"].includes(s.reason));
+ };
+ let record=fresh(),storageOK=true,reviewLang="en",reviewMode="focus",confirmation="",view="auto",error="";
+ function read(){try{const raw=JSON.parse(localStorage.getItem(key)||"null");record={revision:1,counts:getCounts(raw),session:validSession(raw?.session)?raw.session:null};storageOK=true;return true}catch{storageOK=false;error="Local storage is unavailable. Timed attempts require a browser that can persist the deadline and responses.";return false}}
+ function persist(){try{localStorage.setItem(key,JSON.stringify(record));storageOK=true;return true}catch{storageOK=false;error="Local storage is unavailable. This attempt cannot be reliably saved or resumed. No official result is recorded.";return false}}
+ // Never overwrite newer state: refresh stored session before each action and check its unique token.
+ function current(token){if(!read()||!record.session||record.session.token!==token)return null;return record.session}
+ function finish(s,reason){if(s.status!=="active")return;s.status="submitted";s.finishedAt=reason==="expired"?s.deadline:Math.max(s.startedAt,Math.min(Date.now(),s.deadline));s.reason=reason;record.counts[s.form].completed++;persist();confirmation="";view="auto"}
+ function expire(){const s=record.session;if(s?.status==="active"&&Date.now()>=s.deadline){finish(s,"expired");return true}return false}
+ function mutate(token,fn,move=false){const s=current(token);if(!s){confirmation="";view="auto";render();return}if(!expire()&&s.status==="active"){fn(s);persist()}render(move)}
+ function start(form){if(!ready||!read()||record.session?.status==="active")return;const now=Date.now(),seed=crypto.getRandomValues(new Uint32Array(1))[0],token=now.toString(36)+"-"+seed.toString(36),prior=record.counts[form];const s={form,seed,token,fingerprint:fingerprint[form],startedAt:now,deadline:now+duration,current:0,answers:{},flags:{},status:"active",previouslyExposed:prior.started>0,priorCompleted:prior.completed};record.counts[form].started++;record.session=s;if(!persist()){record.session=null;render();return}view="auto";confirmation="";render(true)}
+ function submit(token){const s=current(token);if(!s||s.status!=="active"){render();return}finish(s,Date.now()>=s.deadline?"expired":"manual");render(true)}
+ function discard(token){const s=current(token);if(!s||s.status!=="active"){render();return}if(expire()){render();return}record.session=null;persist();confirmation="";view="auto";render(true)}
+ function statusText(s){const n=Math.max(0,Math.ceil((s.deadline-Date.now())/1000));return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")}
+ function header(title){const h=el("h2","",title);h.id="timed-title";h.tabIndex=-1;return put(el("header","timed-head"),h,btn("Close",()=>panel.close(),"timed-close"))}
+ function message(text){return el("p","timed-note",text)}
+ function menu(){
+  const content=put(el("section","timed-menu"),el("h3","","Two original practice forms"),message("40 English questions · 60 minutes · closed-book practice. Official pass threshold: 26/40. Personal stretch goal: 40/40 with no flagged uncertainty. These are independently authored forms, not official exam papers or a guarantee."));
+  content.append(message("Leave all notes closed. The timer continues when you leave, reload or close this app. It uses this device's wall clock and is not a proctored exam. Exposure is tracked only in this browser."));
+  if(record.session?.status==="submitted"){content.append(btn("Open last result",()=>{view="auto";render(true)},"timed-last-result"))}
+  for(const form of ["A","B"]){const counts=record.counts[form],card=put(el("section","timed-form"),el("h3","","Form "+form),message(counts.started?"Previously opened here: "+counts.started+" start(s), "+counts.completed+" completed. A repeat score is not fresh readiness evidence.":"Not previously started in this browser. This does not prove that questions are unseen."),btn("Start Form "+form,()=>start(form),"timed-form-start"));card.dataset.form=form;if(!storageOK)card.querySelector("button").disabled=true;content.append(card)}
+  return content;
+ }
+ function confirmationBox(s,kind){
+  const box=put(el("section","timed-confirm"),el("h3","",kind==="submit"?"Submit this attempt?":"Discard this attempt?"));
+  box.setAttribute("role","alertdialog");box.setAttribute("aria-label",kind==="submit"?"Confirm submission":"Confirm discard");
+  box.append(message(kind==="submit"?40-Object.keys(s.answers).length+" unanswered; "+Object.keys(s.flags).length+" flagged. The result will be final.":"This removes the unfinished attempt from this browser. Its exposure count is kept; no score will be recorded."));
+  box.append(put(el("div","timed-actions"),btn("Cancel",()=>{confirmation="";render(true)},"timed-cancel"),btn(kind==="submit"?"Submit now":"Discard attempt",()=>kind==="submit"?submit(s.token):discard(s.token),"timed-confirm-action")));
+  return box;
+ }
+ function active(s){
+  const deck=questions(s),q=deck[s.current],order=options(s,q),section=el("div","timed-active");
+  const timer=el("span","timed-clock",statusText(s));timer.setAttribute("aria-label","Time remaining");timer.setAttribute("role","timer");
+  const status=put(el("div","timed-status"),el("strong","","Form "+s.form),el("span","",Object.keys(s.answers).length+"/40 answered"),timer);section.append(status);
+  const flow=el("div","timed-scroll");
+  const question=put(el("section","timed-question"),el("h3","","Question "+(s.current+1)+" of 40"),el("p","timed-stem",q.stem));question.dataset.questionId=q.id;question.querySelector("h3").tabIndex=-1;
+  const group=el("div","timed-options");group.setAttribute("role","group");group.setAttribute("aria-label","Choose one answer");
+  for(const [i,j] of order.entries()){const choice=btn(String.fromCharCode(65+i)+". "+q.options[j],()=>mutate(s.token,x=>{x.answers[q.id]=j}),"timed-choice");choice.dataset.choiceId=q.id+":"+j;choice.dataset.choice=String(j);choice.setAttribute("aria-pressed",String(s.answers[q.id]===j));group.append(choice)}
+  question.append(group);
+  const flag=btn(s.flags[q.id]?"Flagged · remove flag":"Flag as uncertain",()=>mutate(s.token,x=>{if(x.flags[q.id])delete x.flags[q.id];else x.flags[q.id]=true}),"timed-flag");flag.setAttribute("aria-pressed",String(!!s.flags[q.id]));
+  const clear=btn("Clear answer",()=>mutate(s.token,x=>delete x.answers[q.id]),"timed-clear");clear.disabled=s.answers[q.id]===undefined;
+  question.append(put(el("div","timed-actions"),flag,clear));
+  const nav=el("nav","timed-grid");nav.setAttribute("aria-label","Question navigation");
+  deck.forEach((item,i)=>{const done=s.answers[item.id]!==undefined,marked=!!s.flags[item.id],b=btn(String(i+1),()=>mutate(s.token,x=>{x.current=i},true),"timed-jump");b.dataset.index=String(i);b.dataset.answered=String(done);b.dataset.flagged=String(marked);b.setAttribute("aria-label","Question "+(i+1)+(done?", answered":", unanswered")+(marked?", flagged":""));if(i===s.current)b.setAttribute("aria-current","step");nav.append(b)});
+  flow.append(question,put(el("details","timed-nav"),el("summary","","Question navigator"),message("Filled = answered; dashed = flagged uncertain. Use any number to jump."),nav));
+  section.append(flow);
+  const previous=btn("Previous",()=>mutate(s.token,x=>{x.current--},true),"timed-previous");previous.disabled=s.current===0;
+  const next=btn(s.answers[q.id]===undefined?"Skip / next":"Next",()=>mutate(s.token,x=>{x.current++},true),"timed-next");next.disabled=s.current===39;
+  section.append(put(el("footer","timed-footer"),previous,next,btn("Submit",()=>{confirmation="submit";render(true)},"timed-submit"),btn("Discard",()=>{confirmation="discard";render(true)},"timed-discard")));
+  if(confirmation){for(const el of section.children)el.inert=true;section.append(confirmationBox(s,confirmation))}
+  return section;
+ }
+ function result(s){
+  const deck=questions(s),n=deck.filter(q=>s.answers[q.id]===q.correct).length,flags=Object.keys(s.flags).length,unanswered=40-Object.keys(s.answers).length;
+  const flow=put(el("section","timed-results"),el("h3","timed-score",n+"/40"),el("p","timed-threshold",n>=26?"Meets 26/40 practice pass threshold":"Below 26/40 practice pass threshold"),message("Official pass threshold: 26/40 (65%). Personal stretch target: 40/40 with no uncertainty flags. "+(n===40&&flags===0?"Target reached in this attempt; not evidence of guaranteed readiness.":"Target not reached in this attempt.")),message((s.priorCompleted===0?"First completed attempt for this form in this browser.":"Repeat completed attempt for this form.")+" "+(s.previouslyExposed?"This form was previously opened here; do not treat this score as unseen.":"No earlier opening recorded here; unseen status is not verified.")+" No official certification outcome or score prediction."),message((s.reason==="expired"?"Time elapsed · automatically submitted.":"Submitted by learner.")+" Unanswered: "+unanswered+" · flagged: "+flags+"."));
+  const breakdown=el("div","timed-breakdown");breakdown.setAttribute("aria-label","Category score breakdown");
+  areas.forEach((name,i)=>{const qs=deck.filter(q=>byId.get(q.objective)[1]===i+1),score=qs.filter(q=>s.answers[q.id]===q.correct).length;breakdown.append(put(el("div","timed-area"),el("span","",(i+1)+" · "+name),el("strong","",score+"/"+weights[i])))});flow.append(breakdown);
+  const controls=el("div","timed-review-controls");
+  const filter=el("select","timed-review-filter");filter.setAttribute("aria-label","Review questions");for(const [value,label] of [["focus","Missed, skipped or flagged"],["all","All questions"]]){const option=el("option","",label);option.value=value;filter.append(option)}filter.value=reviewMode;filter.addEventListener("change",()=>{reviewMode=filter.value;render()});
+  const lang=el("div","timed-review-language");lang.setAttribute("role","group");lang.setAttribute("aria-label","Rationale language");
+  for(const [id,label] of [["en","ENG"],["mm","MY"]]){const b=btn(label,()=>{reviewLang=id;render()},"timed-review-lang");b.setAttribute("aria-pressed",String(reviewLang===id));lang.append(b)}
+  controls.append(filter,lang);flow.append(el("h3","","Review your answers"),controls,message("Questions and choices are always English. Switch explanations after submission."));
+  let count=0;
+  deck.forEach((q,i)=>{if(reviewMode==="focus"&&s.answers[q.id]===q.correct&&!s.flags[q.id])return;count++;
+   const item=put(el("details","timed-review-item"),el("summary","","Question "+(i+1)+" · "+q.objective+" · "+(s.answers[q.id]===undefined?"Skipped":s.answers[q.id]===q.correct?"Correct":"Incorrect")+(s.flags[q.id]?" · Flagged":"")),el("p","timed-stem",q.stem));item.dataset.questionId=q.id;
+   const order=options(s,q);
+   order.forEach((src,j)=>{const choice=el("section","timed-review-option");choice.dataset.choice=String(src);const label=String.fromCharCode(65+j)+". "+q.options[src]+(src===q.correct?" · Correct answer":"")+(src===s.answers[q.id]?" · Your choice":"");const explanation=el("p","timed-rationale",q.rationales[src][reviewLang==="mm"?1:0]);explanation.lang=reviewLang==="mm"?"my":"en";choice.append(el("strong","",label),explanation);item.append(choice)});
+   flow.append(item);
+  });if(!count)flow.append(message("No missed, skipped or flagged items. Select All questions to review reasoning."));
+  flow.append(btn("Choose another attempt",()=>{view="menu";render(true)},"timed-another"));return flow;
+ }
+ function render(focus=false){
+  if(!panel.open)return;const savedFocus=document.activeElement,oldScroll=panel.querySelector(".timed-scroll,.timed-results")?.scrollTop||0,openReviews=[...panel.querySelectorAll(".timed-review-item[open]")].map(d=>d.dataset.questionId),navigatorOpen=!!panel.querySelector(".timed-nav[open]");
+  panel.replaceChildren(header("Timed practice"));
+  if(error)panel.append(put(el("p","timed-error",error)));
+  const s=record.session;const body=!ready?message("Timed forms are not available yet."):s?.status==="active"?active(s):s?.status==="submitted"&&view!=="menu"?result(s):menu();
+  panel.append(body);
+  for(const d of panel.querySelectorAll(".timed-review-item"))d.open=openReviews.includes(d.dataset.questionId);
+  const navigator=panel.querySelector(".timed-nav");if(navigator)navigator.open=navigatorOpen;
+  if(focus){const target=panel.querySelector(".timed-confirm-action")||panel.querySelector(".timed-question h3")||panel.querySelector("#timed-title");target?.focus({preventScroll:true})}
+  else if(savedFocus?.dataset?.choiceId){[...panel.querySelectorAll(".timed-choice")].find(b=>b.dataset.choiceId===savedFocus.dataset.choiceId)?.focus({preventScroll:true})}else if(savedFocus?.classList?.length){const cls=[...savedFocus.classList].find(x=>["timed-flag","timed-clear","timed-review-filter"].includes(x));if(cls)panel.querySelector("."+cls)?.focus({preventScroll:true});else if(savedFocus.classList.contains("timed-review-lang"))[...panel.querySelectorAll(".timed-review-lang")].find(b=>b.textContent===savedFocus.textContent)?.focus({preventScroll:true})}
+  if(!focus&&oldScroll){const scroller=panel.querySelector(".timed-scroll,.timed-results");if(scroller)scroller.scrollTop=oldScroll}
+ }
+ function tick(){
+  if(!read())return;
+  if(expire()){render(true);return}
+  if(panel.open){const timer=panel.querySelector(".timed-clock");if(timer&&record.session?.status==="active")timer.textContent=statusText(record.session)}
+ }
+ function open(){if(!ready||panel.open)return;read();expire();view="auto";confirmation="";reviewLang=document.documentElement.lang==="my"?"mm":"en";reviewMode="focus";panel.showModal();render(true)}
+ panel.addEventListener("close",()=>{confirmation="";document.querySelector("#tools button")?.focus({preventScroll:true})});
+ window.addEventListener("storage",e=>{if(e.key===key){read();expire();confirmation="";view="auto";render()}});
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick()});window.addEventListener("focus",tick);
+ read();expire();if(ready)setInterval(tick,1000);
+ window.NOTEBOOK_TIMED={ready,open};
+})();

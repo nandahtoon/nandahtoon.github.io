@@ -22,7 +22,7 @@ const $=s=>document.querySelector(s),book=$("#book"),toc=$("#toc"),tools=$("#too
 const t=(en,mm)=>state.lang==="mm"?mm:en;
 const topbar=$(".deskbar"),revealTools=$("#reveal-tools");
 function hideTopBar(){
-  if(toc.open||topbar.contains(document.activeElement)&&document.activeElement.matches(":focus-visible"))return;
+  if(toc.open||$("#timed-practice")?.open||topbar.contains(document.activeElement)&&document.activeElement.matches(":focus-visible"))return;
   topbar.dataset.hidden="true";topbar.inert=true;
   revealTools.hidden=false;revealTools.setAttribute("aria-expanded","false");
 }
@@ -31,7 +31,7 @@ function showTopBar(){
   topbar.dataset.hidden="false";topbar.inert=false;
   revealTools.hidden=true;revealTools.setAttribute("aria-expanded","true");
   revealTools.setAttribute("aria-label",t("Show reading controls","ဖတ်ရှုရန် ထိန်းချုပ်မှုများ ပြရန်"));
-  if(!toc.open)toolbarTimer=setTimeout(hideTopBar,4200);
+  if(!toc.open&&!$("#timed-practice")?.open)toolbarTimer=setTimeout(hideTopBar,4200);
 }
 revealTools.addEventListener("click",e=>{showTopBar();if(e.detail===0)tools.querySelector("button")?.focus();else book.focus({preventScroll:true})});
 topbar.addEventListener("focusin",showTopBar);
@@ -39,6 +39,7 @@ topbar.addEventListener("focusout",()=>queueMicrotask(()=>{if(topbar.dataset.hid
 topbar.addEventListener("pointerenter",()=>{if(topbar.dataset.hidden!=="true")showTopBar()});
 topbar.addEventListener("pointerleave",()=>{if(topbar.dataset.hidden!=="true")showTopBar()});
 toc.addEventListener("close",showTopBar);
+$("#timed-practice")?.addEventListener("close",showTopBar);
 book.addEventListener("click",e=>{if(!e.target.closest("button,a,summary,details,input,select,textarea")&&!window.getSelection()?.toString())showTopBar()});
 function node(tag,cls,value){const x=document.createElement(tag);if(cls)x.className=cls;if(value!==undefined)x.textContent=value;return x}
 function put(parent,...children){parent.append(...children);return parent}
@@ -414,7 +415,10 @@ function fillToc(){
   };
   search.oninput=fill;
   toc.append(head,search);
-  if(glossaryReady){const access=button(t("Glossary · 108 terms","ဝေါဟာရ · ၁၀၈ ခု"),showGlossary,"glossary-access");toc.append(access);}
+  const references=node("div","toc-references");
+  if(glossaryReady){const access=button(t("Glossary · 108 terms","ဝေါဟာရ · ၁၀၈ ခု"),showGlossary,"glossary-access");references.append(access);}
+  if(window.NOTEBOOK_TIMED?.ready){const timed=button(t("Timed practice","အချိန်သတ်မှတ် လေ့ကျင့်ရန်"),()=>{toc.close();clearTimeout(toolbarTimer);window.NOTEBOOK_TIMED.open()},"timed-access");references.append(timed);}
+  if(references.children.length)toc.append(references);
   if(examReady){
     const filter=node("select","exam-filter");filter.setAttribute("aria-label",t("Filter by exam area or self-rating","သင်ရိုးအပိုင်း သို့မဟုတ် အကဲဖြတ်မှုအလိုက် စစ်ရန်"));
     for(const [id,en,mm] of [["all","All topics","သင်ရိုးအချက် အားလုံး"],["review","Review again","ပြန်လေ့လာရန်"],["unrated","Unrated","အကဲမဖြတ်ရသေး"],["confident","Confident","နားလည်ပြီ"]]){
@@ -433,7 +437,7 @@ function fillToc(){
     fullscreen.classList.add("drawer-action");extras.append(fullscreen);
   }
   const sources=button(t("About & sources","ရင်းမြစ်များ"),()=>{const panel=list.querySelector(".toc-about");if(!panel)return;panel.open=true;const summary=panel.querySelector("summary");summary.focus({preventScroll:true});summary.scrollIntoView({block:"start",inline:"nearest",behavior:"auto"})},"source-access");extras.append(sources);
-  extras.append(node("small","release-label","Notebook v17 · Objective practice"));
+  extras.append(node("small","release-label","Notebook v18 · Timed practice"));
   toc.append(extras);fill();
 }
 function showToc(){
@@ -443,7 +447,7 @@ function showToc(){
   if(current){const a=list.getBoundingClientRect(),b=current.getBoundingClientRect();if(b.bottom>a.bottom||b.top<a.top)list.scrollTop+=b.top-a.top-12;}
 }
 function render(direction=""){document.documentElement.dataset.theme=state.theme;document.documentElement.lang=t("en","my");document.body.dataset.view=opened?"reader":"cover";renderTools();book.replaceChildren();opened?reader(direction):cover();$("#foot").hidden=true;showTopBar()}
-document.addEventListener("keydown",e=>{if(!opened||toc.open||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.defaultPrevented||e.target.closest("input,select,textarea,button,a,summary,[contenteditable]"))return;if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();openPage(index()+(e.key==="ArrowLeft"?-1:1),true)}});
+document.addEventListener("keydown",e=>{if(!opened||toc.open||$("#timed-practice")?.open||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.defaultPrevented||e.target.closest("input,select,textarea,button,a,summary,[contenteditable]"))return;if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();openPage(index()+(e.key==="ArrowLeft"?-1:1),true)}});
 save();render();
 if("serviceWorker" in navigator){
   // Versioned entry and assets are already current even during worker replacement.

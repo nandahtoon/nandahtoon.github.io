@@ -1,7 +1,7 @@
 "use strict";
-const CACHE="itil5notebook-shell-v17";
+const CACHE="itil5notebook-shell-v18";
 const ROOT=new URL(self.registration.scope);
-const FILES=["./","./index.html","./?v=17","./notebook.css?v=17","./notebook.js?v=17","./objective-questions.js?v=17","./deep-lessons.js?v=17","./glossary.js?v=17","./source-guide.js?v=17","./practice-atlas.js?v=17","./content.js?v=17","./diagram.js?v=17","./exam-focus-category4.js?v=17","./exam-focus-other.js?v=17","./module-recaps.js?v=17","./module-casebook.js?v=17","./module-visuals.js?v=17","./experience-cases.js?v=17","./manifest.webmanifest?v=17","./icon.svg","./icon-192.png","./icon-512.png"];
+const FILES=["./","./index.html","./?v=18","./notebook.css?v=18","./notebook.js?v=18","./timed-forms.js?v=18","./timed-practice.js?v=18","./objective-questions.js?v=18","./deep-lessons.js?v=18","./glossary.js?v=18","./source-guide.js?v=18","./practice-atlas.js?v=18","./content.js?v=18","./diagram.js?v=18","./exam-focus-category4.js?v=18","./exam-focus-other.js?v=18","./module-recaps.js?v=18","./module-casebook.js?v=18","./module-visuals.js?v=18","./experience-cases.js?v=18","./manifest.webmanifest?v=18","./icon.svg","./icon-192.png","./icon-512.png"];
 // A release is activated only after its complete, versioned offline shell was fetched fresh.
 self.addEventListener("install",event=>event.waitUntil(
   caches.open(CACHE).then(cache=>cache.addAll(FILES.map(path=>new Request(new URL(path,ROOT),{cache:"reload"})))).then(()=>self.skipWaiting())
@@ -28,4 +28,4 @@ self.addEventListener("fetch",event=>{
   event.respondWith(caches.open(CACHE).then(cache=>cache.match(event.request)).then(response=>response||fetch(event.request)));
 });
 
-self.addEventListener("message",event=>{if(event.data?.type==="notebook-version")event.ports[0]?.postMessage({release:"17"})});
+self.addEventListener("message",event=>{if(event.data?.type==="notebook-version")event.ports[0]?.postMessage({release:"18"})});

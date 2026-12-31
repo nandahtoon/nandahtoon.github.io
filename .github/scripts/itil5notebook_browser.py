@@ -35,8 +35,8 @@ with sync_playwright() as p:
     for width,height in [(320,640),(390,844),(768,1024),(844,390),(1024,768),(1366,900)]:
         ctx=browser.new_context(viewport={"width":width,"height":height},reduced_motion="reduce")
         page=ctx.new_page(); errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
-        page.goto(url+"?v=17")
-        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="17"
+        page.goto(url+"?v=18")
+        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="18"
         if engine=="chromium":
             page.evaluate("navigator.serviceWorker.ready")
             page.wait_for_function("navigator.serviceWorker.controller !== null")
@@ -58,6 +58,21 @@ with sync_playwright() as p:
         a,b=page.locator(".lesson").bounding_box(),page.locator(".recall").bounding_box()
         assert (abs(a["x"]-b["x"])<1 and b["y"]>=a["y"]+a["height"]-1) if width<height else (b["x"]>a["x"] and abs(a["y"]-b["y"])<1)
         page.screenshot(path=f"notebook-qa/reader-{width}.png")
+        ensure_toolbar(page)
+        page.locator("#tools button").first.click()
+        page.locator(".timed-access").click()
+        timed=page.locator("#timed-practice")
+        assert timed.is_visible() and timed.locator(".timed-form").count()==2
+        timed.locator('[data-form="A"] .timed-form-start').click()
+        assert timed.locator(".timed-choice").count()==4
+        assert timed.locator(".timed-question").count()==1
+        assert timed.locator(".timed-rationale,.timed-score").count()==0
+        assert timed.evaluate("el=>el.scrollWidth<=el.clientWidth+1&&el.getBoundingClientRect().height<=innerHeight+1")
+        assert timed.locator(".timed-scroll").evaluate("el=>el.clientHeight>0&&el.scrollWidth<=el.clientWidth+1")
+        assert timed.locator(".timed-footer button").evaluate_all("els=>els.every(b=>b.getBoundingClientRect().height>=43.9)")
+        timed.locator(".timed-close").click()
+        assert not timed.is_visible()
+        assert page.locator(".spread").get_attribute("data-objective")=="1.1.2"
         page.locator(".page-nav button").last.click()
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.3"
         assert page.locator(".exam-focus").count()==1
@@ -78,8 +93,8 @@ with sync_playwright() as p:
         page.locator('[data-theme="night"].paper-tag').click()
         assert page.locator("html").get_attribute("data-theme")=="night"
         assert page.locator('[data-theme="night"].paper-tag').get_attribute("aria-pressed")=="true"
-        assert page.locator("dialog").is_visible()
-        assert "Notebook v17" in page.locator(".release-label").inner_text()
+        assert page.locator("#toc").is_visible()
+        assert "Notebook v18" in page.locator(".release-label").inner_text()
         assert page.locator(".chapter").count()==10
         old=page.evaluate("localStorage.getItem('itil5-notebook-v1')")
         page.locator(".glossary-access").click()
@@ -174,7 +189,7 @@ with sync_playwright() as p:
         if engine=="chromium":
             page.evaluate("navigator.serviceWorker.ready")
             page.wait_for_function("navigator.serviceWorker.controller !== null")
-            assert page.evaluate("async()=>{const c=await caches.open('itil5notebook-shell-v17');return (await c.keys()).length===22}")
+            assert page.evaluate("async()=>{const c=await caches.open('itil5notebook-shell-v18');return (await c.keys()).length===24}")
             ctx.set_offline(True)
         page.reload()
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
@@ -187,7 +202,7 @@ with sync_playwright() as p:
         ctx.close();print(engine,width,height,"PASS",flush=True)
     # All ten module recap entry points, both languages and no interference with objective search.
     ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
-    page=ctx.new_page();page.goto(url+"?v=17")
+    page=ctx.new_page();page.goto(url+"?v=18")
     assert page.evaluate("""()=>{const c=window.NOTEBOOK_CASEBOOK,plan=window.NOTEBOOK_CONTENT.plan,by=new Map(plan.map(p=>[p[0],p[1]])),qs=c.flatMap(x=>x.questions),w=[12,4,4,16,2,1,1];return c.length===10&&qs.length===40&&w.every((n,i)=>qs.filter(q=>by.get(q[0])===i+1).length===n)&&new Set(qs.map(q=>q[1][0])).size===40}""")
     assert page.evaluate("""()=>{const r=window.NOTEBOOK_MODULE_RECAPS;return r.recaps.length===10&&r.recaps.reduce((n,x)=>n+x[4].length,0)===25&&new Set(r.recaps.flatMap(x=>x[3])).size===95&&r.enrichment.length===9&&r.lifecycle.length===10&&r.practice.reduce((n,x)=>n+x[2].length,0)===34&&r.activities.length===2}""")
     assert page.evaluate("""()=>{const c=window.NOTEBOOK_CASEBOOK;return c.length===10&&c.reduce((n,r)=>n+r.questions.length,0)===40}""")
@@ -401,7 +416,7 @@ with sync_playwright() as p:
     ctx.close()
     # Actual idle auto-hide and reveal control; keep keyboard and pointer entry available.
     ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
-    page=ctx.new_page();page.goto(url+"?v=17")
+    page=ctx.new_page();page.goto(url+"?v=18")
     page.wait_for_function("document.querySelector('.deskbar').dataset.hidden==='true'",timeout=10000)
     assert page.locator("#reveal-tools").is_visible()
     assert not page.locator(".deskbar").is_visible()
@@ -495,6 +510,114 @@ with sync_playwright() as p:
             if j+1<len(ids):page.locator(".page-nav button").last.click()
         print(engine,language,len(ids),"expanded portrait pages / keyed objective MCQs PASS",flush=True)
     ctx.close()
+
+    # Independent timed engine: all 80 data rows; real UI starts, reload, result and wall-clock expiry.
+    ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
+    page=ctx.new_page();page.goto(url+"?v=18")
+    forms=page.evaluate("window.NOTEBOOK_TIMED_FORMS")
+    plan=page.evaluate("window.NOTEBOOK_CONTENT.plan")
+    lookup={r[0]:r for r in plan}
+    assert set(forms)=={"A","B"}
+    assert len({q["id"] for form in forms.values() for q in form})==80
+    assert len({q["stem"].strip().lower() for form in forms.values() for q in form})==80
+    for form,qs in forms.items():
+        assert len(qs)==40 and len({q["objective"] for q in qs})==40
+        assert [sum(lookup[q["objective"]][1]==i for q in qs) for i in range(1,8)]==[12,4,4,16,2,1,1]
+        assert [sum(q["bl"]==i for q in qs) for i in [1,2]]==[16,24]
+        assert all(q["bl"]==lookup[q["objective"]][2] and len(q["options"])==4 and len(set(q["options"]))==4 and q["correct"] in range(4) and len(q["rationales"])==4 and all(len(x)==2 and all(y.strip() for y in x) for x in q["rationales"]) for q in qs)
+    def open_timed():
+        ensure_toolbar(page)
+        page.locator("#tools button").first.click()
+        page.locator(".timed-access").click()
+        return page.locator("#timed-practice")
+    def saved_timed():return page.evaluate("JSON.parse(localStorage.getItem('itil5-notebook-timed-v1'))")
+    original_reader=page.evaluate("()=>Object.fromEntries(['itil5-notebook-v1','itil5-notebook-exam-focus-v1','svc-learning-public-v1'].map(k=>[k,localStorage.getItem(k)]))")
+    timed=open_timed()
+    timed.locator('[data-form="A"] .timed-form-start').click()
+    assert saved_timed()["counts"]["A"]=={"started":1,"completed":0}
+    first=timed.locator(".timed-question").get_attribute("data-question-id")
+    choices=timed.locator(".timed-choice").evaluate_all("els=>els.map(x=>x.dataset.choiceId)")
+    deadline=saved_timed()["session"]["deadline"]
+    assert deadline-saved_timed()["session"]["startedAt"]==3600000
+    assert not saved_timed()["session"]["previouslyExposed"]
+    timed.locator(".timed-choice").first.click()
+    timed.locator(".timed-flag").click()
+    assert timed.locator(".timed-flag").get_attribute("aria-pressed")=="true"
+    timed.locator(".timed-next").click()
+    second=timed.locator(".timed-question").get_attribute("data-question-id")
+    assert first!=second
+    timed.locator(".timed-close").click()
+    page.reload()
+    timed=open_timed()
+    assert timed.locator(".timed-question").get_attribute("data-question-id")==second
+    assert saved_timed()["session"]["deadline"]==deadline
+    timed.locator(".timed-nav > summary").click()
+    timed.locator('.timed-jump[data-index="0"]').click()
+    assert timed.locator(".timed-choice").evaluate_all("els=>els.map(x=>x.dataset.choiceId)")==choices
+    assert timed.locator(".timed-choice[aria-pressed=true]").count()==1
+    assert timed.locator(".timed-flag").get_attribute("aria-pressed")=="true"
+    # Wrong first, correct questions 2–39, last skipped; correct answer also flagged once.
+    amap={q["id"]:q for q in forms["A"]}
+    expected={}
+    for i in range(40):
+        qid=timed.locator(".timed-question").get_attribute("data-question-id")
+        q=amap[qid]
+        assert timed.locator(".timed-stem").inner_text()==q["stem"]
+        order=timed.locator(".timed-choice").evaluate_all("els=>els.map(x=>Number(x.dataset.choice))")
+        assert sorted(order)==[0,1,2,3]
+        assert timed.locator(".timed-choice").all_text_contents()==[chr(65+j)+". "+q["options"][src] for j,src in enumerate(order)]
+        expected[qid]=(q,order)
+        if i<39:
+            answer=(q["correct"]+1)%4 if i==0 else q["correct"]
+            timed.locator(f'.timed-choice[data-choice="{answer}"]').click()
+        if i==1:timed.locator(".timed-flag").click()
+        assert timed.locator(".timed-rationale,.timed-score,.timed-review-item").count()==0
+        if i<39:timed.locator(".timed-next").click()
+    assert len(expected)==40
+    timed.locator(".timed-submit").click()
+    assert timed.locator(".timed-confirm-action").inner_text()=="Submit now"
+    timed.locator(".timed-cancel").click()
+    assert saved_timed()["session"]["status"]=="active"
+    timed.locator(".timed-submit").click();timed.locator(".timed-confirm-action").click()
+    assert saved_timed()["session"]["status"]=="submitted"
+    assert saved_timed()["counts"]["A"]=={"started":1,"completed":1}
+    assert timed.locator(".timed-score").inner_text()=="38/40"
+    assert timed.locator(".timed-area").count()==7
+    assert sum(int(x.split("/")[0]) for x in timed.locator(".timed-area strong").all_text_contents())==38
+    assert timed.locator(".timed-review-item").count()==3
+    timed.locator(".timed-review-filter").select_option("all")
+    assert timed.locator(".timed-review-item").count()==40
+    item=timed.locator(f'.timed-review-item[data-question-id="{first}"]')
+    item.locator("summary").click()
+    q,order=expected[first]
+    assert item.locator(".timed-rationale").all_text_contents()==[q["rationales"][src][0] for src in order]
+    assert item.locator(".timed-review-option").evaluate_all("els=>els.map(x=>Number(x.dataset.choice))")==order
+    timed.locator(".timed-review-lang").last.click()
+    assert item.get_attribute("open") is not None
+    assert item.locator(".timed-rationale").all_text_contents()==[q["rationales"][src][1] for src in order]
+    assert item.locator(".timed-rationale").first.get_attribute("lang")=="my"
+    timed.locator(".timed-close").click();page.reload();timed=open_timed()
+    assert timed.locator(".timed-score").inner_text()=="38/40"
+    timed.locator(".timed-another").click()
+    timed.locator('[data-form="A"] .timed-form-start').click()
+    assert saved_timed()["session"]["previouslyExposed"] and saved_timed()["session"]["priorCompleted"]==1
+    timed.locator(".timed-discard").click();timed.locator(".timed-cancel").click()
+    assert saved_timed()["session"]["status"]=="active"
+    timed.locator(".timed-discard").click();timed.locator(".timed-confirm-action").click()
+    assert saved_timed()["session"] is None and saved_timed()["counts"]["A"]=={"started":2,"completed":1}
+    timed.locator('[data-form="B"] .timed-form-start').click()
+    assert saved_timed()["counts"]["B"]=={"started":1,"completed":0}
+    # Move the persisted wall-clock deadline into the past, preserving the original 60-minute duration.
+    timed.locator(".timed-close").click()
+    page.evaluate("""()=>{const k='itil5-notebook-timed-v1',r=JSON.parse(localStorage.getItem(k));r.session.startedAt=Date.now()-3601000;r.session.deadline=r.session.startedAt+3600000;localStorage.setItem(k,JSON.stringify(r))}""")
+    page.reload();timed=open_timed()
+    assert saved_timed()["session"]["reason"]=="expired"
+    assert saved_timed()["counts"]["B"]=={"started":1,"completed":1}
+    assert timed.locator(".timed-score").inner_text()=="0/40"
+    timed.locator(".timed-close").click()
+    assert original_reader==page.evaluate("()=>Object.fromEntries(['itil5-notebook-v1','itil5-notebook-exam-focus-v1','svc-learning-public-v1'].map(k=>[k,localStorage.getItem(k)]))")
+    print(engine,"80 timed question data / 40 answers / reload / submit / review / repeat / discard / expiry PASS",flush=True)
+    ctx.close()
     if engine=="chromium":
         legacy=True
         ctx=browser.new_context(viewport={"width":390,"height":844})
@@ -506,18 +629,18 @@ with sync_playwright() as p:
         page.reload();assert page.locator("#old-shell").is_visible()
         legacy=False
         # This query must bypass the old cached index and versioned JS/CSS must bypass old assets.
-        page.goto(url+"?v=17")
-        page.wait_for_function("""async()=>{const keys=await caches.keys();return keys.includes('itil5notebook-shell-v17')&&!keys.includes('itil5notebook-shell-v3')}""")
+        page.goto(url+"?v=18")
+        page.wait_for_function("""async()=>{const keys=await caches.keys();return keys.includes('itil5notebook-shell-v18')&&!keys.includes('itil5notebook-shell-v3')}""")
         # Cache deletion precedes clients.claim; wait for the actual controlling worker's response.
-        page.wait_for_function("""()=>new Promise(resolve=>{const worker=navigator.serviceWorker.controller;if(!worker){resolve(false);return}const channel=new MessageChannel();const timer=setTimeout(()=>{channel.port1.close();resolve(false)},250);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data.release==='17')};worker.postMessage({type:'notebook-version'},[channel.port2])})""")
+        page.wait_for_function("""()=>new Promise(resolve=>{const worker=navigator.serviceWorker.controller;if(!worker){resolve(false);return}const channel=new MessageChannel();const timer=setTimeout(()=>{channel.port1.close();resolve(false)},250);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data.release==='18')};worker.postMessage({type:'notebook-version'},[channel.port2])})""")
         page.wait_for_load_state("load")
-        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="17"
+        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="18"
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
         assert page.locator("html").get_attribute("data-theme")=="night"
         assert page.locator(".reader-dock,.binding").count()==0
         assert page.locator(".leaf").first.evaluate("el=>getComputedStyle(el).fontFamily").lower().find("system-ui")>=0
         page.goto(url);assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
-        ctx.set_offline(True);page.goto(url+"?v=17")
+        ctx.set_offline(True);page.goto(url+"?v=18")
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
         ensure_toolbar(page)
         page.locator("#tools button").first.click();page.locator(".glossary-access").click()
@@ -547,7 +670,17 @@ with sync_playwright() as p:
         question.locator(".case-choice").first.click()
         question.locator(".case-check").click()
         assert question.locator(".case-feedback").is_visible()
-        print("chromium stale v3 install → versioned v17 → normal online → offline glossary + atlas + deep lesson + objective practice PASS",flush=True)
+        timed=open_timed()
+        timed.locator('[data-form="B"] .timed-form-start').click()
+        assert timed.locator(".timed-choice").count()==4
+        timed.locator(".timed-choice").first.click()
+        assert saved_timed()["session"]["status"]=="active"
+        timed.locator(".timed-close").click()
+        page.reload();timed=open_timed()
+        assert timed.locator(".timed-choice[aria-pressed=true]").count()==1
+        assert timed.locator(".timed-rationale").count()==0
+        timed.locator(".timed-close").click()
+        print("chromium stale v3 install → versioned v18 → normal online → offline glossary + atlas + deep lesson + objective practice + timed resume PASS",flush=True)
         ctx.close()
     browser.close()
 server.shutdown()
