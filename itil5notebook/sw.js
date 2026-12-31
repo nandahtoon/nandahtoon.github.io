@@ -1,7 +1,7 @@
 "use strict";
-const CACHE="itil5notebook-shell-v20";
+const CACHE="itil5notebook-shell-v21";
 const ROOT=new URL(self.registration.scope);
-const FILES=["./","./index.html","./?v=20","./notebook.css?v=20","./notebook.js?v=20","./applied-exercises.js?v=20","./timed-forms.js?v=20","./timed-practice.js?v=20","./objective-questions.js?v=20","./deep-lessons.js?v=20","./glossary.js?v=20","./source-guide.js?v=20","./practice-atlas.js?v=20","./content.js?v=20","./diagram.js?v=20","./exam-focus-category4.js?v=20","./exam-focus-other.js?v=20","./module-recaps.js?v=20","./module-casebook.js?v=20","./module-visuals.js?v=20","./experience-cases.js?v=20","./manifest.webmanifest?v=20","./icon.svg","./icon-192.png","./icon-512.png"];
+const FILES=["./","./index.html","./?v=21","./notebook.css?v=21","./notebook.js?v=21","./precision-clinic.js?v=21","./applied-exercises.js?v=21","./timed-forms.js?v=21","./timed-practice.js?v=21","./objective-questions.js?v=21","./deep-lessons.js?v=21","./glossary.js?v=21","./source-guide.js?v=21","./practice-atlas.js?v=21","./content.js?v=21","./diagram.js?v=21","./exam-focus-category4.js?v=21","./exam-focus-other.js?v=21","./module-recaps.js?v=21","./module-casebook.js?v=21","./module-visuals.js?v=21","./experience-cases.js?v=21","./manifest.webmanifest?v=21","./icon.svg","./icon-192.png","./icon-512.png"];
 // A release is activated only after its complete, versioned offline shell was fetched fresh.
 self.addEventListener("install",event=>event.waitUntil(
   caches.open(CACHE).then(cache=>cache.addAll(FILES.map(path=>new Request(new URL(path,ROOT),{cache:"reload"})))).then(()=>self.skipWaiting())
@@ -28,4 +28,4 @@ self.addEventListener("fetch",event=>{
   event.respondWith(caches.open(CACHE).then(cache=>cache.match(event.request)).then(response=>response||fetch(event.request)));
 });
 
-self.addEventListener("message",event=>{if(event.data?.type==="notebook-version")event.ports[0]?.postMessage({release:"20"})});
+self.addEventListener("message",event=>{if(event.data?.type==="notebook-version")event.ports[0]?.postMessage({release:"21"})});

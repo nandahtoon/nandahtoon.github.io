@@ -388,7 +388,39 @@ function deepLesson(id){
  panel.append(body);return panel;
 }
 
-function reader(direction){const i=index(),p=pages[i],r=p.row,n=p.note,s=p.slide;const running=put(node("div","running"),node("span","",t("CHAPTER ","အခန်း ")+String(p.chapter[0]).padStart(2,"0")+" · "+t(p.chapter[1],p.chapter[2])),node("span","",r[0]+" · BL"+r[2]));const alt=node("p","",t(n[2],n[1]));alt.lang=t("my","en");const recapAccess=recapRows.has(p.chapter[0])?button(t("Key learning points & module recap","KLPs နှင့် Module အနှစ်ချုပ်"),()=>openModuleRecap(p.chapter[0]),"module-recap-access"):null;const firstKLP=r[0]===p.chapter[3][0]?moduleKLPs(p.chapter[0]):null;const firstPresentation=r[0]===p.chapter[3][0]?modulePresentation(p.chapter[0]):null;const workplaceTeaser=r[0]===p.chapter[3][0]?experienceTeaser(p.chapter[0]):null;const deep=deepLesson(r[0]);const left=put(node("section","leaf lesson"),running,...(recapAccess?[recapAccess]:[]),node("h1","",t(r[3],r[4])),...(firstKLP?[firstKLP]:[]),...(firstKLP&&p.chapter[0]===6?[button(t("Explore 34 practices","Practice ၃၄ ခု လေ့လာရန်"),openPracticeAtlas,"module-recap-access atlas-access")]:[]),...(firstKLP&&p.chapter[0]===1?[readinessGuide()]:[]),...(firstPresentation?[firstPresentation]:[]),...(workplaceTeaser?[workplaceTeaser]:[]),node("p","kicker",t("KEY IDEA","အဓိကအယူအဆ")),node("p","explanation",t(n[1],n[2])),...(deep?[deep]:[]),put(node("details","translation"),node("summary","",t("Read in Myanmar","English ဖြင့် ဖတ်ရန်")),alt),node("div","leaf-footer",t("Study notes","လေ့လာမှု မှတ်စု")+" · "+(i+1)));
+
+const clinicRows=Array.isArray(window.NOTEBOOK_PRECISION_CLINIC)?window.NOTEBOOK_PRECISION_CLINIC:[];
+const clinicReady=clinicRows.length===16&&new Set(clinicRows.map(x=>x?.id)).size===clinicRows.length&&clinicRows.every(x=>x&&typeof x.id==="string"&&x.id.trim()&&["core","enrichment"].includes(x.scope)&&[x.title,x.prompt,x.answer].every(validPair)&&Array.isArray(x.objectives)&&x.objectives.length&&new Set(x.objectives).size===x.objectives.length&&x.objectives.every(validId)&&Array.isArray(x.contrast)&&x.contrast.length&&x.contrast.every(validPair));
+function clinicEntry(row,inDrawer=false){
+ const card=put(node("details","clinic-entry"),node("summary","",t(...row.title)));card.dataset.clinicId=row.id;card.dataset.scope=row.scope;
+ card.append(node("span","clinic-scope",row.scope==="core"?t("Core syllabus distinction","အဓိက သင်ရိုး ကွာခြားချက်"):t("Contextual enrichment · not additional exam scope","ဆက်စပ် ထပ်ဆောင်းလေ့လာမှု · စာမေးပွဲသင်ရိုး အသစ် မဟုတ်ပါ")),node("h3","",t("Understand the distinction","ကွာခြားချက် နားလည်ရန်")));
+ const list=node("ul","clinic-contrast");for(const pair of row.contrast)list.append(node("li","",t(...pair)));
+ card.append(list,node("h3","",t("Recall before looking","မကြည့်ဘဲ ပြန်မှတ်ရန်")),node("p","clinic-prompt",t(...row.prompt)),put(node("details","clinic-reveal"),node("summary","",t("Reveal suggested answer","နမူနာအဖြေ ကြည့်ရန်")),node("p","clinic-answer",t(...row.answer))));
+ const links=recapObjectiveLinks(row.objectives);if(inDrawer)for(const b of links.querySelectorAll("button")){const id=b.textContent;b.onclick=()=>{toc.close();openPage(pages.findIndex(p=>p.row[0]===id))}}
+ card.append(node("h3","",t("Related objectives","ဆက်စပ် သင်ရိုးအချက်များ")),links);return card;
+}
+function clinicForObjective(id){
+ if(!clinicReady)return null;const matches=clinicRows.filter(r=>r.objectives.includes(id));if(!matches.length)return null;
+ const panel=put(node("details","precision-clinic"),node("summary","",t("Precision clinic","ကွာခြားချက် လေ့လာရန်")+" · "+matches.length));panel.dataset.clinicObjective=id;
+ panel.append(node("p","clinic-intro",t("Original distinction and recall notes. Core items clarify verified syllabus concepts; enrichment is contextual, not additional exam objectives.","ကိုယ်ပိုင် ကွာခြားချက်နှင့် ပြန်မှတ်ရန် မှတ်စုများဖြစ်သည်။ Core အချက်များက စစ်ဆေးထားသော သင်ရိုးကို ပိုရှင်းစေပြီး Enrichment သည် ဆက်စပ်အသုံးချမှုသာ၊ စာမေးပွဲသင်ရိုးအသစ် မဟုတ်ပါ။")));
+ for(const row of matches)panel.append(clinicEntry(row));return panel;
+}
+function showPrecisionClinic(){
+ if(!clinicReady)return;
+ toc.replaceChildren();
+ const title=node("h2","",t("Precision clinic","ကွာခြားချက် လေ့လာရန်"));title.id="toc-title";title.tabIndex=-1;
+ const back=control("back",t("Back to contents","မာတိကာသို့ ပြန်ရန်"),()=>{fillToc();toc.querySelector(".clinic-access")?.focus({preventScroll:true})});
+ const close=control("close",t("Close clinic","လေ့လာမှု ပိတ်ရန်"),()=>toc.close());
+ const head=put(node("div","toc-head clinic-head"),back,title,close),list=node("div","toc-list clinic-list");
+ const filter=node("select","exam-filter clinic-filter");filter.setAttribute("aria-label",t("Precision clinic scope","လေ့လာမှုအမျိုးအစား"));
+ for(const [id,en,mm] of [["all","All distinctions","ကွာခြားချက် အားလုံး"],["core","Core syllabus","အဓိက သင်ရိုး"],["enrichment","Contextual enrichment","ဆက်စပ် ထပ်ဆောင်းမှု"]]){const op=node("option","",t(en,mm));op.value=id;filter.append(op)}
+ list.append(node("p","clinic-intro",t("Original supplementary study distinctions reflecting the fully reviewed instructional resources. Core notes clarify verified objectives; enrichment is context only. Explain before revealing. No score or progress is recorded.","လေ့လာပြီးသော သင်ကြားရေးရင်းမြစ်များကို အခြေခံ၍ ကိုယ်ပိုင် ကွာခြားချက်မှတ်စုများ ဖန်တီးထားသည်။ Core က သင်ရိုးအချက် ရှင်းလင်းပြီး Enrichment က Context အတွက်သာ ဖြစ်သည်။ အဖြေမကြည့်မီ ရှင်းပြပါ။ အမှတ်နှင့် တိုးတက်မှု မှတ်တမ်း မသိမ်းပါ။")));
+ const cards=clinicRows.map(row=>({row,card:clinicEntry(row,true)}));cards.forEach(x=>list.append(x.card));
+ filter.addEventListener("change",()=>{for(const {row,card} of cards)card.hidden=filter.value!=="all"&&filter.value!==row.scope;list.scrollTop=0});
+ toc.append(head,filter,list);if(!toc.open)toc.showModal();clearTimeout(toolbarTimer);title.focus({preventScroll:true});
+}
+
+function reader(direction){const i=index(),p=pages[i],r=p.row,n=p.note,s=p.slide;const running=put(node("div","running"),node("span","",t("CHAPTER ","အခန်း ")+String(p.chapter[0]).padStart(2,"0")+" · "+t(p.chapter[1],p.chapter[2])),node("span","",r[0]+" · BL"+r[2]));const alt=node("p","",t(n[2],n[1]));alt.lang=t("my","en");const recapAccess=recapRows.has(p.chapter[0])?button(t("Key learning points & module recap","KLPs နှင့် Module အနှစ်ချုပ်"),()=>openModuleRecap(p.chapter[0]),"module-recap-access"):null;const firstKLP=r[0]===p.chapter[3][0]?moduleKLPs(p.chapter[0]):null;const firstPresentation=r[0]===p.chapter[3][0]?modulePresentation(p.chapter[0]):null;const workplaceTeaser=r[0]===p.chapter[3][0]?experienceTeaser(p.chapter[0]):null;const deep=deepLesson(r[0]);const precision=clinicForObjective(r[0]);const left=put(node("section","leaf lesson"),running,...(recapAccess?[recapAccess]:[]),node("h1","",t(r[3],r[4])),...(firstKLP?[firstKLP]:[]),...(firstKLP&&p.chapter[0]===6?[button(t("Explore 34 practices","Practice ၃၄ ခု လေ့လာရန်"),openPracticeAtlas,"module-recap-access atlas-access")]:[]),...(firstKLP&&p.chapter[0]===1?[readinessGuide()]:[]),...(firstPresentation?[firstPresentation]:[]),...(workplaceTeaser?[workplaceTeaser]:[]),node("p","kicker",t("KEY IDEA","အဓိကအယူအဆ")),node("p","explanation",t(n[1],n[2])),...(deep?[deep]:[]),...(precision?[precision]:[]),put(node("details","translation"),node("summary","",t("Read in Myanmar","English ဖြင့် ဖတ်ရန်")),alt),node("div","leaf-footer",t("Study notes","လေ့လာမှု မှတ်စု")+" · "+(i+1)));
 const right=put(node("section","leaf recall"),node("p","kicker",t("ACTIVE RECALL","မကြည့်ဘဲ ပြန်မှတ်ရန်")),node("h2","",t(n[3],n[4])),node("p","hint",t("Explain without looking, then check the suggested answer.","မကြည့်ဘဲ ပြန်ရှင်းပြီးမှ နမူနာအဖြေကို စစ်ပါ။")),put(node("details","answer"),node("summary","",t("Reveal answer","အဖြေ ကြည့်ရန်")),node("p","",t(n[5],n[6]))));
 if(s){const fig=put(node("details","diagram"),node("summary","",t("Visual memory aid","ပုံဖြင့် မှတ်ဉာဏ်ကူ")+" · "+t(...s.title)),visualDiagram(s),node("h3","",t("Workplace example","လုပ်ငန်းခွင် ဥပမာ")),node("p","",t(...s.example)));right.append(fig)}const focus=examFocus(r[0]);if(focus)right.append(focus);const objectiveCheck=objectivePractice(r[0]);if(objectiveCheck)right.append(objectiveCheck);if(r[0]===p.chapter[3][p.chapter[3].length-1]){const recap=moduleRecap(p.chapter[0]);if(recap)right.append(recap)}right.append(put(node("div","leaf-footer reader-footer"),nav(i,"page-nav")));
 const spread=put(node("article","spread"+(direction?" turn-"+direction:"")),left,right);spread.dataset.objective=r[0];spread.setAttribute("aria-label",t("Open notebook","ဖွင့်ထားသော မှတ်စုစာအုပ်"));book.append(spread);
@@ -476,6 +508,7 @@ function fillToc(){
   if(glossaryReady){const access=button(t("Glossary · 108 terms","ဝေါဟာရ · ၁၀၈ ခု"),showGlossary,"glossary-access");references.append(access);}
   if(window.NOTEBOOK_TIMED?.ready){const timed=button(t("Timed practice","အချိန်သတ်မှတ် လေ့ကျင့်ရန်"),()=>{toc.close();clearTimeout(toolbarTimer);window.NOTEBOOK_TIMED.open(id=>{const i=pages.findIndex(p=>p.row[0]===id);if(i>=0)openPage(i)})},"timed-access");references.append(timed);}
   if(appliedReady){references.append(button(t("Applied exercises","လက်တွေ့ အသုံးချမှု"),()=>showAppliedExercises(),"applied-access"));}
+  if(clinicReady)references.append(button(t("Precision clinic","ကွာခြားချက်"),showPrecisionClinic,"clinic-access"));
   if(references.children.length)toc.append(references);
   if(examReady){
     const filter=node("select","exam-filter");filter.setAttribute("aria-label",t("Filter by exam area or self-rating","သင်ရိုးအပိုင်း သို့မဟုတ် အကဲဖြတ်မှုအလိုက် စစ်ရန်"));
@@ -495,7 +528,7 @@ function fillToc(){
     fullscreen.classList.add("drawer-action");extras.append(fullscreen);
   }
   const sources=button(t("About & sources","ရင်းမြစ်များ"),()=>{const panel=list.querySelector(".toc-about");if(!panel)return;panel.open=true;const summary=panel.querySelector("summary");summary.focus({preventScroll:true});summary.scrollIntoView({block:"start",inline:"nearest",behavior:"auto"})},"source-access");extras.append(sources);
-  extras.append(node("small","release-label","Notebook v20 · Applied reasoning"));
+  extras.append(node("small","release-label","Notebook v21 · Precision clinic"));
   toc.append(extras);fill();
 }
 function showToc(){
