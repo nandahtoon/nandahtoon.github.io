@@ -115,3 +115,7 @@ Contents → Reference pages → Guided daily study. One plan per local calendar
 
 ## V32 — Exam Readiness
 Contents → Reference Pages → Exam readiness. Read-only verified notebook history provides latest actual score, seven area counts, flagged/incorrect/skipped objectives and recorded first vs exposed/repeat history. No active attempt data or answer keys. The separate local-only `itil5-readiness-summary-v1` JSON import accepts up to 50 distinct external attempts, accurate totals, known syllabus IDs, optional original bilingual concept notes and blank/partial distinction. No external data is published, transmitted, treated as independently authenticated, or combined with timed notebook scores. Imports can be removed and duplicate IDs replace the existing record. External topic mappings are study hints, not official domain scores. No personal results or purchased questions are stored in this repository. All 95 existing objectives and 120 original timed questions unchanged.
+
+## V33 — Decisive wording mini-drills
+
+Contents → Precision clinic → Decisive wording. Six independent EN/MM concept checks reveal the decisive wording and explanation only after a choice. Retry resets the check. No history, score, or timed question changes; all three 40-question timed forms remain separate.

@@ -657,3 +657,9 @@ html[lang=my] .daily-card p,html[lang=my] .daily-item,html[lang=my] .daily-note{
 .readiness-external-attempt summary,.readiness-history summary{cursor:pointer;font-weight:650;min-height:44px;display:flex;align-items:center;line-height:1.6;color:var(--accent)}
 .readiness-history-row strong,.readiness-history-row span{display:block}
 html[lang=my] .readiness-caption,html[lang=my] .readiness-card p{line-height:1.95}
+
+/* Unscored wording drill, isolated to the reference clinic. */
+.clinic-wording{grid-column:1/-1;border:1px solid var(--rule);border-radius:8px;padding:8px 12px;min-width:0;overflow-wrap:anywhere}
+.clinic-wording[hidden]{display:none!important}.clinic-wording>summary{min-height:44px;padding:8px 0;cursor:pointer;color:var(--accent);font-weight:700;line-height:1.5}
+.clinic-wording-card{border-top:1px solid var(--rule);padding:10px 0;min-width:0}.clinic-wording-question{line-height:1.65;margin:3px 0 8px}
+.clinic-wording-options{display:flex;flex-wrap:wrap;gap:6px}.clinic-wording-choice,.clinic-wording-reset{min-height:44px;border:1px solid var(--rule);border-radius:6px;padding:8px 10px;background:var(--paper);color:var(--ink);overflow-wrap:anywhere;text-align:left}.clinic-wording-choice{flex:1 1 180px}.clinic-wording-choice[data-result]{border:2px solid var(--accent);font-weight:700}.clinic-wording-key{background:#f4db87;color:#35270b;padding:0 .12em;border-radius:2px}.clinic-wording-result{line-height:1.65;margin:7px 0;color:var(--ink)}.clinic-wording-result:empty{display:none}.clinic-wording-reset{color:var(--accent)}

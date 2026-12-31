@@ -582,6 +582,22 @@ function clinicForObjective(id){
  panel.append(node("p","clinic-intro",t("Original distinction and recall notes. Core items clarify verified syllabus concepts; enrichment is contextual, not additional exam objectives.","ကိုယ်ပိုင် ကွာခြားချက်နှင့် ပြန်မှတ်ရန် မှတ်စုများဖြစ်သည်။ Core အချက်များက စစ်ဆေးထားသော သင်ရိုးကို ပိုရှင်းစေပြီး Enrichment သည် ဆက်စပ်အသုံးချမှုသာ၊ စာမေးပွဲသင်ရိုးအသစ် မဟုတ်ပါ။")));
  for(const row of matches)panel.append(clinicEntry(row));return panel;
 }
+// Original unscored concept checks; no timed bank or personal results are accessed.
+const wordingDrills=[[["An office installs a scheduling screen, but staff still call to book.","ရုံးတွင် Scheduling Screen ထည့်ပြီးသော်လည်း ဝန်ထမ်းများက ဖုန်းဖြင့် ဆက်လက်စာရင်းသွင်းနေကြသည်။"],["still call to book","ဖုန်းဖြင့် ဆက်လက်စာရင်းသွင်းနေကြသည်"],[["Output delivered; intended outcome not achieved","Output ပေးပြီးသော်လည်း ရည်ရွယ် Outcome မရသေး"],["Outcome achieved because the screen exists","Screen ရှိသောကြောင့် Outcome ရပြီး"]],0,["Look at changed behavior, not only a delivered artifact.","ပေးအပ်ထားသောအရာသာမက လုပ်ဆောင်ပုံ ပြောင်းလဲမှုကို ကြည့်ပါ။"]],[["A booking kiosk provides every required function but is unavailable at busy times.","Booking Kiosk တွင် လိုအပ်သော Function အားလုံးရှိသော်လည်း လူများချိန်တွင် သုံး၍မရပါ။"],["unavailable at busy times","လူများချိန်တွင် သုံး၍မရပါ"],[["Utility","Utility"],["Warranty","Warranty"]],1,["The function exists; the gap is dependable performance.","Function ရှိပြီးသားဖြစ်၍ ယုံကြည်စိတ်ချစွာ အသုံးပြုနိုင်မှုက လိုအပ်နေသည်။"]],[["A council compares alternatives and their risks before deciding a policy.","ကောင်စီက Policy မဆုံးဖြတ်မီ ရွေးချယ်စရာများနှင့် Risk များကို နှိုင်းယှဉ်သည်။"],["compares alternatives and their risks","ရွေးချယ်စရာများနှင့် Risk များကို နှိုင်းယှဉ်"],[["Evaluate","Evaluate"],["Direct","Direct"]],0,["Assessment precedes setting direction.","ဦးတည်ချက် မချမှတ်မီ ဆန်းစစ်အကဲဖြတ်သည်။"]],[["A verified version waits for an authorized production decision.","စစ်ဆေးပြီး Version က Production သို့ တင်ရန် ခွင့်ပြုချက်ကို စောင့်နေသည်။"],["waits for an authorized production decision","တင်ရန် ခွင့်ပြုချက်ကို စောင့်နေသည်"],[["Continuous deployment","Continuous Deployment"],["Continuous delivery","Continuous Delivery"]],1,["Ready for deployment is distinct from automatic deployment.","တင်ရန် အသင့်ဖြစ်ခြင်းနှင့် အလိုအလျောက် တင်ခြင်းသည် မတူပါ။"]],[["A library reviews traces and logs to infer why its live catalogue is slow.","စာကြည့်တိုက်က Live Catalogue နှေးရသည့် အကြောင်းရင်းကို ကောက်ချက်ချရန် Trace နှင့် Log များကို ဆန်းစစ်သည်။"],["infer why","အကြောင်းရင်းကို ကောက်ချက်ချ"],[["Observability","Observability"],["Reliability","Reliability"]],0,["Inference from signals is distinct from dependable behavior itself.","Signal များမှ ကောက်ချက်ချနိုင်ခြင်းနှင့် ယုံကြည်စိတ်ချရသော လုပ်ဆောင်နိုင်မှုကို ခွဲပါ။"]],[["A team traces the specific steps and handoffs needed to issue staff badges.","Team တစ်ခုက ဝန်ထမ်း Badge ထုတ်ပေးရန် လိုအပ်သော သီးခြားအဆင့်များနှင့် Handoff များကို လေ့လာသည်။"],["specific steps and handoffs","သီးခြားအဆင့်များနှင့် Handoff များ"],[["Value chain","Value Chain"],["Value stream","Value Stream"]],1,["A particular end-to-end flow is not the reusable activity set.","သီးခြားအစမှအဆုံး လုပ်ငန်းစီးဆင်းမှုသည် ပြန်အသုံးချနိုင်သော Activity အစု မဟုတ်ပါ။"]]];
+function wordingDrillPanel(){
+ const panel=put(node("details","clinic-wording"),node("summary","",t("Decisive wording · 6 mini-drills","အရေးကြီးစကားလုံး · လေ့ကျင့်ခန်း ၆ ခု")));
+ panel.append(node("p","clinic-intro",t("Choose a distinction first. The key wording and explanation appear after your choice. Independent learning only; no timed hint, score, or progress is recorded.","ကွာခြားချက်ကို အရင်ရွေးပါ။ ရွေးပြီးမှ အရေးကြီးစကားလုံးနှင့် ရှင်းလင်းချက် ပေါ်လာသည်။ သီးခြားလေ့လာမှုသာဖြစ်ပြီး Timed Practice အရိပ်အမြွက်၊ အမှတ်နှင့် တိုးတက်မှု မသိမ်းပါ။")));
+ for(const [i,row] of wordingDrills.entries()){
+  const [stem,phrase,options,correct,why]=row;
+  const card=node("section","clinic-wording-card");card.dataset.wordingId=String(i+1);
+  const question=node("p","clinic-wording-question",t(...stem));const group=node("div","clinic-wording-options");
+  const result=node("p","clinic-wording-result");result.setAttribute("aria-live","polite");
+  const reset=button(t("Retry","ထပ်ဖြေ"),()=>{question.textContent=t(...stem);result.textContent="";reset.hidden=true;for(const choice of group.children){choice.disabled=false;choice.removeAttribute("data-result")}group.firstElementChild.focus()},"clinic-wording-reset");reset.hidden=true;
+  options.forEach((option,j)=>{const choice=button(t(...option),()=>{for(const c of group.children)c.disabled=true;choice.dataset.result=j===correct?"correct":"incorrect";const full=t(...stem),key=t(...phrase),at=full.indexOf(key);if(at>=0)question.replaceChildren(document.createTextNode(full.slice(0,at)),node("mark","clinic-wording-key",key),document.createTextNode(full.slice(at+key.length)));result.textContent=(j===correct?t("Correct. ","မှန်ပါတယ်။ "):t("Review: ","ပြန်လေ့လာရန်။ "))+t(...options[correct])+" · "+t(...why);reset.hidden=false;reset.focus()},"clinic-wording-choice");group.append(choice)});
+  card.append(question,group,result,reset);panel.append(card);
+ }
+ return panel;
+}
 function showPrecisionClinic(trigger=null){
  if(!clinicReady)return;
  beginReference(trigger);toc.dataset.view="clinic";toc.replaceChildren();
@@ -592,8 +608,9 @@ function showPrecisionClinic(trigger=null){
  const filter=node("select","exam-filter clinic-filter");filter.setAttribute("aria-label",t("Precision clinic scope","လေ့လာမှုအမျိုးအစား"));
  for(const [id,en,mm] of [["all","All distinctions","ကွာခြားချက် အားလုံး"],["core","Core syllabus","အဓိက သင်ရိုး"],["enrichment","Contextual enrichment","ဆက်စပ် ထပ်ဆောင်းမှု"]]){const op=node("option","",t(en,mm));op.value=id;filter.append(op)}
  list.append(node("p","clinic-intro",t("Original supplementary study distinctions reflecting the fully reviewed instructional resources. Core notes clarify verified objectives; enrichment is context only. Explain before revealing. No score or progress is recorded.","လေ့လာပြီးသော သင်ကြားရေးရင်းမြစ်များကို အခြေခံ၍ ကိုယ်ပိုင် ကွာခြားချက်မှတ်စုများ ဖန်တီးထားသည်။ Core က သင်ရိုးအချက် ရှင်းလင်းပြီး Enrichment က Context အတွက်သာ ဖြစ်သည်။ အဖြေမကြည့်မီ ရှင်းပြပါ။ အမှတ်နှင့် တိုးတက်မှု မှတ်တမ်း မသိမ်းပါ။")));
+ const wording=wordingDrillPanel();list.append(wording);
  const cards=clinicRows.map(row=>({row,card:clinicEntry(row,true)}));cards.forEach(x=>list.append(x.card));
- filter.addEventListener("change",()=>{for(const {row,card} of cards)card.hidden=filter.value!=="all"&&filter.value!==row.scope;list.scrollTop=0});
+ filter.addEventListener("change",()=>{wording.hidden=filter.value==="enrichment";for(const {row,card} of cards)card.hidden=filter.value!=="all"&&filter.value!==row.scope;list.scrollTop=0});
  toc.append(head,filter,list);if(!toc.open)toc.showModal();clearTimeout(toolbarTimer);title.focus({preventScroll:true});
 }
 
@@ -748,7 +765,7 @@ function fillToc(){
     fullscreen.classList.add("drawer-action");extras.append(fullscreen);
   }
   const sources=button(t("About","အကြောင်း"),()=>{const panel=list.querySelector(".toc-about");if(!panel)return;panel.open=true;const summary=panel.querySelector("summary");summary.focus({preventScroll:true});summary.scrollIntoView({block:"start",inline:"nearest",behavior:"auto"})},"source-access");extras.append(sources);
-  extras.append(node("small","release-label","Notebook v32 · Exam readiness"));
+  extras.append(node("small","release-label","Notebook v33 · Exam readiness"));
   toc.append(extras);fill();
 }
 function showToc(){
