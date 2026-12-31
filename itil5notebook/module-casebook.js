@@ -135,7 +135,7 @@ window.NOTEBOOK_CASEBOOK = [
           [
             "Percentage of managed laptops delivered by deadline",
             "သတ်မှတ်ချိန်အတွင်း ပေးပို့ပြီးသော Laptop ရာခိုင်နှုန်း",
-            "An output count alone shows delivery.",
+            "This output measure shows delivery, not the teacher's outcome.",
             "ပေးပို့သော Output အရေအတွက်သာပါ။"
           ],
           [
@@ -1246,7 +1246,7 @@ window.NOTEBOOK_CASEBOOK = [
           ],
           [
             "Actual processing, waiting, queues and handoffs",
-            "လက်တွေ့ လုပ်ချိန်၊ စောင့်ချိန်နှင့် လွှဲပြောင်းမှု",
+            "လက်တွေ့ လုပ်ချိန်၊ Queue၊ စောင့်ချိန်နှင့် လွှဲပြောင်းမှု",
             "These distinguish work time from total lead time and show bottlenecks.",
             "အလုပ်ချိန်နဲ့ စုစုပေါင်းကြာချိန်ခွဲပြီး အတားအဆီးပြပါတယ်။"
           ]
