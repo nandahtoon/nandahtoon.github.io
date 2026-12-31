@@ -123,3 +123,7 @@ Contents → Precision clinic → Decisive wording. Six independent EN/MM concep
 ## V34 — Targeted objective drills
 
 Contents → Exam readiness: the targeted review queue merges mapped gaps from the latest eligible local Notebook result and latest complete imported summary, prioritizing incorrect, skipped and flagged objectives. Blank/partial imports and all-skipped timed attempts are excluded. Existing independent objective checks are reused, with separate browser-local check progress for the current evidence queue. No private material, timed score, exposure record, or self-rating is changed. Repeated checks are not fresh exam evidence.
+
+## V35 — Broader decisive-wording practice
+
+Precision clinic now offers 18 independent bilingual micro-drills spanning all seven syllabus areas. A filter narrows the set by exam area. Choose before seeing exact key wording and a short explanation contrasting the nearest alternative; retry clears that item. The public 120 timed questions and 95 independent objective checks are unchanged, and no drill score, progress or exposure is recorded.
