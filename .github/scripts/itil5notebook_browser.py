@@ -35,8 +35,8 @@ with sync_playwright() as p:
     for width,height in [(320,640),(390,844),(768,1024),(844,390),(1024,768),(1366,900)]:
         ctx=browser.new_context(viewport={"width":width,"height":height},reduced_motion="reduce")
         page=ctx.new_page(); errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
-        page.goto(url+"?v=24")
-        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="24"
+        page.goto(url+"?v=25")
+        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="25"
         if engine=="chromium":
             page.evaluate("navigator.serviceWorker.ready")
             page.wait_for_function("navigator.serviceWorker.controller !== null")
@@ -63,7 +63,7 @@ with sync_playwright() as p:
         page.locator("#tools button").first.click()
         page.locator(".timed-access").click()
         timed=page.locator("#timed-practice")
-        assert timed.is_visible() and timed.locator(".timed-form").count()==2
+        assert timed.is_visible() and timed.locator(".timed-form").count()==3
         timed.locator('[data-form="A"] .timed-form-start').click()
         assert timed.locator(".timed-choice").count()==4
         assert timed.locator(".timed-question").count()==1
@@ -95,7 +95,7 @@ with sync_playwright() as p:
         assert page.locator("html").get_attribute("data-theme")=="night"
         assert page.locator('[data-theme="night"].paper-tag').get_attribute("aria-pressed")=="true"
         assert page.locator("#toc").is_visible()
-        assert "Notebook v24" in page.locator(".release-label").inner_text()
+        assert "Notebook v25" in page.locator(".release-label").inner_text()
         assert page.locator(".chapter").count()==10
         page.locator(".clinic-access").click()
         clinic_data=page.evaluate("window.NOTEBOOK_PRECISION_CLINIC")
@@ -230,7 +230,7 @@ with sync_playwright() as p:
         if engine=="chromium":
             page.evaluate("navigator.serviceWorker.ready")
             page.wait_for_function("navigator.serviceWorker.controller !== null")
-            assert page.evaluate("async()=>{const c=await caches.open('itil5notebook-shell-v24');return (await c.keys()).length===27}")
+            assert page.evaluate("async()=>{const c=await caches.open('itil5notebook-shell-v25');return (await c.keys()).length===27}")
             ctx.set_offline(True)
         page.reload()
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
@@ -288,7 +288,7 @@ with sync_playwright() as p:
         ctx.close();print(engine,width,height,"PASS including value-stream lab",flush=True)
     # All ten module recap entry points, both languages and no interference with objective search.
     ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
-    page=ctx.new_page();page.goto(url+"?v=24")
+    page=ctx.new_page();page.goto(url+"?v=25")
     assert page.evaluate("""()=>{const c=window.NOTEBOOK_CASEBOOK,plan=window.NOTEBOOK_CONTENT.plan,by=new Map(plan.map(p=>[p[0],p[1]])),qs=c.flatMap(x=>x.questions),w=[12,4,4,16,2,1,1];return c.length===10&&qs.length===40&&w.every((n,i)=>qs.filter(q=>by.get(q[0])===i+1).length===n)&&new Set(qs.map(q=>q[1][0])).size===40}""")
     assert page.evaluate("""()=>{const r=window.NOTEBOOK_MODULE_RECAPS;return r.recaps.length===10&&r.recaps.reduce((n,x)=>n+x[4].length,0)===25&&new Set(r.recaps.flatMap(x=>x[3])).size===95&&r.enrichment.length===9&&r.lifecycle.length===10&&r.practice.reduce((n,x)=>n+x[2].length,0)===34&&r.activities.length===2}""")
     assert page.evaluate("""()=>{const c=window.NOTEBOOK_CASEBOOK;return c.length===10&&c.reduce((n,r)=>n+r.questions.length,0)===40}""")
@@ -540,7 +540,7 @@ with sync_playwright() as p:
     ctx.close()
     # Actual idle auto-hide and reveal control; keep keyboard and pointer entry available.
     ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
-    page=ctx.new_page();page.goto(url+"?v=24")
+    page=ctx.new_page();page.goto(url+"?v=25")
     page.wait_for_function("document.querySelector('.deskbar').dataset.hidden==='true'",timeout=10000)
     assert page.locator("#reveal-tools").is_visible()
     assert not page.locator(".deskbar").is_visible()
@@ -667,13 +667,16 @@ with sync_playwright() as p:
 
     # Independent timed engine: all 80 data rows; real UI starts, reload, result and wall-clock expiry.
     ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
-    page=ctx.new_page();page.goto(url+"?v=24")
+    page=ctx.new_page();page.goto(url+"?v=25")
     forms=page.evaluate("window.NOTEBOOK_TIMED_FORMS")
     plan=page.evaluate("window.NOTEBOOK_CONTENT.plan")
     lookup={r[0]:r for r in plan}
-    assert set(forms)=={"A","B"}
-    assert len({q["id"] for form in forms.values() for q in form})==80
-    assert len({q["stem"].strip().lower() for form in forms.values() for q in form})==80
+    assert set(forms)=={"A","B","C"}
+    assert page.evaluate("""()=>{const hash=s=>{let h=2166136261;for(const ch of s)h=Math.imul(h^ch.charCodeAt(0),16777619)>>>0;return h};return hash(JSON.stringify(window.NOTEBOOK_TIMED_FORMS.A))===2424839374&&hash(JSON.stringify(window.NOTEBOOK_TIMED_FORMS.B))===359912380}""")
+    assert [sum(q["correct"]==i for q in forms["C"]) for i in range(4)]==[10,10,10,10]
+    assert [q["id"] for q in forms["C"]]==["C-"+str(i).zfill(2) for i in range(1,41)]
+    assert len({q["id"] for form in forms.values() for q in form})==120
+    assert len({q["stem"].strip().lower() for form in forms.values() for q in form})==120
     for form,qs in forms.items():
         assert len(qs)==40 and len({q["objective"] for q in qs})==40
         assert [sum(lookup[q["objective"]][1]==i for q in qs) for i in range(1,8)]==[12,4,4,16,2,1,1]
@@ -722,15 +725,20 @@ with sync_playwright() as p:
     second=timed.locator(".timed-question").get_attribute("data-question-id")
     assert first!=second
     timed.locator(".timed-close").click()
+    # Simulate an active V24 A/B-only store, preserving its real active answers/deadline.
+    old_ab=saved_timed()
+    page.evaluate("""()=>{const k='itil5-notebook-timed-v1',r=JSON.parse(localStorage.getItem(k));delete r.counts.C;localStorage.setItem(k,JSON.stringify(r))}""")
     page.reload()
     timed=open_timed()
     assert timed.locator(".timed-question").get_attribute("data-question-id")==second
+    assert saved_timed()["session"]==old_ab["session"]
     assert saved_timed()["session"]["deadline"]==deadline
     timed.locator(".timed-nav > summary").click()
     timed.locator('.timed-jump[data-index="0"]').click()
     assert timed.locator(".timed-choice").evaluate_all("els=>els.map(x=>x.dataset.choiceId)")==choices
     assert timed.locator(".timed-choice[aria-pressed=true]").count()==1
     assert timed.locator(".timed-flag").get_attribute("aria-pressed")=="true"
+    assert saved_timed()["counts"]["C"]=={"started":0,"completed":0}
     # Wrong first, correct questions 2–39, last skipped; correct answer also flagged once.
     amap={q["id"]:q for q in forms["A"]}
     expected={}
@@ -801,17 +809,17 @@ with sync_playwright() as p:
     assert saved_timed()==planner_before
     # Simulate only the V18 storage shape in this isolated browser test using the real completed UI attempt.
     timed.locator(".timed-close").click()
-    page.evaluate("""()=>{const k='itil5-notebook-timed-v1',r=JSON.parse(localStorage.getItem(k));delete r.history;r.revision=1;localStorage.setItem(k,JSON.stringify(r))}""")
+    page.evaluate("""()=>{const k='itil5-notebook-timed-v1',r=JSON.parse(localStorage.getItem(k));delete r.history;delete r.counts.C;r.revision=1;localStorage.setItem(k,JSON.stringify(r))}""")
     page.reload();timed=open_timed()
     assert timed.locator(".timed-score").inner_text()=="38/40"
     migrated=saved_timed()
     assert migrated["revision"]==2 and len(migrated["history"])==1 and migrated["counts"]["A"]=={"started":1,"completed":1}
-    assert migrated["history"][0]["session"]==migrated["session"]
+    assert migrated["history"][0]["session"]==migrated["session"] and migrated["counts"]["C"]=={"started":0,"completed":0}
     timed.locator(".timed-close").click();page.reload();timed=open_timed()
     assert len(saved_timed()["history"])==1 and saved_timed()["counts"]==migrated["counts"]
     timed.locator(".timed-history-access").click()
     assert timed.locator(".timed-history-entry").count()==1
-    assert timed.locator(".timed-form-scorecard").count()==2
+    assert timed.locator(".timed-form-scorecard").count()==3
     timed.locator(".timed-history-review").click()
     assert timed.locator(".timed-score").inner_text()=="38/40"
     timed.locator(".timed-another").click()
@@ -879,7 +887,56 @@ with sync_playwright() as p:
     timed.locator(".timed-history-access").click()
     assert timed.locator(".timed-history-entry").count()==12
     timed.locator(".timed-close").click()
-    print(engine,"80 timed question data / 40 answers / reload / submit / history / V18 migration / repeat / discard / expiry / review objective / bounded history PASS",flush=True)
+    # Third form: preserve retained A/B evidence, validate shuffled C picks and rationales.
+    before_c=saved_timed()
+    timed=open_timed();timed.locator(".timed-another").click()
+    assert timed.locator('[data-form="C"] .timed-form-start').is_visible()
+    timed.locator('[data-form="C"] .timed-form-start').click()
+    assert saved_timed()["counts"]["C"]=={"started":1,"completed":0}
+    assert not saved_timed()["session"]["previouslyExposed"]
+    cmap={q["id"]:q for q in forms["C"]}
+    expected_c={}
+    for i in range(40):
+        qid=timed.locator(".timed-question").get_attribute("data-question-id")
+        q=cmap[qid];order=timed.locator(".timed-choice").evaluate_all("els=>els.map(x=>Number(x.dataset.choice))")
+        assert sorted(order)==[0,1,2,3] and timed.locator(".timed-stem").inner_text()==q["stem"]
+        assert timed.locator(".timed-choice").all_text_contents()==[chr(65+j)+". "+q["options"][src] for j,src in enumerate(order)]
+        expected_c[qid]=(q,order)
+        timed.locator(f'.timed-choice[data-choice="{q["correct"]}"]').click()
+        if i==0:
+            first_c=qid
+            timed.locator(".timed-flag").click()
+            c_state=saved_timed()["session"]
+            timed.locator(".timed-close").click();page.reload();timed=open_timed()
+            assert saved_timed()["session"]==c_state
+            assert timed.locator(".timed-choice").evaluate_all("els=>els.map(x=>Number(x.dataset.choice))")==order
+            assert timed.locator(".timed-choice[aria-pressed=true]").count()==1 and timed.locator(".timed-flag").get_attribute("aria-pressed")=="true"
+        assert timed.locator(".timed-rationale,.timed-score,.timed-review-item,.timed-study-session,.timed-history-access").count()==0
+        if i<39:timed.locator(".timed-next").click()
+    assert len(expected_c)==40
+    timed.locator(".timed-submit").click();timed.locator(".timed-confirm-action").click()
+    assert timed.locator(".timed-score").inner_text()=="40/40"
+    assert timed.locator(".timed-results").inner_text().find("Target not reached")>=0
+    finished_c=saved_timed()
+    assert finished_c["counts"]["C"]=={"started":1,"completed":1}
+    assert finished_c["counts"]["A"]==before_c["counts"]["A"] and finished_c["counts"]["B"]==before_c["counts"]["B"]
+    assert finished_c["history"][1:]==before_c["history"][:11]
+    assert finished_c["history"][0]["summary"]["overall"]["correctFlagged"]==1
+    assert timed.locator(".timed-review-item").count()==1
+    item=timed.locator(f'.timed-review-item[data-question-id="{first_c}"]')
+    item.locator("summary").click()
+    q,order=expected_c[first_c]
+    assert item.locator(".timed-rationale").all_text_contents()==[q["rationales"][src][0] for src in order]
+    timed.locator(".timed-review-lang").last.click()
+    assert item.locator(".timed-rationale").all_text_contents()==[q["rationales"][src][1] for src in order]
+    study=timed.locator(".timed-study-session")
+    if study.get_attribute("open") is None:study.locator(":scope > summary").click()
+    assert study.locator('.timed-study-item[data-plan-evidence="correct-flagged"]').count()==1
+    assert study.locator(".timed-study-item").count()==1
+    timed.locator(".timed-history-access").click()
+    assert timed.locator(".timed-form-scorecard").count()==3 and timed.locator(".timed-history-entry").count()==12
+    timed.locator(".timed-close").click()
+    print(engine,"120 timed questions / active A/B migration / Form C 40 keyed answers / reload / submit / history / bilingual review / repeat / discard / expiry / bounded history PASS",flush=True)
     ctx.close()
     if engine=="chromium":
         legacy=True
@@ -892,18 +949,18 @@ with sync_playwright() as p:
         page.reload();assert page.locator("#old-shell").is_visible()
         legacy=False
         # This query must bypass the old cached index and versioned JS/CSS must bypass old assets.
-        page.goto(url+"?v=24")
-        page.wait_for_function("""async()=>{const keys=await caches.keys();return keys.includes('itil5notebook-shell-v24')&&!keys.includes('itil5notebook-shell-v3')}""")
+        page.goto(url+"?v=25")
+        page.wait_for_function("""async()=>{const keys=await caches.keys();return keys.includes('itil5notebook-shell-v25')&&!keys.includes('itil5notebook-shell-v3')}""")
         # Cache deletion precedes clients.claim; wait for the actual controlling worker's response.
-        page.wait_for_function("""()=>new Promise(resolve=>{const worker=navigator.serviceWorker.controller;if(!worker){resolve(false);return}const channel=new MessageChannel();const timer=setTimeout(()=>{channel.port1.close();resolve(false)},250);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data.release==='24')};worker.postMessage({type:'notebook-version'},[channel.port2])})""")
+        page.wait_for_function("""()=>new Promise(resolve=>{const worker=navigator.serviceWorker.controller;if(!worker){resolve(false);return}const channel=new MessageChannel();const timer=setTimeout(()=>{channel.port1.close();resolve(false)},250);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data.release==='25')};worker.postMessage({type:'notebook-version'},[channel.port2])})""")
         page.wait_for_load_state("load")
-        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="24"
+        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="25"
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
         assert page.locator("html").get_attribute("data-theme")=="night"
         assert page.locator(".reader-dock,.binding").count()==0
         assert page.locator(".leaf").first.evaluate("el=>getComputedStyle(el).fontFamily").lower().find("system-ui")>=0
         page.goto(url);assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
-        ctx.set_offline(True);page.goto(url+"?v=24")
+        ctx.set_offline(True);page.goto(url+"?v=25")
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
         ensure_toolbar(page)
         page.locator("#tools button").first.click();page.locator(".glossary-access").click()
@@ -954,6 +1011,12 @@ with sync_playwright() as p:
         assert study.locator(".timed-study-item").count()==5
         assert study.get_attribute("data-plan-basis")=="completed-attempt"
         timed.locator(".timed-close").click()
+        timed=open_timed();timed.locator(".timed-another").click();timed.locator('[data-form="C"] .timed-form-start').click()
+        assert timed.locator(".timed-question").get_attribute("data-question-id").startswith("C-")
+        timed.locator(".timed-choice").first.click();timed.locator(".timed-close").click()
+        page.reload();timed=open_timed()
+        assert timed.locator(".timed-choice[aria-pressed=true]").count()==1 and timed.locator(".timed-rationale").count()==0
+        timed.locator(".timed-close").click()
         ensure_toolbar(page);page.locator("#tools button").first.click();page.locator(".applied-access").click()
         assert page.locator(".applied-exercise").count()==12
         matrix=page.locator("#toc .lifecycle-context")
@@ -976,7 +1039,7 @@ with sync_playwright() as p:
         target=first_clinic.locator(".recap-objective-link").first.inner_text()
         first_clinic.locator(".recap-objective-link").first.click()
         assert page.locator(".spread").get_attribute("data-objective")==target and page.locator(".precision-clinic").count()==1
-        print("chromium stale v3 install → versioned v24 → offline glossary + atlas + deep lesson + objective practice + timed history + applied exercises + precision clinic PASS",flush=True)
+        print("chromium stale v3 install → versioned v25 → offline glossary + atlas + deep lesson + objective practice + timed history + applied exercises + precision clinic PASS",flush=True)
         ctx.close()
     browser.close()
 server.shutdown()
