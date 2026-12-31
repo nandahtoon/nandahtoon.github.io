@@ -67,6 +67,7 @@
  function menu(){
   const content=put(el("section","timed-menu"),el("h3","","Two original practice forms"),message("40 English questions · 60 minutes · closed-book practice. Official pass threshold: 26/40. Personal stretch goal: 40/40 with no flagged uncertainty. These are independently authored forms, not official exam papers or a guarantee."));
   content.append(btn("Completed practice history ("+record.history.length+")",()=>{view="history";selectedHistory=null;render(true)},"timed-history-access"));
+  if(!record.history.length)content.append(studySession());
   content.append(message("Leave all notes closed. The timer continues when you leave, reload or close this app. It uses this device's wall clock and is not a proctored exam. Exposure is tracked only in this browser."));
   if(record.session?.status==="submitted"){content.append(btn("Open last result",()=>{view="auto";render(true)},"timed-last-result"))}
   for(const form of ["A","B"]){const counts=record.counts[form],card=put(el("section","timed-form"),el("h3","","Form "+form),message(counts.started?"Previously opened here: "+counts.started+" start(s), "+counts.completed+" completed. A repeat score is not fresh readiness evidence.":"Not previously started in this browser. This does not prove that questions are unseen."),btn("Start Form "+form,()=>start(form),"timed-form-start"));card.dataset.form=form;if(!storageOK)card.querySelector("button").disabled=true;content.append(card)}
@@ -131,6 +132,41 @@
   for(const i of order){const x=summary.categories[i],rank=x.wrong+x.skipped+x.correctFlagged;const row=put(el("div","timed-evidence-area"),el("strong","",(i+1)+" · "+areas[i]),el("span","",x.correct+"/"+x.total+" correct · "+x.wrong+" wrong · "+x.skipped+" skipped · "+x.flagged+" flagged"+(rank?" · Review":"")));row.dataset.category=String(i+1);rows.append(row)}
   return rows;
  }
+
+ // Read-only study recommendations. They neither rate objectives nor modify the attempt/history.
+ function studySession(evidence=null,summary=null,s=null){
+  const mm=reviewLang==="mm",t=(en,my)=>mm?my:en;
+  const panel=put(el("details","timed-study-session"),el("summary","",t("Next study session","နောက်တစ်ကြိမ် လေ့လာရန်")));
+  const rank=summary?priority(summary.categories):[],order=new Map(rank.map((r,i)=>[r.i+1,i]));
+  const gaps=evidence?evidence.filter(r=>(r.selected!==r.correct||r.flagged)&&byId.has(r.objective)).sort((a,b)=>(order.get(a.category)??99)-(order.get(b.category)??99)||(a.selected===a.correct)-(b.selected===b.correct)||a.objective.localeCompare(b.objective)):[];
+  const selected=[];const distinct=new Set();
+  for(const r of gaps){if(!distinct.has(r.objective)){distinct.add(r.objective);selected.push(r)}if(selected.length===5)break}
+  const hasEvidence=selected.length>0;
+  panel.dataset.planBasis=hasEvidence?"completed-attempt":"general";
+  if(hasEvidence){
+   panel.append(message(t("Based only on the selected completed attempt. Up to five missed, skipped, or flagged objectives; fewer are shown when fewer exist. Prioritize area gap count, with category weight breaking ties. This is study guidance, not a prediction.","ရွေးချယ်ထားသော ပြီးစီးခဲ့သည့် Attempt မှ အထောက်အထားသာ အသုံးပြုသည်။ မှား၊ ချန် သို့မဟုတ် Flag ထားသော Objective ငါးခုအထိသာ ပြပြီး နည်းလျှင် ရှိသလောက် ပြသည်။ အပိုင်းအလိုက် ကွာဟချက်များကို ဦးစားပေးပြီး တူညီပါက စာမေးပွဲအလေးချိန် ကြည့်သည်။ လေ့လာရန် လမ်းညွှန်မှုသာ ဖြစ်ပြီး အမှတ်ခန့်မှန်းချက် မဟုတ်ပါ။")));
+   if(s?.previouslyExposed)panel.append(message(t("This form was previously opened in this browser; treat these results as repeat/exposed practice, not unseen readiness evidence.","ဤ Form ကို Browser တွင် ယခင် ဖွင့်ထားဖူးသည်။ ရလဒ်ကို မတွေ့ဖူးသေးသော Readiness သက်သေအဖြစ် မယူဘဲ ထပ်လေ့ကျင့်မှုအဖြစ်သာ ယူပါ။")));
+  }else{
+   panel.append(message(evidence?t("No missed, skipped or flagged objectives in this attempt. The suggestions below are general study choices, not detected weaknesses.","ဤ Attempt တွင် မှား၊ ချန်၊ Flag ထားသော Objective မရှိပါ။ အောက်ပါအချက်များသည် ရှာတွေ့ထားသည့် အားနည်းချက်မဟုတ်ဘဲ ယေဘုယျ လေ့လာရေး အကြံပြုချက် ဖြစ်သည်။"):t("No completed timed-attempt evidence is available. Start with concepts, not practice scores. Category 4 and 1 carry 16 and 12 of 40 marks respectively; study all seven areas.","ပြီးစီးထားသော Timed Attempt အထောက်အထား မရှိသေးပါ။ Practice အမှတ်ဖြင့် မစဘဲ အယူအဆဖြင့် စပါ။ Category 4 နှင့် 1 က အမှတ် ၄၀ ထဲ ၁၆ နှင့် ၁၂ အသီးသီး ပါဝင်သည်။ အပိုင်း ခုနစ်ခုလုံး လေ့လာပါ။")));
+   for(const id of ["4.1.1","4.2.2","4.4.11","1.3.3","1.4.11"]){const r=byId.get(id);if(r)selected.push({objective:id,category:r[1],bl:r[2]})}
+  }
+  const list=el("ol","timed-study-items");
+  for(const r of selected){
+   const row=byId.get(r.objective);if(!row)continue;
+   let reason=t("Suggested core concept","အကြံပြု အဓိကအယူအဆ");
+   if(hasEvidence){reason=r.selected===null?t("Skipped","ချန်ထား"):r.selected!==r.correct?t("Incorrect","မှား"):t("Correct but uncertain","မှန်သော်လည်း မသေချာ");if(r.flagged&&r.selected!==r.correct)reason+=" · "+t("Flagged","Flag ထားသည်")}
+   const item=put(el("li","timed-study-item"),el("small","timed-study-reason",reason+" · Category "+r.category+" ("+weights[r.category-1]+"/40) · BL"+r.bl));
+   item.dataset.objective=r.objective;item.dataset.planEvidence=hasEvidence?(r.selected===null?"skipped":r.selected!==r.correct?"wrong":"correct-flagged"):"suggestion";
+   const title=r.objective+" · "+row[mm?4:3];if(reviewObjective){const b=btn(title,()=>{panel.closest("dialog").close();reviewObjective(r.objective)},"timed-study-link");b.dataset.objective=r.objective;item.append(b)}else item.append(el("p","",title));
+   item.append(el("p","timed-study-method",r.bl===1?t("Recall the term and distinguish it from a close alternative without notes.","မှတ်စုမကြည့်ဘဲ ဝေါဟာရပြန်ဆိုပြီး နီးစပ်သည့် အခြားအယူအဆနှင့် ကွာခြားချက် ရှင်းပါ။"):t("Explain the concept in a new scenario and why alternatives are weaker.","အခြေအနေ နမူနာအသစ်တွင် အယူအဆကို ရှင်းပြီး အခြားရွေးချယ်စရာများ မကိုက်သည့် အကြောင်း ရှင်းပါ။")));
+   list.append(item);
+  }
+  panel.append(list,message(t("One short session: read the linked note, close it and retrieve the idea, try its independent check, explain why the alternatives are wrong, then revisit after a break or on a later day. Revisit the other syllabus areas too.","လေ့လာချိန်တိုတစ်ကြိမ်တွင် ချိတ်ထားသော မှတ်စုဖတ်၊ ပိတ်ပြီး အယူအဆကို ပြန်မှတ်၊ ကိုယ်ပိုင် Check ဖြေ၊ အခြားအဖြေများ ဘာကြောင့် မှားသည်ကို ရှင်းပြီး နားပြီးနောက် သို့မဟုတ် နောက်ရက်တွင် ပြန်လေ့လာပါ။ အခြားသင်ရိုးအပိုင်းများကိုလည်း ပြန်လေ့လာပါ။")));
+  const unused=["A","B"].filter(form=>record.counts[form].started===0);
+  panel.append(message(unused.length?t("After study, consider Form "+unused.join(" or ")+" (not started in this browser). Unseen status is not verified. Practice closed-book; flag uncertainty.","လေ့လာပြီးနောက် ဤ Browser တွင် မစဖူးသေးသော Form "+unused.join(" သို့မဟုတ် ")+" ကို စဉ်းစားပါ။ မတွေ့ဖူးသေးကြောင်း အတည်မပြုနိုင်ပါ။ မှတ်စုမကြည့်ဘဲ ဖြေပြီး မသေချာလျှင် Flag ထားပါ။"):t("Both forms have been opened here. Seek genuinely new practice where available; repeat forms are for learning, not fresh readiness evidence.","Form နှစ်ခုလုံး ဤ Browser တွင် ဖွင့်ဖူးသည်။ ရနိုင်ပါက တကယ်အသစ်ဖြစ်သော Practice မေးခွန်း ရှာပါ။ ထပ်ဖြေခြင်းသည် သင်ယူမှုအတွက်သာ ဖြစ်ပြီး Readiness သက်သေအသစ် မဟုတ်ပါ။")));
+  return panel;
+ }
+
  function masteryDetail(evidence,summary,s){
   const x=summary.overall,elapsed=Math.max(0,Math.round((s.finishedAt-s.startedAt)/1000)),durationText=Math.floor(elapsed/60)+"m "+elapsed%60+"s";
   const box=put(el("section","timed-mastery"),el("h3","","Readiness evidence"),message("This completed attempt only. Local answer evidence is not certification readiness. Flags indicate uncertainty (including guessed answers if you marked them); unflagged guesses cannot be detected."));
@@ -143,7 +179,7 @@
   if(next&&reviewObjective&&byId.has(next.objective)){
    const title=byId.get(next.objective)[3];const action=btn("Review next · "+next.objective+" · "+title,()=>{panel.close();reviewObjective(next.objective)},"timed-review-next");action.dataset.objective=next.objective;box.append(message("Prioritize "+areas[focus-1]+" by missed/skipped or correct-but-flagged count (category weight breaks ties)."),action);
   }else box.append(message("No review-priority gaps in this attempt. Continue genuinely fresh external practice if available; no readiness guarantee."));
-  box.append(put(el("details","timed-area-evidence"),el("summary","","Seven-area review priorities"),categoryEvidence(summary)));
+  box.append(put(el("details","timed-area-evidence"),el("summary","","Seven-area review priorities"),categoryEvidence(summary)),studySession(evidence,summary,s));
   return box;
  }
  function historyView(){
@@ -168,13 +204,13 @@
  function archivedSummary(r){const s=r.session,x=r.summary.overall;return put(el("section","timed-results"),el("h3","timed-score",x.correct+"/40"),message("The source questions for this historical attempt have changed. Showing captured answer evidence and breakdown, not current rationales."),masteryDetail(r.evidence,r.summary,s),btn("Back to history",()=>{view="history";render(true)},"timed-history-back"))}
 
  function render(focus=false){
-  if(!panel.open)return;const savedFocus=document.activeElement,oldScroll=panel.querySelector(".timed-scroll,.timed-results")?.scrollTop||0,openReviews=[...panel.querySelectorAll(".timed-review-item[open]")].map(d=>d.dataset.questionId),navigatorOpen=!!panel.querySelector(".timed-nav[open]");
+  if(!panel.open)return;const savedFocus=document.activeElement,oldScroll=panel.querySelector(".timed-scroll,.timed-results")?.scrollTop||0,openReviews=[...panel.querySelectorAll(".timed-review-item[open]")].map(d=>d.dataset.questionId),navigatorOpen=!!panel.querySelector(".timed-nav[open]"),studyOpen=!!panel.querySelector(".timed-study-session[open]");
   panel.replaceChildren(header("Timed practice"));
   if(error)panel.append(put(el("p","timed-error",error)));
   const s=record.session,archived=record.history.find(r=>r.session.token===selectedHistory);const body=!ready?message("Timed forms are not available yet."):s?.status==="active"?active(s):view==="history"?historyView():view==="archived"&&archived?(validSession(archived.session)?result(archived.session,archived):archivedSummary(archived)):s?.status==="submitted"&&view!=="menu"?result(s):menu();
   panel.append(body);
   for(const d of panel.querySelectorAll(".timed-review-item"))d.open=openReviews.includes(d.dataset.questionId);
-  const navigator=panel.querySelector(".timed-nav");if(navigator)navigator.open=navigatorOpen;
+  const navigator=panel.querySelector(".timed-nav");if(navigator)navigator.open=navigatorOpen;const study=panel.querySelector(".timed-study-session");if(study)study.open=studyOpen;
   if(focus){const target=panel.querySelector(".timed-confirm-action")||panel.querySelector(".timed-question h3")||panel.querySelector("#timed-title");target?.focus({preventScroll:true})}
   else if(savedFocus?.dataset?.choiceId){[...panel.querySelectorAll(".timed-choice")].find(b=>b.dataset.choiceId===savedFocus.dataset.choiceId)?.focus({preventScroll:true})}else if(savedFocus?.classList?.length){const cls=[...savedFocus.classList].find(x=>["timed-flag","timed-clear","timed-review-filter"].includes(x));if(cls)panel.querySelector("."+cls)?.focus({preventScroll:true});else if(savedFocus.classList.contains("timed-review-lang"))[...panel.querySelectorAll(".timed-review-lang")].find(b=>b.textContent===savedFocus.textContent)?.focus({preventScroll:true})}
   if(!focus&&oldScroll){const scroller=panel.querySelector(".timed-scroll,.timed-results");if(scroller)scroller.scrollTop=oldScroll}
