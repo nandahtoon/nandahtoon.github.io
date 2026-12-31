@@ -234,6 +234,7 @@ with sync_playwright() as p:
         medianMetric:v('success-factor-metric').answer[1].includes('Median Restoration Time'),
         transitionRetirement:term('transition').definition[0].includes('retire')&&term('transition').definition[1].includes('ရပ်ဆိုင်း'),
         csfCapability:term('critical-success-factor-csf-metric').distinction[0].includes('capability'),
+        continuityDuringDisaster:window.NOTEBOOK_PRACTICE_ATLAS.find(r=>r.name==='Service continuity management').purpose[0].includes('during a disaster')&&window.NOTEBOOK_PRACTICE_ATLAS.find(r=>r.name==='Service continuity management').purpose[1].includes('Disaster ဖြစ်ပွားနေစဉ်'),
         timedUnchanged:hash(JSON.stringify(forms.A))===2424839374&&hash(JSON.stringify(forms.B))===359912380&&hash(JSON.stringify(forms.C))===139736626,
         supportLinks:[...window.NOTEBOOK_PRECISION_CLINIC,...window.NOTEBOOK_APPLIED_EXERCISES].every(r=>r.objectives.every(id=>plan.has(id)))&&window.NOTEBOOK_EXPERIENCE_CASES.every(r=>r.links.every(id=>plan.has(id))),
         practices:window.NOTEBOOK_PRACTICE_ATLAS.length===34&&window.NOTEBOOK_PRACTICE_ATLAS.filter(r=>r.group==='general').length===12&&window.NOTEBOOK_PRACTICE_ATLAS.filter(r=>r.group==='product').length===22
