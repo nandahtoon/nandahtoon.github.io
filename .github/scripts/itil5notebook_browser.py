@@ -5,10 +5,14 @@ from threading import Thread
 from playwright.sync_api import sync_playwright
 # Simulate a previously installed cache-first release on the same origin and scope.
 legacy=False
+stale_index=False
+stale_index_html=b'<!doctype html><meta name="notebook-release" content="35"><main id="stale-index">STALE EDGE INDEX</main>'
 legacy_html=b'<meta charset="utf-8"><link rel="stylesheet" href="notebook.css"><main id="old-shell">OLD NOTEBOOK</main><script src="notebook.js"></script>'
 legacy_worker=b"""const CACHE='itil5notebook-shell-v3';self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','./index.html','./notebook.css','./notebook.js'])).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('fetch',e=>{if(e.request.url.startsWith(self.registration.scope))e.respondWith(caches.match(e.request,{cacheName:CACHE}).then(x=>x||fetch(e.request)))})"""
 class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
+        if stale_index and self.path=="/itil5notebook/index.html":
+            self.send_response(200);self.send_header("Content-Type","text/html");self.send_header("Content-Length",str(len(stale_index_html)));self.end_headers();self.wfile.write(stale_index_html);return
         if legacy:
             body_type={
                 "/itil5notebook/":(legacy_html,"text/html"),
@@ -115,6 +119,26 @@ def check_mind_map(page,expected_id,all_areas=False):
 with sync_playwright() as p:
     engine=os.environ.get("NOTEBOOK_BROWSER","chromium")
     browser=getattr(p,engine).launch()
+    # Rolling deployment edge fixture: versioned launch and assets are current, but unversioned index is stale.
+    # A successful installation must never store an older document as the current offline shell.
+    if engine=="chromium":
+        stale_index=True
+        edge_ctx=browser.new_context(viewport={"width":390,"height":844})
+        edge_page=edge_ctx.new_page();edge_page.goto(url+"?v=36")
+        edge_page.evaluate("navigator.serviceWorker.ready")
+        edge_page.wait_for_function("navigator.serviceWorker.controller !== null")
+        assert edge_page.locator('meta[name="notebook-release"]').get_attribute("content")=="36"
+        # Verify the canonical offline fallback after the worker claims the live page.
+        cached_release=edge_page.evaluate("""async()=>{const cache=await caches.open('itil5notebook-shell-v36');const r=await cache.match(new URL('index.html',location.href));if(!r)return null;const text=await r.text();return (text.match(/name="notebook-release" content="(\d+)"/)||[])[1]||null}""")
+        print(engine,"rolling edge cache release",cached_release,flush=True)
+        assert cached_release=="36",f"Installed current worker with stale offline HTML {cached_release}"
+        edge_page.evaluate("""()=>localStorage.setItem('itil5-notebook-v1',JSON.stringify({id:'4.4.11',lang:'mm',theme:'night'}))""")
+        edge_ctx.set_offline(True);edge_page.goto(url+"?v=36")
+        assert edge_page.locator('meta[name="notebook-release"]').get_attribute("content")=="36"
+        assert edge_page.locator(".spread").get_attribute("data-objective")=="4.4.11"
+        assert edge_page.locator("html").get_attribute("lang")=="my" and edge_page.locator("html").get_attribute("data-theme")=="night"
+        edge_ctx.close();stale_index=False
+        print(engine,"rolling edge fresh versioned shell / warm offline reading place, language and theme PASS",flush=True)
     # Single canonical-content audit per browser, separate from viewport interaction checks.
     content_ctx=browser.new_context()
     content_page=content_ctx.new_page()
