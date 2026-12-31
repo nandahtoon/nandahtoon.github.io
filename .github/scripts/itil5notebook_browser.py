@@ -927,7 +927,7 @@ with sync_playwright() as p:
                 assert deep.locator(".deep-lesson-body").is_visible()
                 expected=page.evaluate("(id)=>window.NOTEBOOK_DEEP_LESSONS.find(r=>r[0]===id)",objective)
                 assert [x.strip() for x in deep.locator(".deep-lesson-body section p").all_text_contents()]==expected[(1 if language=="en" else 2)::2]
-                assert deep.evaluate("el=>el.scrollWidth<=el.clientWidth+1&&el.getBoundingClientRect().bottom<=el.nextElementSibling.getBoundingClientRect().top+1")
+                assert deep.evaluate("""el=>{let next=el.nextElementSibling;while(next&&!next.getClientRects().length)next=next.nextElementSibling;const boundary=next||document.querySelector('.recall');return el.scrollWidth<=el.clientWidth+1&&el.getBoundingClientRect().bottom<=boundary.getBoundingClientRect().top+1}""")
             clinic=page.locator(".precision-clinic")
             relevant=[r for r in clinic_rows if objective in r["objectives"]]
             assert clinic.count()==bool(relevant)
