@@ -74,7 +74,7 @@
    }
    panel.replaceChildren(append(element("div","mind-detail-head"),heading,returnButton),meta,element("p","mind-insight",tr(...n.insight)),element("h4","mind-subheading",tr("Connected study areas","ဆက်စပ် လေ့လာရန် အပိုင်းများ")),rel,element("h4","mind-subheading",tr("Read the linked objectives","ဆက်စပ် သင်ရိုးအချက်များ ဖတ်ရန်")),list);
    status.textContent=tr(a[1],a[2])+" · "+rows.length+" "+tr("objectives","အချက်များ");
-   if(scroll&&window.matchMedia("(max-width:759px), (max-height:519px)").matches){heading.scrollIntoView({block:"start",inline:"nearest",behavior:"auto"});heading.focus({preventScroll:true})}
+   if(scroll&&window.matchMedia("(max-width:759px), (max-height:519px), (orientation:portrait)").matches){heading.scrollIntoView({block:"start",inline:"nearest",behavior:"auto"});heading.focus({preventScroll:true})}
   }
   map.append(note,board);root.append(map,panel,status);select(selected);
   return root;

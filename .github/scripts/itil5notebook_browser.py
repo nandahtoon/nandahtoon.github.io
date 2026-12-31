@@ -29,7 +29,37 @@ def ensure_toolbar(page):
     if page.locator(".deskbar").get_attribute("data-hidden")=="true":
         page.locator("#reveal-tools").click()
 
+def assert_paper_surface(surface):
+    # Portrait leaves are transparent over the ruled spread. Resolve the theme token
+    # independently and compare the actual page surface, not the transparent child.
+    diagnostic=surface.evaluate("""el=>{const probe=document.createElement('span');probe.hidden=true;probe.style.backgroundColor='var(--paper)';document.body.append(probe);const paper=getComputedStyle(probe).backgroundColor;probe.remove();return {actual:getComputedStyle(el).backgroundColor,paper,spread:getComputedStyle(document.querySelector('.spread')).backgroundColor,leaf:getComputedStyle(document.querySelector('.leaf')).backgroundColor,scroll:el.scrollWidth,client:el.clientWidth,viewport:innerWidth,theme:document.documentElement.dataset.theme}}""")
+    assert diagnostic["actual"]==diagnostic["paper"]==diagnostic["spread"],diagnostic
+    assert diagnostic["scroll"]<=diagnostic["client"]+1,diagnostic
+
+def check_reference_page(page,view):
+    drawer=page.locator("#toc")
+    assert drawer.is_visible() and drawer.get_attribute("data-view")==view
+    width,height=page.viewport_size["width"],page.viewport_size["height"]
+    bounds=drawer.bounding_box()
+    assert abs(bounds["x"])<=1 and abs(bounds["y"])<=1 and abs(bounds["width"]-width)<=1 and abs(bounds["height"]-height)<=1,(view,bounds,width,height)
+    assert drawer.locator(".reference-page-head .reference-page-kicker").is_visible()
+    assert drawer.locator(".reference-page-head .icon-control").count()==2
+    assert_paper_surface(drawer)
+    if view in ("glossary","applied","clinic"):
+        list=drawer.locator(".toc-list")
+        expected=2 if width>height and width>=760 else 1
+        assert list.evaluate("el=>getComputedStyle(el).display")=="grid"
+        assert list.evaluate("el=>getComputedStyle(el).gridTemplateColumns.trim().split(/\\s+/).length")==expected,(view,width,height)
+        assert list.evaluate("el=>el.clientHeight>0&&el.scrollWidth<=el.clientWidth+1")
+        if view=="glossary":
+            assert list.locator(".glossary-atlas").count()==1
+            assert drawer.locator(":scope > .glossary-atlas").count()==0
+    else:
+        spread=drawer.locator(".mind-workspace")
+        assert spread.evaluate("el=>getComputedStyle(el).display")==("grid" if width>height and width>=760 and height>=520 else "block")
+
 def check_linked_glossary(page,objective,language):
+    check_reference_page(page,"glossary")
     drawer=page.locator("#toc")
     assert drawer.is_visible() and drawer.get_attribute("data-view")=="glossary"
     assert drawer.locator(".glossary-context").get_attribute("data-objective-filter")==objective
@@ -54,6 +84,7 @@ def contents_snapshot(page):
     return page.evaluate("""()=>{const d=document.querySelector('#toc');return {query:d.querySelector('.toc-search').value,filter:d.querySelector('.exam-filter').value,branches:[...d.querySelectorAll('.chapter')].map(c=>[c.querySelector('.chapter-number').textContent,c.open]),about:d.querySelector('.toc-about').open,scroll:Math.round(d.querySelector('.toc-list').scrollTop)}}""")
 
 def check_mind_map(page,expected_id,all_areas=False):
+    check_reference_page(page,"mind-map")
     drawer=page.locator("#toc")
     assert drawer.is_visible() and drawer.get_attribute("data-view")=="mind-map"
     assert drawer.locator(".mind-map-node").count()==7
@@ -87,7 +118,7 @@ with sync_playwright() as p:
     # Single canonical-content audit per browser, separate from viewport interaction checks.
     content_ctx=browser.new_context()
     content_page=content_ctx.new_page()
-    content_page.goto(url+"?v=27")
+    content_page.goto(url+"?v=28")
     consistency=content_page.evaluate("""()=>{
  const c=window.NOTEBOOK_CONTENT,plan=new Map(c.plan.map(r=>[r[0],r[2]]));
  const setMatches=ids=>new Set(ids).size===plan.size&&ids.every(id=>plan.has(id));
@@ -117,8 +148,8 @@ with sync_playwright() as p:
     for width,height in [(320,640),(390,844),(768,1024),(844,390),(1024,768),(1366,900)]:
         ctx=browser.new_context(viewport={"width":width,"height":height},reduced_motion="reduce")
         page=ctx.new_page(); errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
-        page.goto(url+"?v=27")
-        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="27"
+        page.goto(url+"?v=28")
+        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="28"
         if engine=="chromium":
             page.evaluate("navigator.serviceWorker.ready")
             page.wait_for_function("navigator.serviceWorker.controller !== null")
@@ -179,7 +210,7 @@ with sync_playwright() as p:
         if width==320: check_mind_map(page,"1.1.2",True)
         area4=page.locator('.mind-map-node[data-area="4"]')
         area4.click()
-        if width<760 or height<520:
+        if width<760 or height<520 or width<height:
             assert page.locator(".mind-detail-title").evaluate("el=>el===document.activeElement")
             page.locator(".mind-return").click()
             assert area4.evaluate("el=>el===document.activeElement")
@@ -198,9 +229,25 @@ with sync_playwright() as p:
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.2"
         ensure_toolbar(page)
         page.locator("#tools button").first.click()
+        group=page.locator(".toc-reference-index")
+        assert group.is_visible() and group.locator(".reference-index-link").count()==5
+        assert group.evaluate("el=>el.parentElement.classList.contains('toc-list')&&el===el.parentElement.lastElementChild")
+        assert page.locator(".toc-list").evaluate("el=>el.clientHeight")>=100,(width,height,page.locator(".toc-list").evaluate("el=>el.clientHeight"))
+        jump=page.locator(".reference-index-jump")
+        assert jump.evaluate("el=>el.getBoundingClientRect().height>=43.9&&el.getAttribute('aria-controls')==='reference-index'")
+        jump.click()
+        assert group.locator(".reference-index-heading").evaluate("el=>{const a=el.getBoundingClientRect(),b=el.closest('.toc-list').getBoundingClientRect();return el===document.activeElement&&a.top>=b.top-1&&a.bottom<=b.bottom+1}")
+        assert group.locator(".reference-index-link").evaluate_all("els=>els.every(e=>e.getBoundingClientRect().height>=43.9&&!!e.querySelector('svg')&&e.getAttribute('aria-haspopup')==='dialog'&&e.textContent.trim())")
+        assert page.locator(".mind-map-access").count()==1
+        if width in (390,844,1366):page.screenshot(path=f"notebook-qa/reference-index-{width}.png")
         page.locator(".timed-access").click()
         timed=page.locator("#timed-practice")
         assert timed.is_visible() and timed.locator(".timed-form").count()==3
+        timed_bounds=timed.bounding_box()
+        assert abs(timed_bounds["x"])<=1 and abs(timed_bounds["y"])<=1 and abs(timed_bounds["width"]-width)<=1 and abs(timed_bounds["height"]-height)<=1,timed_bounds
+        assert_paper_surface(timed)
+        assert not page.locator("#toc").is_visible()
+        if width in (390,1366):page.screenshot(path=f"notebook-qa/reference-timed-{width}.png")
         timed.locator('[data-form="A"] .timed-form-start').click()
         assert timed.locator(".timed-choice").count()==4
         assert timed.locator(".timed-question").count()==1
@@ -208,6 +255,7 @@ with sync_playwright() as p:
         assert timed.evaluate("el=>el.scrollWidth<=el.clientWidth+1&&el.getBoundingClientRect().height<=innerHeight+1")
         assert timed.locator(".timed-scroll").evaluate("el=>el.clientHeight>0&&el.scrollWidth<=el.clientWidth+1")
         assert timed.locator(".timed-footer button").evaluate_all("els=>els.every(b=>b.getBoundingClientRect().height>=43.9)")
+        assert timed.locator(".timed-footer").evaluate("el=>getComputedStyle(el).position==='static'")
         timed.locator(".timed-close").click()
         assert not timed.is_visible()
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.2"
@@ -237,7 +285,7 @@ with sync_playwright() as p:
         assert page.locator("html").get_attribute("data-theme")=="night"
         assert page.locator('[data-theme="night"].paper-tag').get_attribute("aria-pressed")=="true"
         assert page.locator("#toc").is_visible()
-        assert "Notebook v27" in page.locator(".release-label").inner_text()
+        assert "Notebook v28" in page.locator(".release-label").inner_text()
         assert page.locator(".chapter").count()==10
         # A reference Back returns the exact in-session Contents context, not a reset search/tree.
         page.locator(".exam-filter").select_option("area-1")
@@ -248,11 +296,19 @@ with sync_playwright() as p:
         prior_context=contents_snapshot(page)
         assert prior_context["query"]=="1." and prior_context["filter"]=="area-1"
         assert [x[1] for x in prior_context["branches"]]==[True,False]
+        page.locator(".reference-index-jump").click()
+        assert page.locator(".reference-index-heading").evaluate("el=>el===document.activeElement")
         for access,back in [(".glossary-access",".glossary-head .icon-control"),(".mind-map-access",".mind-map-back"),(".clinic-access",".clinic-head .icon-control"),(".applied-access",".applied-head .icon-control")]:
-            page.locator(access).click()
+            # Scroll the destination into reach before recording the user's actual activation position.
+            destination=page.locator(access);destination.scroll_into_view_if_needed()
+            activation_context=contents_snapshot(page)
+            assert {k:v for k,v in activation_context.items() if k!="scroll"}=={k:v for k,v in prior_context.items() if k!="scroll"}
+            if width>height and height<=500:assert activation_context["scroll"]>0,activation_context
+            destination.click()
+            check_reference_page(page,{".glossary-access":"glossary",".mind-map-access":"mind-map",".clinic-access":"clinic",".applied-access":"applied"}[access])
             page.locator(back).first.click()
             assert page.locator("#toc").get_attribute("data-view")=="contents"
-            assert contents_snapshot(page)==prior_context,(access,prior_context,contents_snapshot(page))
+            assert contents_snapshot(page)==activation_context,(access,activation_context,contents_snapshot(page))
             assert page.locator(access).evaluate("el=>el===document.activeElement")
         page.locator(".toc-search").fill("")
         page.locator(".exam-filter").select_option("all")
@@ -268,6 +324,8 @@ with sync_playwright() as p:
         assert page.locator(".mind-map-access").is_visible() and page.locator(".chapter").count()==10
         assert page.locator(".mind-map-access").evaluate("el=>el===document.activeElement")
         page.locator(".clinic-access").click()
+        check_reference_page(page,"clinic")
+        if width in (390,1366):page.screenshot(path=f"notebook-qa/reference-clinic-{width}.png")
         clinic_data=page.evaluate("window.NOTEBOOK_PRECISION_CLINIC")
         assert len(clinic_data)==16 and len({r["id"] for r in clinic_data})==len(clinic_data)
         assert page.locator("#toc .clinic-entry").count()==len(clinic_data)
@@ -288,6 +346,8 @@ with sync_playwright() as p:
         page.locator(".clinic-head .icon-control").first.click()
         assert page.locator(".chapter").count()==10
         page.locator(".applied-access").click()
+        check_reference_page(page,"applied")
+        if width in (390,1366):page.screenshot(path=f"notebook-qa/reference-applied-{width}.png")
         assert page.locator(".applied-exercise").count()==12
         assert page.evaluate("()=>{const e=window.NOTEBOOK_APPLIED_EXERCISES,ids=new Set(window.NOTEBOOK_CONTENT.plan.map(r=>r[0]));return e.length===12&&new Set(e.map(r=>r.id)).size===12&&e.every(r=>r.objectives.length&&r.objectives.every(id=>ids.has(id)))}")
         first_ex=page.locator(".applied-exercise").first
@@ -301,6 +361,7 @@ with sync_playwright() as p:
         assert page.locator(".chapter").count()==10
         old=page.evaluate("localStorage.getItem('itil5-notebook-v1')")
         page.locator(".glossary-access").click()
+        check_reference_page(page,"glossary")
         assert page.locator(".glossary-card").count()==108
         assert page.locator('.glossary-card[data-scope="core"]').count()==102
         assert page.locator('.glossary-card[data-scope="enrichment"]').count()==6
@@ -364,7 +425,7 @@ with sync_playwright() as p:
         assert "1.4.2" in page.locator(".toc-page[aria-current=page]").inner_text()
         assert page.locator(".chapter-summary").count()==10
         assert page.locator(".theme-swatch").count()==2
-        assert page.locator(".toc-list").evaluate("el=>el.clientHeight")>=100
+        assert page.locator(".toc-list").evaluate("el=>el.clientHeight")>=100,(width,height,page.locator(".toc-list").evaluate("el=>el.clientHeight"))
         assert page.evaluate("""()=>{const l=document.querySelector('.toc-list').getBoundingClientRect(),a=document.querySelector('.toc-page[aria-current=page]').getBoundingClientRect();return a.top>=l.top-1&&a.bottom<=l.bottom+1}"""),"current topic does not fit in tree"
         assert page.evaluate("()=>document.querySelector('#toc').scrollWidth<=document.querySelector('#toc').clientWidth+1")
         page.screenshot(path=f"notebook-qa/tree-{width}.png")
@@ -400,7 +461,7 @@ with sync_playwright() as p:
         if engine=="chromium":
             page.evaluate("navigator.serviceWorker.ready")
             page.wait_for_function("navigator.serviceWorker.controller !== null")
-            assert page.evaluate("async()=>{const c=await caches.open('itil5notebook-shell-v27');return (await c.keys()).length===28}")
+            assert page.evaluate("async()=>{const c=await caches.open('itil5notebook-shell-v28');return (await c.keys()).length===28}")
             ctx.set_offline(True)
         page.reload()
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
@@ -466,7 +527,7 @@ with sync_playwright() as p:
         ctx.close();print(engine,width,height,"PASS including value-stream lab",flush=True)
     # All ten module recap entry points, both languages and no interference with objective search.
     ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
-    page=ctx.new_page();page.goto(url+"?v=27")
+    page=ctx.new_page();page.goto(url+"?v=28")
     assert page.evaluate("""()=>{const c=window.NOTEBOOK_CASEBOOK,plan=window.NOTEBOOK_CONTENT.plan,by=new Map(plan.map(p=>[p[0],p[1]])),qs=c.flatMap(x=>x.questions),w=[12,4,4,16,2,1,1];return c.length===10&&qs.length===40&&w.every((n,i)=>qs.filter(q=>by.get(q[0])===i+1).length===n)&&new Set(qs.map(q=>q[1][0])).size===40}""")
     assert page.evaluate("""()=>{const r=window.NOTEBOOK_MODULE_RECAPS;return r.recaps.length===10&&r.recaps.reduce((n,x)=>n+x[4].length,0)===25&&new Set(r.recaps.flatMap(x=>x[3])).size===95&&r.enrichment.length===9&&r.lifecycle.length===10&&r.practice.reduce((n,x)=>n+x[2].length,0)===34&&r.activities.length===2}""")
     assert page.evaluate("""()=>{const c=window.NOTEBOOK_CASEBOOK;return c.length===10&&c.reduce((n,r)=>n+r.questions.length,0)===40}""")
@@ -724,7 +785,7 @@ with sync_playwright() as p:
     ctx.close()
     # Actual idle auto-hide and reveal control; keep keyboard and pointer entry available.
     ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
-    page=ctx.new_page();page.goto(url+"?v=27")
+    page=ctx.new_page();page.goto(url+"?v=28")
     page.wait_for_function("document.querySelector('.deskbar').dataset.hidden==='true'",timeout=10000)
     assert page.locator("#reveal-tools").is_visible()
     assert not page.locator(".deskbar").is_visible()
@@ -851,7 +912,7 @@ with sync_playwright() as p:
 
     # Independent timed engine: all 80 data rows; real UI starts, reload, result and wall-clock expiry.
     ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
-    page=ctx.new_page();page.goto(url+"?v=27")
+    page=ctx.new_page();page.goto(url+"?v=28")
     forms=page.evaluate("window.NOTEBOOK_TIMED_FORMS")
     plan=page.evaluate("window.NOTEBOOK_CONTENT.plan")
     lookup={r[0]:r for r in plan}
@@ -1133,18 +1194,18 @@ with sync_playwright() as p:
         page.reload();assert page.locator("#old-shell").is_visible()
         legacy=False
         # This query must bypass the old cached index and versioned JS/CSS must bypass old assets.
-        page.goto(url+"?v=27")
-        page.wait_for_function("""async()=>{const keys=await caches.keys();return keys.includes('itil5notebook-shell-v27')&&!keys.includes('itil5notebook-shell-v3')}""")
+        page.goto(url+"?v=28")
+        page.wait_for_function("""async()=>{const keys=await caches.keys();return keys.includes('itil5notebook-shell-v28')&&!keys.includes('itil5notebook-shell-v3')}""")
         # Cache deletion precedes clients.claim; wait for the actual controlling worker's response.
-        page.wait_for_function("""()=>new Promise(resolve=>{const worker=navigator.serviceWorker.controller;if(!worker){resolve(false);return}const channel=new MessageChannel();const timer=setTimeout(()=>{channel.port1.close();resolve(false)},250);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data.release==='27')};worker.postMessage({type:'notebook-version'},[channel.port2])})""")
+        page.wait_for_function("""()=>new Promise(resolve=>{const worker=navigator.serviceWorker.controller;if(!worker){resolve(false);return}const channel=new MessageChannel();const timer=setTimeout(()=>{channel.port1.close();resolve(false)},250);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data.release==='28')};worker.postMessage({type:'notebook-version'},[channel.port2])})""")
         page.wait_for_load_state("load")
-        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="27"
+        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="28"
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
         assert page.locator("html").get_attribute("data-theme")=="night"
         assert page.locator(".reader-dock,.binding").count()==0
         assert page.locator(".leaf").first.evaluate("el=>getComputedStyle(el).fontFamily").lower().find("system-ui")>=0
         page.goto(url);assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
-        ctx.set_offline(True);page.goto(url+"?v=27")
+        ctx.set_offline(True);page.goto(url+"?v=28")
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
         ensure_toolbar(page)
         page.locator("#tools button").first.click();page.locator(".glossary-access").click()
@@ -1223,7 +1284,7 @@ with sync_playwright() as p:
         target=first_clinic.locator(".recap-objective-link").first.inner_text()
         first_clinic.locator(".recap-objective-link").first.click()
         assert page.locator(".spread").get_attribute("data-objective")==target and page.locator(".precision-clinic").count()==1
-        print("chromium stale v3 install → versioned v27 → offline glossary + atlas + deep lesson + objective practice + timed history + applied exercises + precision clinic PASS",flush=True)
+        print("chromium stale v3 install → versioned v28 → offline glossary + atlas + deep lesson + objective practice + timed history + applied exercises + precision clinic PASS",flush=True)
         ctx.close()
     browser.close()
 server.shutdown()

@@ -496,7 +496,7 @@ html[lang=my] .lab-intro p,html[lang=my] .lab-method p,html[lang=my] .lab-reflec
 .mind-objective-id{font-size:.74rem;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:2px}
 .mind-objective-title{font-size:.93rem;line-height:1.5;overflow-wrap:anywhere}
 html[lang=my] .mind-node-title,html[lang=my] .mind-hub strong,html[lang=my] .mind-objective-title,html[lang=my] .mind-insight{line-height:1.85}
-@media(max-width:759px),(max-height:519px){
+@media(max-width:759px),(max-height:519px),(orientation:portrait){
  .mind-workspace{display:block}
  .mind-map{position:static}
  .mind-board{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,minmax(75px,1fr));grid-template-areas:"hub hub" "a1 a2" "a3 a4" "a5 a6" "a7 a7";gap:10px;max-width:490px;margin:0 auto}
@@ -520,3 +520,71 @@ html[lang=my] .mind-node-title,html[lang=my] .mind-hub strong,html[lang=my] .min
 .glossary-card .recap-objective-link[aria-current=page]{border-color:var(--accent);background:var(--veil);color:var(--accent)}
 html[lang=my] .glossary-context .glossary-status,html[lang=my] .glossary-context-toggle{line-height:1.75}
 @media(max-width:360px){.glossary-context{grid-template-columns:minmax(0,1fr) minmax(0,auto)}.glossary-context-toggle{max-width:132px}}
+
+/* V28: Contents is a navigator; its reference destinations are full notebook pages. */
+#toc[data-view=contents] .toc-reference-index{min-width:0;border-block-start:1px solid var(--rule);margin-block-start:10px;padding-top:6px}
+#toc .reference-index-jump{width:44px;height:44px;border:1px solid var(--rule);border-radius:7px;color:var(--accent);background:transparent}
+#toc .reference-index-jump svg{width:20px;height:20px}
+#toc .reference-index-heading:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#toc .reference-index-heading{font-size:.76rem;line-height:1.45;color:var(--muted);font-weight:650;margin:0 3px 4px}
+#toc .toc-reference-index .toc-references{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 5px}
+#toc .toc-reference-index .reference-index-link{width:100%;height:auto;min-width:0;min-height:44px;display:grid;grid-template-columns:20px minmax(0,1fr);gap:6px;align-items:center;justify-content:start;padding:5px 7px;border:0;border-radius:5px;background:transparent;color:var(--accent);text-align:start;font-size:.83rem;line-height:1.45;font-weight:650}
+#toc .toc-reference-index .reference-index-link:hover,#toc .toc-reference-index .reference-index-link:focus-visible{background:var(--veil)}
+#toc .toc-reference-index .reference-index-link svg{width:19px;height:19px}
+#toc .toc-reference-index .reference-index-label{min-width:0;overflow-wrap:anywhere}
+#toc .toc-reference-index .reference-index-link:last-child:nth-child(odd){grid-column:1/-1}
+html[lang=my] #toc .toc-reference-index .reference-index-link{line-height:1.65}
+@media(orientation:landscape) and (max-height:500px){
+ #toc .toc-reference-index .toc-references{grid-template-columns:repeat(3,minmax(0,1fr));gap:1px 4px}
+ #toc .toc-reference-index .reference-index-link{font-size:.75rem;padding:3px 4px;grid-template-columns:17px minmax(0,1fr);gap:4px}
+ #toc .toc-reference-index .reference-index-link svg{width:16px;height:16px}
+ #toc .toc-reference-index .reference-index-link:last-child:nth-child(odd){grid-column:auto}
+}
+#toc:is([data-view=glossary],[data-view=applied],[data-view=clinic],[data-view=mind-map]){
+ --reference-measure:780px;
+ inset:0;width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:100dvh;margin:0;border:0;box-shadow:none;
+ background:var(--paper);padding:calc(8px + env(safe-area-inset-top,0px)) max(clamp(14px,3vw,46px),env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(clamp(14px,3vw,46px),env(safe-area-inset-left,0px));gap:7px;
+}
+#toc:is([data-view=glossary],[data-view=applied],[data-view=clinic],[data-view=mind-map])>*{width:min(100%,var(--reference-measure));min-width:0;margin-inline:auto}
+#toc .reference-page-head{grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;border-block-end:1px solid var(--rule);padding-block-end:6px;min-height:52px}
+.reference-page-heading{min-width:0;text-align:center}
+.reference-page-kicker{display:block;color:var(--muted);font-size:.68rem;line-height:1.35;letter-spacing:.07em;font-weight:650;margin:0}
+#toc .reference-page-head h2{font-size:clamp(1.15rem,2.35vw,1.55rem);line-height:1.45;font-weight:650;margin:2px 0;overflow-wrap:anywhere}
+html[lang=my] .reference-page-kicker{letter-spacing:normal;line-height:1.7}
+html[lang=my] #toc .reference-page-head h2{line-height:1.65}
+#toc:is([data-view=glossary],[data-view=applied],[data-view=clinic]) .toc-list{
+ display:grid;grid-template-columns:minmax(0,1fr);align-content:start;align-items:start;gap:6px 0;padding:5px 4px 20px;
+}
+#toc[data-view=glossary] .glossary-atlas{min-height:44px;max-width:100%;justify-self:start;border:0;border-block-end:1px solid var(--rule);border-radius:0;grid-column:1/-1;color:var(--accent);background:transparent;padding:7px 2px;text-decoration:underline;text-underline-offset:3px}
+#toc:is([data-view=applied],[data-view=clinic]) :is(.applied-intro,.applied-all,.lifecycle-context,.applied-source,.clinic-intro){grid-column:1/-1}
+#toc:is([data-view=applied],[data-view=clinic]) :is(.applied-intro,.clinic-intro){font-size:.9rem;line-height:1.65;margin:2px 0 8px}
+#toc:is([data-view=glossary],[data-view=applied],[data-view=clinic]) :is(.glossary-card,.applied-exercise,.clinic-entry){min-width:0;border:0;border-block-end:1px solid var(--rule);background:transparent;border-radius:0;padding:6px 3px 10px}
+#toc:is([data-view=glossary],[data-view=applied],[data-view=clinic]) :is(.glossary-card>summary,.applied-exercise>summary,.clinic-entry>summary){font-size:1.04rem;line-height:1.6;padding-block:8px}
+#toc[data-view=glossary] .glossary-term{font-size:1.04rem;line-height:1.55}
+#toc:is([data-view=glossary],[data-view=applied],[data-view=clinic]) :is(.glossary-fields dd,.applied-exercise p,.applied-reasoning li,.clinic-contrast li,.clinic-prompt,.clinic-answer){font-size:1rem;line-height:1.75}
+html[lang=my] #toc:is([data-view=glossary],[data-view=applied],[data-view=clinic]) :is(.glossary-fields dd[lang=my],.applied-exercise p,.applied-reasoning li,.clinic-contrast li,.clinic-prompt,.clinic-answer){line-height:1.95}
+#toc[data-view=glossary] .glossary-fields dd[lang=my]{line-height:1.95}
+#toc[data-view=mind-map] .mind-workspace{padding:5px 4px 18px}
+@media(orientation:landscape) and (min-width:760px){
+ #toc:is([data-view=glossary],[data-view=applied],[data-view=clinic],[data-view=mind-map]){--reference-measure:1180px}
+ #toc:is([data-view=glossary],[data-view=applied],[data-view=clinic]) .toc-list{
+  grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,4vw,48px);padding-inline:8px;
+ }
+}
+@media(orientation:landscape) and (max-height:500px){
+ #toc:is([data-view=glossary],[data-view=applied],[data-view=clinic],[data-view=mind-map]){gap:4px;padding-block:calc(4px + env(safe-area-inset-top,0px)) calc(4px + env(safe-area-inset-bottom,0px))}
+ #toc .reference-page-head{min-height:44px;padding-block-end:3px}
+ #toc .reference-page-head h2{font-size:1.12rem;margin:0}
+}
+/* Timed practice is an isolated exam page. Paper styling only; controls/session engine remain intact. */
+#timed-practice{background:var(--paper);padding:calc(8px + env(safe-area-inset-top,0px)) max(clamp(14px,3vw,46px),env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(clamp(14px,3vw,46px),env(safe-area-inset-left,0px));gap:7px}
+#timed-practice>*{width:min(100%,920px)}
+#timed-practice .timed-head{border-block-end:1px solid var(--rule);padding-block-end:6px;min-height:52px}
+#timed-practice .timed-head h2{font-size:clamp(1.2rem,2.4vw,1.55rem);line-height:1.45;font-weight:650}
+#timed-practice :is(.timed-menu,.timed-results,.timed-scroll){padding:8px 5px 18px}
+#timed-practice :is(.timed-menu h3,.timed-results h3){font-size:1.07rem;line-height:1.5}
+#timed-practice .timed-note{font-size:.95rem;line-height:1.7}
+#timed-practice .timed-stem{font-size:clamp(1.08rem,2vw,1.22rem);line-height:1.65}
+#timed-practice .timed-form{padding-block:12px 16px}
+#timed-practice .timed-footer{background:transparent;box-shadow:none}
+@media(orientation:landscape) and (max-height:500px){#timed-practice{gap:3px;padding-block:calc(4px + env(safe-area-inset-top,0px)) calc(4px + env(safe-area-inset-bottom,0px))}#timed-practice .timed-head{min-height:44px;padding-block-end:3px}}
