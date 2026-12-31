@@ -131,3 +131,7 @@ Precision clinic now offers 18 independent bilingual micro-drills spanning all s
 ## V36 — Keyboard reading controls
 
 The auto-hide handle transfers keyboard focus to the Contents control immediately when revealed, without waiting for the toolbar animation. Keyboard language switching retains focus on its newly rendered language toggle. Touch behavior, notebook layout and content stay unchanged. Regression covers normal-motion mobile-width portrait and short landscape layouts in both languages.
+
+## V37 — Coherent offline release recovery
+
+A rolling-edge browser fixture reproduced a V36 worker caching stale V35 HTML as its offline fallback. V37 fetches one release-qualified launcher, verifies its release marker, and stores that response under all three navigation aliases alongside the versioned assets. An older or invalid HTTP 200 navigation response falls back to the verified shell; a newer release may still load network-first. Browser regression covers stale edge responses, all offline launch aliases, previous V36 worker migration, reading position, theme, language and local target review/import preservation. No study data changes.
