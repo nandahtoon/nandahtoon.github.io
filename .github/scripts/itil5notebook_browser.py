@@ -29,6 +29,34 @@ def ensure_toolbar(page):
     if page.locator(".deskbar").get_attribute("data-hidden")=="true":
         page.locator("#reveal-tools").click()
 
+def check_mind_map(page,expected_id,all_areas=False):
+    drawer=page.locator("#toc")
+    assert drawer.is_visible() and drawer.get_attribute("data-view")=="mind-map"
+    assert drawer.locator(".mind-map-node").count()==7
+    assert drawer.locator(".mind-hub").count()==1
+    assert drawer.locator(".mind-connectors:visible").count()==1
+    assert drawer.locator(".mind-connectors:visible path[data-area]").count()==7
+    assert drawer.locator(".mind-map-node[aria-pressed=true]").count()==1
+    assert drawer.locator(".mind-workspace").evaluate("el=>el.clientHeight>0&&el.scrollWidth<=el.clientWidth+1")
+    assert drawer.locator(".mind-map-node").evaluate_all("els=>els.every(e=>e.getBoundingClientRect().height>=43.9)&&els.every((a,i)=>els.slice(i+1).every(b=>{const x=a.getBoundingClientRect(),y=b.getBoundingClientRect();return x.right<=y.left||y.right<=x.left||x.bottom<=y.top||y.bottom<=x.top}))")
+    plan=page.evaluate("window.NOTEBOOK_CONTENT.plan")
+    selected=next(row[1] for row in plan if row[0]==expected_id)
+    assert drawer.locator(".mind-map-node[aria-pressed=true]").get_attribute("data-area")==str(selected)
+    assert drawer.locator(".mind-objective[aria-current=page]").get_attribute("data-objective")==expected_id
+    expected={row[0] for row in plan if row[1]==selected}
+    assert set(drawer.locator(".mind-objective").evaluate_all("els=>els.map(e=>e.dataset.objective)"))==expected
+    if all_areas:
+        covered=set()
+        for area in range(1,8):
+            drawer.locator(f'.mind-map-node[data-area="{area}"]').click()
+            ids=set(drawer.locator(".mind-objective").evaluate_all("els=>els.map(e=>e.dataset.objective)"))
+            assert ids=={row[0] for row in plan if row[1]==area}
+            assert not covered.intersection(ids)
+            covered.update(ids)
+            assert drawer.locator(".mind-map-node[aria-pressed=true]").get_attribute("data-area")==str(area)
+        assert covered=={row[0] for row in plan} and len(covered)==95
+    assert page.locator(".spread").get_attribute("data-objective")==expected_id
+
 with sync_playwright() as p:
     engine=os.environ.get("NOTEBOOK_BROWSER","chromium")
     browser=getattr(p,engine).launch()
@@ -59,6 +87,22 @@ with sync_playwright() as p:
         a,b=page.locator(".lesson").bounding_box(),page.locator(".recall").bounding_box()
         assert (abs(a["x"]-b["x"])<1 and b["y"]>=a["y"]+a["height"]-1) if width<height else (b["x"]>a["x"] and abs(a["y"]-b["y"])<1)
         page.screenshot(path=f"notebook-qa/reader-{width}.png")
+        # Concept navigation uses the actual syllabus IDs, not parallel page numbering.
+        before_map=page.evaluate("localStorage.getItem('itil5-notebook-v1')")
+        page.locator(".mind-map-reader").click()
+        check_mind_map(page,"1.1.2")
+        page.screenshot(path=f"notebook-qa/mind-map-{width}.png")
+        if width==320: check_mind_map(page,"1.1.2",True)
+        page.locator('.mind-map-node[data-area="4"]').click()
+        assert page.evaluate("localStorage.getItem('itil5-notebook-v1')")==before_map
+        page.locator('.mind-objective[data-objective="4.1.1"]').click()
+        assert not page.locator("#toc").is_visible()
+        assert page.locator(".spread").get_attribute("data-objective")=="4.1.1"
+        page.locator(".mind-map-reader").click()
+        check_mind_map(page,"4.1.1")
+        page.locator('.mind-map-node[data-area="1"]').click()
+        page.locator('.mind-objective[data-objective="1.1.2"]').click()
+        assert page.locator(".spread").get_attribute("data-objective")=="1.1.2"
         ensure_toolbar(page)
         page.locator("#tools button").first.click()
         page.locator(".timed-access").click()
@@ -97,6 +141,16 @@ with sync_playwright() as p:
         assert page.locator("#toc").is_visible()
         assert "Notebook v24" in page.locator(".release-label").inner_text()
         assert page.locator(".chapter").count()==10
+        page.locator(".mind-map-access").click()
+        check_mind_map(page,"1.1.3")
+        assert page.locator("#toc .mind-detail-title").inner_text()!="Core terms and relationships"
+        page.locator(".mind-related-link").first.click()
+        assert page.locator(".mind-map-node[aria-pressed=true]").get_attribute("data-area")=="2"
+        assert page.locator(".mind-detail-title").inner_text()!="Four dimensions"
+        assert page.locator("#toc .mind-objective").count()==5
+        page.locator(".mind-map-back").click()
+        assert page.locator(".mind-map-access").is_visible() and page.locator(".chapter").count()==10
+        assert page.locator(".mind-map-access").evaluate("el=>el===document.activeElement")
         page.locator(".clinic-access").click()
         clinic_data=page.evaluate("window.NOTEBOOK_PRECISION_CLINIC")
         assert len(clinic_data)==16 and len({r["id"] for r in clinic_data})==len(clinic_data)
@@ -230,7 +284,7 @@ with sync_playwright() as p:
         if engine=="chromium":
             page.evaluate("navigator.serviceWorker.ready")
             page.wait_for_function("navigator.serviceWorker.controller !== null")
-            assert page.evaluate("async()=>{const c=await caches.open('itil5notebook-shell-v24');return (await c.keys()).length===27}")
+            assert page.evaluate("async()=>{const c=await caches.open('itil5notebook-shell-v24');return (await c.keys()).length===28}")
             ctx.set_offline(True)
         page.reload()
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
@@ -239,6 +293,10 @@ with sync_playwright() as p:
         assert page.evaluate("JSON.parse(localStorage.getItem('svc-learning-public-v1')).history[0]")==123
         assert page.evaluate("JSON.parse(localStorage.getItem('itil5-notebook-exam-focus-v1'))['1.1.3']")== "review"
         assert set(page.evaluate("Object.keys(JSON.parse(localStorage.getItem('itil5-notebook-v1')))"))=={"id","lang","theme"}
+        page.locator(".mind-map-reader").click()
+        check_mind_map(page,"1.1.4")
+        page.locator(".mind-map-close").click()
+        assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
         ensure_toolbar(page)
         page.locator("#tools button").first.click()
         page.locator(".toc-search").fill("5.3.1")

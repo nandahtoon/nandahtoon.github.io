@@ -9,6 +9,7 @@ const examKey="itil5-notebook-exam-focus-v1";
 // Factual February 2026 syllabus weighting, mapped in public ITIL-learn/syllabus.js.
 // The June 2026 book is a separate concept review: these marks are study priorities, not a score.
 const examAreas=[[4,"Value system and principles","တန်ဖိုးစနစ်နှင့် လမ်းညွှန်မူများ",16],[1,"Core terms and relationships","အခြေခံဝေါဟာရနှင့် ဝန်ဆောင်မှုဆက်ဆံရေး",12],[2,"Four dimensions","ITIL ရှုထောင့်လေးမျိုး",4],[3,"Product/service lifecycle","ထုတ်ကုန်နှင့် ဝန်ဆောင်မှုသက်တမ်း",4],[5,"Value stream management","တန်ဖိုးစီးဆင်းမှု စီမံခြင်း",2],[6,"AI and governance","AI နှင့် AI ကြီးကြပ်မှု",1],[7,"Complementary frameworks","အပြန်အလှန်အားဖြည့် အခြားမူဘောင်များ",1]];
+const mindMapReady=!!window.NOTEBOOK_MIND_MAP?.ready(pages,examAreas);
 const examSources=[window.NOTEBOOK_EXAM_CATEGORY4,window.NOTEBOOK_EXAM_OTHER];
 const examRecords=examSources.every(Array.isArray)?examSources.flat():[];
 const examRows=new Map(examRecords.filter(r=>Array.isArray(r)&&r.length===10&&validId(r[0])&&r[1]===byId.get(r[0])[2]&&r.slice(2).every(x=>typeof x==="string"&&x.trim())).map(r=>[r[0],r]));
@@ -38,13 +39,13 @@ topbar.addEventListener("focusin",showTopBar);
 topbar.addEventListener("focusout",()=>queueMicrotask(()=>{if(topbar.dataset.hidden!=="true"&&!topbar.contains(document.activeElement))showTopBar()}));
 topbar.addEventListener("pointerenter",()=>{if(topbar.dataset.hidden!=="true")showTopBar()});
 topbar.addEventListener("pointerleave",()=>{if(topbar.dataset.hidden!=="true")showTopBar()});
-toc.addEventListener("close",showTopBar);
+toc.addEventListener("close",()=>{delete toc.dataset.view;showTopBar()});
 $("#timed-practice")?.addEventListener("close",showTopBar);
 book.addEventListener("click",e=>{if(!e.target.closest("button,a,summary,details,input,select,textarea")&&!window.getSelection()?.toString())showTopBar()});
 function node(tag,cls,value){const x=document.createElement(tag);if(cls)x.className=cls;if(value!==undefined)x.textContent=value;return x}
 function put(parent,...children){parent.append(...children);return parent}
 function button(label,fn,cls=""){const b=node("button",cls,label);b.type="button";b.onclick=fn;return b}
-const paths={back:"m15 4-8 8 8 8",next:"m9 4 8 8-8 8",toc:"M5 4v16M5 6h5M5 12h5M5 18h5M10 4h10v4H10zM10 10h10v4H10zM10 16h10v4H10z",close:"m5 5 14 14M19 5 5 19",book:"M3 4h7l2 2 2-2h7v16h-7l-2 2-2-2H3zM12 6v16",cover:"M5 3h14v18H5zM8 3v18",fullscreen:"M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6",check:"m4 12 5 5L20 6"};
+const paths={back:"m15 4-8 8 8 8",next:"m9 4 8 8-8 8",toc:"M5 4v16M5 6h5M5 12h5M5 18h5M10 4h10v4H10zM10 10h10v4H10zM10 16h10v4H10z",close:"m5 5 14 14M19 5 5 19",book:"M3 4h7l2 2 2-2h7v16h-7l-2 2-2-2H3zM12 6v16",cover:"M5 3h14v18H5zM8 3v18",fullscreen:"M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6",check:"m4 12 5 5L20 6",mind:"M10 10h4v4h-4zM10 12H5V5h4m5 7h5V5h-4m-3 9v5M3 3h4v4H3zM17 3h4v4h-4zM10 19h4v3h-4z"};
 function control(name,label,fn){const b=button("",fn,"icon-control");b.title=label;b.setAttribute("aria-label",label);const s=document.createElementNS("http://www.w3.org/2000/svg","svg"),p=document.createElementNS(s.namespaceURI,"path");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("aria-hidden","true");p.setAttribute("d",paths[name]);p.setAttribute("fill","none");p.setAttribute("stroke","currentColor");p.setAttribute("stroke-width","1.8");p.setAttribute("stroke-linecap","round");p.setAttribute("stroke-linejoin","round");s.append(p);b.append(s);return b}
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{storageAvailable=false}document.documentElement.dataset.theme=state.theme;document.documentElement.lang=t("en","my")}
 function index(){return Math.max(0,pages.findIndex(p=>p.row[0]===state.id))}
@@ -420,7 +421,7 @@ function showPrecisionClinic(){
  toc.append(head,filter,list);if(!toc.open)toc.showModal();clearTimeout(toolbarTimer);title.focus({preventScroll:true});
 }
 
-function reader(direction){const i=index(),p=pages[i],r=p.row,n=p.note,s=p.slide;const running=put(node("div","running"),node("span","",t("CHAPTER ","အခန်း ")+String(p.chapter[0]).padStart(2,"0")+" · "+t(p.chapter[1],p.chapter[2])),node("span","",r[0]+" · BL"+r[2]));const alt=node("p","",t(n[2],n[1]));alt.lang=t("my","en");const recapAccess=recapRows.has(p.chapter[0])?button(t("Key learning points & module recap","KLPs နှင့် Module အနှစ်ချုပ်"),()=>openModuleRecap(p.chapter[0]),"module-recap-access"):null;const firstKLP=r[0]===p.chapter[3][0]?moduleKLPs(p.chapter[0]):null;const firstPresentation=r[0]===p.chapter[3][0]?modulePresentation(p.chapter[0]):null;const workplaceTeaser=r[0]===p.chapter[3][0]?experienceTeaser(p.chapter[0]):null;const deep=deepLesson(r[0]);const precision=clinicForObjective(r[0]);const lab=window.NOTEBOOK_VALUE_STREAM_LAB?.render(r[0],state.lang);const left=put(node("section","leaf lesson"),running,...(recapAccess?[recapAccess]:[]),node("h1","",t(r[3],r[4])),...(firstKLP?[firstKLP]:[]),...(firstKLP&&p.chapter[0]===6?[button(t("Explore 34 practices","Practice ၃၄ ခု လေ့လာရန်"),openPracticeAtlas,"module-recap-access atlas-access")]:[]),...(firstKLP&&p.chapter[0]===1?[readinessGuide()]:[]),...(firstPresentation?[firstPresentation]:[]),...(workplaceTeaser?[workplaceTeaser]:[]),node("p","kicker",t("KEY IDEA","အဓိကအယူအဆ")),node("p","explanation",t(n[1],n[2])),...(deep?[deep]:[]),...(precision?[precision]:[]),...(lab?[lab]:[]),put(node("details","translation"),node("summary","",t("Read in Myanmar","English ဖြင့် ဖတ်ရန်")),alt),node("div","leaf-footer",t("Study notes","လေ့လာမှု မှတ်စု")+" · "+(i+1)));
+function reader(direction){const i=index(),p=pages[i],r=p.row,n=p.note,s=p.slide;const running=put(node("div","running"),node("span","",t("CHAPTER ","အခန်း ")+String(p.chapter[0]).padStart(2,"0")+" · "+t(p.chapter[1],p.chapter[2])),node("span","",r[0]+" · BL"+r[2]));const alt=node("p","",t(n[2],n[1]));alt.lang=t("my","en");const recapAccess=recapRows.has(p.chapter[0])?button(t("Key learning points & module recap","KLPs နှင့် Module အနှစ်ချုပ်"),()=>openModuleRecap(p.chapter[0]),"module-recap-access"):null;const mapAccess=mindMapReady?mindMapButton(true):null;const readingLinks=recapAccess||mapAccess?put(node("div","reading-links"),...(recapAccess?[recapAccess]:[]),...(mapAccess?[mapAccess]:[])):null;const firstKLP=r[0]===p.chapter[3][0]?moduleKLPs(p.chapter[0]):null;const firstPresentation=r[0]===p.chapter[3][0]?modulePresentation(p.chapter[0]):null;const workplaceTeaser=r[0]===p.chapter[3][0]?experienceTeaser(p.chapter[0]):null;const deep=deepLesson(r[0]);const precision=clinicForObjective(r[0]);const lab=window.NOTEBOOK_VALUE_STREAM_LAB?.render(r[0],state.lang);const left=put(node("section","leaf lesson"),running,...(readingLinks?[readingLinks]:[]),node("h1","",t(r[3],r[4])),...(firstKLP?[firstKLP]:[]),...(firstKLP&&p.chapter[0]===6?[button(t("Explore 34 practices","Practice ၃၄ ခု လေ့လာရန်"),openPracticeAtlas,"module-recap-access atlas-access")]:[]),...(firstKLP&&p.chapter[0]===1?[readinessGuide()]:[]),...(firstPresentation?[firstPresentation]:[]),...(workplaceTeaser?[workplaceTeaser]:[]),node("p","kicker",t("KEY IDEA","အဓိကအယူအဆ")),node("p","explanation",t(n[1],n[2])),...(deep?[deep]:[]),...(precision?[precision]:[]),...(lab?[lab]:[]),put(node("details","translation"),node("summary","",t("Read in Myanmar","English ဖြင့် ဖတ်ရန်")),alt),node("div","leaf-footer",t("Study notes","လေ့လာမှု မှတ်စု")+" · "+(i+1)));
 const right=put(node("section","leaf recall"),node("p","kicker",t("ACTIVE RECALL","မကြည့်ဘဲ ပြန်မှတ်ရန်")),node("h2","",t(n[3],n[4])),node("p","hint",t("Explain without looking, then check the suggested answer.","မကြည့်ဘဲ ပြန်ရှင်းပြီးမှ နမူနာအဖြေကို စစ်ပါ။")),put(node("details","answer"),node("summary","",t("Reveal answer","အဖြေ ကြည့်ရန်")),node("p","",t(n[5],n[6]))));
 if(s){const fig=put(node("details","diagram"),node("summary","",t("Visual memory aid","ပုံဖြင့် မှတ်ဉာဏ်ကူ")+" · "+t(...s.title)),visualDiagram(s),node("h3","",t("Workplace example","လုပ်ငန်းခွင် ဥပမာ")),node("p","",t(...s.example)));right.append(fig)}const focus=examFocus(r[0]);if(focus)right.append(focus);const objectiveCheck=objectivePractice(r[0]);if(objectiveCheck)right.append(objectiveCheck);if(r[0]===p.chapter[3][p.chapter[3].length-1]){const recap=moduleRecap(p.chapter[0]);if(recap)right.append(recap)}right.append(put(node("div","leaf-footer reader-footer"),nav(i,"page-nav")));
 const spread=put(node("article","spread"+(direction?" turn-"+direction:"")),left,right);spread.dataset.objective=r[0];spread.setAttribute("aria-label",t("Open notebook","ဖွင့်ထားသော မှတ်စုစာအုပ်"));book.append(spread);
@@ -466,8 +467,24 @@ function showGlossary(){
  updateFilter();title.focus({preventScroll:true});
 }
 
+function mindMapButton(inReader=false){
+  const b=control("mind",t("Open concept map","ဆက်စပ်အယူအဆ ပုံကြည့်ရန်"),showMindMap);b.setAttribute("aria-haspopup","dialog");b.classList.add(inReader?"mind-map-reader":"mind-map-access");
+  if(!inReader)b.append(node("span","",t("Map","ပုံဖော်")));return b;
+}
+function showMindMap(){
+  if(!mindMapReady)return;
+  const workspace=window.NOTEBOOK_MIND_MAP.render({pages,areas:examAreas,lang:state.lang,currentId:state.id,openObjective:id=>{const i=pages.findIndex(p=>p.row[0]===id);if(i>=0){toc.close();openPage(i)}}});
+  if(!workspace)return;
+  toc.dataset.view="mind-map";toc.replaceChildren();
+  const back=control("back",t("Back to contents","မာတိကာသို့ ပြန်ရန်"),()=>{fillToc();toc.querySelector(".mind-map-access")?.focus({preventScroll:true})});
+  back.classList.add("mind-map-back");
+  const title=node("h2","",t("Concept map","ဆက်စပ်အယူအဆ ပုံဖော်ပြချက်"));title.id="toc-title";title.tabIndex=-1;
+  const close=control("close",t("Close concept map","ဆက်စပ်အယူအဆပုံ ပိတ်ရန်"),()=>toc.close());close.classList.add("mind-map-close");
+  toc.append(put(node("div","toc-head mind-map-head"),back,title,close),workspace);
+  if(!toc.open)toc.showModal();clearTimeout(toolbarTimer);title.focus({preventScroll:true});
+}
 function fillToc(){
-  toc.replaceChildren();
+  delete toc.dataset.view;toc.replaceChildren();
   const close=control("close",t("Close contents","မာတိကာ ပိတ်ရန်"),()=>toc.close());
   const title=node("h2","",t("Contents","မာတိကာ"));
   title.id="toc-title";title.tabIndex=-1;
@@ -503,7 +520,7 @@ function fillToc(){
     list.scrollTop=0;
   };
   search.oninput=fill;
-  toc.append(head,search);
+  toc.append(head,mindMapReady?put(node("div","toc-search-row"),search,mindMapButton()):search);
   const references=node("div","toc-references");
   if(glossaryReady){const access=button(t("Glossary · 108 terms","ဝေါဟာရ · ၁၀၈ ခု"),showGlossary,"glossary-access");references.append(access);}
   if(window.NOTEBOOK_TIMED?.ready){const timed=button(t("Timed practice","အချိန်သတ်မှတ် လေ့ကျင့်ရန်"),()=>{toc.close();clearTimeout(toolbarTimer);window.NOTEBOOK_TIMED.open(id=>{const i=pages.findIndex(p=>p.row[0]===id);if(i>=0)openPage(i)})},"timed-access");references.append(timed);}
