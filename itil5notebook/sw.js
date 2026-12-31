@@ -1,10 +1,10 @@
 "use strict";
-const RELEASE=42;
+const RELEASE=43;
 const CACHE="itil5notebook-shell-v"+RELEASE;
 const ROOT=new URL(self.registration.scope);
 const LAUNCH="./?v="+RELEASE;
 const ALIASES=["./","./index.html",LAUNCH];
-const ASSETS=["./notebook.css?v=42","./notebook.js?v=42","./readiness.js?v=42","./next-steps.js?v=42","./concept-map.js?v=42","./value-stream-lab.js?v=42","./precision-clinic.js?v=42","./applied-exercises.js?v=42","./timed-forms.js?v=42","./timed-practice.js?v=42","./objective-questions.js?v=42","./deep-lessons.js?v=42","./glossary.js?v=42","./source-guide.js?v=42","./practice-atlas.js?v=42","./content.js?v=42","./diagram.js?v=42","./exam-focus-category4.js?v=42","./exam-focus-other.js?v=42","./module-recaps.js?v=42","./module-casebook.js?v=42","./module-visuals.js?v=42","./experience-cases.js?v=42","./manifest.webmanifest?v=42","./icon.svg","./icon-192.png","./icon-512.png"];
+const ASSETS=["./notebook.css?v=43","./notebook.js?v=43","./readiness.js?v=43","./next-steps.js?v=43","./concept-map.js?v=43","./value-stream-lab.js?v=43","./precision-clinic.js?v=43","./applied-exercises.js?v=43","./timed-forms.js?v=43","./timed-practice.js?v=43","./objective-questions.js?v=43","./deep-lessons.js?v=43","./glossary.js?v=43","./source-guide.js?v=43","./practice-atlas.js?v=43","./content.js?v=43","./diagram.js?v=43","./exam-focus-category4.js?v=43","./exam-focus-other.js?v=43","./module-recaps.js?v=43","./module-casebook.js?v=43","./module-visuals.js?v=43","./experience-cases.js?v=43","./manifest.webmanifest?v=43","./icon.svg","./icon-192.png","./icon-512.png"];
 const releaseOf=html=>Number(html.match(/<meta\s+name=["']notebook-release["']\s+content=["'](\d+)["']\s*\/?>/i)?.[1]||0);
 // Deployment edges can temporarily serve older HTML at the unversioned path.
 // Fetch one release-qualified launcher and verify it before staging any new shell.
