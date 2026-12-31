@@ -35,8 +35,8 @@ with sync_playwright() as p:
     for width,height in [(320,640),(390,844),(768,1024),(844,390),(1024,768),(1366,900)]:
         ctx=browser.new_context(viewport={"width":width,"height":height},reduced_motion="reduce")
         page=ctx.new_page(); errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
-        page.goto(url+"?v=20")
-        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="20"
+        page.goto(url+"?v=21")
+        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="21"
         if engine=="chromium":
             page.evaluate("navigator.serviceWorker.ready")
             page.wait_for_function("navigator.serviceWorker.controller !== null")
@@ -94,7 +94,24 @@ with sync_playwright() as p:
         assert page.locator("html").get_attribute("data-theme")=="night"
         assert page.locator('[data-theme="night"].paper-tag').get_attribute("aria-pressed")=="true"
         assert page.locator("#toc").is_visible()
-        assert "Notebook v20" in page.locator(".release-label").inner_text()
+        assert "Notebook v21" in page.locator(".release-label").inner_text()
+        assert page.locator(".chapter").count()==10
+        page.locator(".clinic-access").click()
+        clinic_data=page.evaluate("window.NOTEBOOK_PRECISION_CLINIC")
+        assert 12<=len(clinic_data)<=16 and len({r["id"] for r in clinic_data})==len(clinic_data)
+        assert page.locator("#toc .clinic-entry").count()==len(clinic_data)
+        page.locator(".clinic-filter").select_option("core")
+        assert page.locator("#toc .clinic-entry:not([hidden])").count()==sum(r["scope"]=="core" for r in clinic_data)
+        page.locator(".clinic-filter").select_option("enrichment")
+        assert page.locator("#toc .clinic-entry:not([hidden])").count()==sum(r["scope"]=="enrichment" for r in clinic_data)
+        page.locator(".clinic-filter").select_option("all")
+        first_clinic=page.locator("#toc .clinic-entry").first
+        first_clinic.locator(":scope > summary").click()
+        assert first_clinic.locator(".clinic-contrast").is_visible() and not first_clinic.locator(".clinic-answer").is_visible()
+        first_clinic.locator(".clinic-reveal > summary").click()
+        assert first_clinic.locator(".clinic-answer").is_visible()
+        assert page.locator(".clinic-list").evaluate("el=>el.scrollWidth<=el.clientWidth+1")
+        page.locator(".clinic-head .icon-control").first.click()
         assert page.locator(".chapter").count()==10
         page.locator(".applied-access").click()
         assert page.locator(".applied-exercise").count()==12
@@ -209,7 +226,7 @@ with sync_playwright() as p:
         if engine=="chromium":
             page.evaluate("navigator.serviceWorker.ready")
             page.wait_for_function("navigator.serviceWorker.controller !== null")
-            assert page.evaluate("async()=>{const c=await caches.open('itil5notebook-shell-v20');return (await c.keys()).length===25}")
+            assert page.evaluate("async()=>{const c=await caches.open('itil5notebook-shell-v21');return (await c.keys()).length===26}")
             ctx.set_offline(True)
         page.reload()
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
@@ -222,7 +239,7 @@ with sync_playwright() as p:
         ctx.close();print(engine,width,height,"PASS",flush=True)
     # All ten module recap entry points, both languages and no interference with objective search.
     ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
-    page=ctx.new_page();page.goto(url+"?v=20")
+    page=ctx.new_page();page.goto(url+"?v=21")
     assert page.evaluate("""()=>{const c=window.NOTEBOOK_CASEBOOK,plan=window.NOTEBOOK_CONTENT.plan,by=new Map(plan.map(p=>[p[0],p[1]])),qs=c.flatMap(x=>x.questions),w=[12,4,4,16,2,1,1];return c.length===10&&qs.length===40&&w.every((n,i)=>qs.filter(q=>by.get(q[0])===i+1).length===n)&&new Set(qs.map(q=>q[1][0])).size===40}""")
     assert page.evaluate("""()=>{const r=window.NOTEBOOK_MODULE_RECAPS;return r.recaps.length===10&&r.recaps.reduce((n,x)=>n+x[4].length,0)===25&&new Set(r.recaps.flatMap(x=>x[3])).size===95&&r.enrichment.length===9&&r.lifecycle.length===10&&r.practice.reduce((n,x)=>n+x[2].length,0)===34&&r.activities.length===2}""")
     assert page.evaluate("""()=>{const c=window.NOTEBOOK_CASEBOOK;return c.length===10&&c.reduce((n,r)=>n+r.questions.length,0)===40}""")
@@ -474,7 +491,7 @@ with sync_playwright() as p:
     ctx.close()
     # Actual idle auto-hide and reveal control; keep keyboard and pointer entry available.
     ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
-    page=ctx.new_page();page.goto(url+"?v=20")
+    page=ctx.new_page();page.goto(url+"?v=21")
     page.wait_for_function("document.querySelector('.deskbar').dataset.hidden==='true'",timeout=10000)
     assert page.locator("#reveal-tools").is_visible()
     assert not page.locator(".deskbar").is_visible()
@@ -501,6 +518,9 @@ with sync_playwright() as p:
     assert len(original_q)==40 and len(extra_q)==55 and len(questions)==95 and set(questions)==set(ids)
     assert not set(q[0] for q in original_q).intersection(q[0] for q in extra_q)
     stable_orders={}
+    clinic_rows=page.evaluate("window.NOTEBOOK_PRECISION_CLINIC")
+    assert 12<=len(clinic_rows)<=16 and len({r["id"] for r in clinic_rows})==len(clinic_rows)
+    assert all(set(r["objectives"]).issubset(ids) and r["scope"] in ["core","enrichment"] for r in clinic_rows)
     for language in ["en","my"]:
         ensure_toolbar(page)
         page.locator("#tools button").first.click()
@@ -526,6 +546,29 @@ with sync_playwright() as p:
                 expected=page.evaluate("(id)=>window.NOTEBOOK_DEEP_LESSONS.find(r=>r[0]===id)",objective)
                 assert [x.strip() for x in deep.locator(".deep-lesson-body section p").all_text_contents()]==expected[(1 if language=="en" else 2)::2]
                 assert deep.evaluate("el=>el.scrollWidth<=el.clientWidth+1&&el.getBoundingClientRect().bottom<=el.nextElementSibling.getBoundingClientRect().top+1")
+            clinic=page.locator(".precision-clinic")
+            relevant=[r for r in clinic_rows if objective in r["objectives"]]
+            assert clinic.count()==bool(relevant)
+            if relevant:
+                assert clinic.get_attribute("data-clinic-objective")==objective
+                assert clinic.get_attribute("open") is None
+                before_clinic=page.evaluate("()=>Object.fromEntries(['itil5-notebook-v1','itil5-notebook-exam-focus-v1','itil5-notebook-timed-v1','svc-learning-public-v1'].map(k=>[k,localStorage.getItem(k)]))")
+                clinic.locator(":scope > summary").click()
+                assert clinic.locator(".clinic-entry").count()==len(relevant)
+                li=0 if language=="en" else 1
+                for row in relevant:
+                    entry=clinic.locator(f'.clinic-entry[data-clinic-id="{row["id"]}"]')
+                    assert entry.get_attribute("data-scope")==row["scope"]
+                    assert entry.locator(":scope > summary").inner_text()==row["title"][li]
+                    entry.locator(":scope > summary").click()
+                    assert entry.locator(".clinic-contrast li").all_text_contents()==[p[li] for p in row["contrast"]]
+                    assert entry.locator(".clinic-prompt").inner_text()==row["prompt"][li]
+                    assert not entry.locator(".clinic-answer").is_visible()
+                    entry.locator(".clinic-reveal > summary").click()
+                    assert entry.locator(".clinic-answer").inner_text()==row["answer"][li]
+                    assert entry.locator(".recap-objective-link").all_text_contents()==row["objectives"]
+                    assert entry.evaluate("el=>el.scrollWidth<=el.clientWidth+1")
+                assert before_clinic==page.evaluate("()=>Object.fromEntries(['itil5-notebook-v1','itil5-notebook-exam-focus-v1','itil5-notebook-timed-v1','svc-learning-public-v1'].map(k=>[k,localStorage.getItem(k)]))")
             practice=page.locator(".objective-practice")
             assert practice.count()==1 and practice.get_attribute("data-practice-objective")==objective
             assert practice.get_attribute("open") is None
@@ -571,7 +614,7 @@ with sync_playwright() as p:
 
     # Independent timed engine: all 80 data rows; real UI starts, reload, result and wall-clock expiry.
     ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
-    page=ctx.new_page();page.goto(url+"?v=20")
+    page=ctx.new_page();page.goto(url+"?v=21")
     forms=page.evaluate("window.NOTEBOOK_TIMED_FORMS")
     plan=page.evaluate("window.NOTEBOOK_CONTENT.plan")
     lookup={r[0]:r for r in plan}
@@ -750,18 +793,18 @@ with sync_playwright() as p:
         page.reload();assert page.locator("#old-shell").is_visible()
         legacy=False
         # This query must bypass the old cached index and versioned JS/CSS must bypass old assets.
-        page.goto(url+"?v=20")
-        page.wait_for_function("""async()=>{const keys=await caches.keys();return keys.includes('itil5notebook-shell-v20')&&!keys.includes('itil5notebook-shell-v3')}""")
+        page.goto(url+"?v=21")
+        page.wait_for_function("""async()=>{const keys=await caches.keys();return keys.includes('itil5notebook-shell-v21')&&!keys.includes('itil5notebook-shell-v3')}""")
         # Cache deletion precedes clients.claim; wait for the actual controlling worker's response.
-        page.wait_for_function("""()=>new Promise(resolve=>{const worker=navigator.serviceWorker.controller;if(!worker){resolve(false);return}const channel=new MessageChannel();const timer=setTimeout(()=>{channel.port1.close();resolve(false)},250);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data.release==='20')};worker.postMessage({type:'notebook-version'},[channel.port2])})""")
+        page.wait_for_function("""()=>new Promise(resolve=>{const worker=navigator.serviceWorker.controller;if(!worker){resolve(false);return}const channel=new MessageChannel();const timer=setTimeout(()=>{channel.port1.close();resolve(false)},250);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data.release==='21')};worker.postMessage({type:'notebook-version'},[channel.port2])})""")
         page.wait_for_load_state("load")
-        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="20"
+        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="21"
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
         assert page.locator("html").get_attribute("data-theme")=="night"
         assert page.locator(".reader-dock,.binding").count()==0
         assert page.locator(".leaf").first.evaluate("el=>getComputedStyle(el).fontFamily").lower().find("system-ui")>=0
         page.goto(url);assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
-        ctx.set_offline(True);page.goto(url+"?v=20")
+        ctx.set_offline(True);page.goto(url+"?v=21")
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
         ensure_toolbar(page)
         page.locator("#tools button").first.click();page.locator(".glossary-access").click()
@@ -822,7 +865,15 @@ with sync_playwright() as p:
         target=first_ex.locator(".recap-objective-link").first.inner_text()
         first_ex.locator(".recap-objective-link").first.click()
         assert page.locator(".spread").get_attribute("data-objective")==target
-        print("chromium stale v3 install → versioned v20 → offline glossary + atlas + deep lesson + objective practice + timed history + applied exercises PASS",flush=True)
+        ensure_toolbar(page);page.locator("#tools button").first.click();page.locator(".clinic-access").click()
+        assert 12<=page.locator("#toc .clinic-entry").count()<=16
+        first_clinic=page.locator("#toc .clinic-entry").first
+        first_clinic.locator(":scope > summary").click();first_clinic.locator(".clinic-reveal > summary").click()
+        assert first_clinic.locator(".clinic-answer").is_visible()
+        target=first_clinic.locator(".recap-objective-link").first.inner_text()
+        first_clinic.locator(".recap-objective-link").first.click()
+        assert page.locator(".spread").get_attribute("data-objective")==target and page.locator(".precision-clinic").count()==1
+        print("chromium stale v3 install → versioned v21 → offline glossary + atlas + deep lesson + objective practice + timed history + applied exercises + precision clinic PASS",flush=True)
         ctx.close()
     browser.close()
 server.shutdown()

@@ -391,3 +391,21 @@ html[lang=my] .applied-exercise p,html[lang=my] .applied-reasoning li{line-heigh
 .context-cell dt{font-size:.77rem;font-weight:650;color:var(--accent);line-height:1.5}
 .context-cell dd{font-size:.88rem;line-height:1.65;margin:2px 0 0;overflow-wrap:anywhere}
 html[lang=my] .context-cell dd{line-height:1.9}
+
+/* V21 precision clinic: compact native disclosures alongside the original reader. */
+#toc .toc-references{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#toc .toc-references .clinic-access{min-height:44px;min-width:0;border:1px solid var(--rule);border-radius:7px;background:transparent;color:var(--accent);padding:6px 8px;text-align:left;font-size:.83rem;font-weight:650;overflow-wrap:anywhere}
+#toc .clinic-head{grid-template-columns:44px minmax(0,1fr) 44px}
+.precision-clinic{border-block:1px solid var(--rule);margin:12px 0;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.precision-clinic>summary,.clinic-entry>summary,.clinic-reveal>summary{min-height:44px;cursor:pointer;padding:8px 3px;line-height:1.55;font-weight:650;color:var(--accent)}
+.clinic-entry{border-bottom:1px solid var(--rule);padding:4px 3px 10px;min-width:0;overflow-wrap:anywhere}
+.clinic-entry[hidden]{display:none!important}
+.clinic-intro{font-size:.83rem;color:var(--muted);line-height:1.7;margin:5px 0 10px}
+.clinic-scope{display:inline-block;font-size:.73rem;color:var(--muted);border:1px solid var(--rule);border-radius:6px;padding:4px 7px;line-height:1.5;max-width:100%}
+.clinic-entry h3{font-size:.88rem;color:var(--accent);line-height:1.55;margin:12px 0 4px}
+.clinic-contrast{padding-inline-start:22px;margin:5px 0 10px}
+.clinic-contrast li,.clinic-prompt,.clinic-answer{font-size:.95rem;line-height:1.75;margin:0 0 9px;overflow-wrap:anywhere}
+.clinic-reveal{border-inline-start:2px solid var(--rule);padding-inline-start:9px;margin:7px 0}
+html[lang=my] .clinic-contrast li,html[lang=my] .clinic-prompt,html[lang=my] .clinic-answer{line-height:1.95}
+
+@media (orientation:landscape) and (max-height:500px){#toc .toc-references{grid-template-columns:repeat(4,minmax(0,1fr))}#toc .toc-references>*{font-size:.76rem;padding:5px 3px}}
