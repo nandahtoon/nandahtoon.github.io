@@ -266,6 +266,42 @@ function practiceRoster(){
  search.addEventListener("input",filter);roster.append(search,status,groups,put(node("section","atlas-objectives"),node("h3","",t("Related syllabus objectives · practice concepts","ဆက်စပ် သင်ရိုးအချက်များ · Practice အယူအဆ")),recapObjectiveLinks(["4.5.1","4.5.2","4.5.3","4.5.4","4.5.5","4.5.6"])));filter();return roster;
 }
 function openPracticeAtlas(){openModuleRecap(6);const panel=book.querySelector(".module-practice-roster");if(!panel)return;panel.open=true;const summary=panel.querySelector("summary");summary.focus({preventScroll:true});requestAnimationFrame(()=>summary.scrollIntoView({block:"start",inline:"nearest",behavior:"auto"}))}
+
+const appliedExercises=Array.isArray(window.NOTEBOOK_APPLIED_EXERCISES)?window.NOTEBOOK_APPLIED_EXERCISES:[];
+const appliedSource=window.NOTEBOOK_APPLIED_SOURCE;
+const appliedReady=appliedExercises.length===6&&new Set(appliedExercises.map(x=>x?.id)).size===6&&appliedExercises.every(x=>x&&typeof x.id==="string"&&x.id.trim()&&[x.title,x.scenario,x.task,x.takeaway].every(validPair)&&Array.isArray(x.objectives)&&x.objectives.length&&x.objectives.every(validId)&&new Set(x.objectives).size===x.objectives.length&&Array.isArray(x.reasoning)&&x.reasoning.length&&x.reasoning.every(validPair)&&typeof x.sourceTopic==="string"&&x.sourceTopic.trim())&&typeof appliedSource?.title==="string"&&appliedSource.title.trim()&&typeof appliedSource.url==="string"&&/^https:\/\/(?:www\.)?udemy\.com\/course\/[^?#\s]+\/?(?:[?#].*)?$/.test(appliedSource.url);
+function appliedSourceLink(){
+ const a=node("a","applied-source-link",t("Supplementary Udemy course (third-party)","ထပ်ဆောင်း Udemy သင်တန်း (ပြင်ပရင်းမြစ်)"));a.href=appliedSource.url;return a;
+}
+function appliedAttribution(){
+ const info=put(node("section","applied-source"),node("h3","",t("About these exercises","ဤလေ့ကျင့်ခန်းများအကြောင်း")),node("p","",t("Original independent applied reasoning exercises informed by a review of 11 third-party course transcripts. No transcript, course illustration or official question is reproduced. This is supplementary learning, not an official PeopleCert resource, new syllabus coverage or exam score.","ပြင်ပသင်တန်း Transcript ၁၁ ခုကို လေ့လာပြီး ကိုယ်ပိုင် ဆင်ခြင်အသုံးချ လေ့ကျင့်ခန်းများ ဖန်တီးထားသည်။ Transcript၊ သင်တန်းပုံနှင့် တရားဝင်မေးခွန်းများကို ပြန်လည်ကူးယူမထားပါ။ ထပ်ဆောင်းလေ့လာမှုသာဖြစ်ပြီး PeopleCert တရားဝင်ရင်းမြစ်၊ သင်ရိုးအသစ် သို့မဟုတ် စာမေးပွဲအမှတ် မဟုတ်ပါ။")),appliedSourceLink());return info;
+}
+function exercisesForModule(num){
+ const chapter=content.chapters.find(c=>c[0]===num);return chapter?appliedExercises.filter(r=>r.objectives.some(id=>chapter[3].includes(id))):[];
+}
+function showAppliedExercises(num=null){
+ if(!appliedReady)return;
+ const records=num===null?appliedExercises:exercisesForModule(num);
+ if(!records.length)return;
+ toc.replaceChildren();
+ const title=node("h2","",t("Applied exercises","လက်တွေ့ အသုံးချမှု"));title.id="toc-title";title.tabIndex=-1;
+ const back=control("back",t("Back to contents","မာတိကာသို့ ပြန်ရန်"),()=>{fillToc();toc.querySelector(".applied-access")?.focus({preventScroll:true})});
+ const close=control("close",t("Close applied exercises","လက်တွေ့လေ့ကျင့်ခန်း ပိတ်ရန်"),()=>toc.close());
+ const head=put(node("div","toc-head applied-head"),back,title,close),list=node("div","toc-list applied-list");
+ list.append(node("p","applied-intro",t("Read the scenario. Explain your decision before revealing the suggested reasoning. These examples are not scored.","Scenario ဖတ်ပါ။ နမူနာအဖြေ မကြည့်မီ ကိုယ့်ဆုံးဖြတ်ချက်ကို ရှင်းပြပါ။ နမူနာများကို အမှတ်မပေးပါ။")));
+ if(num!==null)list.append(button(t("View all six exercises","လေ့ကျင့်ခန်း ခြောက်ခုလုံး ကြည့်ရန်"),()=>showAppliedExercises(null),"applied-all"));
+ for(const r of records){
+  const panel=put(node("details","applied-exercise"),node("summary","",t(...r.title)));panel.dataset.exerciseId=r.id;
+  panel.append(node("small","applied-topic",t("Supplementary topic: ","ထပ်ဆောင်း အကြောင်းအရာ: ")+r.sourceTopic),node("h3","",t("Scenario","အခြေအနေ နမူနာ")),node("p","applied-scenario",t(...r.scenario)),node("h3","",t("Your task","သင်စဉ်းစားရမည့် အချက်")),node("p","applied-task",t(...r.task)));
+  const reveal=put(node("details","applied-reveal"),node("summary","",t("Reveal suggested reasoning","နမူနာ စဉ်းစားပုံ ကြည့်ရန်")));
+  const steps=node("ol","applied-reasoning");for(const pair of r.reasoning)steps.append(node("li","",t(...pair)));
+  reveal.append(steps,node("h3","",t("Takeaway","အဓိက မှတ်သားရန်")),node("p","applied-takeaway",t(...r.takeaway)));panel.append(reveal,node("h3","",t("Related syllabus objectives","ဆက်စပ် သင်ရိုးအချက်များ")));
+  const links=recapObjectiveLinks(r.objectives);for(const b of links.querySelectorAll("button")){const id=b.textContent;b.onclick=()=>{toc.close();openPage(pages.findIndex(p=>p.row[0]===id))}}panel.append(links);list.append(panel);
+ }
+ list.append(appliedAttribution());toc.append(head,list);
+ if(!toc.open)toc.showModal();clearTimeout(toolbarTimer);title.focus({preventScroll:true});
+}
+
 function sourceGuide(disclaimer){
  const d=window.NOTEBOOK_SOURCE_GUIDE;const panel=put(node("details","toc-about"),node("summary","",d?t(...d.title):t("About this notebook","မှတ်စုစာအုပ်အကြောင်း")),node("p","",disclaimer));
  if(!d||!Array.isArray(d.sources))return panel;
@@ -275,6 +311,7 @@ function sourceGuide(disclaimer){
   if(url){const link=node("a","source-link",t("Official course page","တရားဝင် သင်တန်းစာမျက်နှာ"));link.href=url;item.append(link)}
   panel.append(item);
  }
+ if(appliedReady){const item=put(node("section","source-entry applied-source-entry"),node("h3","",appliedSource.title),node("p","",t("Third-party supplementary course. Eleven transcripts reviewed for topic orientation; app exercises are independently authored. Not official PeopleCert and not a syllabus edition.","ပြင်ပထပ်ဆောင်း သင်တန်းဖြစ်သည်။ အကြောင်းအရာ ဦးတည်ချက်အတွက် Transcript ၁၁ ခု လေ့လာထားပြီး App လေ့ကျင့်ခန်းများကို ကိုယ်ပိုင်ရေးသားထားသည်။ PeopleCert တရားဝင်ရင်းမြစ် သို့မဟုတ် သင်ရိုး Version မဟုတ်ပါ။")),appliedSourceLink());panel.append(item)}
  panel.append(node("h3","",t("Editorial policy","တည်းဖြတ်ရေးမူဝါဒ")),node("p","",t(...d.policy)),node("h3","",t("Quality checks & reporting","အရည်အသွေး စစ်ဆေးမှုနှင့် အသိပေးခြင်း")),node("p","",t(...d.review)));
  const link=node("a","source-link",t("Project repository","Project Repository"));link.href="https://github.com/nandahtoon/nandahtoon.github.io";panel.append(link);return panel;
 }
@@ -284,7 +321,7 @@ function moduleRecap(num){
  const block=put(node("details","module-recap"),node("summary","",t("Module recap","သင်ခန်းစာ အနှစ်ချုပ်")+" · M"+num));
  block.dataset.recapModule=String(num);block.open=true;
  const inner=put(node("div","module-recap-body"),node("h2","",t(r[1],r[2])),node("h3","",t("Key learning points","အဓိက သင်ယူရမည့် အချက်များ")));
- const points=node("ul","module-recap-points");for(const pair of r[4])points.append(node("li","",t(...pair)));inner.append(points,recapAnswer(t(r[5],r[6]),t(r[7],r[8])));const workplace=experienceCase(num);if(workplace)inner.append(workplace);
+ const points=node("ul","module-recap-points");for(const pair of r[4])points.append(node("li","",t(...pair)));inner.append(points,recapAnswer(t(r[5],r[6]),t(r[7],r[8])));const workplace=experienceCase(num);if(workplace)inner.append(workplace);if(appliedReady&&exercisesForModule(num).length){inner.append(button(t("Applied exercises","လက်တွေ့ အသုံးချမှု")+" · "+exercisesForModule(num).length,()=>showAppliedExercises(num),"module-applied-access"))}
  for(const e of recapData.enrichment.filter(x=>x[0]===num)){inner.append(put(node("details","module-recap-case"),node("summary","",t(e[1],e[2])),node("p","",t(e[4],e[5])),recapObjectiveLinks(e[3])))}
  if(num===6){
   const life=put(node("section","module-lifecycle"),node("h3","",t("Lifecycle study · 6.1–6.10","ဘဝစက်ဝန်း လေ့လာရန် · 6.1–6.10")));
@@ -418,6 +455,7 @@ function fillToc(){
   const references=node("div","toc-references");
   if(glossaryReady){const access=button(t("Glossary · 108 terms","ဝေါဟာရ · ၁၀၈ ခု"),showGlossary,"glossary-access");references.append(access);}
   if(window.NOTEBOOK_TIMED?.ready){const timed=button(t("Timed practice","အချိန်သတ်မှတ် လေ့ကျင့်ရန်"),()=>{toc.close();clearTimeout(toolbarTimer);window.NOTEBOOK_TIMED.open(id=>{const i=pages.findIndex(p=>p.row[0]===id);if(i>=0)openPage(i)})},"timed-access");references.append(timed);}
+  if(appliedReady){references.append(button(t("Applied exercises","လက်တွေ့ အသုံးချမှု"),()=>showAppliedExercises(),"applied-access"));}
   if(references.children.length)toc.append(references);
   if(examReady){
     const filter=node("select","exam-filter");filter.setAttribute("aria-label",t("Filter by exam area or self-rating","သင်ရိုးအပိုင်း သို့မဟုတ် အကဲဖြတ်မှုအလိုက် စစ်ရန်"));
@@ -437,7 +475,7 @@ function fillToc(){
     fullscreen.classList.add("drawer-action");extras.append(fullscreen);
   }
   const sources=button(t("About & sources","ရင်းမြစ်များ"),()=>{const panel=list.querySelector(".toc-about");if(!panel)return;panel.open=true;const summary=panel.querySelector("summary");summary.focus({preventScroll:true});summary.scrollIntoView({block:"start",inline:"nearest",behavior:"auto"})},"source-access");extras.append(sources);
-  extras.append(node("small","release-label","Notebook v19 · Readiness evidence"));
+  extras.append(node("small","release-label","Notebook v20 · Applied reasoning"));
   toc.append(extras);fill();
 }
 function showToc(){
