@@ -26,3 +26,6 @@ The forty case questions are weighted 12/4/4/16/2/1/1 by the February syllabus c
 
 ## V9 lightweight module presentations
 Every chapter opens with an original visual overview beside its visible KLPs. Its chapter-end recap also offers a collapsed presentation, cycling the overview and all relevant existing concept diagrams. Only the active slide is rendered (original inline SVG and CSS); no external images/fonts. No added learning progress or exam score. Versioned v9 offline shell includes all ten new overview records.
+
+## V10 workplace reflection
+Every training module includes an anonymous composite enterprise IT reflection with practical actions, evidence to assess, linked objective IDs and an original recall-and-reasoning disclosure. The chapter opening displays a compact link; the recap contains the expandable case. These are illustrative, not claimed actual events or quantified outcomes; no personal, employer or private record details or score state. Versioned v10 offline shell includes all ten case records.
