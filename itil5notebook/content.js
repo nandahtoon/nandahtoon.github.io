@@ -2303,8 +2303,8 @@ window.NOTEBOOK_CONTENT={
     ]
    ],
    "note": [
-    "Monitoring provides feedback for renewed engagement and evaluation. Governance is not day-to-day management.",
-    "Monitor ရလဒ်ကို အသုံးပြုပြီး သက်ဆိုင်သူနဲ့ ပြန်ဆွေးနွေး၊ ပြန်သုံးသပ်တယ်။ Governance က နေ့စဉ်အလုပ်စီမံတာနဲ့ မတူပါ။"
+    "Monitoring provides feedback for renewed engagement and evaluation. The four activities complement each other; the pictured order is illustrative, not mandatory. Governance is not day-to-day management.",
+    "Monitor ရလဒ်ကို အသုံးပြုပြီး သက်ဆိုင်သူနဲ့ ပြန်ဆွေးနွေး၊ ပြန်သုံးသပ်နိုင်ပါတယ်။ Activity လေးခု အပြန်အလှန်ဖြည့်ဆည်းပြီး ပုံမှာပြထားသည့် အစီအစဉ်အတိုင်း မဖြစ်မနေ လုပ်ရတာ မဟုတ်ပါ။ Governance က နေ့စဉ်အလုပ်စီမံခြင်းနဲ့ မတူပါ။"
    ],
    "example": [
     "A steering group agrees recovery requirements, assesses risk, directs the backup strategy and reviews recovery-test evidence.",
@@ -2871,13 +2871,13 @@ window.NOTEBOOK_CONTENT={
    "layout": "grid",
    "explain": [
     "A disaster is a sudden unplanned event with severe damage or loss that prevents critical functions for a defined minimum period. A problem is an actual or potential cause of incidents. An error is a flaw or vulnerability; a known error is an analyzed but unresolved problem. Restore service first as needed while analyzing causes separately.",
-    "Disaster က ရုတ်တရက် မစီစဉ်ထားတဲ့ ဖြစ်ရပ်ကြောင့် ကြီးမားစွာ ထိခိုက်ဆုံးရှုံးပြီး သတ်မှတ်အနည်းဆုံးအချိန်အတွင်း အရေးကြီး လုပ်ငန်းများ မဆောင်ရွက်နိုင်တာပါ။ Problem က Incident ဖြစ်စေတဲ့ သို့ ဖြစ်နိုင်တဲ့ အကြောင်းရင်း၊ Error က အားနည်းချက် သို့ ချို့ယွင်းချက်၊ Known Error က ခွဲခြမ်းစစ်ဆေးပြီး မဖြေရှင်းရသေးတဲ့ Problem ပါ။"
+    "Disaster က ရုတ်တရက် မစီစဉ်ထားတဲ့ ဖြစ်ရပ်ကြောင့် ကြီးမားစွာ ထိခိုက်ဆုံးရှုံးပြီး သတ်မှတ်ထားသည့် အနည်းဆုံးကာလအထိ သို့မဟုတ် ထိုထက်ကြာစွာ အရေးကြီး လုပ်ငန်းများ မဆောင်ရွက်နိုင်တာပါ။ Problem က Incident ဖြစ်စေတဲ့ သို့ ဖြစ်နိုင်တဲ့ အကြောင်းရင်း၊ Error က အားနည်းချက် သို့ ချို့ယွင်းချက်၊ Known Error က ခွဲခြမ်းစစ်ဆေးပြီး မဖြေရှင်းရသေးတဲ့ Problem ပါ။"
    ],
    "nodes": [
     [
      "Disaster",
      "Severe loss prevents critical functions for a defined duration",
-     "ကြီးမားစွာ ထိခိုက်၍ သတ်မှတ်ကာလအတွင်း အရေးကြီးလုပ်ငန်းများ မလုပ်နိုင်"
+     "ကြီးမားစွာ ထိခိုက်၍ သတ်မှတ်အနည်းဆုံးကာလအထိ သို့မဟုတ် ထိုထက်ကြာစွာ အရေးကြီးလုပ်ငန်းများ မလုပ်နိုင်"
     ],
     [
      "Problem",
@@ -3094,15 +3094,15 @@ window.NOTEBOOK_CONTENT={
    ],
    "example": [
     "For a support service, restoring critical service quickly is essential; median recovery time and business impact are useful metrics.",
-    "Support Service မှာ အရေးကြီး Service မြန်မြန်ပြန်ရစေဖို့ မရှိမဖြစ်လိုတယ်။ အလယ်တန်း Recovery Time နဲ့ လုပ်ငန်းထိခိုက်မှုက အသုံးဝင်တဲ့ Metric ပါ။"
+    "Support Service မှာ အရေးကြီး Service မြန်မြန်ပြန်ရစေဖို့ မရှိမဖြစ်လိုတယ်။ Median Recovery Time (ပြန်လည်ရရှိချိန်များ၏ အလယ်တန်ဖိုး) နဲ့ လုပ်ငန်းထိခိုက်မှုက အသုံးဝင်တဲ့ Metric ပါ။"
    ],
    "question": [
     "Which is the metric: effective restoration capability or median restoration time?",
-    "မြန်ဆန် ထိရောက်တဲ့ ပြန်ရစေနိုင်မှုနဲ့ အလယ်တန်းပြန်ရကြာချိန် ဘယ်ဟာ Metric လဲ။"
+    "မြန်ဆန် ထိရောက်တဲ့ ပြန်ရစေနိုင်မှုနဲ့ Median Restoration Time (ပြန်လည်ရရှိချိန်များ၏ အလယ်တန်ဖိုး) ဘယ်ဟာ Metric လဲ။"
    ],
    "answer": [
     "Median restoration time.",
-    "အလယ်တန်း ပြန်ရကြာချိန် ဖြစ်ပါတယ်။"
+    "Median Restoration Time (ပြန်လည်ရရှိချိန်များ၏ အလယ်တန်ဖိုး) ဖြစ်ပါတယ်။"
    ]
   },
   {
@@ -3507,8 +3507,8 @@ window.NOTEBOOK_CONTENT={
     "လုပ်နိုင်စွမ်း အမျိုးအစားများဖြစ်ပြီး ရင့်ကျက်မှု အဆင့်စဉ်ခြောက်ဆင့် မဟုတ်ပါ။"
    ],
    "example": [
-    "AI organizes related incident records (Curation), clarifies the pattern (Clarification) and drafts a status update (Creation). A human validates it.",
-    "AI က ဆက်စပ် Incident Records စုပေးတာ Curation၊ Pattern ရှင်းတာ Clarification၊ Status မူကြမ်းရေးတာ Creation ပါ။ လူက အတည်ပြုစစ်ဆေးရပါတယ်။"
+    "AI organizes related incident records (Curation), explains an engineer’s technical note in plain language (Clarification) and drafts a status update (Creation). A human validates it.",
+    "AI က ဆက်စပ် Incident Records တွေကို ရွေးချယ်စုစည်းတာ Curation၊ အင်ဂျင်နီယာရဲ့ နည်းပညာမှတ်စုကို နားလည်လွယ်တဲ့ စကားနဲ့ ရှင်းပြတာ Clarification၊ Status မူကြမ်းရေးတာ Creation ပါ။ လူက ပြန်စစ်ဆေး အတည်ပြုရပါတယ်။"
    ],
    "question": [
     "Are the six Cs a maturity ranking?",

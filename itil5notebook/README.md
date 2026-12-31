@@ -144,3 +144,8 @@ A seven-area review identified a small set of concrete learning gaps. Clarified 
 ## V39 — Repair a concept without leaving a completed result
 
 Open any question in a completed timed result, then Practice this concept. Review its objective note and answer the existing independent untimed objective check in the chosen English or Myanmar review language. The check is constructed only when opened, never during an active attempt, and does not save a score, mastery rating, readiness progress or exposure history. Switching rationale language or closing the result resets this temporary check. The original 120 timed items, 95 objective checks, 18 clinic drills, targeted review and local attempt history are unchanged.
+
+
+## V40 — Content placement and cross-layer consistency
+
+The global 40/40 study guide now belongs only under Contents → Exam readiness. The first objective of Module 1 contains its module-specific KLPs, presentation, lesson and related learning supports rather than a global exam guide. The full guide and counts remain available in both languages, alongside the actual evidence and targeted drills. Corrected the disaster-duration Burmese visual, governance visual's nonmandatory order, AI Clarification example, median metric Burmese label, glossary Transition retirement and CSF capability examples, and the concept-map eight activity labels. Original timed forms A–C (including fingerprints), all objective IDs, 95 objective checks and 18 wording drills are unchanged. Browser regression checks section placement and these cross-layer anchors.
