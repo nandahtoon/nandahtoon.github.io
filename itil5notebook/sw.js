@@ -1,7 +1,7 @@
 "use strict";
-const CACHE="itil5notebook-shell-v33";
+const CACHE="itil5notebook-shell-v34";
 const ROOT=new URL(self.registration.scope);
-const FILES=["./","./index.html","./?v=33","./notebook.css?v=33","./notebook.js?v=33","./readiness.js?v=33","./next-steps.js?v=33","./concept-map.js?v=33","./value-stream-lab.js?v=33","./precision-clinic.js?v=33","./applied-exercises.js?v=33","./timed-forms.js?v=33","./timed-practice.js?v=33","./objective-questions.js?v=33","./deep-lessons.js?v=33","./glossary.js?v=33","./source-guide.js?v=33","./practice-atlas.js?v=33","./content.js?v=33","./diagram.js?v=33","./exam-focus-category4.js?v=33","./exam-focus-other.js?v=33","./module-recaps.js?v=33","./module-casebook.js?v=33","./module-visuals.js?v=33","./experience-cases.js?v=33","./manifest.webmanifest?v=33","./icon.svg","./icon-192.png","./icon-512.png"];
+const FILES=["./","./index.html","./?v=34","./notebook.css?v=34","./notebook.js?v=34","./readiness.js?v=34","./next-steps.js?v=34","./concept-map.js?v=34","./value-stream-lab.js?v=34","./precision-clinic.js?v=34","./applied-exercises.js?v=34","./timed-forms.js?v=34","./timed-practice.js?v=34","./objective-questions.js?v=34","./deep-lessons.js?v=34","./glossary.js?v=34","./source-guide.js?v=34","./practice-atlas.js?v=34","./content.js?v=34","./diagram.js?v=34","./exam-focus-category4.js?v=34","./exam-focus-other.js?v=34","./module-recaps.js?v=34","./module-casebook.js?v=34","./module-visuals.js?v=34","./experience-cases.js?v=34","./manifest.webmanifest?v=34","./icon.svg","./icon-192.png","./icon-512.png"];
 // A release is activated only after its complete, versioned offline shell was fetched fresh.
 self.addEventListener("install",event=>event.waitUntil(
   caches.open(CACHE).then(cache=>cache.addAll(FILES.map(path=>new Request(new URL(path,ROOT),{cache:"reload"})))).then(()=>self.skipWaiting())
@@ -28,4 +28,4 @@ self.addEventListener("fetch",event=>{
   event.respondWith(caches.open(CACHE).then(cache=>cache.match(event.request)).then(response=>response||fetch(event.request)));
 });
 
-self.addEventListener("message",event=>{if(event.data?.type==="notebook-version")event.ports[0]?.postMessage({release:"33"})});
+self.addEventListener("message",event=>{if(event.data?.type==="notebook-version")event.ports[0]?.postMessage({release:"34"})});
