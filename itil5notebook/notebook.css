@@ -231,3 +231,25 @@ html[lang=my] #toc .chapter-title,html[lang=my] #toc .toc-title{line-height:1.65
 .case-order-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;margin:8px 0}.case-order-tools small{flex:1 1 170px;color:var(--muted);font-size:.75rem;line-height:1.55}.case-shuffle{min-height:44px;max-width:100%;border:1px solid var(--rule);background:var(--paper);color:var(--accent);font-weight:650;padding:6px 10px;border-radius:6px;text-align:left;overflow-wrap:anywhere}
 
 .leaf .readiness-guide{border-left:3px solid var(--accent)}.readiness-steps{padding-inline-start:20px;line-height:1.7;margin:8px 0}.readiness-steps li{margin:6px 0;overflow-wrap:anywhere}.readiness-link{display:inline-flex;min-height:44px;align-items:center;color:var(--accent);font-weight:650;text-decoration:underline;text-underline-offset:3px;padding:6px 0;overflow-wrap:anywhere}.readiness-note{display:block;color:var(--muted);font-size:.75rem;line-height:1.55}
+
+/* V13 source metadata and chapter-six practice cards keep the original paper rhythm. */
+#toc .toc-about{border-bottom:1px solid var(--rule);padding:0 4px 6px;overflow-wrap:anywhere}
+#toc .toc-about>summary{font-weight:650;font-size:.85rem;min-height:44px}
+#toc .toc-about h3{font-size:.86rem;margin:12px 0 4px;color:var(--ink)}
+#toc .source-status{font-weight:650;color:var(--accent)}
+.source-entry{border-top:1px solid var(--rule);padding-top:4px}
+.source-link{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);text-decoration:underline;max-width:100%;overflow-wrap:anywhere}
+.atlas-intro,.atlas-status{font-size:.85rem;color:var(--muted);line-height:1.65}
+.atlas-search{width:100%;max-width:100%;min-width:0;min-height:44px;padding:8px 12px;font:inherit;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:6px;box-sizing:border-box}
+.practice-roster-part .atlas-list{list-style:none;padding:0;max-width:100%;margin:8px 0 16px}
+.atlas-entry{margin:0!important;border-bottom:1px solid var(--rule)}
+.atlas-card{min-width:0;max-width:100%}
+.atlas-card>summary{min-height:44px;display:flex;align-items:center;gap:8px;padding:6px 4px;cursor:pointer;font-weight:650;overflow-wrap:anywhere}
+.atlas-card>summary::before{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);flex:none;margin:0 3px}
+.atlas-card[open]>summary::before{transform:rotate(45deg)}
+.atlas-fields{margin:4px 0 14px;padding:0 8px 0 16px;border-inline-start:2px solid var(--rule);overflow-wrap:anywhere}
+.atlas-fields dt{font-weight:650;color:var(--accent);font-size:.79rem;margin-top:10px}
+.atlas-fields dd{margin:2px 0 8px;font-size:.92rem;line-height:1.7}
+.atlas-entry[hidden],.practice-roster-part[hidden]{display:none!important}
+
+#toc .source-access{min-height:44px;padding:0 7px;max-width:100%;background:transparent;border:0;color:var(--accent);font-size:.8rem;white-space:normal;overflow-wrap:anywhere}
