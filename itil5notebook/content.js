@@ -780,11 +780,11 @@ window.NOTEBOOK_CONTENT={
   [
    "1.3.2",
    "In ITIL, cost refers to money spent on an activity or resource. Other effort may influence perceived value, but a cost estimate is monetary. Risk is a possible event that could cause harm, loss or obstruct objectives. For service value, balance the costs and risks reduced and those introduced.",
-   "ITIL မှာ Cost ဆိုတာ လုပ်ငန်း သို့ အရင်းအမြစ်အတွက် သုံးရတဲ့ ငွေကြေးပမာဏပါ။ အချိန်နဲ့ အားထုတ်မှုကလည်း တန်ဖိုးကို သက်ရောက်နိုင်ပေမယ့် Cost ကို ငွေဖြင့်တွက်ပါတယ်။ Risk က ထိခိုက်ဆုံးရှုံးစေမယ့် သို့မဟုတ် ရည်ရွယ်ချက်ကို တားဆီးနိုင်မယ့် ဖြစ်ရပ်ဖြစ်နိုင်ခြေပါ။ Service ကြောင့် လျော့သွားတဲ့ Cost/Risk နဲ့ အသစ်ဖြစ်လာတာ နှစ်ဖက်လုံးကို ချိန်ဆပါ။",
+   "ITIL မှာ Cost ဆိုတာ လုပ်ငန်း သို့မဟုတ် အရင်းအမြစ်အတွက် သုံးစွဲလိုက်တဲ့ ငွေကြေးပမာဏ ဖြစ်ပါတယ်။ အချိန်နဲ့ အားထုတ်မှုကလည်း တန်ဖိုးကို သက်ရောက်နိုင်ပေမယ့် Cost ကို ငွေကြေးဖြင့် ဖော်ပြပါတယ်။ Risk ဆိုတာ ထိခိုက်မှု၊ ဆုံးရှုံးမှု ဖြစ်စေနိုင်တဲ့ သို့မဟုတ် ရည်မှန်းချက်ကို အဟန့်အတား ဖြစ်စေနိုင်တဲ့ ဖြစ်ရပ် (possible event) ပါ။ ဖြစ်ပေါ်နိုင်ခြေ (likelihood) က Risk ကို အကဲဖြတ်ရာမှာ သုံးတဲ့ အချက်ဖြစ်ပြီး Risk ကိုယ်တိုင် မဟုတ်ပါ။ Service ကြောင့် လျော့သွားတဲ့ Cost/Risk နဲ့ အသစ်ပေါ်လာတဲ့ Cost/Risk နှစ်မျိုးလုံးကို ချိန်ဆပါ။",
    "Which is cost and which is risk: a subscription fee and possible outage?",
    "လစဉ်ကြေးပေးရခြင်းနဲ့ ဝန်ဆောင်မှုပြတ်တောက်နိုင်ခြင်းတို့မှာ ဘယ်ဟာ Cost လဲ၊ ဘယ်ဟာ Risk လဲ။",
    "Fee is cost; possible outage is risk.",
-   "လစဉ်ကြေးက Cost ဖြစ်ပြီး ပြတ်တောက်နိုင်ခြေက Risk ဖြစ်ပါတယ်။"
+   "လစဉ်ကြေးက Cost ဖြစ်ပါတယ်။ အနာဂတ်မှာ ဖြစ်လာနိုင်တဲ့ ဝန်ဆောင်မှုပြတ်တောက်မှုက Risk ဖြစ်ပါတယ်။"
   ],
   [
    "1.3.3",
@@ -815,7 +815,7 @@ window.NOTEBOOK_CONTENT={
   ],
   [
    "1.3.6",
-   "Evaluate a service by the outcomes it enables against costs and uncertainties it removes, retains or introduces. A cheaper offer may be less valuable if it increases interruption risk or reduces desired outcomes.",
+   "Evaluate a service by the outcomes it enables against costs and risks it removes, retains or introduces. A cheaper offer may be less valuable if it increases interruption risk or reduces desired outcomes.",
    "ဝန်ဆောင်မှုတစ်ခုရဲ့ တန်ဖိုးကို သုံးသပ်တဲ့အခါ ရရှိတဲ့ Outcome နဲ့ လျော့သွားတဲ့၊ ကျန်ရှိနေတဲ့ သို့မဟုတ် အသစ်ဖြစ်လာတဲ့ Cost နဲ့ Risk တို့ကို နှိုင်းယှဉ်ရပါတယ်။ စျေးသက်သာပေမယ့် မကြာခဏ ပြတ်တောက်ပြီး လိုချင်တဲ့အကျိုးရလဒ်မရရင် တန်ဖိုး ပိုနည်းနိုင်ပါတယ်။",
    "Is the lowest-price service automatically highest value?",
    "စျေးနှုန်းအနည်းဆုံး ဝန်ဆောင်မှုက တန်ဖိုးအမြင့်ဆုံးလို့ အမြဲဆိုနိုင်လား။",
@@ -898,10 +898,10 @@ window.NOTEBOOK_CONTENT={
    "1.4.9",
    "A digital product vendor is responsible for creating and continually improving digital products and related offerings. A provider may integrate those products into services; agree responsibilities for updates, dependencies and consumer-facing changes.",
    "Digital Product Vendor က Digital Product နဲ့ ဆက်စပ် Offering တွေ ဖန်တီး၊ ဆက်လက်တိုးတက်စေဖို့ တာဝန်ယူပါတယ်။ Provider က အဲဒီ Product တွေကို Service ထဲ ပေါင်းစပ်နိုင်ပြီး Update၊ မှီခိုမှုနဲ့ User သက်ရောက်မှုအတွက် တာဝန်တွေ သဘောတူရပါတယ်။",
-   "The vendor provides a security fix. Who plans the consumer-facing change?",
-   "Vendor က Security Fix ထုတ်ပေးလာတယ်။ သုံးစွဲသူတွေကို သက်ရောက်မယ့် Change ကို ဘယ်သူ စီစဉ်သင့်လဲ။",
-   "The service provider coordinates the change with relevant stakeholders.",
-   "Service Provider က သက်ဆိုင်သူတွေနဲ့ ညှိနှိုင်းပြီး Change ကို စီမံသင့်ပါတယ်။"
+   "An identity platform serves several providers. Who is responsible for evolving that platform, and who coordinates adoption into a specific service?",
+   "Identity Platform တစ်ခုကို Provider အများအပြား သုံးနေကြပါတယ်။ Platform ကို ဆက်လက်တိုးတက်အောင် ဖန်တီးရမှာ ဘယ်သူလဲ။ သီးခြား Service တစ်ခုတွင် အသုံးပြုနိုင်အောင် ညှိနှိုင်းပေးရမှာ ဘယ်သူလဲ။",
+   "The digital product vendor evolves the product; each service provider coordinates adoption under the service arrangement.",
+   "Digital Product Vendor က Product ကို ဆက်လက်တိုးတက်စေပါတယ်။ Service Provider ကတော့ Service သဘောတူညီချက်အရ မိမိပေးတဲ့ ဝန်ဆောင်မှုထဲ အသုံးပြုနိုင်အောင် ညှိနှိုင်းပါတယ်။"
   ],
   [
    "1.4.10",
@@ -969,7 +969,7 @@ window.NOTEBOOK_CONTENT={
   [
    "3.1.1",
    "Remember eight activity labels: discover, design, acquire, build, transition, operate, deliver, support. One practical memory grouping is investigate/design, obtain/create, prepare/live, fulfill/help.",
-   "ITIL Lifecycle လုပ်ငန်းရှစ်ခုကို အမည်အပြည့်နဲ့ မှတ်ပါ။ Discover (လိုအပ်ချက်ရှာဖွေ)၊ Design (ဒီဇိုင်းရေးဆွဲ)၊ Acquire (လိုအပ်ချက်ရယူ)၊ Build (တည်ဆောက်)၊ Transition (လက်တွေ့သုံးနိုင်ရန် ကူးပြောင်းပြင်ဆင်)၊ Operate (လည်ပတ်ထိန်းသိမ်း)၊ Deliver (ဝန်ဆောင်မှုပေးအပ်)၊ Support (သုံးစွဲသူကို ကူညီ) တို့ပါ။",
+   "ITIL Lifecycle Activity ရှစ်မျိုးကို English အမည်နဲ့ ရည်ရွယ်ချက် တွဲမှတ်ပါ။ Discover (လိုအပ်ချက်နဲ့ အခွင့်အလမ်း ဖော်ထုတ်)၊ Design (ဒီဇိုင်းရေးဆွဲ)၊ Acquire (လိုအပ်တဲ့ အရင်းအမြစ် ရယူ)၊ Build (တည်ဆောက်ပေါင်းစပ်)၊ Transition (လက်တွေ့အသုံးပြုနိုင်ရန် ဘေးကင်းစွာ ကူးပြောင်း)၊ Operate (လည်ပတ်ထိန်းသိမ်း)၊ Deliver (သဘောတူထားတဲ့ ဝန်ဆောင်မှုနှင့် ပုံမှန် Request ဖြည့်ဆည်း)၊ Support (ပြတ်တောက်မှု ဖြေရှင်းပြီး ဝန်ဆောင်မှု ပြန်ရစေ) တို့ပါ။",
    "Name the eight activities without looking.",
    "စာမကြည့်ဘဲ Lifecycle Activity ရှစ်ခုကို အမည်အပြည့် ပြန်ပြောပါ။",
    "Discover, design, acquire, build, transition, operate, deliver, support.",
@@ -1176,11 +1176,11 @@ window.NOTEBOOK_CONTENT={
   [
    "4.3.2",
    "Engage stakeholders to listen, agree commitments and understand accountability; evaluate current conditions, risks and alternatives; direct by setting or adjusting strategy and policies; monitor performance and compliance. Together these enable responsible action, not everyday micromanagement.",
-   "Engage က Stakeholder တွေ နားထောင်၊ ကတိကဝတ်၊ တာဝန်ခံမှု သဘောတူခြင်း။ Evaluate က လက်ရှိအခြေအနေ၊ Risk နဲ့ ရွေးချယ်စရာ အကဲဖြတ်ခြင်း။ Direct က Strategy၊ Policy သတ်မှတ် သို့ ညှိခြင်း။ Monitor က Performance၊ Compliance ကြီးကြပ်ခြင်းပါ။ နေ့စဉ်အလုပ်တိုင်းကို ဝင်စွက်ဖက်တာမဟုတ်ဘဲ တာဝန်ရှိစွာ ဆောင်ရွက်နိုင်ဖို့ ကူညီပါတယ်။",
+   "Engage stakeholders က သက်ဆိုင်သူတွေရဲ့ မျှော်လင့်ချက်တွေကို နားထောင်ပြီး ကတိကဝတ်နဲ့ တာဝန်ခံမှုကို ညှိနှိုင်းတာပါ။ Evaluate က အခြေအနေ၊ Risk နဲ့ ရွေးချယ်စရာတွေကို သုံးသပ်တာ၊ Direct က Strategy နဲ့ Policy ကို သတ်မှတ်ညှိနှိုင်းတာ၊ Monitor က Performance နဲ့ Compliance ကို ကြီးကြပ်စစ်ဆေးတာ ဖြစ်ပါတယ်။ ဒီ Activity လေးခုကို အခြေအနေအလိုက် ပေါင်းစပ်၊ ထပ်မံလုပ်ဆောင်နိုင်ပါတယ်။ နေ့စဉ်လုပ်ငန်းတိုင်းကို ဝင်စွက်ဖက်ခြင်း မဟုတ်ပါ။",
    "Leaders listen to customers, assess risks, approve a direction and review actual performance. Name the activities in sequence.",
    "ခေါင်းဆောင်တွေက ဖောက်သည်နဲ့ ဆွေးနွေး၊ Risk ကို သုံးသပ်၊ ဦးတည်ချက် အတည်ပြုပြီး ရလဒ်ကို ပြန်စစ်ပါတယ်။ Activity လေးမျိုး အစဉ်လိုက် ခွဲပြပါ။",
-   "Engage, Evaluate, Direct, Monitor.",
-   "Engage Stakeholders၊ Evaluate၊ Direct၊ Monitor ဖြစ်ပါတယ်။"
+   "Engage stakeholders, Evaluate, Direct, Monitor. This example follows that sequence; governance need not always follow a fixed order.",
+   "Engage stakeholders၊ Evaluate၊ Direct၊ Monitor ဖြစ်ပါတယ်။ ဤဥပမာမှာ အဲဒီအစဉ်လိုက် ဖြစ်ပေမယ့် Governance Activity တွေကို အမြဲတမ်း ပုံသေအစဉ်လိုက် လုပ်ရတာ မဟုတ်ပါ။"
   ],
   [
    "4.4.1",
@@ -1249,10 +1249,10 @@ window.NOTEBOOK_CONTENT={
    "4.4.8",
    "A disaster is a sudden unplanned event with severe damage or loss that prevents critical business functions for a defined minimum period. A problem is an actual or potential cause of incidents, an error a flaw or vulnerability, a known error a problem analyzed but not resolved.",
    "Disaster က ရုတ်တရက် မမျှော်လင့်ဘဲ ကြီးမားတဲ့ ထိခိုက်ဆုံးရှုံးမှုဖြစ်ပြီး သတ်မှတ်အနည်းဆုံးအချိန်တစ်ခုအထိ အရေးကြီး Business Function မဆောင်ရွက်နိုင်တာပါ။ Problem က Incident ဖြစ်စေ/ဖြစ်စေနိုင်တဲ့ အကြောင်းရင်း၊ Error က ချို့ယွင်းချက် သို့ Vulnerability၊ Known Error က စစ်ဆေးသုံးသပ်ပြီး မဖြေရှင်းရသေးတဲ့ Problem ပါ။",
-   "Repeated failures have been analyzed and a workaround exists, but cause remediation is pending. What is this?",
-   "ထပ်ခါထပ်ခါ ဖြစ်တဲ့ Failure ကို စစ်ပြီး ယာယီဖြေရှင်းနည်း ရထားပေမယ့် အပြီးသတ်ပြင်ဆင်ခြင်း မပြီးသေးဘူး။ ဘာခေါ်သလဲ။",
-   "Known error.",
-   "Known Error ဖြစ်ပါတယ်။"
+   "When does an unplanned major disruption meet the disaster distinction rather than simply being a serious incident?",
+   "မစီစဉ်ထားတဲ့ ကြီးမားတဲ့ ပြတ်တောက်မှုတစ်ခုဟာ သာမန် Major Incident ထက် Disaster လို့ ဘယ်အခြေအနေမှာ ခွဲသတ်မှတ်နိုင်သလဲ။",
+   "When severe damage or loss prevents critical business functions for the defined minimum period. Urgency alone is not enough.",
+   "ပြင်းထန်တဲ့ ပျက်စီးဆုံးရှုံးမှုကြောင့် အရေးကြီး Business Function တွေကို သတ်မှတ်ထားတဲ့ အနည်းဆုံးကာလအထိ ဆောင်ရွက်လို့ မရတဲ့အခါ ဖြစ်ပါတယ်။ အရေးပေါ်ဖြစ်ရုံနဲ့ မလုံလောက်ပါ။"
   ],
   [
    "4.4.9",
@@ -1265,8 +1265,8 @@ window.NOTEBOOK_CONTENT={
   ],
   [
    "4.4.10",
-   "A flaw in code is an error. The actual or potential cause of incidents is a problem under investigation. Once a problem is analyzed but unresolved, it is a known error; permanent repair may come later.",
-   "Software Code ချို့ယွင်းချက်တစ်ခုဟာ Error ဖြစ်ပါတယ်။ ဖြစ်နေတဲ့ Incident တွေရဲ့ တကယ့်အကြောင်းရင်း သို့မဟုတ် ဖြစ်နိုင်တဲ့အကြောင်းရင်းကို Problem လို့ သတ်မှတ်စစ်ဆေးပါတယ်။ Problem ကို အကြောင်းရင်းသုံးသပ်ပြီးဖြစ်ပေမယ့် မဖြေရှင်းရသေးရင် Known Error ဖြစ်ပါတယ်။",
+   "A flaw in code is an error. An actual or potential cause of incidents is a problem, whether or not investigation has started. Once a problem is analyzed but remains unresolved, it is a known error; permanent repair may come later.",
+   "Software Code ထဲက ချို့ယွင်းချက်က Error ဖြစ်ပါတယ်။ Incident ဖြစ်စေတဲ့ သို့မဟုတ် ဖြစ်စေနိုင်တဲ့ အကြောင်းရင်းက Problem ဖြစ်ပြီး စုံစမ်းမှု စတင်ပြီးမှ Problem ဖြစ်တာ မဟုတ်ပါ။ Problem ကို သုံးသပ်ပြီးသော်လည်း မဖြေရှင်းရသေးရင် Known Error ဖြစ်ပါတယ်။ အပြီးသတ်ပြုပြင်မှုကို နောက်မှ ဆောင်ရွက်နိုင်ပါတယ်။",
    "A possible root cause is being investigated; no analysis conclusion yet. Which term?",
    "ဖြစ်နိုင်တဲ့ အကြောင်းရင်းကို စစ်ဆေးနေဆဲဖြစ်ပြီး သုံးသပ်ချက် အတည်မပြုရသေးဘူး။ ဘယ် Term နဲ့ ကိုက်သလဲ။",
    "Problem, not yet a known error.",
