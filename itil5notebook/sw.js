@@ -1,7 +1,7 @@
 "use strict";
-const CACHE="itil5notebook-shell-v12";
+const CACHE="itil5notebook-shell-v13";
 const ROOT=new URL(self.registration.scope);
-const FILES=["./","./index.html","./?v=12","./notebook.css?v=12","./notebook.js?v=12","./content.js?v=12","./diagram.js?v=12","./exam-focus-category4.js?v=12","./exam-focus-other.js?v=12","./module-recaps.js?v=12","./module-casebook.js?v=12","./module-visuals.js?v=12","./experience-cases.js?v=12","./manifest.webmanifest?v=12","./icon.svg","./icon-192.png","./icon-512.png"];
+const FILES=["./","./index.html","./?v=13","./notebook.css?v=13","./notebook.js?v=13","./source-guide.js?v=13","./practice-atlas.js?v=13","./content.js?v=13","./diagram.js?v=13","./exam-focus-category4.js?v=13","./exam-focus-other.js?v=13","./module-recaps.js?v=13","./module-casebook.js?v=13","./module-visuals.js?v=13","./experience-cases.js?v=13","./manifest.webmanifest?v=13","./icon.svg","./icon-192.png","./icon-512.png"];
 // A release is activated only after its complete, versioned offline shell was fetched fresh.
 self.addEventListener("install",event=>event.waitUntil(
   caches.open(CACHE).then(cache=>cache.addAll(FILES.map(path=>new Request(new URL(path,ROOT),{cache:"reload"})))).then(()=>self.skipWaiting())
@@ -28,4 +28,4 @@ self.addEventListener("fetch",event=>{
   event.respondWith(caches.open(CACHE).then(cache=>cache.match(event.request)).then(response=>response||fetch(event.request)));
 });
 
-self.addEventListener("message",event=>{if(event.data?.type==="notebook-version")event.ports[0]?.postMessage({release:"12"})});
+self.addEventListener("message",event=>{if(event.data?.type==="notebook-version")event.ports[0]?.postMessage({release:"13"})});
