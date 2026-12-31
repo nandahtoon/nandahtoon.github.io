@@ -43,3 +43,6 @@ The contents drawer includes a bilingual source/editorial-policy guide. February
 
 ## V14 bilingual glossary
 A searchable 108-entry original learning glossary keeps canonical English terms visible in either explanation language. Core and enrichment scopes are distinct; bilingual meaning and comparison are searchable, with links to existing syllabus objectives. The 34-practice atlas remains a separate direct reference. Glossary-local language and search never change the saved page, reading language or practice/exam history. V14 shell includes the glossary data for offline use.
+
+## V15 understand and apply
+Optional native disclosures underneath the key idea add deeper original explanations, illustrative workplace examples, and common misunderstandings. The first release covers the 34 Category 4 objectives; future rows can extend coverage without changing the reader. These learning supplements do not alter the 95 numbered notes, existing recall, progress, exam scores or browsing state. The V15 offline shell includes the bilingual deep-lesson data.

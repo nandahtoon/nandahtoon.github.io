@@ -35,8 +35,8 @@ with sync_playwright() as p:
     for width,height in [(320,640),(390,844),(768,1024),(844,390),(1024,768),(1366,900)]:
         ctx=browser.new_context(viewport={"width":width,"height":height},reduced_motion="reduce")
         page=ctx.new_page(); errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
-        page.goto(url+"?v=14")
-        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="14"
+        page.goto(url+"?v=15")
+        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="15"
         if engine=="chromium":
             page.evaluate("navigator.serviceWorker.ready")
             page.wait_for_function("navigator.serviceWorker.controller !== null")
@@ -79,7 +79,7 @@ with sync_playwright() as p:
         assert page.locator("html").get_attribute("data-theme")=="night"
         assert page.locator('[data-theme="night"].paper-tag').get_attribute("aria-pressed")=="true"
         assert page.locator("dialog").is_visible()
-        assert "Notebook v14" in page.locator(".release-label").inner_text()
+        assert "Notebook v15" in page.locator(".release-label").inner_text()
         assert page.locator(".chapter").count()==10
         old=page.evaluate("localStorage.getItem('itil5-notebook-v1')")
         page.locator(".glossary-access").click()
@@ -174,7 +174,7 @@ with sync_playwright() as p:
         if engine=="chromium":
             page.evaluate("navigator.serviceWorker.ready")
             page.wait_for_function("navigator.serviceWorker.controller !== null")
-            assert page.evaluate("async()=>{const c=await caches.open('itil5notebook-shell-v14');return (await c.keys()).length===20}")
+            assert page.evaluate("async()=>{const c=await caches.open('itil5notebook-shell-v15');return (await c.keys()).length===21}")
             ctx.set_offline(True)
         page.reload()
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
@@ -187,7 +187,7 @@ with sync_playwright() as p:
         ctx.close();print(engine,width,height,"PASS",flush=True)
     # All ten module recap entry points, both languages and no interference with objective search.
     ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
-    page=ctx.new_page();page.goto(url+"?v=14")
+    page=ctx.new_page();page.goto(url+"?v=15")
     assert page.evaluate("""()=>{const c=window.NOTEBOOK_CASEBOOK,plan=window.NOTEBOOK_CONTENT.plan,by=new Map(plan.map(p=>[p[0],p[1]])),qs=c.flatMap(x=>x.questions),w=[12,4,4,16,2,1,1];return c.length===10&&qs.length===40&&w.every((n,i)=>qs.filter(q=>by.get(q[0])===i+1).length===n)&&new Set(qs.map(q=>q[1][0])).size===40}""")
     assert page.evaluate("""()=>{const r=window.NOTEBOOK_MODULE_RECAPS;return r.recaps.length===10&&r.recaps.reduce((n,x)=>n+x[4].length,0)===25&&new Set(r.recaps.flatMap(x=>x[3])).size===95&&r.enrichment.length===9&&r.lifecycle.length===10&&r.practice.reduce((n,x)=>n+x[2].length,0)===34&&r.activities.length===2}""")
     assert page.evaluate("""()=>{const c=window.NOTEBOOK_CASEBOOK;return c.length===10&&c.reduce((n,r)=>n+r.questions.length,0)===40}""")
@@ -401,7 +401,7 @@ with sync_playwright() as p:
     ctx.close()
     # Actual idle auto-hide and reveal control; keep keyboard and pointer entry available.
     ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
-    page=ctx.new_page();page.goto(url+"?v=14")
+    page=ctx.new_page();page.goto(url+"?v=15")
     page.wait_for_function("document.querySelector('.deskbar').dataset.hidden==='true'",timeout=10000)
     assert page.locator("#reveal-tools").is_visible()
     assert not page.locator(".deskbar").is_visible()
@@ -418,6 +418,10 @@ with sync_playwright() as p:
     ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
     page=ctx.new_page();page.goto(url)
     ids=page.evaluate("window.NOTEBOOK_CONTENT.chapters.flatMap(c=>c[3])")
+    deep_ids=page.evaluate("window.NOTEBOOK_DEEP_LESSONS.map(r=>r[0])")
+    category4=page.evaluate("window.NOTEBOOK_CONTENT.plan.filter(r=>r[1]===4).map(r=>r[0])")
+    assert len(category4)==34 and set(category4).issubset(deep_ids)
+    assert len(deep_ids)==len(set(deep_ids)) and set(deep_ids).issubset(ids)
     for language in ["en","my"]:
         ensure_toolbar(page)
         page.locator("#tools button").first.click()
@@ -431,6 +435,18 @@ with sync_playwright() as p:
             assert page.locator(".exam-focus").get_attribute("data-exam-objective")==objective
             assert page.locator(".exam-area-note").text_content().strip()
             assert page.locator(".exam-cue p").text_content().strip() and page.locator(".exam-trap p").text_content().strip() and page.locator(".exam-check p").text_content().strip() and page.locator(".exam-rationale-text").text_content().strip()
+            deep=page.locator(".deep-lesson")
+            assert deep.count()==(1 if objective in deep_ids else 0)
+            if objective in deep_ids:
+                assert deep.get_attribute("data-deep-objective")==objective
+                assert deep.get_attribute("open") is None
+                assert not deep.locator(".deep-lesson-body").is_visible()
+                assert deep.locator("summary").evaluate("el=>el.getBoundingClientRect().height>=43.9")
+                deep.locator("summary").click()
+                assert deep.locator(".deep-lesson-body").is_visible()
+                expected=page.evaluate("(id)=>window.NOTEBOOK_DEEP_LESSONS.find(r=>r[0]===id)",objective)
+                assert [x.strip() for x in deep.locator(".deep-lesson-body section p").all_text_contents()]==expected[(1 if language=="en" else 2)::2]
+                assert deep.evaluate("el=>el.scrollWidth<=el.clientWidth+1&&el.getBoundingClientRect().bottom<=el.nextElementSibling.getBoundingClientRect().top+1")
             geometry=page.evaluate("""()=>{document.querySelectorAll('.leaf details').forEach(d=>d.open=true);const rect=s=>document.querySelector(s).getBoundingClientRect();const spread=document.querySelector('.spread');const lesson=rect('.lesson'),recall=rect('.recall'),translation=rect('.translation'),answer=rect('.answer'),nav=rect('.page-nav');return {lessonToRecall:recall.top-lesson.bottom,translationToRecall:recall.top-translation.bottom,answerToNav:nav.top-answer.bottom,inside:spread.scrollHeight-(recall.bottom-spread.getBoundingClientRect().top+spread.scrollTop),width:spread.scrollWidth-spread.clientWidth}}""")
             assert all(geometry[k]>=-1 for k in ("lessonToRecall","translationToRecall","answerToNav","inside")) and geometry["width"]<=1,(engine,language,objective,geometry)
             if j+1<len(ids):page.locator(".page-nav button").last.click()
@@ -447,18 +463,18 @@ with sync_playwright() as p:
         page.reload();assert page.locator("#old-shell").is_visible()
         legacy=False
         # This query must bypass the old cached index and versioned JS/CSS must bypass old assets.
-        page.goto(url+"?v=14")
-        page.wait_for_function("""async()=>{const keys=await caches.keys();return keys.includes('itil5notebook-shell-v14')&&!keys.includes('itil5notebook-shell-v3')}""")
+        page.goto(url+"?v=15")
+        page.wait_for_function("""async()=>{const keys=await caches.keys();return keys.includes('itil5notebook-shell-v15')&&!keys.includes('itil5notebook-shell-v3')}""")
         # Cache deletion precedes clients.claim; wait for the actual controlling worker's response.
-        page.wait_for_function("""()=>new Promise(resolve=>{const worker=navigator.serviceWorker.controller;if(!worker){resolve(false);return}const channel=new MessageChannel();const timer=setTimeout(()=>{channel.port1.close();resolve(false)},250);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data.release==='14')};worker.postMessage({type:'notebook-version'},[channel.port2])})""")
+        page.wait_for_function("""()=>new Promise(resolve=>{const worker=navigator.serviceWorker.controller;if(!worker){resolve(false);return}const channel=new MessageChannel();const timer=setTimeout(()=>{channel.port1.close();resolve(false)},250);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data.release==='15')};worker.postMessage({type:'notebook-version'},[channel.port2])})""")
         page.wait_for_load_state("load")
-        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="14"
+        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="15"
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
         assert page.locator("html").get_attribute("data-theme")=="night"
         assert page.locator(".reader-dock,.binding").count()==0
         assert page.locator(".leaf").first.evaluate("el=>getComputedStyle(el).fontFamily").lower().find("system-ui")>=0
         page.goto(url);assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
-        ctx.set_offline(True);page.goto(url+"?v=14")
+        ctx.set_offline(True);page.goto(url+"?v=15")
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
         ensure_toolbar(page)
         page.locator("#tools button").first.click();page.locator(".glossary-access").click()
@@ -474,7 +490,15 @@ with sync_playwright() as p:
         page.locator(".glossary-atlas").click()
         assert page.locator(".module-practice-roster").get_attribute("open") is not None
         assert page.locator(".atlas-card").count()==34
-        print("chromium stale v3 install → versioned v14 → normal online → offline glossary objective + atlas PASS",flush=True)
+        ensure_toolbar(page)
+        page.locator("#tools button").first.click()
+        deep_id=page.evaluate("window.NOTEBOOK_DEEP_LESSONS[0][0]")
+        page.locator(".toc-search").fill(deep_id)
+        page.locator(".toc-page").click()
+        page.locator(".deep-lesson > summary").click()
+        assert page.locator(".deep-lesson-body section p").count()==3
+        assert page.locator(".deep-explanation p").is_visible()
+        print("chromium stale v3 install → versioned v15 → normal online → offline glossary + atlas + deep lesson PASS",flush=True)
         ctx.close()
     browser.close()
 server.shutdown()
