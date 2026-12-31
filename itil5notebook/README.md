@@ -127,3 +127,7 @@ Contents → Exam readiness: the targeted review queue merges mapped gaps from t
 ## V35 — Broader decisive-wording practice
 
 Precision clinic now offers 18 independent bilingual micro-drills spanning all seven syllabus areas. A filter narrows the set by exam area. Choose before seeing exact key wording and a short explanation contrasting the nearest alternative; retry clears that item. The public 120 timed questions and 95 independent objective checks are unchanged, and no drill score, progress or exposure is recorded.
+
+## V36 — Keyboard reading controls
+
+The auto-hide handle transfers keyboard focus to the Contents control immediately when revealed, without waiting for the toolbar animation. Keyboard language switching retains focus on its newly rendered language toggle. Touch behavior, notebook layout and content stay unchanged. Regression covers normal-motion mobile-width portrait and short landscape layouts in both languages.

@@ -118,7 +118,7 @@ with sync_playwright() as p:
     # Single canonical-content audit per browser, separate from viewport interaction checks.
     content_ctx=browser.new_context()
     content_page=content_ctx.new_page()
-    content_page.goto(url+"?v=35")
+    content_page.goto(url+"?v=36")
     consistency=content_page.evaluate("""()=>{
  const c=window.NOTEBOOK_CONTENT,plan=new Map(c.plan.map(r=>[r[0],r[2]]));
  const setMatches=ids=>new Set(ids).size===plan.size&&ids.every(id=>plan.has(id));
@@ -161,7 +161,7 @@ with sync_playwright() as p:
     # Independent synthetic import fixture: never commit personal results or paid assessment content.
     import json
     ready_ctx=browser.new_context(viewport={"width":390,"height":844})
-    ready_page=ready_ctx.new_page();ready_page.goto(url+"?v=35")
+    ready_page=ready_ctx.new_page();ready_page.goto(url+"?v=36")
     ensure_toolbar(ready_page);ready_page.locator("#tools button").first.click();ready_page.locator(".readiness-access").click()
     check_reference_page(ready_page,"readiness")
     assert "No completed timed attempts yet" in ready_page.locator(".readiness-native").inner_text()
@@ -219,7 +219,7 @@ with sync_playwright() as p:
     # Dated recall stays independent of timed scores and preserves legacy ratings.
     recall_ctx=browser.new_context(viewport={"width":390,"height":844})
     recall_page=recall_ctx.new_page()
-    recall_page.goto(url+"?v=35")
+    recall_page.goto(url+"?v=36")
     recall_page.evaluate("""()=>{localStorage.setItem('itil5-notebook-v1',JSON.stringify({id:'1.1.3',lang:'en',theme:'parchment'}));localStorage.setItem('itil5-notebook-exam-focus-v1',JSON.stringify({'1.1.3':'confident','1.1.4':'review','1.1.5':'confident'}));localStorage.setItem('itil5-notebook-recall-v1',JSON.stringify({'1.1.5':{days:99,ratedAt:1,dueAt:9999999999999},'unknown':{days:1,ratedAt:1,dueAt:86400001}}));}""")
     recall_page.reload()
     timed_before=recall_page.evaluate("localStorage.getItem('itil5-notebook-timed-v1')")
@@ -264,7 +264,7 @@ with sync_playwright() as p:
     recall_ctx.close()
     # A clean browser has no detected exam gaps; it receives sequential, unrated objectives only.
     daily_ctx=browser.new_context(viewport={"width":390,"height":844})
-    daily_page=daily_ctx.new_page();daily_page.goto(url+"?v=35")
+    daily_page=daily_ctx.new_page();daily_page.goto(url+"?v=36")
     ensure_toolbar(daily_page);daily_page.locator("#tools button").first.click()
     before_daily=daily_page.evaluate("JSON.stringify(localStorage)")
     daily_page.locator(".daily-access").click();check_reference_page(daily_page,"daily-study")
@@ -305,6 +305,50 @@ with sync_playwright() as p:
     daily_ctx.close()
     print(engine,"guided daily study / unrated only / answer reveal / ratings / resume / bilingual / completion / no score PASS",flush=True)
     print(engine,"spaced recall legacy migration / due filter / repeat / 1-3-7-14 / review reset / bilingual / score isolation PASS",flush=True)
+    # Regression after live keyboard audit: the hidden handle must transfer focus despite CSS motion.
+    # Test both reading languages and representative portrait/landscape widths without reduced motion.
+    for vw,vh in ((320,640),(390,844),(844,390)):
+        kctx=browser.new_context(viewport={"width":vw,"height":vh},reduced_motion="no-preference")
+        kp=kctx.new_page();kp.goto(url+"?v=36")
+        kp.wait_for_function("document.querySelector('.deskbar').dataset.hidden==='true'",timeout=10000)
+        kp.locator("#reveal-tools").focus()
+        assert kp.locator("#reveal-tools").evaluate("e=>e===document.activeElement")
+        kp.keyboard.press("Enter")
+        kp.wait_for_function("document.activeElement===document.querySelector('#tools button')",timeout=2000)
+        assert kp.locator(".deskbar").get_attribute("data-hidden")=="false"
+        assert kp.locator("#tools button").first.evaluate("e=>e.matches(':focus-visible')")
+        # Opening/closing Contents remains reachable by keyboard.
+        kp.keyboard.press("Enter")
+        assert kp.locator("#toc").is_visible()
+        kp.keyboard.press("Escape")
+        kp.wait_for_function("!document.querySelector('#toc').open")
+        kp.locator("#tools .language").focus();kp.keyboard.press("Enter")
+        assert kp.locator("html").get_attribute("lang")=="my"
+        assert kp.locator("#tools .language").evaluate("e=>e===document.activeElement")
+        kp.keyboard.press("Enter")
+        assert kp.locator("html").get_attribute("lang")=="en"
+        assert kp.locator("#tools .language").evaluate("e=>e===document.activeElement")
+        # Focused toolbar must stay available across the idle delay.
+        kp.wait_for_timeout(4450)
+        assert kp.locator(".deskbar").get_attribute("data-hidden")=="false"
+        assert kp.locator("#tools .language").evaluate("e=>e===document.activeElement")
+        kctx.close()
+    print(engine,"keyboard reveal / normal motion / language focus retention / idle focus / 320,390,844 widths PASS",flush=True)
+    # Diagnostic: text-only enlargement (not physical iPhone pinch zoom) of dense reading and clinic flows.
+    # Log measured overflow rather than assume an OS/browser text setting equals viewport scaling.
+    for vw,vh in ((390,844),(768,1024),(844,390)):
+        zctx=browser.new_context(viewport={"width":vw,"height":vh},reduced_motion="reduce")
+        zp=zctx.new_page();zp.goto(url+"?v=36")
+        for lang in ("en","my"):
+            if zp.locator("html").get_attribute("lang")!=lang:
+                ensure_toolbar(zp);zp.locator("#tools .language").click()
+            zp.evaluate("document.documentElement.style.fontSize='200%'")
+            ensure_toolbar(zp);zp.locator("#tools button").first.click()
+            zp.locator(".toc-search").fill("4.4.11");zp.locator(".toc-page").click()
+            zp.locator(".exam-focus > summary").click()
+            metrics=zp.evaluate("""()=>({root:[document.documentElement.scrollWidth,innerWidth],spread:[document.querySelector('.spread').scrollWidth,document.querySelector('.spread').clientWidth],leaves:[...document.querySelectorAll('.leaf')].map(e=>[e.scrollWidth,e.clientWidth]),font:getComputedStyle(document.querySelector('.explanation')).fontSize})""")
+            print(engine,"text-only 200%",vw,vh,lang,metrics,flush=True)
+        zctx.close()
     def check_wording_drills(page, full):
         drill=page.locator(".clinic-wording")
         rows=page.evaluate("wordingDrills")
@@ -341,7 +385,7 @@ with sync_playwright() as p:
         assert before==page.evaluate("()=>JSON.stringify(localStorage)")
         drill.locator(":scope > summary").click()
     wording_ctx=browser.new_context(viewport={"width":390,"height":844})
-    wording_page=wording_ctx.new_page();wording_page.goto(url+"?v=35")
+    wording_page=wording_ctx.new_page();wording_page.goto(url+"?v=36")
     ensure_toolbar(wording_page);wording_page.locator("#tools button").first.click();wording_page.locator(".clinic-access").click()
     check_wording_drills(wording_page,True)
     wording_page.locator(".clinic-head .icon-control").last.click()
@@ -353,8 +397,8 @@ with sync_playwright() as p:
     for width,height in [(320,640),(390,844),(768,1024),(844,390),(1024,768),(1366,900)]:
         ctx=browser.new_context(viewport={"width":width,"height":height},reduced_motion="reduce")
         page=ctx.new_page(); errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
-        page.goto(url+"?v=35")
-        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="35"
+        page.goto(url+"?v=36")
+        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="36"
         if engine=="chromium":
             page.evaluate("navigator.serviceWorker.ready")
             page.wait_for_function("navigator.serviceWorker.controller !== null")
@@ -496,7 +540,7 @@ with sync_playwright() as p:
         assert page.locator("html").get_attribute("data-theme")=="night"
         assert page.locator('[data-theme="night"].paper-tag').get_attribute("aria-pressed")=="true"
         assert page.locator("#toc").is_visible()
-        assert "Notebook v35" in page.locator(".release-label").inner_text()
+        assert "Notebook v36" in page.locator(".release-label").inner_text()
         assert page.locator(".chapter").count()==10
         # A reference Back returns the exact in-session Contents context, not a reset search/tree.
         page.locator(".exam-filter").select_option("area-1")
@@ -695,7 +739,7 @@ with sync_playwright() as p:
         if engine=="chromium":
             page.evaluate("navigator.serviceWorker.ready")
             page.wait_for_function("navigator.serviceWorker.controller !== null")
-            assert page.evaluate("async()=>{const c=await caches.open('itil5notebook-shell-v35');return (await c.keys()).length===30}")
+            assert page.evaluate("async()=>{const c=await caches.open('itil5notebook-shell-v36');return (await c.keys()).length===30}")
             ctx.set_offline(True)
         page.reload()
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
@@ -761,7 +805,7 @@ with sync_playwright() as p:
         ctx.close();print(engine,width,height,"PASS including value-stream lab",flush=True)
     # All ten module recap entry points, both languages and no interference with objective search.
     ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
-    page=ctx.new_page();page.goto(url+"?v=35")
+    page=ctx.new_page();page.goto(url+"?v=36")
     assert page.evaluate("""()=>{const c=window.NOTEBOOK_CASEBOOK,plan=window.NOTEBOOK_CONTENT.plan,by=new Map(plan.map(p=>[p[0],p[1]])),qs=c.flatMap(x=>x.questions),w=[12,4,4,16,2,1,1];return c.length===10&&qs.length===40&&w.every((n,i)=>qs.filter(q=>by.get(q[0])===i+1).length===n)&&new Set(qs.map(q=>q[1][0])).size===40}""")
     assert page.evaluate("""()=>{const r=window.NOTEBOOK_MODULE_RECAPS;return r.recaps.length===10&&r.recaps.reduce((n,x)=>n+x[4].length,0)===25&&new Set(r.recaps.flatMap(x=>x[3])).size===95&&r.enrichment.length===9&&r.lifecycle.length===10&&r.practice.reduce((n,x)=>n+x[2].length,0)===34&&r.activities.length===2}""")
     assert page.evaluate("""()=>{const c=window.NOTEBOOK_CASEBOOK;return c.length===10&&c.reduce((n,r)=>n+r.questions.length,0)===40}""")
@@ -1019,7 +1063,7 @@ with sync_playwright() as p:
     ctx.close()
     # Actual idle auto-hide and reveal control; keep keyboard and pointer entry available.
     ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
-    page=ctx.new_page();page.goto(url+"?v=35")
+    page=ctx.new_page();page.goto(url+"?v=36")
     page.wait_for_function("document.querySelector('.deskbar').dataset.hidden==='true'",timeout=10000)
     assert page.locator("#reveal-tools").is_visible()
     assert not page.locator(".deskbar").is_visible()
@@ -1148,7 +1192,7 @@ with sync_playwright() as p:
 
     # Independent timed engine: all 80 data rows; real UI starts, reload, result and wall-clock expiry.
     ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
-    page=ctx.new_page();page.goto(url+"?v=35")
+    page=ctx.new_page();page.goto(url+"?v=36")
     forms=page.evaluate("window.NOTEBOOK_TIMED_FORMS")
     plan=page.evaluate("window.NOTEBOOK_CONTENT.plan")
     lookup={r[0]:r for r in plan}
@@ -1256,7 +1300,7 @@ with sync_playwright() as p:
     gap_ids={e["objective"] for e in h[0]["evidence"] if e["selected"]!=e["correct"] or e["flagged"]}
     due_ids=[row[0] for row in lookup.values() if row[0] not in gap_ids][:2]
     mixed_ctx=browser.new_context(viewport={"width":844,"height":390})
-    mixed_page=mixed_ctx.new_page();mixed_page.goto(url+"?v=35")
+    mixed_page=mixed_ctx.new_page();mixed_page.goto(url+"?v=36")
     mixed_page.evaluate("""([r,ids])=>{localStorage.setItem('itil5-notebook-timed-v1',JSON.stringify(r));localStorage.setItem('itil5-notebook-exam-focus-v1',JSON.stringify(Object.fromEntries(ids.map(id=>[id,'review']))));}""",[saved_timed(),due_ids])
     mixed_page.reload()
     before_mixed=mixed_page.evaluate("localStorage.getItem('itil5-notebook-timed-v1')")
@@ -1466,18 +1510,18 @@ with sync_playwright() as p:
         page.reload();assert page.locator("#old-shell").is_visible()
         legacy=False
         # This query must bypass the old cached index and versioned JS/CSS must bypass old assets.
-        page.goto(url+"?v=35")
-        page.wait_for_function("""async()=>{const keys=await caches.keys();return keys.includes('itil5notebook-shell-v35')&&!keys.includes('itil5notebook-shell-v3')}""")
+        page.goto(url+"?v=36")
+        page.wait_for_function("""async()=>{const keys=await caches.keys();return keys.includes('itil5notebook-shell-v36')&&!keys.includes('itil5notebook-shell-v3')}""")
         # Cache deletion precedes clients.claim; wait for the actual controlling worker's response.
-        page.wait_for_function("""()=>new Promise(resolve=>{const worker=navigator.serviceWorker.controller;if(!worker){resolve(false);return}const channel=new MessageChannel();const timer=setTimeout(()=>{channel.port1.close();resolve(false)},250);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data.release==='35')};worker.postMessage({type:'notebook-version'},[channel.port2])})""")
+        page.wait_for_function("""()=>new Promise(resolve=>{const worker=navigator.serviceWorker.controller;if(!worker){resolve(false);return}const channel=new MessageChannel();const timer=setTimeout(()=>{channel.port1.close();resolve(false)},250);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data.release==='36')};worker.postMessage({type:'notebook-version'},[channel.port2])})""")
         page.wait_for_load_state("load")
-        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="35"
+        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="36"
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
         assert page.locator("html").get_attribute("data-theme")=="night"
         assert page.locator(".reader-dock,.binding").count()==0
         assert page.locator(".leaf").first.evaluate("el=>getComputedStyle(el).fontFamily").lower().find("system-ui")>=0
         page.goto(url);assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
-        ctx.set_offline(True);page.goto(url+"?v=35")
+        ctx.set_offline(True);page.goto(url+"?v=36")
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
         ensure_toolbar(page)
         page.locator("#tools button").first.click();page.locator(".glossary-access").click()
@@ -1566,7 +1610,7 @@ with sync_playwright() as p:
         ensure_toolbar(page);page.locator("#tools button").first.click();page.locator(".readiness-access").click()
         assert page.locator(".readiness-native").is_visible() and page.locator(".readiness-external").is_visible()
         page.locator(".readiness-head .icon-control").last.click()
-        print("chromium stale v3 install → versioned v35 → offline glossary + atlas + deep lesson + objective practice + timed history + applied exercises + precision clinic PASS",flush=True)
+        print("chromium stale v3 install → versioned v36 → offline glossary + atlas + deep lesson + objective practice + timed history + applied exercises + precision clinic PASS",flush=True)
         ctx.close()
     browser.close()
 server.shutdown()

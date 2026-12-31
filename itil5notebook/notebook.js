@@ -64,7 +64,13 @@ function showTopBar(){
   revealTools.setAttribute("aria-label",t("Show reading controls","ဖတ်ရှုရန် ထိန်းချုပ်မှုများ ပြရန်"));
   if(!toc.open&&!$("#timed-practice")?.open)toolbarTimer=setTimeout(hideTopBar,4200);
 }
-revealTools.addEventListener("click",e=>{showTopBar();if(e.detail===0)tools.querySelector("button")?.focus();else book.focus({preventScroll:true})});
+revealTools.addEventListener("click",e=>{
+  const keyboard=e.detail===0;showTopBar();
+  if(!keyboard){book.focus({preventScroll:true});return}
+  const focusControl=()=>{if(topbar.dataset.hidden==="false"&&!toc.open&&!$("#timed-practice")?.open&&[null,document.body,document.documentElement,revealTools].includes(document.activeElement))tools.querySelector("button")?.focus({preventScroll:true})};
+  // The reveal handle becomes hidden and may release keyboard focus. Wait for the bar to paint if needed.
+  focusControl();if(!topbar.contains(document.activeElement))requestAnimationFrame(focusControl);
+});
 topbar.addEventListener("focusin",showTopBar);
 topbar.addEventListener("focusout",()=>queueMicrotask(()=>{if(topbar.dataset.hidden!=="true"&&!topbar.contains(document.activeElement))showTopBar()}));
 topbar.addEventListener("pointerenter",()=>{if(topbar.dataset.hidden!=="true")showTopBar()});
@@ -122,7 +128,7 @@ function renderTools(){
   tools.replaceChildren();
   const tree=control("toc",t("Table of contents","မာတိကာ"),showToc);
   tree.setAttribute("aria-haspopup","dialog");
-  const lang=button("",()=>{state.lang=t("mm","en");save();render();},"language");
+  const lang=button("",e=>{const keyboard=e.detail===0;state.lang=t("mm","en");save();render();if(keyboard)tools.querySelector(".language")?.focus({preventScroll:true});},"language");
   lang.replaceChildren(node("span",state.lang==="en"?"selected":"","ENG"),node("span","slash","/"),node("span",state.lang==="mm"?"selected":"","MY"));
   lang.setAttribute("aria-label",t("English selected. Switch to Myanmar","မြန်မာ ရွေးထားသည်။ English သို့ ပြောင်းရန်"));
   tools.append(tree,lang);
@@ -1236,7 +1242,7 @@ function fillToc(){
     fullscreen.classList.add("drawer-action");extras.append(fullscreen);
   }
   const sources=button(t("About","အကြောင်း"),()=>{const panel=list.querySelector(".toc-about");if(!panel)return;panel.open=true;const summary=panel.querySelector("summary");summary.focus({preventScroll:true});summary.scrollIntoView({block:"start",inline:"nearest",behavior:"auto"})},"source-access");extras.append(sources);
-  extras.append(node("small","release-label","Notebook v35 · Exam readiness"));
+  extras.append(node("small","release-label","Notebook v36 · Exam readiness"));
   toc.append(extras);fill();
 }
 function showToc(){
