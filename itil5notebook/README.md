@@ -29,3 +29,6 @@ Every chapter opens with an original visual overview beside its visible KLPs. It
 
 ## V10 workplace reflection
 Every training module includes an anonymous composite enterprise IT reflection with practical actions, evidence to assess, linked objective IDs and an original recall-and-reasoning disclosure. The chapter opening displays a compact link; the recap contains the expandable case. These are illustrative, not claimed actual events or quantified outcomes; no personal, employer or private record details or score state. Versioned v10 offline shell includes all ten case records.
+
+## V11 marker boards
+Original semantic HTML term nodes and SVG connector paths form responsive flowcharts, feedback loops, hub-and-branch diagrams, comparison panels and matrices. Parallel demand/opportunity inputs are shown independently. The board prints concise terms, with bilingual explanations in a separate expandable legend. No course figures, external assets or new study state. Versioned v11 shell.

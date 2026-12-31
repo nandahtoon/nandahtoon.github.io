@@ -275,7 +275,7 @@ function fillToc(){
     const fullscreen=control("fullscreen",document.fullscreenElement?t("Exit full screen","မျက်နှာပြင်အပြည့်မှ ထွက်ရန်"):t("Full screen","မျက်နှာပြင်အပြည့်"),async()=>{toc.close();try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}});
     fullscreen.classList.add("drawer-action");extras.append(fullscreen);
   }
-  extras.append(node("small","release-label","Notebook v10 · Workplace reflection"));
+  extras.append(node("small","release-label","Notebook v11 · Whiteboard diagrams"));
   toc.append(extras);fill();
 }
 function showToc(){
