@@ -417,7 +417,7 @@ function fillToc(){
   toc.append(head,search);
   const references=node("div","toc-references");
   if(glossaryReady){const access=button(t("Glossary · 108 terms","ဝေါဟာရ · ၁၀၈ ခု"),showGlossary,"glossary-access");references.append(access);}
-  if(window.NOTEBOOK_TIMED?.ready){const timed=button(t("Timed practice","အချိန်သတ်မှတ် လေ့ကျင့်ရန်"),()=>{toc.close();clearTimeout(toolbarTimer);window.NOTEBOOK_TIMED.open()},"timed-access");references.append(timed);}
+  if(window.NOTEBOOK_TIMED?.ready){const timed=button(t("Timed practice","အချိန်သတ်မှတ် လေ့ကျင့်ရန်"),()=>{toc.close();clearTimeout(toolbarTimer);window.NOTEBOOK_TIMED.open(id=>{const i=pages.findIndex(p=>p.row[0]===id);if(i>=0)openPage(i)})},"timed-access");references.append(timed);}
   if(references.children.length)toc.append(references);
   if(examReady){
     const filter=node("select","exam-filter");filter.setAttribute("aria-label",t("Filter by exam area or self-rating","သင်ရိုးအပိုင်း သို့မဟုတ် အကဲဖြတ်မှုအလိုက် စစ်ရန်"));
@@ -437,7 +437,7 @@ function fillToc(){
     fullscreen.classList.add("drawer-action");extras.append(fullscreen);
   }
   const sources=button(t("About & sources","ရင်းမြစ်များ"),()=>{const panel=list.querySelector(".toc-about");if(!panel)return;panel.open=true;const summary=panel.querySelector("summary");summary.focus({preventScroll:true});summary.scrollIntoView({block:"start",inline:"nearest",behavior:"auto"})},"source-access");extras.append(sources);
-  extras.append(node("small","release-label","Notebook v18 · Timed practice"));
+  extras.append(node("small","release-label","Notebook v19 · Readiness evidence"));
   toc.append(extras);fill();
 }
 function showToc(){

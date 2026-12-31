@@ -16,7 +16,8 @@
  const questions=s=>permute(forms[s.form],s.seed,"question-order");
  const options=(s,q)=>permute([0,1,2,3],s.seed,q.id);
  const validCount=n=>Number.isInteger(n)&&n>=0;
- const fresh=()=>({revision:1,counts:{A:{started:0,completed:0},B:{started:0,completed:0}},session:null});
+ const historyLimit=12;
+ const fresh=()=>({revision:2,counts:{A:{started:0,completed:0},B:{started:0,completed:0}},session:null,history:[]});
  const getCounts=raw=>{const counts=fresh().counts;for(const f of ["A","B"]){const x=raw?.counts?.[f];if(validCount(x?.started)&&validCount(x?.completed)&&x.completed<=x.started)counts[f]={started:x.started,completed:x.completed}}return counts};
  const validSession=s=>{
   if(!ready||!s||!["A","B"].includes(s.form)||s.fingerprint!==fingerprint[s.form]||typeof s.token!=="string"||!Number.isInteger(s.seed)||s.seed<0||s.seed>0xffffffff||!Number.isFinite(s.startedAt)||s.deadline!==s.startedAt+duration||!Number.isInteger(s.current)||s.current<0||s.current>=40||!["active","submitted"].includes(s.status)||typeof s.previouslyExposed!=="boolean"||!Number.isInteger(s.priorCompleted)||s.priorCompleted<0)return false;
@@ -24,12 +25,37 @@
   if(!s.answers||!s.flags||Object.keys(s.answers).some(id=>!ids.has(id)||!Number.isInteger(s.answers[id])||s.answers[id]<0||s.answers[id]>3)||Object.keys(s.flags).some(id=>!ids.has(id)||s.flags[id]!==true))return false;
   return s.status==="active"||(Number.isFinite(s.finishedAt)&&s.finishedAt>=s.startedAt&&["manual","expired"].includes(s.reason));
  };
- let record=fresh(),storageOK=true,reviewLang="en",reviewMode="focus",confirmation="",view="auto",error="";
- function read(){try{const raw=JSON.parse(localStorage.getItem(key)||"null");record={revision:1,counts:getCounts(raw),session:validSession(raw?.session)?raw.session:null};storageOK=true;return true}catch{storageOK=false;error="Local storage is unavailable. Timed attempts require a browser that can persist the deadline and responses.";return false}}
+
+ // A completed attempt is an immutable snapshot of real source-ID choices and timing.
+ // Scores are derived from the recorded answer evidence, never from self-ratings.
+ function evidenceFor(s){
+  return forms[s.form].map(q=>({id:q.id,objective:q.objective,category:byId.get(q.objective)[1],bl:q.bl,selected:s.answers[q.id]??null,correct:q.correct,flagged:!!s.flags[q.id]}));
+ }
+ function summarize(items){
+  const get=rows=>({total:rows.length,correct:rows.filter(x=>x.selected===x.correct).length,wrong:rows.filter(x=>x.selected!==null&&x.selected!==x.correct).length,skipped:rows.filter(x=>x.selected===null).length,flagged:rows.filter(x=>x.flagged).length,correctFlagged:rows.filter(x=>x.flagged&&x.selected===x.correct).length});
+  return {overall:get(items),categories:weights.map((_,i)=>get(items.filter(x=>x.category===i+1))),bloom:[1,2].map(bl=>get(items.filter(x=>x.bl===bl)))};
+ }
+ function archive(s){
+  if(!validSession(s)||s.status!=="submitted"||record.history.some(r=>r.session.token===s.token))return false;
+  const evidence=evidenceFor(s),entry={session:JSON.parse(JSON.stringify(s)),evidence,summary:summarize(evidence)};
+  record.history=[entry,...record.history].slice(0,historyLimit);return true;
+ }
+ function validHistory(r){
+  const s=r?.session,e=r?.evidence;
+  // Older source fingerprints keep their recorded evidence but cannot show current answer explanations.
+  if(!s||s.status!=="submitted"||!["A","B"].includes(s.form)||typeof s.token!=="string"||!Number.isInteger(s.seed)||s.seed<0||s.seed>0xffffffff||!Number.isFinite(s.startedAt)||s.deadline!==s.startedAt+duration||!Number.isFinite(s.finishedAt)||s.finishedAt<s.startedAt||s.finishedAt>s.deadline||!["manual","expired"].includes(s.reason)||typeof s.previouslyExposed!=="boolean"||!validCount(s.priorCompleted)||!s.answers||!s.flags||!Array.isArray(e)||e.length!==40||new Set(e.map(x=>x?.id)).size!==40||new Set(e.map(x=>x?.objective)).size!==40)return false;
+  const ids=new Set(e.map(x=>x.id));
+  if(Object.keys(s.answers).some(id=>!ids.has(id))||Object.keys(s.flags).some(id=>!ids.has(id)||s.flags[id]!==true))return false;
+  return e.every(x=>x&&typeof x.id==="string"&&x.id.startsWith(s.form+"-")&&typeof x.objective==="string"&&Number.isInteger(x.category)&&x.category>=1&&x.category<=7&&[1,2].includes(x.bl)&&Number.isInteger(x.correct)&&x.correct>=0&&x.correct<4&&(x.selected===null||Number.isInteger(x.selected)&&x.selected>=0&&x.selected<4)&&typeof x.flagged==="boolean"&&x.selected===(s.answers[x.id]??null)&&x.flagged===!!s.flags[x.id])&&weights.every((w,i)=>e.filter(x=>x.category===i+1).length===w)&&e.filter(x=>x.bl===1).length===16&&JSON.stringify(r.summary)===JSON.stringify(summarize(e));
+ }
+ function getHistory(raw){const output=[],tokens=new Set();for(const r of Array.isArray(raw?.history)?raw.history:[]){if(output.length>=historyLimit)break;if(validHistory(r)&&!tokens.has(r.session.token)){tokens.add(r.session.token);output.push(r)}}return output}
+
+ let record=fresh(),storageOK=true,reviewLang="en",reviewMode="focus",confirmation="",view="auto",error="",selectedHistory=null,reviewObjective=null;
+ function read(){try{const raw=JSON.parse(localStorage.getItem(key)||"null");record={revision:2,counts:getCounts(raw),session:validSession(raw?.session)?raw.session:null,history:getHistory(raw)};storageOK=true;if(record.session?.status==="submitted"&&archive(record.session))persist();return true}catch{storageOK=false;error="Local storage is unavailable. Timed attempts require a browser that can persist the deadline and responses.";return false}}
  function persist(){try{localStorage.setItem(key,JSON.stringify(record));storageOK=true;return true}catch{storageOK=false;error="Local storage is unavailable. This attempt cannot be reliably saved or resumed. No official result is recorded.";return false}}
  // Never overwrite newer state: refresh stored session before each action and check its unique token.
  function current(token){if(!read()||!record.session||record.session.token!==token)return null;return record.session}
- function finish(s,reason){if(s.status!=="active")return;s.status="submitted";s.finishedAt=reason==="expired"?s.deadline:Math.max(s.startedAt,Math.min(Date.now(),s.deadline));s.reason=reason;record.counts[s.form].completed++;persist();confirmation="";view="auto"}
+ function finish(s,reason){if(s.status!=="active")return;s.status="submitted";s.finishedAt=reason==="expired"?s.deadline:Math.max(s.startedAt,Math.min(Date.now(),s.deadline));s.reason=reason;record.counts[s.form].completed++;archive(s);persist();confirmation="";view="auto"}
  function expire(){const s=record.session;if(s?.status==="active"&&Date.now()>=s.deadline){finish(s,"expired");return true}return false}
  function mutate(token,fn,move=false){const s=current(token);if(!s){confirmation="";view="auto";render();return}if(!expire()&&s.status==="active"){fn(s);persist()}render(move)}
  function start(form){if(!ready||!read()||record.session?.status==="active")return;const now=Date.now(),seed=crypto.getRandomValues(new Uint32Array(1))[0],token=now.toString(36)+"-"+seed.toString(36),prior=record.counts[form];const s={form,seed,token,fingerprint:fingerprint[form],startedAt:now,deadline:now+duration,current:0,answers:{},flags:{},status:"active",previouslyExposed:prior.started>0,priorCompleted:prior.completed};record.counts[form].started++;record.session=s;if(!persist()){record.session=null;render();return}view="auto";confirmation="";render(true)}
@@ -40,6 +66,7 @@
  function message(text){return el("p","timed-note",text)}
  function menu(){
   const content=put(el("section","timed-menu"),el("h3","","Two original practice forms"),message("40 English questions · 60 minutes · closed-book practice. Official pass threshold: 26/40. Personal stretch goal: 40/40 with no flagged uncertainty. These are independently authored forms, not official exam papers or a guarantee."));
+  content.append(btn("Completed practice history ("+record.history.length+")",()=>{view="history";selectedHistory=null;render(true)},"timed-history-access"));
   content.append(message("Leave all notes closed. The timer continues when you leave, reload or close this app. It uses this device's wall clock and is not a proctored exam. Exposure is tracked only in this browser."));
   if(record.session?.status==="submitted"){content.append(btn("Open last result",()=>{view="auto";render(true)},"timed-last-result"))}
   for(const form of ["A","B"]){const counts=record.counts[form],card=put(el("section","timed-form"),el("h3","","Form "+form),message(counts.started?"Previously opened here: "+counts.started+" start(s), "+counts.completed+" completed. A repeat score is not fresh readiness evidence.":"Not previously started in this browser. This does not prove that questions are unseen."),btn("Start Form "+form,()=>start(form),"timed-form-start"));card.dataset.form=form;if(!storageOK)card.querySelector("button").disabled=true;content.append(card)}
@@ -74,11 +101,11 @@
   if(confirmation){for(const el of section.children)el.inert=true;section.append(confirmationBox(s,confirmation))}
   return section;
  }
- function result(s){
-  const deck=questions(s),n=deck.filter(q=>s.answers[q.id]===q.correct).length,flags=Object.keys(s.flags).length,unanswered=40-Object.keys(s.answers).length;
+ function result(s,archived=null){
+  const deck=questions(s),n=deck.filter(q=>s.answers[q.id]===q.correct).length,flags=Object.keys(s.flags).length,unanswered=40-Object.keys(s.answers).length;const evidence=archived?.evidence||evidenceFor(s),summary=archived?.summary||summarize(evidence);
   const flow=put(el("section","timed-results"),el("h3","timed-score",n+"/40"),el("p","timed-threshold",n>=26?"Meets 26/40 practice pass threshold":"Below 26/40 practice pass threshold"),message("Official pass threshold: 26/40 (65%). Personal stretch target: 40/40 with no uncertainty flags. "+(n===40&&flags===0?"Target reached in this attempt; not evidence of guaranteed readiness.":"Target not reached in this attempt.")),message((s.priorCompleted===0?"First completed attempt for this form in this browser.":"Repeat completed attempt for this form.")+" "+(s.previouslyExposed?"This form was previously opened here; do not treat this score as unseen.":"No earlier opening recorded here; unseen status is not verified.")+" No official certification outcome or score prediction."),message((s.reason==="expired"?"Time elapsed · automatically submitted.":"Submitted by learner.")+" Unanswered: "+unanswered+" · flagged: "+flags+"."));
   const breakdown=el("div","timed-breakdown");breakdown.setAttribute("aria-label","Category score breakdown");
-  areas.forEach((name,i)=>{const qs=deck.filter(q=>byId.get(q.objective)[1]===i+1),score=qs.filter(q=>s.answers[q.id]===q.correct).length;breakdown.append(put(el("div","timed-area"),el("span","",(i+1)+" · "+name),el("strong","",score+"/"+weights[i])))});flow.append(breakdown);
+  areas.forEach((name,i)=>{const qs=deck.filter(q=>byId.get(q.objective)[1]===i+1),score=qs.filter(q=>s.answers[q.id]===q.correct).length;breakdown.append(put(el("div","timed-area"),el("span","",(i+1)+" · "+name),el("strong","",score+"/"+weights[i])))});flow.append(breakdown,masteryDetail(evidence,summary,s));
   const controls=el("div","timed-review-controls");
   const filter=el("select","timed-review-filter");filter.setAttribute("aria-label","Review questions");for(const [value,label] of [["focus","Missed, skipped or flagged"],["all","All questions"]]){const option=el("option","",label);option.value=value;filter.append(option)}filter.value=reviewMode;filter.addEventListener("change",()=>{reviewMode=filter.value;render()});
   const lang=el("div","timed-review-language");lang.setAttribute("role","group");lang.setAttribute("aria-label","Rationale language");
@@ -91,13 +118,60 @@
    order.forEach((src,j)=>{const choice=el("section","timed-review-option");choice.dataset.choice=String(src);const label=String.fromCharCode(65+j)+". "+q.options[src]+(src===q.correct?" · Correct answer":"")+(src===s.answers[q.id]?" · Your choice":"");const explanation=el("p","timed-rationale",q.rationales[src][reviewLang==="mm"?1:0]);explanation.lang=reviewLang==="mm"?"my":"en";choice.append(el("strong","",label),explanation);item.append(choice)});
    flow.append(item);
   });if(!count)flow.append(message("No missed, skipped or flagged items. Select All questions to review reasoning."));
-  flow.append(btn("Choose another attempt",()=>{view="menu";render(true)},"timed-another"));return flow;
+  flow.append(put(el("div","timed-actions"),btn("Completed practice history",()=>{view="history";render(true)},"timed-history-access"),btn("Choose another attempt",()=>{view="menu";selectedHistory=null;render(true)},"timed-another")));return flow;
  }
+
+ function priority(items){
+  const rank=items.map((x,i)=>({i,x,loss:x.wrong+x.skipped+x.correctFlagged})).sort((a,b)=>b.loss-a.loss||weights[b.i]-weights[a.i]||a.i-b.i);
+  return rank.filter(r=>r.loss>0);
+ }
+ function categoryEvidence(summary){
+  const rows=el("div","timed-evidence-areas");
+  const order=priority(summary.categories).map(r=>r.i);for(let i=0;i<7;i++)if(!order.includes(i))order.push(i);
+  for(const i of order){const x=summary.categories[i],rank=x.wrong+x.skipped+x.correctFlagged;const row=put(el("div","timed-evidence-area"),el("strong","",(i+1)+" · "+areas[i]),el("span","",x.correct+"/"+x.total+" correct · "+x.wrong+" wrong · "+x.skipped+" skipped · "+x.flagged+" flagged"+(rank?" · Review":"")));row.dataset.category=String(i+1);rows.append(row)}
+  return rows;
+ }
+ function masteryDetail(evidence,summary,s){
+  const x=summary.overall,elapsed=Math.max(0,Math.round((s.finishedAt-s.startedAt)/1000)),durationText=Math.floor(elapsed/60)+"m "+elapsed%60+"s";
+  const box=put(el("section","timed-mastery"),el("h3","","Readiness evidence"),message("This completed attempt only. Local answer evidence is not certification readiness. Flags indicate uncertainty (including guessed answers if you marked them); unflagged guesses cannot be detected."));
+  box.append(put(el("div","timed-mastery-counts"),...[
+   ["Wrong",x.wrong],["Skipped",x.skipped],["Flagged",x.flagged],["Correct but flagged",x.correctFlagged],["Elapsed",durationText]
+  ].map(([label,val])=>put(el("div","timed-mastery-count"),el("strong","",String(val)),el("span","",label)))));
+  const bl=el("div","timed-bloom");summary.bloom.forEach((m,i)=>bl.append(put(el("div","timed-bloom-row"),el("strong","","BL"+(i+1)+" · "+m.correct+"/"+m.total),el("span","",m.wrong+" wrong · "+m.skipped+" skipped · "+m.flagged+" flagged"))));box.append(bl);
+  const ranking=priority(summary.categories),focus=ranking.length?ranking[0].i+1:null;
+  const next=evidence.filter(r=>r.category===focus&&(r.selected!==r.correct||r.flagged)).sort((a,b)=>(a.selected===a.correct)-(b.selected===b.correct)||a.objective.localeCompare(b.objective))[0];
+  if(next&&reviewObjective&&byId.has(next.objective)){
+   const title=byId.get(next.objective)[3];const action=btn("Review next · "+next.objective+" · "+title,()=>{panel.close();reviewObjective(next.objective)},"timed-review-next");action.dataset.objective=next.objective;box.append(message("Prioritize "+areas[focus-1]+" by missed/skipped or correct-but-flagged count (category weight breaks ties)."),action);
+  }else box.append(message("No review-priority gaps in this attempt. Continue genuinely fresh external practice if available; no readiness guarantee."));
+  box.append(put(el("details","timed-area-evidence"),el("summary","","Seven-area review priorities"),categoryEvidence(summary)));
+  return box;
+ }
+ function historyView(){
+  const flow=put(el("section","timed-results timed-history"),el("h3","","Completed practice history"),message("Local only: up to "+historyLimit+" most recent completed attempts and form start/completion counts are saved on this device. No data is sent. Discarded unfinished attempts have no score. First completed is not proof of unseen questions; repeat scores are not fresh exam-readiness evidence."));
+  const latest=el("div","timed-form-scorecards");
+  for(const form of ["A","B"]){
+   const entry=record.history.find(r=>r.session.form===form),counts=record.counts[form];
+   const card=put(el("section","timed-form-scorecard"),el("h3","","Form "+form),message(counts.started+" starts · "+counts.completed+" completed"));
+   if(entry){const x=entry.summary.overall;card.append(el("strong","timed-history-score",x.correct+"/40"),message((entry.session.priorCompleted?"Most recent: repeat completion":"Most recent: first completion")+(entry.session.previouslyExposed?" · previously opened":" · unseen status unknown")+" · "+x.flagged+" flagged"))}
+   else card.append(message("No retained completed result."));
+   latest.append(card);
+  }
+  flow.append(latest,message("Official pass threshold: 26/40. Personal goal: 40/40 with no uncertain flags. No combined readiness score is inferred from these forms."));
+  if(!record.history.length)flow.append(message("No completed timed attempts yet."));
+  for(const r of record.history){
+   const s=r.session,x=r.summary.overall,date=new Date(s.finishedAt).toLocaleString(),entry=put(el("section","timed-history-entry"),el("h3","","Form "+s.form+" · "+x.correct+"/40"),message(date+" · "+(s.priorCompleted?"Repeat completion":"First completion")+" · "+(s.previouslyExposed?"Previously opened":"Unseen status unknown")),message(x.wrong+" wrong · "+x.skipped+" skipped · "+x.flagged+" flagged · "+(s.reason==="expired"?"Time expired":"Submitted")));
+   entry.dataset.attempt=s.token;
+   entry.append(btn("Review result",()=>{selectedHistory=s.token;view="archived";reviewMode="focus";render(true)},"timed-history-review"));flow.append(entry);
+  }
+  flow.append(btn("Choose a form",()=>{view="menu";selectedHistory=null;render(true)},"timed-history-back"));return flow;
+ }
+ function archivedSummary(r){const s=r.session,x=r.summary.overall;return put(el("section","timed-results"),el("h3","timed-score",x.correct+"/40"),message("The source questions for this historical attempt have changed. Showing captured answer evidence and breakdown, not current rationales."),masteryDetail(r.evidence,r.summary,s),btn("Back to history",()=>{view="history";render(true)},"timed-history-back"))}
+
  function render(focus=false){
   if(!panel.open)return;const savedFocus=document.activeElement,oldScroll=panel.querySelector(".timed-scroll,.timed-results")?.scrollTop||0,openReviews=[...panel.querySelectorAll(".timed-review-item[open]")].map(d=>d.dataset.questionId),navigatorOpen=!!panel.querySelector(".timed-nav[open]");
   panel.replaceChildren(header("Timed practice"));
   if(error)panel.append(put(el("p","timed-error",error)));
-  const s=record.session;const body=!ready?message("Timed forms are not available yet."):s?.status==="active"?active(s):s?.status==="submitted"&&view!=="menu"?result(s):menu();
+  const s=record.session,archived=record.history.find(r=>r.session.token===selectedHistory);const body=!ready?message("Timed forms are not available yet."):s?.status==="active"?active(s):view==="history"?historyView():view==="archived"&&archived?(validSession(archived.session)?result(archived.session,archived):archivedSummary(archived)):s?.status==="submitted"&&view!=="menu"?result(s):menu();
   panel.append(body);
   for(const d of panel.querySelectorAll(".timed-review-item"))d.open=openReviews.includes(d.dataset.questionId);
   const navigator=panel.querySelector(".timed-nav");if(navigator)navigator.open=navigatorOpen;
@@ -110,7 +184,7 @@
   if(expire()){render(true);return}
   if(panel.open){const timer=panel.querySelector(".timed-clock");if(timer&&record.session?.status==="active")timer.textContent=statusText(record.session)}
  }
- function open(){if(!ready||panel.open)return;read();expire();view="auto";confirmation="";reviewLang=document.documentElement.lang==="my"?"mm":"en";reviewMode="focus";panel.showModal();render(true)}
+ function open(onReview){if(!ready||panel.open)return;reviewObjective=typeof onReview==="function"?onReview:null;read();expire();view="auto";selectedHistory=null;confirmation="";reviewLang=document.documentElement.lang==="my"?"mm":"en";reviewMode="focus";panel.showModal();render(true)}
  panel.addEventListener("close",()=>{confirmation="";document.querySelector("#tools button")?.focus({preventScroll:true})});
  window.addEventListener("storage",e=>{if(e.key===key){read();expire();confirmation="";view="auto";render()}});
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick()});window.addEventListener("focus",tick);

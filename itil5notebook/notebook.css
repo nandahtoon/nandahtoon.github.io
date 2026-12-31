@@ -346,3 +346,18 @@ html[lang=my] .deep-lesson-body section p{line-height:1.95}
 .timed-rationale{font-size:.92rem;line-height:1.75;margin:5px 0;color:var(--muted)}
 .timed-rationale[lang=my]{line-height:1.95}
 @media(max-height:500px) and (orientation:landscape){#timed-practice{gap:3px}.timed-head{min-height:44px}.timed-footer{padding-top:3px}}
+
+/* V19 local, bounded completed-attempt evidence; no change to the reader. */
+.timed-mastery{border-block:1px solid var(--rule);padding:8px 0 12px;margin:12px 0}
+.timed-mastery-counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:6px;margin:8px 0 12px}
+.timed-mastery-count{border:1px solid var(--rule);border-radius:6px;display:flex;flex-direction:column;padding:8px;gap:3px;min-width:0}
+.timed-mastery-count strong{font-size:1.1rem;color:var(--accent);font-variant-numeric:tabular-nums}
+.timed-mastery-count span{font-size:.72rem;color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
+.timed-bloom-row,.timed-evidence-area{display:flex;flex-direction:column;gap:3px;padding:8px 3px;border-bottom:1px solid var(--rule);font-size:.88rem;line-height:1.6}
+.timed-bloom-row span,.timed-evidence-area span{color:var(--muted);font-size:.8rem}
+.timed-area-evidence>summary{font-weight:650;color:var(--accent);cursor:pointer;min-height:44px;padding:8px 5px;line-height:1.55}
+#timed-practice .timed-review-next{width:100%;text-align:left;border-color:var(--accent);color:var(--accent);font-weight:650;min-height:44px}
+.timed-form-scorecards{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:7px}
+.timed-form-scorecard{padding:8px;border:1px solid var(--rule);border-radius:7px;min-width:0;overflow-wrap:anywhere}
+.timed-history-score{font-size:1.45rem;font-variant-numeric:tabular-nums;color:var(--accent)}
+.timed-history-entry{border-block-start:1px solid var(--rule);padding:8px 0 12px}
