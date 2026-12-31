@@ -340,5 +340,311 @@ window.NOTEBOOK_APPLIED_EXERCISES=[
       "Mapping က အလုပ်စီးဆင်းမှုကို မြင်သာစေပြီး Management က အထောက်အထားကို ပူးတွဲ Improvement ဆုံးဖြတ်ချက်အဖြစ် အသုံးချ၍ စမ်းသပ်ပါတယ်။ Improvement Model က ပြန်လည်ဆောင်ရွက်နိုင်ပြီး မဖြစ်မနေ တစ်လမ်းတည်း Project မဟုတ်ပါ။"
     ],
     "sourceTopic": "Value stream mapping, management and continual improvement"
+  },
+  {
+    "id": "S07",
+    "title": [
+      "Six AI capabilities, one accountable decision",
+      "AI Capability ခြောက်မျိုးနှင့် တာဝန်ခံဆုံးဖြတ်ချက်တစ်ခု"
+    ],
+    "objectives": [
+      "2.1.2",
+      "2.2.2",
+      "6.1.1",
+      "6.1.2",
+      "6.1.3",
+      "6.2.1",
+      "6.2.2"
+    ],
+    "scenario": [
+      "A transit agency has incomplete maintenance records for ticket machines. An approved assistant may analyze historical reports and draft work orders, but it cannot authorize machine replacement or access unrelated employee information. A supervisor must decide which devices to inspect.",
+      "အများသုံးယာဉ် Service အဖွဲ့မှာ Ticket Machine များ၏ Maintenance Record အချို့ မပြည့်စုံပါ။ ခွင့်ပြုထားသော AI Assistant က ယခင် Report များ ဆန်းစစ်ပြီး Work Order မူကြမ်း ရေးနိုင်ပေမဲ့ Machine အစားထိုးရန် အတည်ပြုခွင့် မရှိသလို မသက်ဆိုင်သော ဝန်ထမ်းအချက်အလက်လည်း မဖတ်ရပါ။ ဘယ် Device များကို စစ်မလဲဆိုတာ Supervisor က ဆုံးဖြတ်ရပါတယ်။"
+    ],
+    "task": [
+      "Match six possible AI tasks to their capabilities, distinguish data from information and usable knowledge as an enrichment concept, and identify who decides work and how sensitive access is controlled.",
+      "AI ကူညီနိုင်သော အလုပ်ခြောက်မျိုးကို Capability များနှင့် ချိတ်ပါ။ ထပ်ဆောင်းလေ့လာမှုအဖြစ် Data၊ Information နှင့် အသုံးချနိုင်သော Knowledge ကို ခွဲပါ။ အလုပ်ကို ဘယ်သူဆုံးဖြတ်ပြီး Sensitive Access ကို ဘယ်လိုထိန်းချုပ်မလဲ ဖော်ပြပါ။"
+    ],
+    "reasoning": [
+      [
+        "Creation drafts a maintenance checklist; Curation groups relevant existing reports, removes duplicates and preserves source information.",
+        "Creation က Maintenance Checklist မူကြမ်းဖန်တီးပြီး Curation က သက်ဆိုင်သော Report များကို စုစည်း၊ ထပ်နေမှု ဖယ်ရှားကာ မူရင်းအထောက်အထား ဆက်ထိန်းပါတယ်။"
+      ],
+      [
+        "Clarification explains a technician's technical warning in plain language; Cognition identifies possible recurring fault patterns and uncertainty requiring confirmation.",
+        "Clarification က Technician ရဲ့ Technical Warning ကို နားလည်လွယ်အောင် ရှင်းပြပြီး Cognition က ထပ်ဖြစ်နိုင်သော Fault Pattern နှင့် အတည်ပြုရန်လိုသော မသေချာမှု ဖော်ထုတ်ပါတယ်။"
+      ],
+      [
+        "Communication shares an approved status update with dispatchers; Coordination arranges inspection tasks only within authorized workflow and escalation limits.",
+        "Communication က အတည်ပြုထားသော Status Update ကို Dispatcher များထံ မျှဝေပြီး Coordination က ခွင့်ပြုထားသော Workflow နှင့် Escalation နယ်နိမိတ်အတွင်း Inspection အလုပ်များ ညှိနှိုင်းပါတယ်။"
+      ],
+      [
+        "A device error code and timestamp are observations (data); a report grouping them by device and time adds context (information); a verified interpretation and repair instruction is usable knowledge. This distinction is supplementary and contextual, not necessarily a fixed sequence.",
+        "Device Error Code နှင့် Timestamp က စောင့်ကြည့်တွေ့ရှိချက် (Data)၊ Device နှင့် အချိန်အလိုက် စုစည်းထားသော Report က အကြောင်းအရာနားလည်စေသည့် Information၊ အတည်ပြုပြီး အဓိပ္ပါယ်ဖော်ကာ ပြုပြင်နည်းညွှန်ကြားချက်က အသုံးချနိုင်သော Knowledge ဖြစ်ပါတယ်။ ဤခွဲခြားချက်က ထပ်ဆောင်းသဘောတရားဖြစ်ပြီး မဖြစ်မနေ အစဉ်လိုက် မဟုတ်ပါ။"
+      ],
+      [
+        "The supervisor checks missing records and possible false patterns, approves the inspection scope and tracks outcomes. Set access permissions, audit evidence and human review proportional to risk; do not let AI infer authorization from its own output.",
+        "Supervisor က Record မပြည့်စုံမှုနှင့် Pattern မှားနိုင်ခြေ စစ်ပြီး Inspection Scope အတည်ပြုကာ Outcome စောင့်ကြည့်ပါတယ်။ Risk အလိုက် Access Permission၊ Audit Evidence နှင့် Human Review သတ်မှတ်ပါ။ AI ရဲ့ Output တစ်ခုတည်းကို အခြေခံပြီး ခွင့်ပြုချက်ရှိသည်ဟု မယူဆပါနှင့်။"
+      ]
+    ],
+    "takeaway": [
+      "The 6C terms describe complementary functions, not maturity stages or permissions. A convincing AI suggestion is not verified evidence or authorization.",
+      "6C Term များက ဖြည့်စွက်ပေးသော Function အမျိုးအစားများ ဖြစ်ပြီး Maturity အဆင့် သို့မဟုတ် လုပ်ပိုင်ခွင့် မဟုတ်ပါ။ ယုံကြည်ချင်စရာ AI အကြံပြုချက်က အတည်ပြုထားသော Evidence သို့မဟုတ် Authorization မဟုတ်ပါ။"
+    ],
+    "sourceTopic": "AI 6C, responsible oversight and information quality"
+  },
+  {
+    "id": "S08",
+    "title": [
+      "Different uncertainty needs different leadership",
+      "မသေချာမှုအမျိုးမျိုးအတွက် Leadership နည်းလမ်း ကွာခြားသည်"
+    ],
+    "objectives": [
+      "2.1.2",
+      "2.1.3",
+      "2.2.2",
+      "4.2.4",
+      "4.2.5",
+      "5.1.3",
+      "5.2.1"
+    ],
+    "scenario": [
+      "A college IT team handles four situations in one afternoon: a routine mailbox reset, a new intermittent timetable-sync fault with unclear patterns, an active campus access outage, and a vague message that 'everything is slow' without enough information. A junior engineer hesitates to report a possible connection because a previous warning was dismissed.",
+      "College IT Team က နေ့လယ်တစ်ချိန်ထဲ အခြေအနေလေးမျိုးကို ကြုံတွေ့ပါတယ်။ ပုံမှန် Mailbox Reset၊ Pattern မရှင်းသော Timetable Sync ပြတ်တောင်းပြတ်တောင်း Fault အသစ်၊ လက်တွေ့ဖြစ်နေသော Campus Access Outage နှင့် အချက်အလက်မလုံလောက်ဘဲ 'အားလုံးနှေးနေတယ်' ဆိုသော မက်ဆေ့ချ် ဖြစ်ပါတယ်။ ယခင် Warning တစ်ခု ငြင်းပယ်ခံခဲ့ရဖူးလို့ Engineer အငယ်တစ်ယောက်က ဆက်စပ်နိုင်ခြေကို မတင်ပြရဲပါ။"
+    ],
+    "task": [
+      "Distinguish ordered, complex, chaotic and confused contexts. Select safe next actions and describe how leadership can create a culture of speaking up and learning.",
+      "Ordered၊ Complex၊ Chaotic နှင့် Confused Context များကို ခွဲပါ။ လုံခြုံသင့်တော်သော နောက်အဆင့် ရွေးပြီး Leadership က ပြောရဲဆိုရဲနှင့် သင်ယူနိုင်သော Culture ကို ဘယ်လိုဖန်တီးမလဲ ရှင်းပြပါ။"
+    ],
+    "reasoning": [
+      [
+        "Ordered: follow the verified reset method; where the causal relationship is knowable but unfamiliar, seek suitable expertise instead of improvising.",
+        "Ordered — အတည်ပြုပြီး Reset နည်းလမ်းအတိုင်း လုပ်ပါ။ အကြောင်းနှင့် အကျိုး ဆက်စပ်မှုကို သိနိုင်သော်လည်း မကျွမ်းကျင်ပါက ခန့်မှန်းလုပ်မည့်အစား သင့်တော်သော Expert ကို မေးပါ။"
+      ],
+      [
+        "Complex: the intermittent fault may require small reversible experiments, observation and feedback; retain change controls and improve understanding iteratively.",
+        "Complex — ကြားဖြတ် Fault အတွက် ပြန်ပြင်နိုင်သော စမ်းသပ်မှုငယ်များ၊ Observation နှင့် Feedback လိုနိုင်ပါတယ်။ Change Control ထိန်းပြီး နားလည်မှုကို အဆင့်လိုက် တိုးတက်စေပါ။"
+      ],
+      [
+        "Chaotic: protect affected users and stabilize the outage safely; investigate systematically once immediate disruption is contained.",
+        "Chaotic — ထိခိုက်နေသူများကို ကာကွယ်ပြီး Outage ကို လုံခြုံစွာ တည်ငြိမ်အောင်လုပ်ပါ။ ချက်ချင်းပျက်ယွင်းမှု ထိန်းထားနိုင်ပြီးမှ စနစ်တကျ စုံစမ်းပါ။"
+      ],
+      [
+        "Confused: clarify scope, symptoms, timing and evidence before choosing a response. Different parts of a widespread issue may fall into different contexts.",
+        "Confused — တုံ့ပြန်နည်း မရွေးခင် Scope၊ Symptom၊ ဖြစ်ချိန်နှင့် Evidence ကို ရှင်းလင်းပါ။ ကျယ်ပြန့်သော ပြဿနာတစ်ခု၏ အစိတ်အပိုင်းများ Context မတူနိုင်ပါတယ်။"
+      ],
+      [
+        "The leader invites the engineer to share observations without blame, verifies the evidence, assigns authority for bounded tests and discusses what the team learned. Safety culture does not remove accountability or necessary service controls.",
+        "Leader က Engineer ကို အပြစ်တင်မှုမရှိဘဲ တွေ့ရှိချက် မျှဝေစေပြီး Evidence စစ်ကာ အကန့်အသတ်ရှိသော Test အတွက် တာဝန်နှင့် လုပ်ပိုင်ခွင့် သတ်မှတ်ပါတယ်။ Team သင်ယူရရှိမှုကို ဆွေးနွေးပါ။ Safety Culture က တာဝန်ခံမှုနှင့် လိုအပ်သော Service Control များကို မဖယ်ရှားပါ။"
+      ]
+    ],
+    "takeaway": [
+      "Do not force one procedure onto every situation. Combine context-sensitive decision-making, truthful feedback and accountable leadership.",
+      "အခြေအနေတိုင်းအတွက် Procedure တစ်ခုတည်း အတင်းမသုံးပါနှင့်။ Context အလိုက် ဆုံးဖြတ်ခြင်း၊ မှန်ကန်သော Feedback နှင့် တာဝန်ခံ Leadership ကို ပေါင်းပါ။"
+    ],
+    "sourceTopic": "Complexity thinking, culture and leadership"
+  },
+  {
+    "id": "S09",
+    "title": [
+      "A device can be digital without being software only",
+      "Device တစ်ခုက Software တစ်မျိုးတည်း မဟုတ်ဘဲ Digital ဖြစ်နိုင်သည်"
+    ],
+    "objectives": [
+      "1.1.2",
+      "1.1.3",
+      "1.1.6",
+      "1.2.1",
+      "1.2.2",
+      "1.2.3",
+      "1.2.4",
+      "1.4.7",
+      "1.4.8",
+      "1.4.9"
+    ],
+    "scenario": [
+      "A university lends instrument kits to research teams. One mechanical measuring tool functions without electronics, another has an optional recording app, and a networked sensor depends on embedded software to perform its main function. A browser-based analysis product provides calculations. The university offers instrument access, ownership of a consumable pack, and technician-assisted calibration.",
+      "တက္ကသိုလ်က Research Team များကို Instrument Kit များ ငှားပေးပါတယ်။ Mechanical တိုင်းတာကိရိယာတစ်ခုက Electronics မလိုဘဲ အလုပ်လုပ်တယ်။ နောက်တစ်ခုမှာ အပို Recording App ရှိပြီး Network Sensor က အဓိက Function အတွက် Embedded Software ကို မှီခိုပါတယ်။ Browser-based Analysis Product က တွက်ချက်မှု ပေးပါတယ်။ တက္ကသိုလ်က Instrument သုံးခွင့်၊ Consumable Pack ပိုင်ဆိုင်ခွင့်နှင့် Technician Calibration အကူအညီ ပေးပါတယ်။"
+    ],
+    "task": [
+      "Compare how much each product depends on digital technology, identify the service versus product, and classify the three offering components. State which parties perform vendor, provider and consumer responsibilities.",
+      "Product တစ်ခုစီက Digital Technology ကို မည်မျှမှီခိုသလဲ နှိုင်းပါ။ Service နှင့် Product ကို ခွဲပြီး Offering အစိတ်အပိုင်းသုံးမျိုး သတ်မှတ်ပါ။ Vendor၊ Provider နှင့် Consumer တာဝန် ဘယ်သူထမ်းဆောင်သလဲ ဖော်ပြပါ။"
+    ],
+    "reasoning": [
+      [
+        "As illustrative supplementary vocabulary, dependence ranges from analogue through digitally supported and digitally enabled to purely digital. The optional app is not central to the measuring tool's main function, while the networked sensor depends substantially on digital technology. Hardware presence does not exclude a digital product.",
+        "ထပ်ဆောင်းနမူနာ ဝေါဟာရအဖြစ် Analogue မှ Digitally Supported၊ Digitally Enabled၊ Purely Digital အထိ မှီခိုမှု ကွာနိုင်ပါတယ်။ Optional App က တိုင်းတာကိရိယာရဲ့ အဓိက Function အတွက် မလိုအပ်ပေမဲ့ Network Sensor က Digital Technology ကို အဓိက မှီခိုပါတယ်။ Hardware ပါရုံနဲ့ Digital Product မဖြစ်နိုင်ဘူးဟု မဆိုပါ။"
+      ],
+      [
+        "The analysis application and sensor can supply product capabilities. The research measurement service enables desired research outcomes under agreed terms without teams managing every supporting technology responsibility.",
+        "Analysis Application နှင့် Sensor က Product Capability ပေးနိုင်ပါတယ်။ Research Measurement Service က သဘောတူထားသည့် အစီအစဉ်အရ Research Outcome ရစေပြီး Team များက နောက်ခံ Technology တာဝန်အားလုံး မစီမံရပါ။"
+      ],
+      [
+        "Loaned kit use is access to resources without ownership transfer; consumables transferred to the team are goods; calibration performed for or jointly with the team is a service action.",
+        "ငှားထားသော Kit သုံးခွင့်က ပိုင်ဆိုင်ခွင့်မလွှဲသော Access to Resources ဖြစ်ပါတယ်။ Team ထံ လွှဲသော Consumable များက Goods၊ Team အတွက် သို့မဟုတ် Team နှင့်အတူ Calibration လုပ်ခြင်းက Service Action ဖြစ်ပါတယ်။"
+      ],
+      [
+        "The university delivers and supports the agreed service, the research teams consume it and provide requirements, and the manufacturer/developer creates or improves relevant digital products. One organization may perform multiple roles in different relationships.",
+        "တက္ကသိုလ်က သဘောတူ Service ပေးအပ်ပံ့ပိုးပြီး Research Team များ သုံးစွဲကာ လိုအပ်ချက် ပေးပါတယ်။ Manufacturer/Developer က သက်ဆိုင်သော Digital Product ဖန်တီးတိုးတက်စေပါတယ်။ Organization တစ်ခုမှာ Relationship မတူသလို Role အမျိုးမျိုး ထမ်းဆောင်နိုင်ပါတယ်။"
+      ]
+    ],
+    "takeaway": [
+      "Digital product, service and offering component are distinct classifications. Ask what provides capability, what enables the result, what is owned, and what work is performed.",
+      "Digital Product၊ Service နှင့် Offering Component က ခွဲခြားချက် မတူပါ။ ဘာက Capability ပေးသလဲ၊ ဘာက Outcome ရစေသလဲ၊ ဘာကို ပိုင်သလဲ၊ ဘာအလုပ်လုပ်ပေးသလဲ စစ်ပါ။"
+    ],
+    "sourceTopic": "Digital dependence, product/service and offering components"
+  },
+  {
+    "id": "S10",
+    "title": [
+      "A warning, a broken service, and the cause",
+      "Warning၊ Service ပျက်မှုနှင့် အကြောင်းရင်း"
+    ],
+    "objectives": [
+      "4.4.3",
+      "4.4.6",
+      "4.4.7",
+      "4.4.8",
+      "4.4.10",
+      "4.5.1",
+      "4.5.3",
+      "4.5.6"
+    ],
+    "scenario": [
+      "A museum lighting-control service reports reduced spare storage but still operates. Later, a control panel cannot save lighting settings, disrupting bookings. A technician restores operation using a fallback. Analysis confirms a recurring configuration flaw, but permanent remediation is pending. Staff also request a routine new booking account. A separate prolonged disaster could prevent critical scheduled operations.",
+      "Museum Lighting-control Service က လွတ်နေသော Storage လျော့နည်းနေကြောင်း Warning ပြပေမဲ့ ဆက်လည်ပတ်နိုင်ပါတယ်။ နောက်ပိုင်း Control Panel က Lighting Setting မသိမ်းနိုင်လို့ Booking လုပ်ငန်း ထိခိုက်ပါတယ်။ Technician က အစားထိုးနည်းဖြင့် Service ပြန်ရစေပါတယ်။ စုံစမ်းသုံးသပ်မှုအရ ထပ်ဖြစ်သော Configuration Flaw အတည်ပြုပေမဲ့ အပြီးသတ်ဖြေရှင်းမှု ကျန်နေပါတယ်။ Staff က ပုံမှန် Booking Account အသစ်လည်း တောင်းပါတယ်။ သီးခြား ကြီးမားသော Disaster ဖြစ်လျှင် အရေးကြီးလုပ်ငန်းများ အချိန်ကြာကြာ မလုပ်နိုင်တော့နိုင်ပါတယ်။"
+    ],
+    "task": [
+      "Identify event, incident, problem, error, known error and service request. Match relevant practices to restoration, investigation, communication, routine fulfillment, availability and continuity. Choose distinct evidence of success.",
+      "Event၊ Incident၊ Problem၊ Error၊ Known Error နှင့် Service Request ကို ခွဲခြားပါ။ Service ပြန်ရစေခြင်း၊ စုံစမ်းခြင်း၊ ဆက်သွယ်ခြင်း၊ ပုံမှန်ဖြည့်ဆည်းခြင်း၊ Availability နှင့် Continuity အတွက် သက်ဆိုင်ရာ Practice များ ချိတ်ပါ။ အောင်မြင်မှုအထောက်အထားများ သီးခြားရွေးပါ။"
+    ],
+    "reasoning": [
+      [
+        "The storage warning is an event if significant for service management, not necessarily an incident. The unexpected inability to save settings reduces service quality, so it is an incident.",
+        "Storage Warning က Service Management အတွက် အရေးပါလျှင် Event ဖြစ်ပြီး Incident ဖြစ်ရန် မလိုပါ။ Setting မသိမ်းနိုင်တော့သော မမျှော်လင့်သည့် အခြေအနေက Service Quality ကျဆင်းစေသဖြင့် Incident ဖြစ်ပါတယ်။"
+      ],
+      [
+        "The configuration flaw is an error; an actual or potential cause of incidents is a problem. Once the recurring cause has been analyzed and remains unresolved, the problem is a known error. The fallback can restore service before permanent correction.",
+        "Configuration Flaw က Error ဖြစ်ပါတယ်။ Incident ဖြစ်စေသော သို့မဟုတ် ဖြစ်နိုင်စေသော အကြောင်းရင်းကို Problem ဟု ခေါ်ပါတယ်။ ထပ်ဖြစ်အကြောင်းရင်းကို သုံးသပ်ပြီး မဖြေရှင်းရသေးသော Problem က Known Error ဖြစ်ပါတယ်။ အပြီးပြင်ဆင်မှု မတိုင်မီ Fallback ဖြင့် Service ပြန်ရနိုင်ပါတယ်။"
+      ],
+      [
+        "Service desk provides the user entry/contact point; incident management minimizes negative impact through restoration; problem management analyzes causes and manages workarounds/known errors. The routine account request uses service request management under agreed normal service arrangements.",
+        "Service Desk က User ဝင်ရောက်ဆက်သွယ်ရာ နေရာဖြစ်ပြီး Incident Management က Service ပြန်ရစေ၍ ထိခိုက်မှု လျော့စေပါတယ်။ Problem Management က အကြောင်းရင်းများ စစ်ဆေးပြီး Workaround နှင့် Known Error များကို စီမံပါတယ်။ ပုံမှန် Account Request ကို သဘောတူထားသော Service အစီအစဉ်အရ Service Request Management ဖြင့် ဖြည့်ဆည်းပါတယ်။"
+      ],
+      [
+        "Availability management ensures agreed usability when needed; continuity management prepares to maintain sufficient service levels and recover during a disaster. Severe impact and defined minimum period of prevented critical functions distinguish a disaster from an ordinary or even major incident.",
+        "Availability Management က လိုအပ်သည့်အချိန် သဘောတူထားသလို အသုံးပြုနိုင်မှုကို ဆောင်ရွက်ပါတယ်။ Continuity Management က Disaster ဖြစ်ချိန် လုံလောက်သော Service Level ထိန်းထားနိုင်ရန်နှင့် Recovery လုပ်ရန် ပြင်ဆင်ပါတယ်။ ပြင်းထန်ထိခိုက်မှုနှင့် သတ်မှတ်အနည်းဆုံးကာလအထိ အရေးကြီးလုပ်ငန်း မဆောင်ရွက်နိုင်ခြင်းက Disaster ကို ရိုးရိုး Incident သို့မဟုတ် Major Incident နှင့် ခွဲပါတယ်။"
+      ],
+      [
+        "Illustrative measures: relevant alert detection time, median incident restoration time, recurrence after a treated problem, agreed routine-request fulfillment time, availability in required hours, and recovery exercises meeting objectives. A success condition is essential to achieving the result; the metric evaluates evidence of it.",
+        "Metric နမူနာများမှာ အရေးပါသော Alert တွေ့ချိန်၊ Incident ပြန်ရချိန် Median၊ Problem ကို ဖြေရှင်းဆောင်ရွက်ပြီးနောက် ထပ်ဖြစ်မှု၊ ပုံမှန် Request ဖြည့်ဆည်းချိန်၊ လိုအပ်သော အချိန်အတွင်း Availability နှင့် Recovery Exercise Target ပြည့်မီမှုတို့ ဖြစ်ပါတယ်။ Success Condition က ရလဒ်ရရန် မရှိမဖြစ်အခြေအနေဖြစ်ပြီး Metric က အထောက်အထားကို တိုင်းတာပါတယ်။"
+      ]
+    ],
+    "takeaway": [
+      "One incident may involve several practices. Do not confuse a user contact, significant event, restoration result, investigated cause, or disaster. Practice examples do not expand the syllabus.",
+      "Incident တစ်ခုမှာ Practice များစွာ ပူးပေါင်းနိုင်ပါတယ်။ User Contact၊ အရေးပါသော Event၊ Service ပြန်ရစေမှု၊ စုံစမ်းထားသော အကြောင်းရင်းနှင့် Disaster ကို မရောထွေးပါနှင့်။ Practice နမူနာများက သင်ရိုးကို တိုးချဲ့သတ်မှတ်တာ မဟုတ်ပါ။"
+    ],
+    "sourceTopic": "Incident and request distinctions, continuity and practice capability"
+  },
+  {
+    "id": "S11",
+    "title": [
+      "Shipping code is not the same as releasing capability",
+      "Code Deploy လုပ်ခြင်းက Capability Release လုပ်ခြင်းနှင့် မတူပါ"
+    ],
+    "objectives": [
+      "3.2.4",
+      "3.2.5",
+      "4.4.4",
+      "4.4.5",
+      "4.5.3",
+      "4.5.5"
+    ],
+    "scenario": [
+      "A municipal records product team merges small changes into a shared repository several times each day, runs automated checks, and keeps passing packages ready for production. Today a change has been deployed into production behind an access restriction. An approved operator decides when to make it available to records officers. A separate pipeline deploys qualifying verified changes automatically to production without individual authorization.",
+      "မြို့နယ် Records Product Team က တစ်နေ့အတွင်း Change ငယ်များကို Shared Repository ထဲ အကြိမ်ကြိမ် ပေါင်းစပ်ပြီး Automated Check လုပ်ကာ အောင်မြင်သော Package များကို Production အတွက် အသင့်ထားပါတယ်။ ယနေ့ Change တစ်ခု Production ထဲ Deploy လုပ်ပြီးသော်လည်း Access ပိတ်ထားပါတယ်။ ခွင့်ပြုထားသော Operator က Records Officer များ သုံးနိုင်မည့်အချိန်ကို ဆုံးဖြတ်ပါတယ်။ အခြား Pipeline တစ်ခုက သတ်မှတ်ချက်ပြည့်မီပြီး စစ်ဆေးပြီးသော Change များကို တစ်ခုချင်းထပ်အတည်ပြုမှု မလိုဘဲ Production သို့ အလိုအလျောက် Deploy လုပ်ပါတယ်။"
+    ],
+    "task": [
+      "Identify CI, continuous delivery, continuous deployment, testing, deployment and release. Explain the possible production deployment and release decisions without assuming they always occur together.",
+      "CI၊ Continuous Delivery၊ Continuous Deployment၊ Testing၊ Deployment နှင့် Release ကို ခွဲပါ။ Production Deployment နှင့် Release ဆုံးဖြတ်ချက်များ အမြဲတူတူဖြစ်ရမည်ဟု မယူဆဘဲ ခွဲရှင်းပါ။"
+    ],
+    "reasoning": [
+      [
+        "Continuous integration frequently merges and verifies changes, often with automatic builds and tests. Testing gathers evidence against expected behavior; it is not itself authorization to deploy or release.",
+        "Continuous Integration က Change များကို မကြာခဏ ပေါင်းစပ်စစ်ဆေးပြီး Automated Build/Test များ ပါတတ်ပါတယ်။ Testing က မျှော်မှန်းလုပ်ဆောင်ပုံနှင့် တိုက်ဆိုင် Evidence ရယူတာဖြစ်ပြီး Deploy သို့မဟုတ် Release အတည်ပြုချက် ကိုယ်တိုင် မဟုတ်ပါ။"
+      ],
+      [
+        "Continuous delivery keeps updates ready to deploy to production when decided; the deployment decision can be made case by case. The alternate pipeline exemplifies continuous deployment when changes satisfying requirements are put into production automatically without additional individual authorization.",
+        "Continuous Delivery က ဆုံးဖြတ်လိုက်သည့်အခါ Production သို့ Deploy လုပ်နိုင်ရန် Update များကို အသင့်ထားပါတယ်။ Deployment ကို အခြေအနေတစ်ခုချင်းအလိုက် ဆုံးဖြတ်နိုင်ပါတယ်။ အခြား Pipeline က Requirement ပြည့်သည့် Change များကို ထပ်မံတစ်ခုချင်း Authorization မယူဘဲ Production သို့ အလိုအလျောက်သွင်းလျှင် Continuous Deployment ကို ဖော်ပြပါတယ်။"
+      ],
+      [
+        "Deployment moves components into a controlled environment, such as production. Release makes an identifiable version or collection available for intended use. A component behind access restriction can already be deployed without being released to those users.",
+        "Deployment က Component များကို Production ကဲ့သို့ ထိန်းချုပ်ထားသော Environment ထဲ ရွှေ့သွင်းခြင်း ဖြစ်ပါတယ်။ Release က သတ်မှတ်ထားသည့် Version သို့မဟုတ် အစုအဝေးကို ရည်ရွယ် User များ သုံးနိုင်စေခြင်း ဖြစ်ပါတယ်။ Access ပိတ်ထားသော Component ကို Deploy ပြီးသော်လည်း ထို User များထံ Release မလုပ်ရသေးဘဲ ရှိနိုင်ပါတယ်။"
+      ],
+      [
+        "Change enablement contributes risk-based authorization arrangements; service validation/testing provides evidence; deployment and release management support their distinct decisions. Controls can include approved automated policies, human escalation and recovery arrangements.",
+        "Change Enablement က Risk အလိုက် Authorization အစီအစဉ် ပံ့ပိုးပြီး Service Validation and Testing က Evidence ပေးပါတယ်။ Deployment Management နှင့် Release Management က သီးခြားဆုံးဖြတ်ချက်များကို ပံ့ပိုးပါတယ်။ Control များတွင် အတည်ပြုပြီး Automated Policy၊ Human Escalation နှင့် Recovery Arrangement များ ပါနိုင်ပါတယ်။"
+      ]
+    ],
+    "takeaway": [
+      "Continuous deployment is automatic production deployment for qualifying changes. Availability to consumers is a separate release decision when necessary; automation never implies absence of governance.",
+      "Continuous Deployment က လိုအပ်ချက်ပြည့်သော Change ကို Production သို့ အလိုအလျောက် Deploy လုပ်ခြင်း ဖြစ်ပါတယ်။ လိုအပ်လျှင် Consumer သုံးနိုင်မှုကို သီးခြား Release ဆုံးဖြတ်ချက်ဖြင့် စီမံပါတယ်။ Automation ရှိတာနဲ့ Governance မရှိတော့သည် မဟုတ်ပါ။"
+    ],
+    "sourceTopic": "CI/CD, testing, deployment, release and change controls"
+  },
+  {
+    "id": "S12",
+    "title": [
+      "Choose the sourcing arrangement for the service purpose",
+      "Service ရည်ရွယ်ချက်နှင့် ကိုက်ညီသော Sourcing Arrangement ရွေးပါ"
+    ],
+    "objectives": [
+      "1.3.6",
+      "1.4.2",
+      "1.4.7",
+      "1.4.9",
+      "1.4.10",
+      "2.1.2",
+      "2.2.2",
+      "3.2.3",
+      "4.4.12",
+      "4.5.3",
+      "5.1.4",
+      "5.3.2"
+    ],
+    "scenario": [
+      "A small publishing company wants reliable document access for its editors. It can operate infrastructure internally, buy a managed storage service, or coordinate specialized suppliers. Editors need predictable access and recovery. Long-term joint development is not currently required, but internal staff lack some platform expertise. The company must also meet retention requirements while avoiding unnecessary expenditure.",
+      "Publishing Company ငယ်တစ်ခုက Editor များအတွက် Document Access ယုံကြည်စိတ်ချရမှု လိုပါတယ်။ Infrastructure ကို အတွင်းပိုင်း လည်ပတ်နိုင်သလို Managed Storage Service ဝယ်ယူနိုင်ပြီး Specialized Supplier များကိုလည်း ညှိနှိုင်းအသုံးပြုနိုင်ပါတယ်။ Editor များ Predictable Access နှင့် Recovery လိုပါတယ်။ လောလောဆယ် ရေရှည်ပူးတွဲဖွံ့ဖြိုးမှု မလိုသေးပေမဲ့ Internal Staff မှာ Platform ကျွမ်းကျင်မှုအချို့ လိုပါတယ်။ Retention Requirement ပြည့်မီစေရင်း မလိုအပ်သော အသုံးစရိတ်လည်း ရှောင်ရပါမယ်။"
+    ],
+    "task": [
+      "Compare sourcing and relationship choices using purpose, capabilities, monetary costs, risks, external constraints and demand. Identify what the company still owns even if suppliers carry out work, and how its operating model changes the selected activities and streams.",
+      "Purpose၊ Capability၊ ငွေကြေး Cost၊ Risk၊ ပြင်ပကန့်သတ်ချက်နှင့် Demand ဖြင့် Sourcing/Relationship Choice များကို နှိုင်းပါ။ Supplier က အလုပ်ဆောင်ရွက်သော်လည်း Company ထံ ဆက်ကျန်သော တာဝန်နှင့် Operating Model ကြောင့် Activity/Stream ရွေးချယ်ပုံ ပြောင်းလဲမှုကို ဖော်ပြပါ။"
+    ],
+    "reasoning": [
+      [
+        "Start from the desired editing outcome and evidence of demand, retention and recovery needs. Compare existing internal capability, supplier expertise, financial expenditure, risk of dependency and compliance; no generic sourcing choice is always best.",
+        "Editing Outcome နှင့် Demand၊ Retention၊ Recovery လိုအပ်ချက် Evidence မှ စပါ။ လက်ရှိ Internal Capability၊ Supplier ကျွမ်းကျင်မှု၊ ငွေကြေးအသုံးစရိတ်၊ မှီခိုမှု Risk နှင့် Compliance ကို နှိုင်းပါ။ Sourcing နည်းတစ်မျိုးက အမြဲအကောင်းဆုံး မဟုတ်ပါ။"
+      ],
+      [
+        "A standardized offering may be enough for simple storage; negotiated recovery support and coordinated improvements may justify cooperative terms. Collaborative strategic innovation requires deeper shared decisions and is not a default for this service.",
+        "ရိုးရှင်းသော Storage အတွက် စံသတ်မှတ် Offering လုံလောက်နိုင်ပါတယ်။ Recovery Support နှင့် ပူးတွဲ Improvement ညှိနှိုင်းရန် လိုလျှင် Cooperative Terms သင့်တော်နိုင်ပါတယ်။ Collaborative Strategy/Innovation မှာ ပိုနက်ရှိုင်းသော ဆုံးဖြတ်မှုများ ပူးတွဲလုပ်ရပြီး ဒီ Service အတွက် အလိုအလျောက် မရွေးသင့်ပါ။"
+      ],
+      [
+        "The company remains accountable for the responsibilities assigned to it, including editorial requirements, data decisions and user service expectations. An external digital-product vendor may own software evolution; a managed provider may undertake operation and support.",
+        "Company က မိမိထံ ခွဲဝေထားသော တာဝန်များဖြစ်သည့် Editing Requirement၊ Data ဆုံးဖြတ်ချက်နှင့် User Service မျှော်လင့်ချက်အတွက် ဆက်လက်တာဝန်ခံရပါတယ်။ ပြင်ပ Digital Product Vendor က Software Evolution တာဝန်ယူနိုင်ပြီး Managed Provider က Operation နှင့် Support ဆောင်ရွက်နိုင်ပါတယ်။"
+      ],
+      [
+        "Acquire arranges internal or external resources; supplier management coordinates dependencies; the operating model assigns capabilities and responsibilities. The organization's value chain can use a subset of activities where other parties provide the remaining work under agreed relationships.",
+        "Acquire က Internal သို့မဟုတ် External Resource ရယူစီစဉ်ပြီး Supplier Management က မှီခိုမှုများ ညှိပါ။ Operating Model က Capability နှင့် တာဝန်ကို ခွဲဝေပါတယ်။ အခြားဖက်များနှင့် သဘောတူထားသည့် Relationship အရ ကျန်သောအလုပ် ပံ့ပိုးလျှင် Organization ၏ Value Chain မှာ Activity အချို့ကိုသာ ကိုယ်တိုင် ဆောင်ရွက်နိုင်ပါတယ်။"
+      ],
+      [
+        "For the publisher as a whole, releasing publications to readers directly supports its purpose; internal storage provision enables that work. From the managed storage provider's perspective a similar storage flow may be core. Improve the actual shared flows by improving work design, practice capabilities and service arrangements.",
+        "Publisher တစ်ခုလုံးအတွက် စာပေများ Reader ထံ ပေးအပ်ခြင်းက Purpose ကို တိုက်ရိုက်ပံ့ပိုးပြီး Internal Storage Service က ထိုအလုပ်ကို Enable လုပ်ပါတယ်။ Managed Storage Provider ရှုထောင့်မှ အလားတူ Storage Flow က Core ဖြစ်နိုင်ပါတယ်။ လက်တွေ့ပူးတွဲ Flow များကို တိုးတက်စေရန် Work Design၊ Practice Capability နှင့် Service Arrangement များ ပြင်ဆင်ပါ။"
+      ]
+    ],
+    "takeaway": [
+      "Sourcing choices start from organizational purpose and value. Do not assign all accountability to a supplier or assume a single activity pattern, relationship depth or practice combination fits every operating model.",
+      "Sourcing Choice က Organization Purpose နှင့် Value မှ စတင်ပါတယ်။ တာဝန်အားလုံး Supplier ထံ လွှဲမထားပါနှင့်။ Operating Model တိုင်းအတွက် Activity Pattern၊ Relationship Depth သို့မဟုတ် Practice Combination တစ်မျိုးတည်း သင့်တော်မည်ဟု မယူဆပါနှင့်။"
+    ],
+    "sourceTopic": "Supplier decisions, operating-model boundaries and core/enabling streams"
   }
 ];

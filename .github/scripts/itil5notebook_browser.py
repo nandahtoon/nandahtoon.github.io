@@ -97,7 +97,8 @@ with sync_playwright() as p:
         assert "Notebook v20" in page.locator(".release-label").inner_text()
         assert page.locator(".chapter").count()==10
         page.locator(".applied-access").click()
-        assert page.locator(".applied-exercise").count()==6
+        assert page.locator(".applied-exercise").count()==12
+        assert page.evaluate("()=>{const e=window.NOTEBOOK_APPLIED_EXERCISES,ids=new Set(window.NOTEBOOK_CONTENT.plan.map(r=>r[0]));return e.length===12&&new Set(e.map(r=>r.id)).size===12&&e.every(r=>r.objectives.length&&r.objectives.every(id=>ids.has(id)))}")
         first_ex=page.locator(".applied-exercise").first
         first_ex.locator(":scope > summary").click()
         assert first_ex.locator(".applied-scenario").is_visible() and not first_ex.locator(".applied-reasoning").is_visible()
@@ -143,6 +144,10 @@ with sync_playwright() as p:
         page.locator(".source-access").click()
         assert page.locator(".toc-about .source-entry").count()==5
         assert page.locator(".toc-about .applied-source-entry .applied-source-link").get_attribute("href")==page.evaluate("window.NOTEBOOK_APPLIED_SOURCE.url")
+        source_text=page.locator(".toc-about .applied-source-entry").inner_text()
+        assert "100" in source_text or "၁၀၀" in source_text
+        assert "99" in source_text or "၉၉" in source_text
+        assert "22" in source_text or "၂၂" in source_text
         assert page.locator(".toc-about").get_attribute("open") is not None
         assert page.locator(".toc-about .source-link").first.get_attribute("href").startswith("https://www.peoplecert.org/")
         assert page.locator(".toc-about .source-entry").nth(1).inner_text().find("v5.0")>=0
@@ -331,7 +336,7 @@ with sync_playwright() as p:
                     assert card.locator(".recap-objective-link").all_text_contents()==row["objectives"]
                     assert card.evaluate("el=>el.scrollWidth<=el.clientWidth+1")
                 page.locator(".applied-all").click()
-                assert page.locator(".applied-exercise").count()==6
+                assert page.locator(".applied-exercise").count()==12
                 page.locator(".applied-head .icon-control").last.click()
                 assert old_state==page.evaluate("()=>Object.fromEntries(['itil5-notebook-v1','itil5-notebook-exam-focus-v1','itil5-notebook-timed-v1','svc-learning-public-v1'].map(k=>[k,localStorage.getItem(k)]))")
             assert recap.locator(".module-all-cues").get_attribute("open") is None
@@ -786,7 +791,7 @@ with sync_playwright() as p:
         assert timed.locator(".timed-score").is_visible()
         timed.locator(".timed-close").click()
         ensure_toolbar(page);page.locator("#tools button").first.click();page.locator(".applied-access").click()
-        assert page.locator(".applied-exercise").count()==6
+        assert page.locator(".applied-exercise").count()==12
         first_ex=page.locator(".applied-exercise").first
         first_ex.locator(":scope > summary").click();first_ex.locator(".applied-reveal > summary").click()
         assert first_ex.locator(".applied-reasoning").is_visible()
