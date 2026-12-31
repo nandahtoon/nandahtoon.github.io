@@ -508,3 +508,15 @@ html[lang=my] .mind-node-title,html[lang=my] .mind-hub strong,html[lang=my] .min
  .mind-objective{grid-template-columns:3.35rem minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){.mind-map-node{transition:none}}
+
+/* Quiet reader reference pair and explicit context filter, with no additional fixed toolbar. */
+.reading-reference-actions{display:flex;align-items:center;gap:2px;flex:0 0 auto;margin-inline-start:auto}
+.reading-reference-actions .icon-control{flex:0 0 44px;margin:0;color:var(--accent);padding:10px}
+.reading-reference-actions .icon-control svg{width:21px;height:21px}
+.reading-links .module-recap-access{overflow-wrap:anywhere}
+.glossary-context{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;flex:0 0 auto;min-width:0}
+.glossary-context .glossary-status{margin:0 3px;overflow-wrap:anywhere;line-height:1.5}
+.glossary-context-toggle{max-width:100%;min-width:0;min-height:44px;border:1px solid var(--rule);border-radius:6px;padding:4px 8px;background:var(--veil);color:var(--accent);font-size:.78rem;font-weight:650;line-height:1.4;text-align:center;overflow-wrap:anywhere}
+.glossary-card .recap-objective-link[aria-current=page]{border-color:var(--accent);background:var(--veil);color:var(--accent)}
+html[lang=my] .glossary-context .glossary-status,html[lang=my] .glossary-context-toggle{line-height:1.75}
+@media(max-width:360px){.glossary-context{grid-template-columns:minmax(0,1fr) minmax(0,auto)}.glossary-context-toggle{max-width:132px}}
