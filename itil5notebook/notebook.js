@@ -190,10 +190,14 @@ function casePractice(num){
  const shuffle=button(t("New choice order","အဖြေ ရွေးချယ်မှု အစီအစဉ်အသစ်"),()=>{renewPracticeOrder(num,c);const replacement=casePractice(num);replacement.open=true;block.replaceWith(replacement);replacement.querySelector(".case-shuffle")?.focus({preventScroll:true})},"case-shuffle");
  block.append(put(node("div","case-order-tools"),node("small","",t("Choices are shuffled and kept in this browser. A new order clears only this open practice's selections.","အဖြေရွေးချယ်မှု အစီအစဉ်ကို ရောစပ်၍ ဤဘရောက်ဇာတွင် ထိန်းထားပါသည်။ အစီအစဉ်အသစ်သည် ယခုဖွင့်ထားသော လေ့ကျင့်မှုအဖြေရွေးချယ်မှုကိုသာ ရှင်းပါသည်။")),shuffle));
  const walkthrough=put(node("details","case-walkthrough"),node("summary","",t("Worked reasoning","လက်တွေ့ စဉ်းစားပုံ ကြည့်ရန်")));for(const step of c.walkthrough)walkthrough.append(node("p","",t(...step)));block.append(walkthrough);
- for(const [i,q] of c.questions.entries()){
+ for(const [i,q] of c.questions.entries())block.append(questionCard(q,num,i,seed,t("Question ","မေးခွန်း ")+(i+1)));
+ return block;
+}
+
+function questionCard(q,num,i,seed,heading){
   const [id,stem,correct,choices]=q;
   const order=practicePermutation(seed,num,i,id,choices.length),letter=sourceIndex=>String.fromCharCode(65+order.indexOf(sourceIndex));
-  const item=put(node("section","case-question"),node("h4","",t("Question ","မေးခွန်း ")+(i+1)+" · "+id+" · BL"+byId.get(id)[2]),node("p","case-stem",t(...stem)));
+  const item=put(node("section","case-question"),node("h4","",heading+" · "+id+" · BL"+byId.get(id)[2]),node("p","case-stem",t(...stem)));
   item.dataset.caseObjective=id;
   const options=node("div","case-options");options.setAttribute("role","group");options.setAttribute("aria-label",t("Choose one answer","အဖြေတစ်ခု ရွေးပါ"));
   let selected=-1;const answer=node("div","case-feedback");answer.setAttribute("role","status");answer.hidden=true;
@@ -205,8 +209,22 @@ function casePractice(num){
    answer.append(reasoning);answer.hidden=false;
   },"case-check");check.disabled=true;
   order.forEach(j=>{const a=choices[j];const b=button(letter(j)+". "+t(a[0],a[1]),()=>{selected=j;for(const option of options.querySelectorAll("button"))option.setAttribute("aria-pressed",String(Number(option.dataset.choice)===j));check.disabled=false;answer.hidden=true;answer.replaceChildren()},"case-choice");b.dataset.choice=String(j);b.dataset.choiceId=num+":"+i+":"+id+":"+j;b.dataset.choiceLetter=letter(j);b.setAttribute("aria-pressed","false");options.append(b)});
-  item.append(options,check,answer);block.append(item);
- }
+  item.append(options,check,answer);return item;
+}
+const objectiveQuestionSource=Array.isArray(window.NOTEBOOK_OBJECTIVE_QUESTIONS)?window.NOTEBOOK_OBJECTIVE_QUESTIONS:[];
+const validLearningQuestion=q=>Array.isArray(q)&&q.length===4&&validId(q[0])&&validPair(q[1])&&Number.isInteger(q[2])&&q[2]>=0&&q[2]<4&&Array.isArray(q[3])&&q[3].length===4&&q[3].every(a=>Array.isArray(a)&&a.length===4&&a.every(v=>typeof v==="string"&&v.trim()))&&new Set(q[3].map(a=>a[0])).size===4;
+const originalLearningQuestions=casebookReady?[...caseRows.values()].flatMap(c=>c.questions.map((q,i)=>({q,module:c.module,ordinal:i}))):[];
+const extraLearningQuestions=objectiveQuestionSource.filter(validLearningQuestion).map(q=>{const i=pages.findIndex(p=>p.row[0]===q[0]);return {q,module:pages[i].chapter[0],ordinal:40+i}});
+const objectiveQuestionRows=new Map([...originalLearningQuestions,...extraLearningQuestions].map(entry=>[entry.q[0],entry]));
+const objectiveQuestionsReady=originalLearningQuestions.length===40&&originalLearningQuestions.every(e=>validLearningQuestion(e.q))&&objectiveQuestionSource.length===55&&extraLearningQuestions.length===55&&objectiveQuestionRows.size===pages.length&&pages.length===95&&pages.every(p=>objectiveQuestionRows.has(p.row[0]));
+function objectivePractice(id){
+ if(!objectiveQuestionsReady)return null;
+ const {q,module,ordinal}=objectiveQuestionRows.get(id);
+ const block=put(node("details","objective-practice"),node("summary","",t("Practice this objective","ဤသင်ရိုးအချက်ကို လေ့ကျင့်ရန်")));
+ block.dataset.practiceObjective=id;
+ block.append(node("p","case-disclaimer",t("Original independent learning check. Not an official or timed exam question; no score or progress is recorded. The module casebook remains a separate 40-question practice set.","ကိုယ်ပိုင် သီးခြား လေ့ကျင့်စစ်ဆေးချက် ဖြစ်ပါတယ်။ တရားဝင် သို့မဟုတ် အချိန်သတ်မှတ်ထားသည့် စာမေးပွဲမေးခွန်း မဟုတ်ပါ။ အမှတ်နှင့် တိုးတက်မှု မှတ်တမ်းမသိမ်းပါ။ Module Casebook မှာ သီးခြား လေ့ကျင့်ခန်း မေးခွန်း ၄၀ ဆက်ရှိပါတယ်။")));
+ // Reuse the original source index and per-module shuffle seed, including identical order for reused casebook items.
+ block.append(questionCard(q,module,ordinal,getPracticeSeed(module),t("Learning check","လေ့ကျင့်စစ်ဆေးချက်")));
  return block;
 }
 
@@ -314,7 +332,7 @@ function deepLesson(id){
 
 function reader(direction){const i=index(),p=pages[i],r=p.row,n=p.note,s=p.slide;const running=put(node("div","running"),node("span","",t("CHAPTER ","အခန်း ")+String(p.chapter[0]).padStart(2,"0")+" · "+t(p.chapter[1],p.chapter[2])),node("span","",r[0]+" · BL"+r[2]));const alt=node("p","",t(n[2],n[1]));alt.lang=t("my","en");const recapAccess=recapRows.has(p.chapter[0])?button(t("Key learning points & module recap","KLPs နှင့် Module အနှစ်ချုပ်"),()=>openModuleRecap(p.chapter[0]),"module-recap-access"):null;const firstKLP=r[0]===p.chapter[3][0]?moduleKLPs(p.chapter[0]):null;const firstPresentation=r[0]===p.chapter[3][0]?modulePresentation(p.chapter[0]):null;const workplaceTeaser=r[0]===p.chapter[3][0]?experienceTeaser(p.chapter[0]):null;const deep=deepLesson(r[0]);const left=put(node("section","leaf lesson"),running,...(recapAccess?[recapAccess]:[]),node("h1","",t(r[3],r[4])),...(firstKLP?[firstKLP]:[]),...(firstKLP&&p.chapter[0]===6?[button(t("Explore 34 practices","Practice ၃၄ ခု လေ့လာရန်"),openPracticeAtlas,"module-recap-access atlas-access")]:[]),...(firstKLP&&p.chapter[0]===1?[readinessGuide()]:[]),...(firstPresentation?[firstPresentation]:[]),...(workplaceTeaser?[workplaceTeaser]:[]),node("p","kicker",t("KEY IDEA","အဓိကအယူအဆ")),node("p","explanation",t(n[1],n[2])),...(deep?[deep]:[]),put(node("details","translation"),node("summary","",t("Read in Myanmar","English ဖြင့် ဖတ်ရန်")),alt),node("div","leaf-footer",t("Study notes","လေ့လာမှု မှတ်စု")+" · "+(i+1)));
 const right=put(node("section","leaf recall"),node("p","kicker",t("ACTIVE RECALL","မကြည့်ဘဲ ပြန်မှတ်ရန်")),node("h2","",t(n[3],n[4])),node("p","hint",t("Explain without looking, then check the suggested answer.","မကြည့်ဘဲ ပြန်ရှင်းပြီးမှ နမူနာအဖြေကို စစ်ပါ။")),put(node("details","answer"),node("summary","",t("Reveal answer","အဖြေ ကြည့်ရန်")),node("p","",t(n[5],n[6]))));
-if(s){const fig=put(node("details","diagram"),node("summary","",t("Visual memory aid","ပုံဖြင့် မှတ်ဉာဏ်ကူ")+" · "+t(...s.title)),visualDiagram(s),node("h3","",t("Workplace example","လုပ်ငန်းခွင် ဥပမာ")),node("p","",t(...s.example)));right.append(fig)}const focus=examFocus(r[0]);if(focus)right.append(focus);if(r[0]===p.chapter[3][p.chapter[3].length-1]){const recap=moduleRecap(p.chapter[0]);if(recap)right.append(recap)}right.append(put(node("div","leaf-footer reader-footer"),nav(i,"page-nav")));
+if(s){const fig=put(node("details","diagram"),node("summary","",t("Visual memory aid","ပုံဖြင့် မှတ်ဉာဏ်ကူ")+" · "+t(...s.title)),visualDiagram(s),node("h3","",t("Workplace example","လုပ်ငန်းခွင် ဥပမာ")),node("p","",t(...s.example)));right.append(fig)}const focus=examFocus(r[0]);if(focus)right.append(focus);const objectiveCheck=objectivePractice(r[0]);if(objectiveCheck)right.append(objectiveCheck);if(r[0]===p.chapter[3][p.chapter[3].length-1]){const recap=moduleRecap(p.chapter[0]);if(recap)right.append(recap)}right.append(put(node("div","leaf-footer reader-footer"),nav(i,"page-nav")));
 const spread=put(node("article","spread"+(direction?" turn-"+direction:"")),left,right);spread.dataset.objective=r[0];spread.setAttribute("aria-label",t("Open notebook","ဖွင့်ထားသော မှတ်စုစာအုပ်"));book.append(spread);
 let touch=null;spread.addEventListener("pointerdown",e=>{if(e.pointerType!=="touch"||!e.isPrimary||e.target.closest("button,a,summary,details,input,select,textarea"))return;touch={id:e.pointerId,x:e.clientX,y:e.clientY}});spread.addEventListener("pointercancel",()=>touch=null);spread.addEventListener("pointerup",e=>{if(!touch||touch.id!==e.pointerId)return;const dx=e.clientX-touch.x,dy=e.clientY-touch.y;touch=null;if(Math.abs(dx)>72&&Math.abs(dx)>1.7*Math.abs(dy)&&!window.getSelection()?.toString())openPage(i+(dx<0?1:-1),true)})}
 
@@ -415,7 +433,7 @@ function fillToc(){
     fullscreen.classList.add("drawer-action");extras.append(fullscreen);
   }
   const sources=button(t("About & sources","ရင်းမြစ်များ"),()=>{const panel=list.querySelector(".toc-about");if(!panel)return;panel.open=true;const summary=panel.querySelector("summary");summary.focus({preventScroll:true});summary.scrollIntoView({block:"start",inline:"nearest",behavior:"auto"})},"source-access");extras.append(sources);
-  extras.append(node("small","release-label","Notebook v16 · Complete deeper lessons"));
+  extras.append(node("small","release-label","Notebook v17 · Objective practice"));
   toc.append(extras);fill();
 }
 function showToc(){
