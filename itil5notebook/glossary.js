@@ -11,8 +11,8 @@ window.NOTEBOOK_GLOSSARY = [
       "1.1.5"
     ],
     "definition": [
-      "Coordinate capabilities and decisions throughout product/service life to sustain consumer value.",
-      "Digital Product and Service Management ဆိုတာ ထုတ်ကုန်နှင့် ဝန်ဆောင်မှုကို ဖန်တီးချိန်မှ ရပ်ဆိုင်းချိန်အထိ လိုအပ်သော စွမ်းရည်၊ ဆုံးဖြတ်ချက်နှင့် အလုပ်များ ချိတ်ဆက်စီမံခြင်း ဖြစ်ပါတယ်။"
+      "Specialized organizational capabilities that enable customer value through digital products and services.",
+      "Digital Product and Service Management ဆိုတာ Digital Product နဲ့ Service တွေမှတစ်ဆင့် Customer တန်ဖိုးရရှိစေဖို့ အဖွဲ့အစည်းမှာ လိုအပ်တဲ့ အထူးပြု စွမ်းဆောင်ရည်များ ဖြစ်ပါတယ်။"
     ],
     "distinction": [
       "A release is a milestone, not the end of management.",
@@ -28,8 +28,8 @@ window.NOTEBOOK_GLOSSARY = [
       "1.1.3"
     ],
     "definition": [
-      "A configuration of resources that provides capabilities which can support one or more services.",
-      "Product ဆိုတာ ဝန်ဆောင်မှုတစ်ခု သို့မဟုတ် အများအပြားကို ပံ့ပိုးပေးနိုင်အောင် အရင်းအမြစ်များ ပေါင်းစပ်ထားခြင်း ဖြစ်ပါတယ်။"
+      "An organization's resources configured and designed to offer value to consumers.",
+      "Product ဆိုတာ Consumer အတွက် တန်ဖိုးပေးနိုင်အောင် ဒီဇိုင်းဆွဲ ပေါင်းစပ်စီစဉ်ထားတဲ့ အဖွဲ့အစည်းရဲ့ အရင်းအမြစ်တွေပါ။"
     ],
     "distinction": [
       "Identity platform is a product; users signing in reliably is an enabled outcome.",
@@ -45,8 +45,8 @@ window.NOTEBOOK_GLOSSARY = [
       "1.1.3"
     ],
     "definition": [
-      "An arrangement enabling consumer outcomes without requiring the consumer to manage particular assigned costs and risks.",
-      "Service ဆိုတာ သုံးစွဲသူ လိုချင်တဲ့ Outcome ရအောင် ကူညီပေးပြီး သဘောတူထားတဲ့ စရိတ်နှင့် Risk တချို့ကို သုံးစွဲသူကိုယ်တိုင် စီမံစရာမလိုစေတဲ့ ဝန်ဆောင်မှု ဖြစ်ပါတယ်။"
+      "A way to co-create value by enabling desired consumer outcomes without the consumer having to manage specific costs and risks.",
+      "Service ဆိုတာ Consumer လိုချင်တဲ့ Outcome ရရှိစေပြီး သတ်မှတ်ထားတဲ့ Cost နဲ့ Risk တချို့ကို Consumer ကိုယ်တိုင် စီမံစရာမလိုဘဲ တန်ဖိုးအတူဖန်တီးနိုင်တဲ့ နည်းလမ်းပါ။"
     ],
     "distinction": [
       "A service can reduce some consumer risks while leaving agreed responsibilities with them.",
@@ -62,8 +62,8 @@ window.NOTEBOOK_GLOSSARY = [
       "1.1.3"
     ],
     "definition": [
-      "A product whose capabilities rely on digital technology.",
-      "Digital Product ဆိုတာ Digital Technology အပေါ် အခြေခံသော စွမ်းရည်ပေးနိုင်သည့် Product ဖြစ်ပါတယ်။"
+      "A combination of digital-technology resources designed to offer consumer value.",
+      "Digital Product ဆိုတာ Consumer အတွက် တန်ဖိုးပေးနိုင်အောင် ဒီဇိုင်းဆွဲ ပေါင်းစပ်ထားတဲ့ ဒစ်ဂျစ်တယ်နည်းပညာ အရင်းအမြစ်တွေပါ။"
     ],
     "distinction": [
       "A mobile app is a digital product, not automatically the entire service.",
@@ -78,8 +78,8 @@ window.NOTEBOOK_GLOSSARY = [
       "1.1.3"
     ],
     "definition": [
-      "A service that uses digital products to help consumers achieve outcomes.",
-      "Digital Service ဆိုတာ Digital Product များကို အသုံးချပြီး Consumer ရည်ရွယ်ထားသော Outcome ရစေသည့် ဝန်ဆောင်မှု ဖြစ်ပါတယ်။"
+      "A service that depends entirely or substantially on digital products.",
+      "Digital Service ဆိုတာ Digital Product များကို အပြည့်အဝ သို့မဟုတ် အဓိကအားဖြင့် မှီခိုတဲ့ Service ပါ။"
     ],
     "distinction": [
       "A booking app helps deliver a booking service.",
@@ -116,8 +116,8 @@ window.NOTEBOOK_GLOSSARY = [
       "1.2.4"
     ],
     "definition": [
-      "Tangible resources available for ownership transfer to the consumer.",
-      "Goods ဆိုတာ Consumer ထံ ပိုင်ဆိုင်မှုလွှဲပေးနိုင်တဲ့ မြင်သာထိတွေ့နိုင်သော ပစ္စည်းတွေ ဖြစ်ပါတယ်။"
+      "Tangible resources made available for ownership transfer from provider to consumer, with associated rights and responsibilities transferring when ownership passes.",
+      "Goods ဆိုတာ Provider က Consumer ထံ ပိုင်ဆိုင်မှုလွှဲပေးနိုင်တဲ့ ရုပ်ဝတ္ထုပစ္စည်းတွေပါ။ ပိုင်ဆိုင်မှုလွှဲပြောင်းချိန်မှာ ဆိုင်ရာရပိုင်ခွင့်နဲ့ တာဝန်တွေပါ လွှဲပြောင်းပါတယ်။"
     ],
     "distinction": [
       "An outright purchased monitor differs from rented equipment.",
@@ -237,8 +237,8 @@ window.NOTEBOOK_GLOSSARY = [
       "1.4.11"
     ],
     "definition": [
-      "The ability to meet needs over time while considering environmental, social and economic effects.",
-      "Sustainability ဆိုတာ ပတ်ဝန်းကျင်၊ လူမှုရေးနှင့် စီးပွားရေး သက်ရောက်မှုများကို ထည့်သွင်းစဉ်းစားပြီး ရေရှည်လိုအပ်ချက် ဆက်ဖြည့်နိုင်မှု ဖြစ်ပါတယ်။"
+      "Assurance that a product or service meets ongoing requirements for environmental stewardship, social progress and economic growth.",
+      "Sustainability ဆိုတာ Product သို့မဟုတ် Service က ပတ်ဝန်းကျင်ကို တာဝန်ယူထိန်းသိမ်းရေး၊ လူမှုရေးတိုးတက်မှုနဲ့ စီးပွားရေးဖွံ့ဖြိုးမှုဆိုင်ရာ ဆက်လက်ရှိနေတဲ့ လိုအပ်ချက်တွေကို ဖြည့်ဆည်းနိုင်ကြောင်း စိတ်ချရမှုပါ။"
     ],
     "distinction": [
       "A useful service that wastes energy needs sustainability review.",
@@ -255,8 +255,8 @@ window.NOTEBOOK_GLOSSARY = [
       "1.3.6"
     ],
     "definition": [
-      "The perceived benefit, usefulness and worth of outcomes in the relevant stakeholder context.",
-      "Value ဆိုတာ သက်ဆိုင်သူများက အခြေအနေအလိုက် ရလဒ်၏ အကျိုးကျေးဇူး၊ အသုံးဝင်မှုနှင့် ထိုက်တန်မှုကို ခံယူရခြင်း ဖြစ်ပါတယ်။"
+      "How stakeholders perceive the benefit, usefulness or importance of something.",
+      "Value ဆိုတာ အရာတစ်ခုရဲ့ အကျိုးကျေးဇူး၊ အသုံးဝင်မှု သို့မဟုတ် အရေးပါမှုကို Stakeholder က ခံယူသတ်မှတ်ပုံပါ။"
     ],
     "distinction": [
       "Delivery quantity alone is not value.",
@@ -272,8 +272,8 @@ window.NOTEBOOK_GLOSSARY = [
       "1.3.5"
     ],
     "definition": [
-      "Provider and consumer contribute through agreed responsibilities, use, decisions and feedback to realize value.",
-      "Value Co-creation ဆိုတာ Provider နှင့် Consumer တို့ သဘောတူတာဝန်၊ အသုံးချမှု၊ ဆုံးဖြတ်ချက်နှင့် Feedback တို့တွင် ပါဝင်ပြီး တန်ဖိုးအတူ ရရှိစေခြင်း ဖြစ်ပါတယ်။"
+      "Relevant stakeholders contribute together through their activities and interactions to realize value.",
+      "Value Co-creation ဆိုတာ သက်ဆိုင်ရာ Stakeholder တွေက လုပ်ဆောင်မှုနဲ့ အပြန်အလှန်ဆက်သွယ်မှုတို့မှတစ်ဆင့် တန်ဖိုးအတူ ရရှိစေခြင်းပါ။"
     ],
     "distinction": [
       "A usable app still needs consumer adoption to realize intended benefits.",
@@ -373,8 +373,8 @@ window.NOTEBOOK_GLOSSARY = [
       "1.4.7"
     ],
     "definition": [
-      "The organization that offers and coordinates the service and agreed responsibilities.",
-      "Service Provider ဆိုတာ Service ကို ကမ်းလှမ်းပေးပြီး သဘောတူထားသည့် တာဝန်များအား ညှိနှိုင်းဆောင်ရွက်သူ အဖွဲ့ ဖြစ်ပါတယ်။"
+      "An organization accountable for delivering and supporting services.",
+      "Service Provider ဆိုတာ Service ပေးအပ်မှုနဲ့ ပံ့ပိုးမှုအတွက် တာဝန်ခံတဲ့ အဖွဲ့အစည်းပါ။"
     ],
     "distinction": [
       "Internal IT can provide staff access while consuming hosting from a supplier.",
@@ -390,8 +390,8 @@ window.NOTEBOOK_GLOSSARY = [
       "1.4.8"
     ],
     "definition": [
-      "The organization receiving and using a service, with agreed participation and retained responsibilities.",
-      "Service Consumer ဆိုတာ Service ကို ရယူအသုံးပြုပြီး သဘောတူ ပါဝင်မှုနှင့် ကိုယ်တိုင် ဆက်ယူရမည့် တာဝန်တို့ ရှိသည့် အဖွဲ့ ဖြစ်ပါတယ်။"
+      "An organization that procures and uses services.",
+      "Service Consumer ဆိုတာ Service တွေကို ရယူပြီး အသုံးပြုတဲ့ အဖွဲ့အစည်းပါ။"
     ],
     "distinction": [
       "Receiving a service does not remove every consumer responsibility.",
@@ -506,12 +506,12 @@ window.NOTEBOOK_GLOSSARY = [
       "1.4.3"
     ],
     "definition": [
-      "Supplemental study explanation: the part of service-journey actions visible from a participant's perspective; visibility depends on the arrangement.",
-      "ဖြည့်စွက်လေ့လာချက်အရ Service Journey ထဲမှာ ပါဝင်သူတစ်ဖက်က မြင်နိုင်တဲ့ လုပ်ဆောင်မှုအပိုင်းပါ။ ဘယ်အပိုင်းတွေ မြင်နိုင်သလဲဆိုတာ သက်ဆိုင်ရာ သဘောတူညီချက်နဲ့ အခြေအနေပေါ် မူတည်ပါတယ်။"
+      "The combined aspects of the consumer organization visible to the provider and those of the provider visible to the consumer.",
+      "Band of Visibility ဆိုတာ Provider က မြင်နိုင်တဲ့ Consumer အဖွဲ့အစည်းရဲ့ အပိုင်းတွေနဲ့ Consumer က မြင်နိုင်တဲ့ Provider အဖွဲ့အစည်းရဲ့ အပိုင်းတွေကို ပေါင်းထားတာပါ။"
     ],
     "distinction": [
-      "Provider may see internal queue steps that the consumer cannot see.",
-      "Provider မြင်သော Internal Queue Step များကို Consumer မမြင်နိုင်တာ ဖြစ်နိုင်ပါတယ်။"
+      "A consumer may see request status while the provider sees only agreed aspects of the consumer workflow; neither sees everything.",
+      "Consumer က Request အခြေအနေကို မြင်နိုင်ပြီး Provider က Consumer Workflow ရဲ့ သဘောတူထားသော အပိုင်းတွေကိုသာ မြင်နိုင်ပါတယ်။ ဘယ်ဖက်ကမှ အားလုံးကို မမြင်ရနိုင်ပါ။"
     ]
   },
   {
@@ -523,8 +523,8 @@ window.NOTEBOOK_GLOSSARY = [
       "1.4.11"
     ],
     "definition": [
-      "The extent to which a service meets relevant needs and expectations.",
-      "Service Quality ဆိုတာ ဝန်ဆောင်မှုက သက်ဆိုင်ရာ လိုအပ်ချက်နှင့် မျှော်လင့်ချက်များကို ဘယ်လောက်ဖြည့်ဆည်းပေးနိုင်သလဲ ဆိုတာပါ။"
+      "How adequately the service meets stated and implied needs.",
+      "Service Quality ဆိုတာ ဖော်ပြထားတဲ့နဲ့ အတိအကျမဖော်ပြထားပေမယ့် လိုအပ်တဲ့ အချက်တွေကို Service က ဘယ်လောက် ဖြည့်ဆည်းနိုင်သလဲဆိုတာပါ။"
     ],
     "distinction": [
       "Consider the four quality lenses rather than uptime alone.",
@@ -556,8 +556,8 @@ window.NOTEBOOK_GLOSSARY = [
       "1.4.6"
     ],
     "definition": [
-      "A documented agreement between provider and consumer about required services and quality levels.",
-      "SLA ဆိုတာ Provider နှင့် Consumer တို့ လိုအပ်သော ဝန်ဆောင်မှုနှင့် Quality Level များအပေါ် သဘောတူပြီး မှတ်တမ်းတင်ထားခြင်း ဖြစ်ပါတယ်။"
+      "A documented agreement between the service provider and customer about the agreed level of each service.",
+      "SLA ဆိုတာ Service Provider နဲ့ Customer တို့က Service တစ်ခုစီအတွက် Service Level ကို သဘောတူ မှတ်တမ်းတင်ထားတာပါ။"
     ],
     "distinction": [
       "A dashboard alone is not an agreement.",
@@ -1128,8 +1128,8 @@ window.NOTEBOOK_GLOSSARY = [
       "4.6.3"
     ],
     "definition": [
-      "An ongoing effort to improve products, services, practices and results based on evidence and changing needs.",
-      "Continual Improvement ဆိုတာ Evidence နှင့် ပြောင်းလဲလိုအပ်ချက်အရ Product၊ Service၊ Practice နှင့် ရလဒ်တို့ကို စဉ်ဆက်မပြတ် တိုးတက်စေခြင်း ဖြစ်ပါတယ်။"
+      "Recurring work at every organizational level to meet stakeholder expectations through improvements.",
+      "Continual Improvement ဆိုတာ Stakeholder မျှော်လင့်ချက်တွေ ပြည့်မီစေဖို့ အဖွဲ့အစည်းရဲ့ အဆင့်တိုင်းမှာ ထပ်တလဲလဲ တိုးတက်အောင် ဆောင်ရွက်ခြင်းပါ။"
     ],
     "distinction": [
       "Not only fixing defects; improve what already works as well.",
@@ -1160,8 +1160,8 @@ window.NOTEBOOK_GLOSSARY = [
       "4.4.3"
     ],
     "definition": [
-      "An event is a significant observed change; an incident is an unexpected interruption or reduction in service quality.",
-      "Event ဆိုတာ စောင့်ကြည့်ရာမှ သိရသော အရေးပါပြောင်းလဲမှုပါ။ Incident ဆိုတာ မမျှော်လင့်သော Service ပြတ်တောက်ခြင်း သို့မဟုတ် Quality ကျဆင်းခြင်း ဖြစ်ပါတယ်။"
+      "An event is a change of state significant to management; an incident is an unplanned service interruption or decrease in service quality.",
+      "Event ဆိုတာ စီမံခန့်ခွဲမှုအတွက် အရေးပါသော အခြေအနေပြောင်းလဲမှုပါ။ Incident ဆိုတာ မစီစဉ်ထားတဲ့ Service ပြတ်တောက်မှု သို့မဟုတ် Quality ကျဆင်းမှုပါ။"
     ],
     "distinction": [
       "A CPU warning without impact can be an event only; an unusable portal is an incident.",
@@ -1176,8 +1176,8 @@ window.NOTEBOOK_GLOSSARY = [
       "4.4.4"
     ],
     "definition": [
-      "Testing checks observed behavior; deployment moves components to an environment; release makes them available for intended use.",
-      "Testing က လုပ်ဆောင်ပုံကို စစ်ဆေးပါတယ်။ Deployment က Component ကို Environment သို့ရွှေ့တင်ပါတယ်။ Release က ရည်ရွယ်သူ အသုံးပြုနိုင်စေခြင်း ဖြစ်ပါတယ်။"
+      "Testing checks behavior; deployment moves components into an environment; a release is a version or collection made available for use.",
+      "Testing က လုပ်ဆောင်ပုံ စစ်ဆေးခြင်း၊ Deployment က Component တွေကို Environment ထဲ ရွှေ့ခြင်း၊ Release က အသုံးပြုနိုင်အောင် ပေးထားတဲ့ Version သို့မဟုတ် အစုအဝေးပါ။"
     ],
     "distinction": [
       "Deployed production code with a disabled feature flag is not yet released to intended users.",
@@ -1256,8 +1256,8 @@ window.NOTEBOOK_GLOSSARY = [
       "4.4.6"
     ],
     "definition": [
-      "Engineering practices that sustain reliable operation while enabling appropriate change.",
-      "Site Reliability Engineering ဆိုတာ ယုံကြည်စိတ်ချရစွာ လည်ပတ်နိုင်ပြီး သင့်တော်သော Change များလုပ်နိုင်ရန် အင်ဂျင်နီယာနည်းများ အသုံးချခြင်း ဖြစ်ပါတယ်။"
+      "Applying software engineering to infrastructure and operations to build highly reliable systems that can scale.",
+      "SRE ဆိုတာ အရွယ်အစားတိုးချဲ့နိုင်ပြီး ယုံကြည်စိတ်ချရမှု မြင့်မားတဲ့ System တွေအတွက် Infrastructure နဲ့ Operations မှာ Software Engineering နည်းလမ်းတွေ အသုံးချတာပါ။"
     ],
     "distinction": [
       "SRE can act on observability evidence to improve reliability.",
@@ -1338,8 +1338,8 @@ window.NOTEBOOK_GLOSSARY = [
       "4.4.12"
     ],
     "definition": [
-      "How an organization arranges responsibilities, capabilities, relationships and work to achieve its purpose.",
-      "Operating Model ဆိုတာ အဖွဲ့အစည်းရည်ရွယ်ချက်ရဖို့ တာဝန်၊ စွမ်းရည်၊ ဆက်ဆံရေးနှင့် အလုပ်များကို ဘယ်လိုစီစဉ်ထားသလဲ ဖော်ပြခြင်း ဖြစ်ပါတယ်။"
+      "A conceptual or visual representation of how an organization co-creates value and runs its work.",
+      "Operating Model ဆိုတာ အဖွဲ့အစည်းက တန်ဖိုးဘယ်လို အတူဖန်တီးပြီး လုပ်ငန်းကို ဘယ်လို လည်ပတ်သလဲဆိုတာ အယူအဆ သို့မဟုတ် ပုံပြချက်နဲ့ ဖော်ပြတာပါ။"
     ],
     "distinction": [
       "An organization chart alone is not the operating model.",
@@ -1403,8 +1403,8 @@ window.NOTEBOOK_GLOSSARY = [
       "4.5.6"
     ],
     "definition": [
-      "A CSF is an essential success condition or capability; a metric is a quantitative measure used to evaluate performance.",
-      "CSF ဆိုတာ အောင်မြင်ဖို့ မရှိမဖြစ်အခြေအနေ သို့ စွမ်းရည် ဖြစ်ပါတယ်။ Metric က Performance ကို ကိန်းဂဏန်းဖြင့် တိုင်းတာချက် ဖြစ်ပါတယ်။"
+      "A CSF is a necessary precondition for success; a metric is a measurement or calculation monitored and reported to support management and improvement.",
+      "CSF ဆိုတာ အောင်မြင်ဖို့ ကြိုတင်ပြည့်မီရမယ့် မရှိမဖြစ် အခြေအနေပါ။ Metric ဆိုတာ စီမံခန့်ခွဲမှုနဲ့ တိုးတက်ရေးအတွက် စောင့်ကြည့်ပြီး အစီရင်ခံတဲ့ တိုင်းတာချက် သို့မဟုတ် တွက်ချက်ရလဒ်ပါ။"
     ],
     "distinction": [
       "The capability to restore disrupted services rapidly is a CSF; median restoration duration is a metric that helps assess it.",
@@ -1441,8 +1441,8 @@ window.NOTEBOOK_GLOSSARY = [
       "5.3.3"
     ],
     "definition": [
-      "A specific connected flow of work from demand or opportunity toward a valuable outcome.",
-      "Value Stream ဆိုတာ လိုအပ်ချက် သို့မဟုတ် အခွင့်အလမ်းမှ တန်ဖိုးရှိသော Outcome ရသည်အထိ အလုပ်များ ချိတ်ဆက်စီးဆင်းပုံ ဖြစ်ပါတယ်။"
+      "A connected sequence of work steps that creates and delivers products and services.",
+      "Value Stream ဆိုတာ Product နဲ့ Service များ ဖန်တီးပေးအပ်ဖို့ ချိတ်ဆက်ဆောင်ရွက်တဲ့ အလုပ်အဆင့်တွေပါ။"
     ],
     "distinction": [
       "A request's actual approval, fulfilment and confirmation path is a value stream.",
@@ -1458,8 +1458,8 @@ window.NOTEBOOK_GLOSSARY = [
       "5.1.4"
     ],
     "definition": [
-      "Core streams directly support intended consumer value; enabling streams supply capabilities used by other streams.",
-      "Core Value Stream က Consumer ရည်ရွယ်တန်ဖိုးကို တိုက်ရိုက်ရစေပြီး Enabling Value Stream က အခြား Stream များ လိုအပ်သော စွမ်းရည် ပံ့ပိုးပါတယ်။"
+      "Core streams contribute directly to intended consumer value; enabling streams create value for internal customers and support other streams.",
+      "Core Stream က ရည်ရွယ်ထားတဲ့ Consumer Value ကို တိုက်ရိုက်ပံ့ပိုးပြီး Enabling Stream က အတွင်းပိုင်း Customer များအတွက် တန်ဖိုးဖန်တီးကာ အခြား Stream တွေကို ကူညီပါတယ်။"
     ],
     "distinction": [
       "Procurement may be enabling in a school but core for a procurement service business.",
@@ -1559,8 +1559,8 @@ window.NOTEBOOK_GLOSSARY = [
       "6.1.1"
     ],
     "definition": [
-      "The extent to which an organization is prepared for, adopts, governs and improves AI use responsibly and effectively.",
-      "AI Maturity ဆိုတာ အဖွဲ့အစည်းတစ်ခုက AI အသုံးပြုရန် ပြင်ဆင်ထားမှု၊ လက်တွေ့ကျင့်သုံးမှု၊ တာဝန်ယူကြီးကြပ်မှုနှင့် ဆက်လက်တိုးတက်စေမှုတို့ ဘယ်အတိုင်းအတာထိ ရောက်နေသလဲဆိုတာ ဖော်ပြပါတယ်။"
+      "An organization's ability to use AI consistently, responsibly and effectively.",
+      "AI Maturity ဆိုတာ အဖွဲ့အစည်းက AI ကို တသမတ်တည်း၊ တာဝန်ယူမှုရှိရှိနဲ့ ထိရောက်စွာ အသုံးချနိုင်တဲ့ စွမ်းရည်ပါ။"
     ],
     "distinction": [
       "Six Cs describe capabilities, not six maturity levels.",
@@ -1688,12 +1688,12 @@ window.NOTEBOOK_GLOSSARY = [
       "6.2.2"
     ],
     "definition": [
-      "AI capability to organize and coordinate tasks or actions.",
-      "Coordination ဆိုတာ AI က အလုပ်များ သို့မဟုတ် လုပ်ဆောင်ချက်များကို စီစဉ်ညှိနှိုင်းနိုင်မှု ဖြစ်ပါတယ်။"
+      "AI capability to organize and autonomously carry out connected actions within approved limits.",
+      "Coordination ဆိုတာ AI က ဆက်စပ်လုပ်ဆောင်မှုတွေကို စီစဉ်ညှိနှိုင်းပြီး ခွင့်ပြုနယ်ပယ်အတွင်း ကိုယ်တိုင်ဆောင်ရွက်နိုင်တဲ့ စွမ်းရည်ပါ။"
     ],
     "distinction": [
-      "Arrange approved follow-up tasks within authorization.",
-      "ခွင့်ပြုချက်အတွင်း Approved Follow-up Task များ စီစဉ်တာ ဥပမာပါ။"
+      "An agent carries out approved follow-up steps within its authorized limits; scheduling alone need not imply execution.",
+      "Agent က ခွင့်ပြုထားတဲ့ နယ်ပယ်အတွင်း နောက်ဆက်တွဲ အဆင့်တွေကို ကိုယ်တိုင်လုပ်ပါတယ်။ အချိန်စာရင်းစီစဉ်ရုံနဲ့ အလုပ်ပြီးကြောင်း မဆိုလိုပါ။"
     ]
   },
   {
