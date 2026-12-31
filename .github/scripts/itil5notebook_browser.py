@@ -29,14 +29,72 @@ def ensure_toolbar(page):
     if page.locator(".deskbar").get_attribute("data-hidden")=="true":
         page.locator("#reveal-tools").click()
 
+def check_mind_map(page,expected_id,all_areas=False):
+    drawer=page.locator("#toc")
+    assert drawer.is_visible() and drawer.get_attribute("data-view")=="mind-map"
+    assert drawer.locator(".mind-map-node").count()==7
+    assert drawer.locator(".mind-hub").count()==1
+    assert drawer.locator(".mind-connectors:visible").count()==1
+    assert drawer.locator(".mind-connectors:visible path[data-area]").count()==7
+    assert drawer.locator(".mind-map-node[aria-pressed=true]").count()==1
+    assert drawer.locator(".mind-workspace").evaluate("el=>el.clientHeight>0&&el.scrollWidth<=el.clientWidth+1")
+    assert drawer.locator(".mind-map-node").evaluate_all("els=>els.every(e=>e.getBoundingClientRect().height>=43.9)&&els.every((a,i)=>els.slice(i+1).every(b=>{const x=a.getBoundingClientRect(),y=b.getBoundingClientRect();return x.right<=y.left||y.right<=x.left||x.bottom<=y.top||y.bottom<=x.top}))")
+    plan=page.evaluate("window.NOTEBOOK_CONTENT.plan")
+    selected=next(row[1] for row in plan if row[0]==expected_id)
+    assert drawer.locator(".mind-map-node[aria-pressed=true]").get_attribute("data-area")==str(selected)
+    assert drawer.locator(".mind-objective[aria-current=page]").get_attribute("data-objective")==expected_id
+    expected={row[0] for row in plan if row[1]==selected}
+    assert set(drawer.locator(".mind-objective").evaluate_all("els=>els.map(e=>e.dataset.objective)"))==expected
+    if all_areas:
+        covered=set()
+        for area in range(1,8):
+            drawer.locator(f'.mind-map-node[data-area="{area}"]').click()
+            ids=set(drawer.locator(".mind-objective").evaluate_all("els=>els.map(e=>e.dataset.objective)"))
+            assert ids=={row[0] for row in plan if row[1]==area}
+            assert not covered.intersection(ids)
+            covered.update(ids)
+            assert drawer.locator(".mind-map-node[aria-pressed=true]").get_attribute("data-area")==str(area)
+        assert covered=={row[0] for row in plan} and len(covered)==95
+    assert page.locator(".spread").get_attribute("data-objective")==expected_id
+
 with sync_playwright() as p:
     engine=os.environ.get("NOTEBOOK_BROWSER","chromium")
     browser=getattr(p,engine).launch()
+    # Single canonical-content audit per browser, separate from viewport interaction checks.
+    content_ctx=browser.new_context()
+    content_page=content_ctx.new_page()
+    content_page.goto(url+"?v=26")
+    consistency=content_page.evaluate("""()=>{
+ const c=window.NOTEBOOK_CONTENT,plan=new Map(c.plan.map(r=>[r[0],r[2]]));
+ const setMatches=ids=>new Set(ids).size===plan.size&&ids.every(id=>plan.has(id));
+ const uniqueMatches=ids=>ids.length===plan.size&&setMatches(ids);
+ const sequence=(a,b)=>Array.isArray(a)&&Array.isArray(b)&&a.length===b.length&&a.every((id,i)=>id===b[i]);
+ const focus=[...window.NOTEBOOK_EXAM_CATEGORY4,...window.NOTEBOOK_EXAM_OTHER];
+ const recaps=window.NOTEBOOK_MODULE_RECAPS.recaps,overviews=window.NOTEBOOK_MODULE_VISUALS;
+ const glossary=window.NOTEBOOK_GLOSSARY,core=glossary.filter(r=>r.scope==="core");
+ const casebook=window.NOTEBOOK_CASEBOOK,caseQuestions=casebook.flatMap(m=>m.questions);
+ const extraQuestions=window.NOTEBOOK_OBJECTIVE_QUESTIONS;
+ return {
+  plan:c.plan.length===95&&plan.size===95,
+  chapters:c.chapters.length===10&&new Set(c.chapters.map(r=>r[0])).size===10&&uniqueMatches(c.chapters.flatMap(r=>r[3])),
+  notes:uniqueMatches(c.notes.map(r=>r[0])),
+  deep:uniqueMatches(window.NOTEBOOK_DEEP_LESSONS.map(r=>r[0])),
+  focus:uniqueMatches(focus.map(r=>r[0]))&&focus.every(r=>r[1]===plan.get(r[0])),
+  recaps:recaps.length===c.chapters.length&&new Set(recaps.map(r=>r[0])).size===c.chapters.length&&c.chapters.every(chapter=>sequence(recaps.find(r=>r[0]===chapter[0])?.[3],chapter[3])),
+  overviews:overviews.length===c.chapters.length&&new Set(overviews.map(r=>r.module)).size===c.chapters.length&&c.chapters.every(chapter=>sequence(overviews.find(r=>r.module===chapter[0])?.objectives,chapter[3])),
+  objectiveVisuals:c.visuals.length===36&&setMatches(c.visuals.flatMap(r=>r.objectives)),
+  glossary:glossary.length===108&&core.length===102&&setMatches(core.flatMap(r=>r.objectives))&&glossary.every(r=>r.objectives.every(id=>plan.has(id))),
+  learningChecks:caseQuestions.length===40&&extraQuestions.length===55&&uniqueMatches([...caseQuestions,...extraQuestions].map(q=>q[0]))&&casebook.every(m=>m.questions.every(q=>c.chapters.find(ch=>ch[0]===m.module)?.[3].includes(q[0])))
+ };
+}""")
+    assert consistency and all(consistency.values()),consistency
+    print("canonical content consistency PASS: "+", ".join(consistency),flush=True)
+    content_ctx.close()
     for width,height in [(320,640),(390,844),(768,1024),(844,390),(1024,768),(1366,900)]:
         ctx=browser.new_context(viewport={"width":width,"height":height},reduced_motion="reduce")
         page=ctx.new_page(); errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
-        page.goto(url+"?v=25")
-        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="25"
+        page.goto(url+"?v=26")
+        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="26"
         if engine=="chromium":
             page.evaluate("navigator.serviceWorker.ready")
             page.wait_for_function("navigator.serviceWorker.controller !== null")
@@ -59,6 +117,31 @@ with sync_playwright() as p:
         a,b=page.locator(".lesson").bounding_box(),page.locator(".recall").bounding_box()
         assert (abs(a["x"]-b["x"])<1 and b["y"]>=a["y"]+a["height"]-1) if width<height else (b["x"]>a["x"] and abs(a["y"]-b["y"])<1)
         page.screenshot(path=f"notebook-qa/reader-{width}.png")
+        # Concept navigation uses the actual syllabus IDs, not parallel page numbering.
+        before_map=page.evaluate("localStorage.getItem('itil5-notebook-v1')")
+        page.locator(".mind-map-reader").click()
+        check_mind_map(page,"1.1.2")
+        page.screenshot(path=f"notebook-qa/mind-map-{width}.png")
+        if width==320: check_mind_map(page,"1.1.2",True)
+        area4=page.locator('.mind-map-node[data-area="4"]')
+        area4.click()
+        if width<760 or height<520:
+            assert page.locator(".mind-detail-title").evaluate("el=>el===document.activeElement")
+            page.locator(".mind-return").click()
+            assert area4.evaluate("el=>el===document.activeElement")
+        # Keyboard activation retains the branch focus rather than scrolling the detail away.
+        area4.focus();page.keyboard.press("Enter")
+        assert area4.evaluate("el=>el===document.activeElement")
+        assert area4.get_attribute("aria-pressed")=="true"
+        assert page.evaluate("localStorage.getItem('itil5-notebook-v1')")==before_map
+        page.locator('.mind-objective[data-objective="4.1.1"]').click()
+        assert not page.locator("#toc").is_visible()
+        assert page.locator(".spread").get_attribute("data-objective")=="4.1.1"
+        page.locator(".mind-map-reader").click()
+        check_mind_map(page,"4.1.1")
+        page.locator('.mind-map-node[data-area="1"]').click()
+        page.locator('.mind-objective[data-objective="1.1.2"]').click()
+        assert page.locator(".spread").get_attribute("data-objective")=="1.1.2"
         ensure_toolbar(page)
         page.locator("#tools button").first.click()
         page.locator(".timed-access").click()
@@ -95,8 +178,18 @@ with sync_playwright() as p:
         assert page.locator("html").get_attribute("data-theme")=="night"
         assert page.locator('[data-theme="night"].paper-tag').get_attribute("aria-pressed")=="true"
         assert page.locator("#toc").is_visible()
-        assert "Notebook v25" in page.locator(".release-label").inner_text()
+        assert "Notebook v26" in page.locator(".release-label").inner_text()
         assert page.locator(".chapter").count()==10
+        page.locator(".mind-map-access").click()
+        check_mind_map(page,"1.1.3")
+        assert page.locator("#toc .mind-detail-title").inner_text()!="Core terms and relationships"
+        page.locator(".mind-related-link").first.click()
+        assert page.locator(".mind-map-node[aria-pressed=true]").get_attribute("data-area")=="2"
+        assert page.locator(".mind-detail-title").inner_text()!="Four dimensions"
+        assert page.locator("#toc .mind-objective").count()==5
+        page.locator(".mind-map-back").click()
+        assert page.locator(".mind-map-access").is_visible() and page.locator(".chapter").count()==10
+        assert page.locator(".mind-map-access").evaluate("el=>el===document.activeElement")
         page.locator(".clinic-access").click()
         clinic_data=page.evaluate("window.NOTEBOOK_PRECISION_CLINIC")
         assert len(clinic_data)==16 and len({r["id"] for r in clinic_data})==len(clinic_data)
@@ -230,7 +323,7 @@ with sync_playwright() as p:
         if engine=="chromium":
             page.evaluate("navigator.serviceWorker.ready")
             page.wait_for_function("navigator.serviceWorker.controller !== null")
-            assert page.evaluate("async()=>{const c=await caches.open('itil5notebook-shell-v25');return (await c.keys()).length===27}")
+            assert page.evaluate("async()=>{const c=await caches.open('itil5notebook-shell-v26');return (await c.keys()).length===28}")
             ctx.set_offline(True)
         page.reload()
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
@@ -239,6 +332,10 @@ with sync_playwright() as p:
         assert page.evaluate("JSON.parse(localStorage.getItem('svc-learning-public-v1')).history[0]")==123
         assert page.evaluate("JSON.parse(localStorage.getItem('itil5-notebook-exam-focus-v1'))['1.1.3']")== "review"
         assert set(page.evaluate("Object.keys(JSON.parse(localStorage.getItem('itil5-notebook-v1')))"))=={"id","lang","theme"}
+        page.locator(".mind-map-reader").click()
+        check_mind_map(page,"1.1.4")
+        page.locator(".mind-map-close").click()
+        assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
         ensure_toolbar(page)
         page.locator("#tools button").first.click()
         page.locator(".toc-search").fill("5.3.1")
@@ -288,7 +385,7 @@ with sync_playwright() as p:
         ctx.close();print(engine,width,height,"PASS including value-stream lab",flush=True)
     # All ten module recap entry points, both languages and no interference with objective search.
     ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
-    page=ctx.new_page();page.goto(url+"?v=25")
+    page=ctx.new_page();page.goto(url+"?v=26")
     assert page.evaluate("""()=>{const c=window.NOTEBOOK_CASEBOOK,plan=window.NOTEBOOK_CONTENT.plan,by=new Map(plan.map(p=>[p[0],p[1]])),qs=c.flatMap(x=>x.questions),w=[12,4,4,16,2,1,1];return c.length===10&&qs.length===40&&w.every((n,i)=>qs.filter(q=>by.get(q[0])===i+1).length===n)&&new Set(qs.map(q=>q[1][0])).size===40}""")
     assert page.evaluate("""()=>{const r=window.NOTEBOOK_MODULE_RECAPS;return r.recaps.length===10&&r.recaps.reduce((n,x)=>n+x[4].length,0)===25&&new Set(r.recaps.flatMap(x=>x[3])).size===95&&r.enrichment.length===9&&r.lifecycle.length===10&&r.practice.reduce((n,x)=>n+x[2].length,0)===34&&r.activities.length===2}""")
     assert page.evaluate("""()=>{const c=window.NOTEBOOK_CASEBOOK;return c.length===10&&c.reduce((n,r)=>n+r.questions.length,0)===40}""")
@@ -540,7 +637,7 @@ with sync_playwright() as p:
     ctx.close()
     # Actual idle auto-hide and reveal control; keep keyboard and pointer entry available.
     ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
-    page=ctx.new_page();page.goto(url+"?v=25")
+    page=ctx.new_page();page.goto(url+"?v=26")
     page.wait_for_function("document.querySelector('.deskbar').dataset.hidden==='true'",timeout=10000)
     assert page.locator("#reveal-tools").is_visible()
     assert not page.locator(".deskbar").is_visible()
@@ -667,7 +764,7 @@ with sync_playwright() as p:
 
     # Independent timed engine: all 80 data rows; real UI starts, reload, result and wall-clock expiry.
     ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
-    page=ctx.new_page();page.goto(url+"?v=25")
+    page=ctx.new_page();page.goto(url+"?v=26")
     forms=page.evaluate("window.NOTEBOOK_TIMED_FORMS")
     plan=page.evaluate("window.NOTEBOOK_CONTENT.plan")
     lookup={r[0]:r for r in plan}
@@ -949,18 +1046,18 @@ with sync_playwright() as p:
         page.reload();assert page.locator("#old-shell").is_visible()
         legacy=False
         # This query must bypass the old cached index and versioned JS/CSS must bypass old assets.
-        page.goto(url+"?v=25")
-        page.wait_for_function("""async()=>{const keys=await caches.keys();return keys.includes('itil5notebook-shell-v25')&&!keys.includes('itil5notebook-shell-v3')}""")
+        page.goto(url+"?v=26")
+        page.wait_for_function("""async()=>{const keys=await caches.keys();return keys.includes('itil5notebook-shell-v26')&&!keys.includes('itil5notebook-shell-v3')}""")
         # Cache deletion precedes clients.claim; wait for the actual controlling worker's response.
-        page.wait_for_function("""()=>new Promise(resolve=>{const worker=navigator.serviceWorker.controller;if(!worker){resolve(false);return}const channel=new MessageChannel();const timer=setTimeout(()=>{channel.port1.close();resolve(false)},250);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data.release==='25')};worker.postMessage({type:'notebook-version'},[channel.port2])})""")
+        page.wait_for_function("""()=>new Promise(resolve=>{const worker=navigator.serviceWorker.controller;if(!worker){resolve(false);return}const channel=new MessageChannel();const timer=setTimeout(()=>{channel.port1.close();resolve(false)},250);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data.release==='26')};worker.postMessage({type:'notebook-version'},[channel.port2])})""")
         page.wait_for_load_state("load")
-        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="25"
+        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="26"
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
         assert page.locator("html").get_attribute("data-theme")=="night"
         assert page.locator(".reader-dock,.binding").count()==0
         assert page.locator(".leaf").first.evaluate("el=>getComputedStyle(el).fontFamily").lower().find("system-ui")>=0
         page.goto(url);assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
-        ctx.set_offline(True);page.goto(url+"?v=25")
+        ctx.set_offline(True);page.goto(url+"?v=26")
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
         ensure_toolbar(page)
         page.locator("#tools button").first.click();page.locator(".glossary-access").click()
@@ -1039,7 +1136,7 @@ with sync_playwright() as p:
         target=first_clinic.locator(".recap-objective-link").first.inner_text()
         first_clinic.locator(".recap-objective-link").first.click()
         assert page.locator(".spread").get_attribute("data-objective")==target and page.locator(".precision-clinic").count()==1
-        print("chromium stale v3 install → versioned v25 → offline glossary + atlas + deep lesson + objective practice + timed history + applied exercises + precision clinic PASS",flush=True)
+        print("chromium stale v3 install → versioned v26 → offline glossary + atlas + deep lesson + objective practice + timed history + applied exercises + precision clinic PASS",flush=True)
         ctx.close()
     browser.close()
 server.shutdown()
