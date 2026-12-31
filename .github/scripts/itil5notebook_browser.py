@@ -294,11 +294,15 @@ with sync_playwright() as p:
     assert guide.get_attribute("open") is not None
     count_note=guide.locator("p").first.text_content()
     assert "95/95" in count_note and "95 objective checks in total (40 module casebook questions + 55 supplemental checks)" in count_note and "three separate 40-question" in count_note
-    assert guide.locator(".readiness-link").get_attribute("href")=="/ITIL-learn/"
+    assert guide.locator("a[href*='ITIL-learn']").count()==0
+    assert guide.locator(".readiness-guide-timed").inner_text()=="Open Notebook timed practice"
     assert guide.locator(".readiness-steps li").count()==3
     assert guide.evaluate("el=>el.scrollWidth<=el.clientWidth+1")
-    guide.locator(":scope > summary").press("Enter")
-    assert guide.get_attribute("open") is None
+    guide.locator(".readiness-guide-timed").click()
+    assert ready_page.locator("#timed-practice").is_visible()
+    assert ready_page.locator(".timed-form").count()==3
+    ready_page.locator(".timed-close").click()
+    ensure_toolbar(ready_page);ready_page.locator("#tools button").first.click();ready_page.locator(".readiness-access").click()
     assert "No completed timed attempts yet" in ready_page.locator(".readiness-native").inner_text()
     assert ready_page.locator(".readiness-area").count()==0
     assert "No eligible mapped gaps yet" in ready_page.locator(".readiness-targeted").inner_text()
@@ -341,6 +345,7 @@ with sync_playwright() as p:
     count_note=guide.locator("p").first.text_content()
     assert "၉၅/၉၅" in count_note and "Module Casebook မေးခွန်း ၄၀" in count_note and "Objective Check ၅၅" in count_note and "စုစုပေါင်း ၉၅" in count_note and "မေးခွန်း ၄၀ စီပါသော" in count_note
     assert guide.locator(".readiness-steps li").count()==3 and guide.evaluate("el=>el.scrollWidth<=el.clientWidth+1")
+    assert guide.locator(".readiness-guide-timed").inner_text()=="Notebook အချိန်သတ်မှတ် လေ့ကျင့်မှု ဖွင့်ရန်" and guide.locator("a[href*='ITIL-learn']").count()==0
     guide.locator(":scope > summary").click()
     print(engine,"readiness study guide belongs only in dedicated reference / 95 checks + 120 timed / bilingual keyboard/mobile PASS",flush=True)
     assert "မြန်မာစမ်းသပ် မှတ်စု" in ready_page.locator(".readiness-gap[data-objective='4.2.9']").inner_text()
