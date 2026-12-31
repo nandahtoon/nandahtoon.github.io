@@ -768,8 +768,8 @@ const wordingDrills=[
   ],
   [
    [
-    "Transfer of goods",
-    "Goods လွှဲပြောင်းမှု"
+    "Goods (ownership available for transfer)",
+    "Goods (ပိုင်ဆိုင်မှုလွှဲပေးနိုင်သော ပစ္စည်း)"
    ],
    [
     "Access to resources",
@@ -778,8 +778,8 @@ const wordingDrills=[
   ],
   1,
   [
-   "The consumer can use the item but does not receive ownership; goods require tangible ownership transfer.",
-   "Consumer က ပစ္စည်းကို သုံးနိုင်သော်လည်း မပိုင်ဆိုင်ပါ။ Goods ဆိုသည်မှာ ရုပ်ဝတ္ထုပစ္စည်း ပိုင်ဆိုင်မှု လွှဲပြောင်းခြင်းဖြစ်သည်။"
+   "The consumer receives authorized use, not ownership. Goods are tangible resources available for ownership transfer; the projector is provided as access here.",
+   "Consumer က ပိုင်ဆိုင်မှုမရဘဲ သုံးခွင့်ရပါတယ်။ Goods က ပိုင်ဆိုင်မှုလွှဲပေးနိုင်တဲ့ ရုပ်ဝတ္ထုပစ္စည်းဖြစ်ပြီး ဒီ Projector ကိုတော့ Access အဖြစ် ပေးထားပါတယ်။"
   ],
   "1.2.2"
  ],
@@ -967,8 +967,8 @@ const wordingDrills=[
  ],
  [
   [
-   "A school wants to evaluate how well needs and strategic direction were established before designing a new portal. Its measure is the proportion of roadmap priorities reflecting needs confirmed with teachers.",
-   "ကျောင်းက Portal အသစ် Design မစမီ လိုအပ်ချက်နှင့် မဟာဗျူဟာဦးတည်ချက် မည်မျှကောင်းစွာ သတ်မှတ်ခဲ့သည်ကို အကဲဖြတ်လိုသည်။ ဆရာများနှင့် အတည်ပြုထားသော လိုအပ်ချက်ကို Roadmap ဦးစားပေးချက်များ မည်မျှထင်ဟပ်ကြောင်း တိုင်းတာသည်။"
+   "A school evaluates its recent work investigating needs and strategic direction for a new portal. Its measure is the proportion of roadmap priorities reflecting needs confirmed with teachers.",
+   "ကျောင်းက Portal အသစ်အတွက် လိုအပ်ချက်နဲ့ မဟာဗျူဟာဦးတည်ချက် စုံစမ်းသုံးသပ်ထားမှုကို အကဲဖြတ်ပါတယ်။ ဆရာများနှင့် အတည်ပြုထားသော လိုအပ်ချက်ကို Roadmap ဦးစားပေးချက်များ မည်မျှထင်ဟပ်ကြောင်း တိုင်းတာသည်။"
   ],
   [
    "needs confirmed with teachers",
@@ -986,8 +986,8 @@ const wordingDrills=[
   ],
   1,
   [
-   "Discover measures validated needs and direction. Design evidence would assess whether a proposed capability meets those needs.",
-   "Discover က အတည်ပြုလိုအပ်ချက်နှင့် ဦးတည်ချက်ကို တိုင်းတာသည်။ Design အထောက်အထားက အဆိုပြုစွမ်းဆောင်နိုင်ရည်သည် ထိုလိုအပ်ချက်များနှင့် ကိုက်ညီမှုကို ဆန်းစစ်သည်။"
+   "This is a measure of Discover effectiveness, not an activity itself. Design evidence would assess whether a proposed capability meets needs; activities can recur in context.",
+   "ဒါက Discover ထိရောက်မှုကို တိုင်းတာတဲ့ Metric ပါ။ Activity ကိုယ်တိုင် မဟုတ်ပါ။ Design အထောက်အထားက အဆိုပြုစွမ်းရည် လိုအပ်ချက်ကိုက်ညီမှုကို စစ်ပြီး Activity များကို အခြေအနေလိုအပ်သလို ပြန်ဆောင်ရွက်နိုင်ပါတယ်။"
   ],
   "4.4.11"
  ],
@@ -1253,7 +1253,7 @@ function fillToc(){
     fullscreen.classList.add("drawer-action");extras.append(fullscreen);
   }
   const sources=button(t("About","အကြောင်း"),()=>{const panel=list.querySelector(".toc-about");if(!panel)return;panel.open=true;const summary=panel.querySelector("summary");summary.focus({preventScroll:true});summary.scrollIntoView({block:"start",inline:"nearest",behavior:"auto"})},"source-access");extras.append(sources);
-  extras.append(node("small","release-label","Notebook v41 · Exam readiness"));
+  extras.append(node("small","release-label","Notebook v42 · Exam readiness"));
   toc.append(extras);fill();
 }
 function showToc(){
