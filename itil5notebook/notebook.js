@@ -768,8 +768,8 @@ const wordingDrills=[
   ],
   [
    [
-    "Goods (ownership available for transfer)",
-    "Goods (ပိုင်ဆိုင်မှုလွှဲပေးနိုင်သော ပစ္စည်း)"
+    "Transfer of goods (ownership passes)",
+    "Goods ပိုင်ဆိုင်မှုလွှဲပြောင်းခြင်း"
    ],
    [
     "Access to resources",
