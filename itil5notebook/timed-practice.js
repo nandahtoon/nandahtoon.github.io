@@ -4,23 +4,24 @@
  const forms=window.NOTEBOOK_TIMED_FORMS,plan=window.NOTEBOOK_CONTENT?.plan||[],byId=new Map(plan.map(r=>[r[0],r]));
  const weights=[12,4,4,16,2,1,1],areas=["Core terms and relationships","Four dimensions","Product/service lifecycle","Value system and principles","Value stream management","AI and governance","Complementary frameworks"];
  const validForm=(label,rows)=>Array.isArray(rows)&&rows.length===40&&new Set(rows.map(q=>q?.id)).size===40&&new Set(rows.map(q=>q?.objective)).size===40&&new Set(rows.map(q=>q?.stem)).size===40&&rows.every(q=>q&&typeof q.id==="string"&&q.id.startsWith(label+"-")&&byId.has(q.objective)&&q.bl===byId.get(q.objective)[2]&&typeof q.stem==="string"&&q.stem.trim()&&Array.isArray(q.options)&&q.options.length===4&&new Set(q.options).size===4&&q.options.every(x=>typeof x==="string"&&x.trim())&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4&&Array.isArray(q.rationales)&&q.rationales.length===4&&q.rationales.every(a=>Array.isArray(a)&&a.length===2&&a.every(x=>typeof x==="string"&&x.trim())))&&weights.every((w,i)=>rows.filter(q=>byId.get(q.objective)[1]===i+1).length===w)&&rows.filter(q=>q.bl===1).length===16&&rows.filter(q=>q.bl===2).length===24;
- const ready=!!forms&&validForm("A",forms.A)&&validForm("B",forms.B)&&new Set([...forms.A,...forms.B].map(q=>q.id)).size===80&&new Set([...forms.A,...forms.B].map(q=>q.stem.trim().toLowerCase())).size===80;
+ const formLabels=["A","B","C"];
+ const ready=!!forms&&formLabels.every(label=>validForm(label,forms[label]))&&new Set(formLabels.flatMap(label=>forms[label]).map(q=>q.id)).size===120&&new Set(formLabels.flatMap(label=>forms[label]).map(q=>q.stem.trim().toLowerCase())).size===120;
  const key="itil5-notebook-timed-v1",duration=60*60*1000;
  const panel=document.getElementById("timed-practice");
  const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
  const put=(n,...children)=>{n.append(...children);return n};
  const btn=(txt,fn,cls="")=>{const n=el("button",cls,txt);n.type="button";n.addEventListener("click",fn);return n};
  const hash=s=>{let h=2166136261;for(const ch of s)h=Math.imul(h^ch.charCodeAt(0),16777619)>>>0;return h};
- const fingerprint=ready?{A:hash(JSON.stringify(forms.A)),B:hash(JSON.stringify(forms.B))}:{};
+ const fingerprint=ready?Object.fromEntries(formLabels.map(label=>[label,hash(JSON.stringify(forms[label]))])):{};
  const permute=(values,seed,salt)=>{const items=[...values];let x=(seed^hash(salt))>>>0;for(let i=items.length-1;i>0;i--){x=(x+0x6d2b79f5)>>>0;let z=x;z=Math.imul(z^(z>>>15),z|1);z^=z+Math.imul(z^(z>>>7),z|61);const j=((z^(z>>>14))>>>0)%(i+1);[items[i],items[j]]=[items[j],items[i]]}return items};
  const questions=s=>permute(forms[s.form],s.seed,"question-order");
  const options=(s,q)=>permute([0,1,2,3],s.seed,q.id);
  const validCount=n=>Number.isInteger(n)&&n>=0;
  const historyLimit=12;
- const fresh=()=>({revision:2,counts:{A:{started:0,completed:0},B:{started:0,completed:0}},session:null,history:[]});
- const getCounts=raw=>{const counts=fresh().counts;for(const f of ["A","B"]){const x=raw?.counts?.[f];if(validCount(x?.started)&&validCount(x?.completed)&&x.completed<=x.started)counts[f]={started:x.started,completed:x.completed}}return counts};
+ const fresh=()=>({revision:2,counts:Object.fromEntries(formLabels.map(label=>[label,{started:0,completed:0}])),session:null,history:[]});
+ const getCounts=raw=>{const counts=fresh().counts;for(const f of formLabels){const x=raw?.counts?.[f];if(validCount(x?.started)&&validCount(x?.completed)&&x.completed<=x.started)counts[f]={started:x.started,completed:x.completed}}return counts};
  const validSession=s=>{
-  if(!ready||!s||!["A","B"].includes(s.form)||s.fingerprint!==fingerprint[s.form]||typeof s.token!=="string"||!Number.isInteger(s.seed)||s.seed<0||s.seed>0xffffffff||!Number.isFinite(s.startedAt)||s.deadline!==s.startedAt+duration||!Number.isInteger(s.current)||s.current<0||s.current>=40||!["active","submitted"].includes(s.status)||typeof s.previouslyExposed!=="boolean"||!Number.isInteger(s.priorCompleted)||s.priorCompleted<0)return false;
+  if(!ready||!s||!formLabels.includes(s.form)||s.fingerprint!==fingerprint[s.form]||typeof s.token!=="string"||!Number.isInteger(s.seed)||s.seed<0||s.seed>0xffffffff||!Number.isFinite(s.startedAt)||s.deadline!==s.startedAt+duration||!Number.isInteger(s.current)||s.current<0||s.current>=40||!["active","submitted"].includes(s.status)||typeof s.previouslyExposed!=="boolean"||!Number.isInteger(s.priorCompleted)||s.priorCompleted<0)return false;
   const ids=new Set(forms[s.form].map(q=>q.id));
   if(!s.answers||!s.flags||Object.keys(s.answers).some(id=>!ids.has(id)||!Number.isInteger(s.answers[id])||s.answers[id]<0||s.answers[id]>3)||Object.keys(s.flags).some(id=>!ids.has(id)||s.flags[id]!==true))return false;
   return s.status==="active"||(Number.isFinite(s.finishedAt)&&s.finishedAt>=s.startedAt&&["manual","expired"].includes(s.reason));
@@ -43,7 +44,7 @@
  function validHistory(r){
   const s=r?.session,e=r?.evidence;
   // Older source fingerprints keep their recorded evidence but cannot show current answer explanations.
-  if(!s||s.status!=="submitted"||!["A","B"].includes(s.form)||typeof s.token!=="string"||!Number.isInteger(s.seed)||s.seed<0||s.seed>0xffffffff||!Number.isFinite(s.startedAt)||s.deadline!==s.startedAt+duration||!Number.isFinite(s.finishedAt)||s.finishedAt<s.startedAt||s.finishedAt>s.deadline||!["manual","expired"].includes(s.reason)||typeof s.previouslyExposed!=="boolean"||!validCount(s.priorCompleted)||!s.answers||!s.flags||!Array.isArray(e)||e.length!==40||new Set(e.map(x=>x?.id)).size!==40||new Set(e.map(x=>x?.objective)).size!==40)return false;
+  if(!s||s.status!=="submitted"||!formLabels.includes(s.form)||typeof s.token!=="string"||!Number.isInteger(s.seed)||s.seed<0||s.seed>0xffffffff||!Number.isFinite(s.startedAt)||s.deadline!==s.startedAt+duration||!Number.isFinite(s.finishedAt)||s.finishedAt<s.startedAt||s.finishedAt>s.deadline||!["manual","expired"].includes(s.reason)||typeof s.previouslyExposed!=="boolean"||!validCount(s.priorCompleted)||!s.answers||!s.flags||!Array.isArray(e)||e.length!==40||new Set(e.map(x=>x?.id)).size!==40||new Set(e.map(x=>x?.objective)).size!==40)return false;
   const ids=new Set(e.map(x=>x.id));
   if(Object.keys(s.answers).some(id=>!ids.has(id))||Object.keys(s.flags).some(id=>!ids.has(id)||s.flags[id]!==true))return false;
   return e.every(x=>x&&typeof x.id==="string"&&x.id.startsWith(s.form+"-")&&typeof x.objective==="string"&&Number.isInteger(x.category)&&x.category>=1&&x.category<=7&&[1,2].includes(x.bl)&&Number.isInteger(x.correct)&&x.correct>=0&&x.correct<4&&(x.selected===null||Number.isInteger(x.selected)&&x.selected>=0&&x.selected<4)&&typeof x.flagged==="boolean"&&x.selected===(s.answers[x.id]??null)&&x.flagged===!!s.flags[x.id])&&weights.every((w,i)=>e.filter(x=>x.category===i+1).length===w)&&e.filter(x=>x.bl===1).length===16&&JSON.stringify(r.summary)===JSON.stringify(summarize(e));
@@ -58,19 +59,19 @@
  function finish(s,reason){if(s.status!=="active")return;s.status="submitted";s.finishedAt=reason==="expired"?s.deadline:Math.max(s.startedAt,Math.min(Date.now(),s.deadline));s.reason=reason;record.counts[s.form].completed++;archive(s);persist();confirmation="";view="auto"}
  function expire(){const s=record.session;if(s?.status==="active"&&Date.now()>=s.deadline){finish(s,"expired");return true}return false}
  function mutate(token,fn,move=false){const s=current(token);if(!s){confirmation="";view="auto";render();return}if(!expire()&&s.status==="active"){fn(s);persist()}render(move)}
- function start(form){if(!ready||!read()||record.session?.status==="active")return;const now=Date.now(),seed=crypto.getRandomValues(new Uint32Array(1))[0],token=now.toString(36)+"-"+seed.toString(36),prior=record.counts[form];const s={form,seed,token,fingerprint:fingerprint[form],startedAt:now,deadline:now+duration,current:0,answers:{},flags:{},status:"active",previouslyExposed:prior.started>0,priorCompleted:prior.completed};record.counts[form].started++;record.session=s;if(!persist()){record.session=null;render();return}view="auto";confirmation="";render(true)}
+ function start(form){if(!ready||!formLabels.includes(form)||!read()||record.session?.status==="active")return;const now=Date.now(),seed=crypto.getRandomValues(new Uint32Array(1))[0],token=now.toString(36)+"-"+seed.toString(36),prior=record.counts[form];const s={form,seed,token,fingerprint:fingerprint[form],startedAt:now,deadline:now+duration,current:0,answers:{},flags:{},status:"active",previouslyExposed:prior.started>0,priorCompleted:prior.completed};record.counts[form].started++;record.session=s;if(!persist()){record.session=null;render();return}view="auto";confirmation="";render(true)}
  function submit(token){const s=current(token);if(!s||s.status!=="active"){render();return}finish(s,Date.now()>=s.deadline?"expired":"manual");render(true)}
  function discard(token){const s=current(token);if(!s||s.status!=="active"){render();return}if(expire()){render();return}record.session=null;persist();confirmation="";view="auto";render(true)}
  function statusText(s){const n=Math.max(0,Math.ceil((s.deadline-Date.now())/1000));return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")}
  function header(title){const h=el("h2","",title);h.id="timed-title";h.tabIndex=-1;return put(el("header","timed-head"),h,btn("Close",()=>panel.close(),"timed-close"))}
  function message(text){return el("p","timed-note",text)}
  function menu(){
-  const content=put(el("section","timed-menu"),el("h3","","Two original practice forms"),message("40 English questions · 60 minutes · closed-book practice. Official pass threshold: 26/40. Personal stretch goal: 40/40 with no flagged uncertainty. These are independently authored forms, not official exam papers or a guarantee."));
+  const content=put(el("section","timed-menu"),el("h3","","Three original practice forms"),message("40 English questions · 60 minutes · closed-book practice. Official pass threshold: 26/40. Personal stretch goal: 40/40 with no flagged uncertainty. These are independently authored forms, not official exam papers or a guarantee."));
   content.append(btn("Completed practice history ("+record.history.length+")",()=>{view="history";selectedHistory=null;render(true)},"timed-history-access"));
   if(!record.history.length)content.append(studySession());
   content.append(message("Leave all notes closed. The timer continues when you leave, reload or close this app. It uses this device's wall clock and is not a proctored exam. Exposure is tracked only in this browser."));
   if(record.session?.status==="submitted"){content.append(btn("Open last result",()=>{view="auto";render(true)},"timed-last-result"))}
-  for(const form of ["A","B"]){const counts=record.counts[form],card=put(el("section","timed-form"),el("h3","","Form "+form),message(counts.started?"Previously opened here: "+counts.started+" start(s), "+counts.completed+" completed. A repeat score is not fresh readiness evidence.":"Not previously started in this browser. This does not prove that questions are unseen."),btn("Start Form "+form,()=>start(form),"timed-form-start"));card.dataset.form=form;if(!storageOK)card.querySelector("button").disabled=true;content.append(card)}
+  for(const form of formLabels){const counts=record.counts[form],card=put(el("section","timed-form"),el("h3","","Form "+form),message(counts.started?"Previously opened here: "+counts.started+" start(s), "+counts.completed+" completed. A repeat score is not fresh readiness evidence.":"Not previously started in this browser. This does not prove that questions are unseen."),btn("Start Form "+form,()=>start(form),"timed-form-start"));card.dataset.form=form;if(!storageOK)card.querySelector("button").disabled=true;content.append(card)}
   return content;
  }
  function confirmationBox(s,kind){
@@ -162,8 +163,8 @@
    list.append(item);
   }
   panel.append(list,message(t("One short session: read the linked note, close it and retrieve the idea, try its independent check, explain why the alternatives are wrong, then revisit after a break or on a later day. Revisit the other syllabus areas too.","လေ့လာချိန်တိုတစ်ကြိမ်တွင် ချိတ်ထားသော မှတ်စုဖတ်၊ ပိတ်ပြီး အယူအဆကို ပြန်မှတ်၊ ကိုယ်ပိုင် Check ဖြေ၊ အခြားအဖြေများ ဘာကြောင့် မှားသည်ကို ရှင်းပြီး နားပြီးနောက် သို့မဟုတ် နောက်ရက်တွင် ပြန်လေ့လာပါ။ အခြားသင်ရိုးအပိုင်းများကိုလည်း ပြန်လေ့လာပါ။")));
-  const unused=["A","B"].filter(form=>record.counts[form].started===0);
-  panel.append(message(unused.length?t("After study, consider Form "+unused.join(" or ")+" (not started in this browser). Unseen status is not verified. Practice closed-book; flag uncertainty.","လေ့လာပြီးနောက် ဤ Browser တွင် မစဖူးသေးသော Form "+unused.join(" သို့မဟုတ် ")+" ကို စဉ်းစားပါ။ မတွေ့ဖူးသေးကြောင်း အတည်မပြုနိုင်ပါ။ မှတ်စုမကြည့်ဘဲ ဖြေပြီး မသေချာလျှင် Flag ထားပါ။"):t("Both forms have been opened here. Seek genuinely new practice where available; repeat forms are for learning, not fresh readiness evidence.","Form နှစ်ခုလုံး ဤ Browser တွင် ဖွင့်ဖူးသည်။ ရနိုင်ပါက တကယ်အသစ်ဖြစ်သော Practice မေးခွန်း ရှာပါ။ ထပ်ဖြေခြင်းသည် သင်ယူမှုအတွက်သာ ဖြစ်ပြီး Readiness သက်သေအသစ် မဟုတ်ပါ။")));
+  const unused=formLabels.filter(form=>record.counts[form].started===0);
+  panel.append(message(unused.length?t("After study, consider Form "+unused.join(" or ")+" (not started in this browser). Unseen status is not verified. Practice closed-book; flag uncertainty.","လေ့လာပြီးနောက် ဤ Browser တွင် မစဖူးသေးသော Form "+unused.join(" သို့မဟုတ် ")+" ကို စဉ်းစားပါ။ မတွေ့ဖူးသေးကြောင်း အတည်မပြုနိုင်ပါ။ မှတ်စုမကြည့်ဘဲ ဖြေပြီး မသေချာလျှင် Flag ထားပါ။"):t("All three forms have been opened here. Seek genuinely new practice where available; repeat forms are for learning, not fresh readiness evidence.","Form သုံးခုလုံး ဤ Browser တွင် ဖွင့်ဖူးသည်။ ရနိုင်ပါက တကယ်အသစ်ဖြစ်သော Practice မေးခွန်း ရှာပါ။ ထပ်ဖြေခြင်းသည် သင်ယူမှုအတွက်သာ ဖြစ်ပြီး Readiness သက်သေအသစ် မဟုတ်ပါ။")));
   return panel;
  }
 
@@ -185,7 +186,7 @@
  function historyView(){
   const flow=put(el("section","timed-results timed-history"),el("h3","","Completed practice history"),message("Local only: up to "+historyLimit+" most recent completed attempts and form start/completion counts are saved on this device. No data is sent. Discarded unfinished attempts have no score. First completed is not proof of unseen questions; repeat scores are not fresh exam-readiness evidence."));
   const latest=el("div","timed-form-scorecards");
-  for(const form of ["A","B"]){
+  for(const form of formLabels){
    const entry=record.history.find(r=>r.session.form===form),counts=record.counts[form];
    const card=put(el("section","timed-form-scorecard"),el("h3","","Form "+form),message(counts.started+" starts · "+counts.completed+" completed"));
    if(entry){const x=entry.summary.overall;card.append(el("strong","timed-history-score",x.correct+"/40"),message((entry.session.priorCompleted?"Most recent: repeat completion":"Most recent: first completion")+(entry.session.previouslyExposed?" · previously opened":" · unseen status unknown")+" · "+x.flagged+" flagged"))}
