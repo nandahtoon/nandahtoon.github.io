@@ -119,3 +119,7 @@ Contents → Reference Pages → Exam readiness. Read-only verified notebook his
 ## V33 — Decisive wording mini-drills
 
 Contents → Precision clinic → Decisive wording. Six independent EN/MM concept checks reveal the decisive wording and explanation only after a choice. Retry resets the check. No history, score, or timed question changes; all three 40-question timed forms remain separate.
+
+## V34 — Targeted objective drills
+
+Contents → Exam readiness: the targeted review queue merges mapped gaps from the latest eligible local Notebook result and latest complete imported summary, prioritizing incorrect, skipped and flagged objectives. Blank/partial imports and all-skipped timed attempts are excluded. Existing independent objective checks are reused, with separate browser-local check progress for the current evidence queue. No private material, timed score, exposure record, or self-rating is changed. Repeated checks are not fresh exam evidence.

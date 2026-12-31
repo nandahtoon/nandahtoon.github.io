@@ -33,7 +33,7 @@
  const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
  const put=(parent,...items)=>{parent.append(...items);return parent};
  const button=(label,fn,cls="")=>{const b=el("button",cls,label);b.type="button";b.addEventListener("click",fn);return b};
- function build({lang,openObjective,openTimed}){
+ function build({lang,openObjective,openTimed,renderDrill}){
   const mm=lang==="mm",t=(en,my)=>mm?my:en;
   const root=el("div","toc-list readiness-list");
   const msg=(text)=>el("p","readiness-caption",text);
@@ -97,8 +97,45 @@
    }
    return card;
   }
+  // Only this browser's own eligible completed concept evidence feeds this unscored queue.
+  function targetedCard(){
+   const card=put(el("section","readiness-card readiness-targeted"),el("h3","",t("Targeted objective drills","လိုအပ်ချက်အလိုက် သင်ရိုးလေ့ကျင့်မှု")),msg(t("Practice existing original objective checks (not fresh exam questions). The review queue uses your latest eligible local notebook attempt and latest complete imported attempt. Results here never change timed scores, exposure, self-ratings or imported records.","ရှိပြီးသား ကိုယ်ပိုင်သင်ရိုး လေ့ကျင့်စစ်ဆေးချက်များကို စမ်းဖြေပါ (မတွေ့ဖူးသော စာမေးပွဲမေးခွန်း မဟုတ်ပါ)။ နောက်ဆုံး သင့်တော်သည့် Notebook နှင့် ပြည့်စုံသော Import ရလဒ်မှ အချက်များကို ပြန်လေ့လာပါ။ ဤရလဒ်က Timed အမှတ်၊ ဖြေဖူးမှု၊ မိမိအကဲဖြတ်မှုနှင့် Import မှတ်တမ်း မပြောင်းပါ။")));
+   const native=(window.NOTEBOOK_TIMED?.readinessEvidence?.()||[]).find(a=>a.sameBlueprint&&a.summary?.overall?.total>a.summary?.overall?.skipped);
+   const raw=readExternal();
+   const external=raw.ok?[...raw.attempts].filter(a=>a.unanswered===0&&a.correct+a.incorrect>0).sort((a,b)=>b.date.localeCompare(a.date)||a.id.localeCompare(b.id))[0]:null;
+   const queue=new Map(),priority={wrong:0,skipped:1,uncertain:2};
+   for(const [results,source] of [[native?.gaps||[],"notebook"],[external?.gaps||[],"import"]])for(const g of results){
+    if(!byId.has(g.id)||!Object.hasOwn(priority,g.reason))continue;
+    const old=queue.get(g.id);
+    if(old){old.sources.add(source);if(priority[g.reason]<priority[old.reason])old.reason=g.reason}
+    else queue.set(g.id,{id:g.id,reason:g.reason,sources:new Set([source])});
+   }
+   const entries=[...queue.values()].sort((a,b)=>priority[a.reason]-priority[b.reason]||weights[byId.get(b.id)[1]-1]-weights[byId.get(a.id)[1]-1]||a.id.localeCompare(b.id,undefined,{numeric:true}));
+   if(!entries.length){card.append(msg(t("No eligible mapped gaps yet. Blank or partial imports and fully skipped timed attempts do not create a drill queue. Complete an attempt or use the independent objective checks in the notebook.","သင့်တော်သည့် ပြန်လေ့လာစရာ မရှိသေးပါ။ မဖြေထားသော သို့မဟုတ် တစ်စိတ်တစ်ပိုင်း Import နှင့် အကုန်ချန်ထားသော Timed Attempt များမှ Queue မဖန်တီးပါ။ Attempt ပြီးအောင်ဖြေပါ သို့မဟုတ် Notebook မှ သီးခြား Objective လေ့ကျင့်မှုကို သုံးပါ။")));return card}
+   if(typeof renderDrill!=="function"){card.append(msg(t("Objective checks are unavailable.","Objective လေ့ကျင့်ချက်များ မရနိုင်ပါ။")));return card}
+   const signature=JSON.stringify([native?.form,native?.finishedAt,external?.id,external?.date,entries.map(e=>[e.id,e.reason,[...e.sources]])]),progressKey="itil5-notebook-targeted-drill-v1";
+   let progress={};try{const record=JSON.parse(localStorage.getItem(progressKey)||"null");if(record?.signature===signature&&record.progress&&typeof record.progress==="object")for(const e of entries)if(["correct","review"].includes(record.progress[e.id]))progress[e.id]=record.progress[e.id]}catch{}
+   let position=entries.findIndex(e=>progress[e.id]!=="correct");if(position<0)position=0;
+   const status=el("p","targeted-status");status.setAttribute("role","status");
+   const nav=el("div","targeted-nav"),body=el("div","targeted-body");
+   const prev=button(t("Previous","အရင်"),()=>{position--;renderItem()},"readiness-action");
+   const next=button(t("Next","နောက်တစ်ခု"),()=>{position++;renderItem()},"readiness-action");
+   nav.append(prev,next);card.append(status,body,nav);
+   function update(){status.textContent=(Object.keys(progress).length)+"/"+entries.length+" "+t("checked in this review queue","ဤ Queue တွင် ဖြေပြီး")+" · "+entries.filter(e=>progress[e.id]==="correct").length+" "+t("last check correct","နောက်ဆုံးစစ်ဆေးမှု မှန်")+" · "+(position+1)+"/"+entries.length}
+   function renderItem(){
+    const entry=entries[position],r=byId.get(entry.id);
+    prev.disabled=position===0;next.disabled=position===entries.length-1;
+    body.replaceChildren(el("h4","",entry.id+" · "+r[mm?4:3]),msg(reason(entry.reason)+" · "+[...entry.sources].map(s=>s==="notebook"?t("Notebook attempt","Notebook ဖြေဆိုမှု"):t("Imported summary","Import ရလဒ်")).join(" + ")));
+    body.dataset.objective=entry.id;body.dataset.reason=entry.reason;
+    const item=renderDrill(entry.id,correct=>{progress[entry.id]=correct?"correct":"review";try{localStorage.setItem(progressKey,JSON.stringify({signature,progress}))}catch{}update()});
+    if(item)body.append(item,button(t("Read objective","သင်ရိုးအချက် ဖတ်ရန်"),()=>openObjective(entry.id),"readiness-link"));
+    else body.append(msg(t("Objective check unavailable. Open the lesson instead.","Objective လေ့ကျင့်ချက် မရနိုင်ပါ။ သင်ခန်းစာကို ဖွင့်ပါ။")),button(t("Read objective","သင်ရိုးအချက် ဖတ်ရန်"),()=>openObjective(entry.id),"readiness-link"));
+    update();
+   }
+   renderItem();return card;
+  }
   function render(){
-   root.replaceChildren(put(el("section","readiness-intro"),el("h3","",t("Exam evidence, not a prediction","စာမေးပွဲအထောက်အထားသာ၊ ခန့်မှန်းချက် မဟုတ်ပါ")),msg(t("Official pass reference: 26/40. Personal stretch target: 40/40, no uncertainty flags, on genuinely fresh practice. Neither this dashboard nor an imported score guarantees certification.","တရားဝင် အောင်မှတ် ၂၆/၄၀။ ကိုယ်ပိုင်ရည်မှန်းချက် ၄၀/၄၀၊ မသေချာသည့် Flag မရှိဘဲ အမှန်တကယ် မတွေ့ဖူးသော စမ်းဖြေမှုများတွင် ရရှိရန်ဖြစ်သည်။ Dashboard သို့မဟုတ် Import အမှတ်က အောင်မြင်မှုကို အာမမခံပါ။"))),nativeCard(),externalCard());
+   root.replaceChildren(put(el("section","readiness-intro"),el("h3","",t("Exam evidence, not a prediction","စာမေးပွဲအထောက်အထားသာ၊ ခန့်မှန်းချက် မဟုတ်ပါ")),msg(t("Official pass reference: 26/40. Personal stretch target: 40/40, no uncertainty flags, on genuinely fresh practice. Neither this dashboard nor an imported score guarantees certification.","တရားဝင် အောင်မှတ် ၂၆/၄၀။ ကိုယ်ပိုင်ရည်မှန်းချက် ၄၀/၄၀၊ မသေချာသည့် Flag မရှိဘဲ အမှန်တကယ် မတွေ့ဖူးသော စမ်းဖြေမှုများတွင် ရရှိရန်ဖြစ်သည်။ Dashboard သို့မဟုတ် Import အမှတ်က အောင်မြင်မှုကို အာမမခံပါ။"))),nativeCard(),targetedCard(),externalCard());
   }
   render();return root;
  }
