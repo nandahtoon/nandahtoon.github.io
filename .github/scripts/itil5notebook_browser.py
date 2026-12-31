@@ -7,6 +7,7 @@ from playwright.sync_api import sync_playwright
 legacy=False
 stale_index=False
 stale_launcher=False
+network_down=False
 previous_release=False
 previous_worker="\"use strict\";\nconst CACHE=\"itil5notebook-shell-v36\";\nconst ROOT=new URL(self.registration.scope);\nconst FILES=[\"./\",\"./index.html\",\"./?v=36\",\"./notebook.css?v=36\",\"./notebook.js?v=36\",\"./readiness.js?v=36\",\"./next-steps.js?v=36\",\"./concept-map.js?v=36\",\"./value-stream-lab.js?v=36\",\"./precision-clinic.js?v=36\",\"./applied-exercises.js?v=36\",\"./timed-forms.js?v=36\",\"./timed-practice.js?v=36\",\"./objective-questions.js?v=36\",\"./deep-lessons.js?v=36\",\"./glossary.js?v=36\",\"./source-guide.js?v=36\",\"./practice-atlas.js?v=36\",\"./content.js?v=36\",\"./diagram.js?v=36\",\"./exam-focus-category4.js?v=36\",\"./exam-focus-other.js?v=36\",\"./module-recaps.js?v=36\",\"./module-casebook.js?v=36\",\"./module-visuals.js?v=36\",\"./experience-cases.js?v=36\",\"./manifest.webmanifest?v=36\",\"./icon.svg\",\"./icon-192.png\",\"./icon-512.png\"];\n// A release is activated only after its complete, versioned offline shell was fetched fresh.\nself.addEventListener(\"install\",event=>event.waitUntil(\n  caches.open(CACHE).then(cache=>cache.addAll(FILES.map(path=>new Request(new URL(path,ROOT),{cache:\"reload\"})))).then(()=>self.skipWaiting())\n));\nself.addEventListener(\"activate\",event=>event.waitUntil(\n  caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith(\"itil5notebook-shell-\")&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())\n));\n// A new navigation must try the live page instead of getting stuck on an old cached shell.\n// The exact release's precached index is a stable offline fallback.\nasync function navigation(request){\n  const abort=new AbortController();\n  const timer=setTimeout(()=>abort.abort(),2800);\n  try{\n    const response=await fetch(request,{cache:\"no-store\",signal:abort.signal});\n    if(response.ok)return response;\n    throw new Error(\"Navigation unavailable\");\n  }catch{\n    return (await caches.open(CACHE)).match(new URL(\"./index.html\",ROOT)).then(response=>response||Response.error());\n  }finally{clearTimeout(timer)}\n}\nself.addEventListener(\"fetch\",event=>{\n  if(event.request.method!==\"GET\"||!event.request.url.startsWith(ROOT.href))return;\n  if(event.request.mode===\"navigate\"){event.respondWith(navigation(event.request));return}\n  event.respondWith(caches.open(CACHE).then(cache=>cache.match(event.request)).then(response=>response||fetch(event.request)));\n});\n\nself.addEventListener(\"message\",event=>{if(event.data?.type===\"notebook-version\")event.ports[0]?.postMessage({release:\"36\"})});\n".encode('utf-8')
 stale_index_html=b'<!doctype html><meta name="notebook-release" content="36"><main id="stale-index">STALE EDGE INDEX</main>'
@@ -14,6 +15,10 @@ legacy_html=b'<meta charset="utf-8"><link rel="stylesheet" href="notebook.css"><
 legacy_worker=b"""const CACHE='itil5notebook-shell-v3';self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','./index.html','./notebook.css','./notebook.js'])).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('fetch',e=>{if(e.request.url.startsWith(self.registration.scope))e.respondWith(caches.match(e.request,{cacheName:CACHE}).then(x=>x||fetch(e.request)))})"""
 class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
+        # Playwright Chromium offline emulation does not reliably block worker-initiated fetches.
+        # An explicit server outage makes the service-worker fallback deterministic.
+        if network_down and self.path.startswith("/itil5notebook/"):
+            self.send_response(503);self.send_header("Content-Length","0");self.end_headers();return
         if previous_release and self.path in ("/itil5notebook/notebook.js?v=36","/itil5notebook/manifest.webmanifest?v=36"):
             name=self.path.split("/")[-1].split("?")[0];body=Path("itil5notebook",name).read_bytes().replace(b"Notebook v37",b"Notebook v36").replace(b"v=37",b"v=36")
             kind="application/javascript" if name.endswith(".js") else "application/manifest+json"
@@ -150,13 +155,13 @@ with sync_playwright() as p:
         edge_page.goto(url+"index.html")
         assert edge_page.locator('meta[name="notebook-release"]').get_attribute("content")=="37"
         assert edge_page.locator(".spread").get_attribute("data-objective")=="4.4.11"
-        edge_ctx.set_offline(True)
+        network_down=True;edge_ctx.set_offline(True)
         for launch in (url+"?v=37",url,url+"index.html"):
             edge_page.goto(launch)
             assert edge_page.locator('meta[name="notebook-release"]').get_attribute("content")=="37"
             assert edge_page.locator(".spread").get_attribute("data-objective")=="4.4.11"
             assert edge_page.locator("html").get_attribute("lang")=="my" and edge_page.locator("html").get_attribute("data-theme")=="night"
-        edge_ctx.close();stale_index=False
+        edge_ctx.close();stale_index=False;network_down=False
         print(engine,"rolling edge fresh versioned shell / stale online rejection / all offline launch aliases / reading place, language and theme PASS",flush=True)
         # Install the actual previous V36 worker before rolling V37 onto the same origin.
         previous_release=True
@@ -181,10 +186,10 @@ with sync_playwright() as p:
         rejected=mp.evaluate("""async()=>{const reg=await navigator.serviceWorker.ready;const failed=new Promise(resolve=>{reg.addEventListener('updatefound',()=>{const w=reg.installing;if(!w)return resolve(false);const state=()=>{if(w.state==='redundant')resolve(true);else if(w.state==='activated')resolve(false)};w.addEventListener('statechange',state);state()},{once:true})});await reg.update();return Promise.race([failed,new Promise(resolve=>setTimeout(()=>resolve(false),8000))])}""")
         assert rejected, "Mismatched versioned launcher must reject installation"
         assert mp.evaluate("""async()=>{const ks=await caches.keys();return ks.includes('itil5notebook-shell-v36')&&!ks.includes('itil5notebook-shell-v37')}""")
-        migrate_ctx.set_offline(True);mp.goto(url+"?v=36")
+        network_down=True;migrate_ctx.set_offline(True);mp.goto(url+"?v=36")
         assert mp.locator('meta[name="notebook-release"]').get_attribute("content")=="36"
         assert mp.locator(".spread").get_attribute("data-objective")=="4.4.11"
-        migrate_ctx.set_offline(False);stale_launcher=False
+        network_down=False;migrate_ctx.set_offline(False);stale_launcher=False
         mp.goto(url+"?v=37")
         mp.evaluate("navigator.serviceWorker.ready.then(r=>r.update())")
         mp.wait_for_function("""()=>new Promise(resolve=>{const worker=navigator.serviceWorker.controller;if(!worker){resolve(false);return}const channel=new MessageChannel();const timer=setTimeout(()=>{channel.port1.close();resolve(false)},250);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data.release==='37')};worker.postMessage({type:'notebook-version'},[channel.port2])})""")
@@ -193,10 +198,10 @@ with sync_playwright() as p:
         assert mp.locator("html").get_attribute("data-theme")=="night"
         assert mp.evaluate("localStorage.getItem('itil5-notebook-targeted-drill-v1')")==progress
         assert mp.evaluate("localStorage.getItem('itil5-notebook-external-readiness-v1')")==imported
-        migrate_ctx.set_offline(True);mp.goto(url+"?v=37")
+        network_down=True;migrate_ctx.set_offline(True);mp.goto(url+"?v=37")
         ensure_toolbar(mp);mp.locator("#tools button").first.click();mp.locator(".readiness-access").click()
         assert "1/1 checked" in mp.locator(".targeted-status").inner_text()
-        migrate_ctx.close();stale_index=False
+        migrate_ctx.close();stale_index=False;network_down=False
         print(engine,"actual V36 worker migration / V37 offline targeted review and imported evidence persistence PASS",flush=True)
     # Single canonical-content audit per browser, separate from viewport interaction checks.
     content_ctx=browser.new_context()
@@ -1604,7 +1609,7 @@ with sync_playwright() as p:
         assert page.locator(".reader-dock,.binding").count()==0
         assert page.locator(".leaf").first.evaluate("el=>getComputedStyle(el).fontFamily").lower().find("system-ui")>=0
         page.goto(url);assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
-        ctx.set_offline(True);page.goto(url+"?v=37")
+        network_down=True;ctx.set_offline(True);page.goto(url+"?v=37")
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
         ensure_toolbar(page)
         page.locator("#tools button").first.click();page.locator(".glossary-access").click()
@@ -1694,6 +1699,6 @@ with sync_playwright() as p:
         assert page.locator(".readiness-native").is_visible() and page.locator(".readiness-external").is_visible()
         page.locator(".readiness-head .icon-control").last.click()
         print("chromium stale v3 install → versioned v37 → offline glossary + atlas + deep lesson + objective practice + timed history + applied exercises + precision clinic PASS",flush=True)
-        ctx.close()
+        ctx.close();network_down=False
     browser.close()
 server.shutdown()
