@@ -40,3 +40,6 @@ Chapter 1 includes a compact bilingual readiness guide: objective mapping is not
 
 ## V13 public source guide and practice atlas
 The contents drawer includes a bilingual source/editorial-policy guide. February 2026 v5.0 syllabus criteria and category weights are distinct from the June 2026 v5.1 book review; training sequence and exam categories are separate. Public original content only. Module 6 opens a searchable atlas of 34 practices (12 general and 22 product/service management), with bilingual original purpose, illustrative lifecycle contribution, workplace example, measure and distinction. The atlas adds no numbered objective, assessment result, or persistent learner state. V13 offline shell versions both new source and atlas files.
+
+## V14 bilingual glossary
+A searchable 108-entry original learning glossary keeps canonical English terms visible in either explanation language. Core and enrichment scopes are distinct; bilingual meaning and comparison are searchable, with links to existing syllabus objectives. The 34-practice atlas remains a separate direct reference. Glossary-local language and search never change the saved page, reading language or practice/exam history. V14 shell includes the glossary data for offline use.
