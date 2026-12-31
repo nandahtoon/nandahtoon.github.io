@@ -601,3 +601,6 @@ html[lang=my] .next-steps-card p,html[lang=my] .next-steps-points li,html[lang=m
 .toc-about .source-link{display:inline-block;min-height:44px;margin-inline-end:10px}
 
 .next-steps-scope{grid-column:1/-1}
+
+/* Dated recall status remains within the answer disclosure, not a new toolbar. */
+.exam-recall-status{display:block;margin-top:.5rem;color:var(--muted);font-size:.88rem;line-height:1.65;overflow-wrap:anywhere}.exam-recall-status[data-due=true]{color:var(--accent);font-weight:600}

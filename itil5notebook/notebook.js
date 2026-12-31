@@ -16,7 +16,35 @@ const examRows=new Map(examRecords.filter(r=>Array.isArray(r)&&r.length===10&&va
 const examReady=examRecords.length===pages.length&&examRows.size===pages.length&&pages.every(p=>examRows.has(p.row[0]));
 let examRatings=Object.create(null),examFilter="all",examStorage=true;
 try{const raw=JSON.parse(localStorage.getItem(examKey)||"{}");for(const id of Object.keys(raw||{}))if(validId(id)&&["review","confident"].includes(raw[id]))examRatings[id]=raw[id]}catch{examStorage=false}
-function rateExam(id,rating){if(!examReady||!examRows.has(id)||!["review","confident"].includes(rating))return;examRatings[id]=rating;try{localStorage.setItem(examKey,JSON.stringify(examRatings))}catch{examStorage=false}}
+// Recall scheduling is separate from self-ratings and timed assessment history.
+// A confident retrieval schedules 1, 3, 7, then 14 days; early repeats never extend the due time.
+const recallKey="itil5-notebook-recall-v1",recallDay=86400000,recallIntervals=[1,3,7,14];
+let recallSchedule=Object.create(null);
+function validRecallRecord(r,now=Date.now()){
+ return !!r&&recallIntervals.includes(r.days)&&Number.isSafeInteger(r.ratedAt)&&r.ratedAt>0&&r.ratedAt<=now&&r.dueAt===r.ratedAt+r.days*recallDay&&Number.isSafeInteger(r.dueAt);
+}
+try{
+ const raw=JSON.parse(localStorage.getItem(recallKey)||"{}");
+ for(const id of Object.keys(raw||{}))if(validId(id)&&examRatings[id]==="confident"&&validRecallRecord(raw[id]))recallSchedule[id]=raw[id];
+}catch{examStorage=false}
+function recallDue(id,now=Date.now()){
+ if(!examRatings[id])return false;
+ const r=recallSchedule[id];
+ return examRatings[id]==="review"||!validRecallRecord(r,now)||r.dueAt<=now;
+}
+function rateExam(id,rating){
+ if(!examReady||!examRows.has(id)||!["review","confident"].includes(rating))return;
+ const now=Date.now(),previous=recallSchedule[id],wasConfident=examRatings[id]==="confident";
+ if(rating==="review")delete recallSchedule[id];
+ else if(!wasConfident||!validRecallRecord(previous,now)){
+  recallSchedule[id]={days:1,ratedAt:now,dueAt:now+recallDay};
+ }else if(previous.dueAt<=now){
+  const days=recallIntervals[Math.min(recallIntervals.indexOf(previous.days)+1,recallIntervals.length-1)];
+  recallSchedule[id]={days,ratedAt:now,dueAt:now+days*recallDay};
+ }
+ examRatings[id]=rating;
+ try{localStorage.setItem(examKey,JSON.stringify(examRatings));localStorage.setItem(recallKey,JSON.stringify(recallSchedule))}catch{examStorage=false}
+}
 let opened=true;
 let toolbarTimer=0;
 // Reference navigation preserves Contents while a reference is open, without storing new learner data.
@@ -112,12 +140,17 @@ function examFocus(id){
  lens.append(entry(t("Memory cue","မှတ်ဉာဏ်ကူ"),t(r[2],r[3]),"exam-cue"),entry(t("Exam trap","စာမေးပွဲတွင် သတိထားရန်"),t(r[4],r[5]),"exam-trap"),entry(t("Try this original check","ကိုယ်ပိုင် စမ်းသပ်မေးခွန်း"),t(r[6],r[7]),"exam-check"));
  const buttons=node("div","exam-ratings");buttons.setAttribute("role","group");buttons.setAttribute("aria-label",t("Self-rate this objective","သင်ရိုးအချက်ကို မိမိကိုယ်တိုင် အကဲဖြတ်ရန်"));
  const status=node("p","exam-rating-status");status.setAttribute("role","status");
+ const dueStatus=node("small","exam-recall-status");dueStatus.setAttribute("aria-live","polite");
  function update(){
   for(const b of buttons.querySelectorAll("button"))b.setAttribute("aria-pressed",String(examRatings[id]===b.dataset.rating));
   status.textContent=(examRatings[id]==="review"?t("Marked for review","ပြန်လေ့လာရန် မှတ်ထားသည်"):examRatings[id]==="confident"?t("Self-rated confident","နားလည်မှုရှိကြောင်း မိမိကိုယ်တိုင် မှတ်ထားသည်"):t("Not yet rated","အကဲမဖြတ်ရသေးပါ"))+(examStorage?"":t(" · Not saved on this device"," · ဤစက်တွင် မသိမ်းနိုင်ပါ"));
+  const scheduled=recallSchedule[id],due=recallDue(id);
+  dueStatus.textContent=!examRatings[id]?t("Rate after answering from memory. This schedules a review, not an exam score.","အဖြေမကြည့်ဘဲ ဖြေပြီးမှ အကဲဖြတ်ပါ။ ပြန်လေ့လာချိန်သာ သတ်မှတ်ပြီး စာမေးပွဲအမှတ် မဟုတ်ပါ။"):due?t("Recall due now. Explain again without looking.","အခု ပြန်မှတ်ရမည့်အချိန်ပါ။ အဖြေမကြည့်ဘဲ ထပ်ရှင်းပါ။"):t("Next recall: ","နောက်တစ်ကြိမ် ပြန်မှတ်ရန်: ")+new Date(scheduled.dueAt).toLocaleString(state.lang==="mm"?"my":"en",{dateStyle:"medium",timeStyle:"short"});
+  dueStatus.dataset.due=String(due);
+
  }
  for(const [rating,en,mm] of [["review","Review again","ထပ်လေ့လာရန်"],["confident","Confident","နားလည်ပြီ"]]){const b=button(t(en,mm),()=>{rateExam(id,rating);update()},"exam-rating");b.dataset.rating=rating;buttons.append(b)}
- const rationale=put(node("details","exam-rationale"),node("summary","",t("Reveal rationale","အဖြေအကြောင်းပြချက် ကြည့်ရန်")),node("p","exam-rationale-text",t(r[8],r[9])),node("small","exam-note",t("Original study check, not official or an exam score. Rate yourself after explaining the answer. Study all areas; repeat missed checks before timed practice.","ကိုယ်ပိုင် စစ်ဆေးချက်သာ ဖြစ်ပြီး တရားဝင်မေးခွန်း/စာမေးပွဲအမှတ် မဟုတ်ပါ။ အဖြေရှင်းပြီးမှ ကိုယ်တိုင်အကဲဖြတ်ပါ။ အပိုင်းအားလုံးလေ့လာ၊ မှားတာပြန်လုပ်ပြီးမှ အချိန်နဲ့ စမ်းဖြေပါ။")),buttons,status);
+ const rationale=put(node("details","exam-rationale"),node("summary","",t("Reveal rationale","အဖြေအကြောင်းပြချက် ကြည့်ရန်")),node("p","exam-rationale-text",t(r[8],r[9])),node("small","exam-note",t("Original study check, not official or an exam score. Rate yourself after explaining the answer. Study all areas; repeat missed checks before timed practice.","ကိုယ်ပိုင် စစ်ဆေးချက်သာ ဖြစ်ပြီး တရားဝင်မေးခွန်း/စာမေးပွဲအမှတ် မဟုတ်ပါ။ အဖြေရှင်းပြီးမှ ကိုယ်တိုင်အကဲဖြတ်ပါ။ အပိုင်းအားလုံးလေ့လာ၊ မှားတာပြန်လုပ်ပြီးမှ အချိန်နဲ့ စမ်းဖြေပါ။")),buttons,status,dueStatus);
  update();lens.append(rationale);block.append(lens);return block;
 }
 // Original public recap and scenario notes. Module recap adds no assessment or storage state.
@@ -558,7 +591,7 @@ function fillToc(){
     list.replaceChildren();
     const q=search.value.trim().toLocaleLowerCase(),exact=validId(q);
     for(const c of content.chapters){
-      const matches=pages.map((p,i)=>({p,i})).filter(({p})=>p.chapter[0]===c[0]&&(!examReady||examFilter==="all"||examFilter==="review"&&examRatings[p.row[0]]==="review"||examFilter==="unrated"&&!examRatings[p.row[0]]||examFilter==="confident"&&examRatings[p.row[0]]==="confident"||examFilter.startsWith("area-")&&p.row[1]===Number(examFilter.slice(5)))&&(!q||(exact?p.row[0]===q:[p.row[0],p.row[3],p.row[4],c[1],c[2]].some(x=>x.toLocaleLowerCase().includes(q)))));
+      const matches=pages.map((p,i)=>({p,i})).filter(({p})=>p.chapter[0]===c[0]&&(!examReady||examFilter==="all"||examFilter==="review"&&examRatings[p.row[0]]==="review"||examFilter==="due"&&recallDue(p.row[0])||examFilter==="unrated"&&!examRatings[p.row[0]]||examFilter==="confident"&&examRatings[p.row[0]]==="confident"||examFilter.startsWith("area-")&&p.row[1]===Number(examFilter.slice(5)))&&(!q||(exact?p.row[0]===q:[p.row[0],p.row[3],p.row[4],c[1],c[2]].some(x=>x.toLocaleLowerCase().includes(q)))));
       if(!matches.length)continue;
       const summary=put(node("summary","chapter-summary"),node("span","chapter-number",String(c[0]).padStart(2,"0")),node("span","chapter-title",t(c[1],c[2])),node("span","chapter-count",String(matches.length)));
       const d=put(node("details","chapter"),summary);
@@ -576,7 +609,7 @@ function fillToc(){
       if(!q&&examFilter==="all"&&recapRows.has(c[0])){const recap=button("",()=>openModuleRecap(c[0]),"toc-recap");recap.dataset.recapModule=String(c[0]);recap.setAttribute("aria-label",t("Module recap","သင်ခန်းစာ အနှစ်ချုပ်")+" · M"+c[0]+" · "+t(c[1],c[2]));recap.append(node("span","toc-recap-icon",""),node("span","",t("Module recap","သင်ခန်းစာ အနှစ်ချုပ်")));d.insertBefore(recap,d.children[1]||null)}
       list.append(d);
     }
-    if(!list.children.length)list.append(node("p","toc-empty",t("No matching pages","ကိုက်ညီသော စာမျက်နှာ မတွေ့ပါ။")));
+    if(!list.children.length)list.append(node("p","toc-empty",examFilter==="due"&&!q?t("No rated objectives are due. Choose Unrated to learn new topics.","ပြန်မှတ်ရမည့် အကဲဖြတ်ပြီးသားအချက် မရှိသေးပါ။ သင်ရိုးအသစ် လေ့လာရန် အကဲမဖြတ်ရသေးသည်ကို ရွေးပါ။"):t("No matching pages","ကိုက်ညီသော စာမျက်နှာ မတွေ့ပါ။")));
     list.prepend(sourceGuide(disclaimer));
     if(referenceIndex)list.append(referenceIndex);
     list.scrollTop=0;
@@ -598,7 +631,7 @@ function fillToc(){
   }else toc.append(head,search);
   if(examReady){
     const filter=node("select","exam-filter");filter.setAttribute("aria-label",t("Filter by exam area or self-rating","သင်ရိုးအပိုင်း သို့မဟုတ် အကဲဖြတ်မှုအလိုက် စစ်ရန်"));
-    for(const [id,en,mm] of [["all","All topics","သင်ရိုးအချက် အားလုံး"],["review","Review again","ပြန်လေ့လာရန်"],["unrated","Unrated","အကဲမဖြတ်ရသေး"],["confident","Confident","နားလည်ပြီ"]]){
+    for(const [id,en,mm] of [["all","All topics","သင်ရိုးအချက် အားလုံး"],["due","Recall due ("+pages.filter(p=>recallDue(p.row[0])).length+")","ပြန်မှတ်ရန် ("+pages.filter(p=>recallDue(p.row[0])).length+")"],["review","Review again","ပြန်လေ့လာရန်"],["unrated","Unrated","အကဲမဖြတ်ရသေး"],["confident","Confident","နားလည်ပြီ"]]){
       const option=node("option","",t(en,mm));option.value=id;filter.append(option);
     }
     const weights=node("optgroup");weights.label=t("Exam priority · 40/40 personal goal","စာမေးပွဲ ဦးစားပေး · ၄၀/၄၀ ကိုယ်ပိုင်ပန်းတိုင်");
@@ -614,7 +647,7 @@ function fillToc(){
     fullscreen.classList.add("drawer-action");extras.append(fullscreen);
   }
   const sources=button(t("Terms & conditions","အသုံးပြုမှု စည်းကမ်းချက်များ"),()=>{const panel=list.querySelector(".toc-about");if(!panel)return;panel.open=true;const summary=panel.querySelector("summary");summary.focus({preventScroll:true});summary.scrollIntoView({block:"start",inline:"nearest",behavior:"auto"})},"source-access");extras.append(sources);
-  extras.append(node("small","release-label","Notebook v29 · Next steps"));
+  extras.append(node("small","release-label","Notebook v30 · Spaced recall"));
   toc.append(extras);fill();
 }
 function showToc(){
