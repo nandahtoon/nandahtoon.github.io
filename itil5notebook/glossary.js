@@ -1208,8 +1208,8 @@ window.NOTEBOOK_GLOSSARY = [
       "4.4.5"
     ],
     "definition": [
-      "Keep verified changes in a releasable condition while retaining an appropriate decision to introduce them.",
-      "Continuous Delivery ဆိုတာ စစ်ဆေးပြီး Change ကို Release အမြဲထုတ်နိုင်သော အခြေအနေထားပြီး Production သို့ မိတ်ဆက်ရန် ဆုံးဖြတ်ချက်ကို သင့်တော်သလို ထားခြင်း ဖြစ်ပါတယ်။"
+      "Keep verified changes ready for production deployment, with deployment decisions made case by case.",
+      "Continuous Delivery ဆိုတာ စစ်ဆေးပြီး Change များကို Production Deploy ရန် အသင့်ထားပြီး Deployment လုပ်မည့် ဆုံးဖြတ်ချက်ကို အခြေအနေတစ်ခုချင်းအလိုက် ချမှတ်ခြင်း ဖြစ်ပါတယ်။"
     ],
     "distinction": [
       "A manager may approve production rollout from an always-ready pipeline.",
