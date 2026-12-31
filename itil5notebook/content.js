@@ -671,8 +671,8 @@ window.NOTEBOOK_CONTENT={
  "notes": [
   [
    "1.1.1",
-   "Digital product and service management coordinates the capabilities, decisions and work that keep digital products useful and services effective across their shared lifecycle. The aim is value jointly realized with consumers, not simply delivering software.",
-   "Digital Product and Service Management က ထုတ်ကုန်နဲ့ ဝန်ဆောင်မှုတို့ သက်တမ်းတစ်လျှောက် အသုံးဝင်ထိရောက်နေဖို့ လိုအပ်တဲ့ စွမ်းရည်၊ ဆုံးဖြတ်ချက်နဲ့ အလုပ်တွေကို ချိတ်ဆက်စီမံတာပါ။ ရည်ရွယ်ချက်က Software ထုတ်ပေးရုံမဟုတ်ဘဲ သုံးစွဲသူနဲ့ အတူ တန်ဖိုးရရှိဖို့ပါ။",
+   "Specialized organizational capabilities that enable customer value through digital products and services. Coordinate decisions and work across the lifecycle rather than treating software delivery as the finish line.",
+   "Digital Product and Service Management ဆိုတာ Digital Product နဲ့ Service တွေမှတစ်ဆင့် Customer တန်ဖိုးရရှိစေဖို့ အဖွဲ့အစည်းမှာ လိုအပ်တဲ့ အထူးပြု စွမ်းဆောင်ရည်များ ဖြစ်ပါတယ်။ Software ပေးအပ်ရုံနဲ့ မပြီးဘဲ Lifecycle တစ်လျှောက် ဆုံးဖြတ်ချက်နဲ့ အလုပ်တွေ ချိတ်ဆက်ပါ။",
    "Why is maintaining a live payment service part of this discipline?",
    "အသုံးပြုနေပြီဖြစ်တဲ့ ငွေပေးချေမှုဝန်ဆောင်မှုကို ထိန်းသိမ်းခြင်းဟာ ဒီစီမံခန့်ခွဲမှုထဲမှာ ဘာကြောင့် ပါဝင်သလဲ။",
    "Management continues across the lifecycle after deployment.",
@@ -680,8 +680,8 @@ window.NOTEBOOK_CONTENT={
   ],
   [
    "1.1.2",
-   "A product combines resources that can support multiple services. A service lets consumers achieve an intended result without having to manage particular costs and risks that the arrangement assigns elsewhere. One service can also draw on several products.",
-   "Product က Service တစ်ခုထက်ပိုပြီး ပံ့ပိုးပေးနိုင်တဲ့ အရင်းအမြစ်အစုပါ။ Service က သုံးစွဲသူလိုချင်တဲ့ Outcome ရဖို့ သဘောတူသတ်မှတ်ထားတဲ့ ကုန်ကျစရိတ်နဲ့ Risk တချို့ကို သုံးစွဲသူကိုယ်တိုင် စီမံစရာမလိုအောင် ကူညီပါတယ်။ Service တစ်ခုအတွက် Product အများအပြားလည်း သုံးနိုင်ပါတယ်။",
+   "An organization's resources configured and designed to offer value to consumers. A way to co-create value by enabling desired consumer outcomes without the consumer having to manage specific costs and risks. One product may support several services, and one service may use several products.",
+   "Product ဆိုတာ Consumer အတွက် တန်ဖိုးပေးနိုင်အောင် ဒီဇိုင်းဆွဲ ပေါင်းစပ်စီစဉ်ထားတဲ့ အဖွဲ့အစည်းရဲ့ အရင်းအမြစ်တွေပါ။ Service ဆိုတာ Consumer လိုချင်တဲ့ Outcome ရရှိစေပြီး သတ်မှတ်ထားတဲ့ Cost နဲ့ Risk တချို့ကို Consumer ကိုယ်တိုင် စီမံစရာမလိုဘဲ တန်ဖိုးအတူဖန်တီးနိုင်တဲ့ နည်းလမ်းပါ။ Product တစ်ခုက Service အများအပြားကို ပံ့ပိုးနိုင်ပြီး Service တစ်ခုမှာ Product အများအပြား ပါနိုင်ပါတယ်။",
    "A database platform supports two booking services. Which is the product?",
    "Database platform တစ်ခုက ကြိုတင်စာရင်းသွင်းဝန်ဆောင်မှုနှစ်ခုကို ပံ့ပိုးပေးနေတယ်ဆိုပါစို့။ Product က ဘာကို ဆိုလိုသလဲ။",
    "The platform; each booking service enables a particular consumer outcome.",
@@ -689,8 +689,8 @@ window.NOTEBOOK_CONTENT={
   ],
   [
    "1.1.3",
-   "Digital products rely substantially on digital technology to provide capabilities. A digital service relies substantially on digital products to enable outcomes; a banking application is a product, while the transfer it enables is a service.",
-   "Digital Product က စွမ်းဆောင်ရည်အတွက် ဒစ်ဂျစ်တယ်နည်းပညာကို အဓိကအားထားပါတယ်။ Digital Service ကတော့ Outcome ရရှိဖို့ Digital Product တွေကို အဓိကအားထားတဲ့ ဝန်ဆောင်မှုပါ။ Banking App က Product ဖြစ်ပြီး ငွေလွှဲနိုင်စေခြင်းက Service ပါ။",
+   "A combination of digital-technology resources designed to offer consumer value. A service that depends entirely or substantially on digital products. A banking application is a product; the service helps customers transfer money.",
+   "Digital Product ဆိုတာ Consumer အတွက် တန်ဖိုးပေးနိုင်အောင် ဒီဇိုင်းဆွဲ ပေါင်းစပ်ထားတဲ့ ဒစ်ဂျစ်တယ်နည်းပညာ အရင်းအမြစ်တွေပါ။ Digital Service ဆိုတာ Digital Product များကို အပြည့်အဝ သို့မဟုတ် အဓိကအားဖြင့် မှီခိုတဲ့ Service ပါ။ Banking App က Product ဖြစ်ပြီး ငွေလွှဲနိုင်အောင် ပံ့ပိုးတာက Service ပါ။",
    "Name the digital product and service in an online school registration example.",
    "Online ကျောင်းအပ်စနစ်မှာ Digital Product နဲ့ Digital Service ကို ခွဲပြပါ။",
    "Registration platform; the ability to register a student online.",
@@ -698,8 +698,8 @@ window.NOTEBOOK_CONTENT={
   ],
   [
    "1.1.4",
-   "Continual improvement is repeated, evidence-led work to make products, services and practices more suitable as needs change. It can correct a weakness or exploit an opportunity.",
-   "Continual Improvement (စဉ်ဆက်မပြတ် တိုးတက်ကောင်းမွန်စေခြင်း) ဆိုတာ လိုအပ်ချက်တွေ ပြောင်းလဲလာတာနဲ့အမျှ ထုတ်ကုန်၊ ဝန်ဆောင်မှုနဲ့ လုပ်ငန်းကျင့်သုံးပုံတွေ ပိုကောင်းလာစေဖို့ အထောက်အထားကို အခြေခံပြီး ထပ်မံပြင်ဆင်ခြင်းပါ။ ပြဿနာကို ပြင်ခြင်းသာမက အခွင့်အလမ်းအသစ်ကို အသုံးချခြင်းလည်း ပါဝင်ပါတယ်။",
+   "Recurring work at every organizational level to meet stakeholder expectations through improvements. Evidence helps teams address weaknesses or opportunities as needs change.",
+   "Continual Improvement ဆိုတာ Stakeholder မျှော်လင့်ချက်တွေ ပြည့်မီစေဖို့ အဖွဲ့အစည်းရဲ့ အဆင့်တိုင်းမှာ ထပ်တလဲလဲ တိုးတက်အောင် ဆောင်ရွက်ခြင်းပါ။ လိုအပ်ချက်ပြောင်းလဲတဲ့အခါ Evidence သုံးပြီး အားနည်းချက် သို့မဟုတ် အခွင့်အလမ်းတွေကို ဆောင်ရွက်ပါ။",
    "Is one successful fix the end of improvement?",
    "ပြင်ဆင်ချက်တစ်ခု အောင်မြင်သွားတာနဲ့ တိုးတက်ကောင်းမွန်စေရမယ့် အလုပ် ပြီးဆုံးပြီလား။",
    "No. Assess the result and continue adapting when evidence changes.",
@@ -716,8 +716,8 @@ window.NOTEBOOK_CONTENT={
   ],
   [
    "1.1.6",
-   "Goods are tangible resources available for ownership transfer. When ownership passes, related rights and responsibilities transfer too; temporary use does not count as receiving ownership.",
-   "Goods ဆိုတာ ပိုင်ဆိုင်မှု လွှဲပေးနိုင်တဲ့ ရုပ်ဝတ္ထုပစ္စည်းတွေပါ။ ပိုင်ဆိုင်မှုလွှဲရင် အဲဒီပစ္စည်းနဲ့ ဆိုင်တဲ့ အခွင့်အရေး၊ တာဝန်တွေလည်း လွှဲပါတယ်။ ခဏသုံးခွင့်ပေးတာနဲ့ အပြီးပိုင်ရတာ မတူပါ။",
+   "Tangible resources made available for ownership transfer from provider to consumer, with associated rights and responsibilities transferring when ownership passes. Temporary use is not receiving ownership.",
+   "Goods ဆိုတာ Provider က Consumer ထံ ပိုင်ဆိုင်မှုလွှဲပေးနိုင်တဲ့ ရုပ်ဝတ္ထုပစ္စည်းတွေပါ။ ပိုင်ဆိုင်မှုလွှဲပြောင်းချိန်မှာ ဆိုင်ရာရပိုင်ခွင့်နဲ့ တာဝန်တွေပါ လွှဲပြောင်းပါတယ်။ ယာယီသုံးခွင့်ရတာက ပိုင်ဆိုင်မှုရတာ မဟုတ်ပါ။",
    "A company buys a laptop outright. What offering component is it?",
    "ကုမ္ပဏီတစ်ခုက Laptop ကို အပြီးပိုင်ဝယ်လိုက်တယ်။ Service Offering ရဲ့ ဘယ်အစိတ်အပိုင်းနဲ့ ကိုက်ညီသလဲ။",
    "Goods: the tangible laptop transferred into consumer ownership.",
@@ -725,8 +725,8 @@ window.NOTEBOOK_CONTENT={
   ],
   [
    "1.1.7",
-   "Utility is whether the service performs the needed function; warranty concerns dependable performance under agreed conditions. User experience concerns what users perceive and feel; sustainability considers enduring environmental, social and economic effects.",
-   "Utility ဆိုတာ လိုအပ်တဲ့အလုပ်ကို လုပ်ပေးနိုင်မှု (Fit for Purpose) ပါ။ Warranty က သဘောတူထားတဲ့ အခြေအနေမှာ ယုံကြည်စိတ်ချစွာ အသုံးပြုနိုင်မှု (Fit for Use) ဖြစ်ပါတယ်။ User Experience က သုံးစွဲသူရဲ့ ခံစားချက်နဲ့ အတွေ့အကြုံ၊ Sustainability က သဘာဝပတ်ဝန်းကျင်၊ လူမှုရေးနဲ့ စီးပွားရေးအပေါ် ရေရှည်သက်ရောက်မှုကို ဆိုလိုပါတယ်။",
+   "Utility addresses useful function, warranty addresses dependable agreed conditions, and user experience addresses what users perceive and feel. Assurance that a product or service meets ongoing requirements for environmental stewardship, social progress and economic growth.",
+   "Utility က အသုံးဝင်တဲ့ လုပ်ဆောင်ချက်၊ Warranty က သဘောတူထားတဲ့ အခြေအနေတွေအောက် စိတ်ချရမှု၊ User Experience က အသုံးပြုသူရဲ့ ခံစားသိမြင်မှုပါ။ Sustainability ဆိုတာ Product သို့မဟုတ် Service က ပတ်ဝန်းကျင်ကို တာဝန်ယူထိန်းသိမ်းရေး၊ လူမှုရေးတိုးတက်မှုနဲ့ စီးပွားရေးဖွံ့ဖြိုးမှုဆိုင်ရာ ဆက်လက်ရှိနေတဲ့ လိုအပ်ချက်တွေကို ဖြည့်ဆည်းနိုင်ကြောင်း စိတ်ချရမှုပါ။",
    "A correct system crashes at peak demand. Which lens identifies the gap?",
    "တွက်ချက်မှုမှန်တဲ့ စနစ်က လူအများဆုံးသုံးချိန်မှာ မကြာခဏပျက်တယ်။ ဘယ်အချက်မှာ လိုအပ်ချက်ရှိနေသလဲ။",
    "Warranty; the needed function exists but is not dependable.",
@@ -806,8 +806,8 @@ window.NOTEBOOK_CONTENT={
   ],
   [
    "1.3.5",
-   "Consumers realize potential value by applying the product or service in their own circumstances. Providers and consumers share information, agree responsibilities and provide feedback to support that result.",
-   "ထုတ်ကုန် သို့မဟုတ် ဝန်ဆောင်မှုကို မိမိလုပ်ငန်းအခြေအနေမှာ အမှန်တကယ် အသုံးချတဲ့အခါမှ ဖြစ်နိုင်ချေရှိတဲ့ တန်ဖိုးကို ရရှိလာပါတယ်။ ပေးသူနဲ့ သုံးသူတို့က လိုအပ်တဲ့ အချက်အလက်မျှဝေ၊ တာဝန်သဘောတူ၊ အကြံပြုချက်ပေးခြင်းတို့ဖြင့် အကျိုးရလဒ်ရရှိအောင် ပူးပေါင်းရပါတယ်။",
+   "Relevant stakeholders contribute together through their activities and interactions to realize value. Providers and consumers agree responsibilities, use the service and provide feedback; suppliers and other relevant stakeholders may also contribute.",
+   "Value Co-creation ဆိုတာ သက်ဆိုင်ရာ Stakeholder တွေက လုပ်ဆောင်မှုနဲ့ အပြန်အလှန်ဆက်သွယ်မှုတို့မှတစ်ဆင့် တန်ဖိုးအတူ ရရှိစေခြင်းပါ။ Provider နဲ့ Consumer တို့က တာဝန်သဘောတူ၊ Service သုံးစွဲပြီး Feedback ပေးပါတယ်။ Supplier နဲ့ အခြားသက်ဆိုင်သူတွေလည်း ပါဝင်နိုင်ပါတယ်။",
    "A provider gives access to training but staff cannot schedule time. What should both parties do?",
    "သင်တန်းသုံးခွင့်ပေးထားပေမယ့် ဝန်ထမ်းတွေ သင်ယူဖို့ အချိန်မရဘူး။ ပေးသူနဲ့ သုံးသူဘက်က ဘာလုပ်သင့်လဲ။",
    "Agree time and participation conditions so learning outcomes can be realized.",
@@ -842,8 +842,8 @@ window.NOTEBOOK_CONTENT={
   ],
   [
    "1.4.3",
-   "A service journey covers the provider's and consumer's actions and interactions over time, including those visible to each party. Stages can overlap or repeat. Evaluate onboarding, use, feedback and ending the relationship from both viewpoints.",
-   "Service Journey က Provider နဲ့ Consumer နှစ်ဖက်ရဲ့ လုပ်ဆောင်မှု၊ ဆက်သွယ်မှုတွေ အချိန်တစ်လျှောက် ဖြစ်ပေါ်ပုံပါ။ နှစ်ဖက်မြင်နိုင်တဲ့ အပိုင်း (Band of Visibility) မတူနိုင်ပြီး အဆင့်တွေ ထပ်နိုင်၊ ထပ်တလဲလဲ ဖြစ်နိုင်ပါတယ်။ စတင်သုံးချိန်၊ သုံးနေချိန်၊ Feedback နဲ့ ရပ်ဆိုင်းချိန် အားလုံး နှစ်ဖက်အမြင်နဲ့ စစ်ပါ။",
+   "A service journey covers provider and consumer actions and interactions over time, including backstage work. The combined aspects of the consumer organization visible to the provider and those of the provider visible to the consumer. Stages can overlap or repeat.",
+   "Service Journey က Provider နဲ့ Consumer တို့ရဲ့ အချိန်တစ်လျှောက် ဆောင်ရွက်မှုနဲ့ အပြန်အလှန်ဆက်သွယ်မှုတွေပါ။ နောက်ကွယ်က အလုပ်တွေလည်း ပါပါတယ်။ Band of Visibility ဆိုတာ Provider က မြင်နိုင်တဲ့ Consumer အဖွဲ့အစည်းရဲ့ အပိုင်းတွေနဲ့ Consumer က မြင်နိုင်တဲ့ Provider အဖွဲ့အစည်းရဲ့ အပိုင်းတွေကို ပေါင်းထားတာပါ။ အဆင့်များ ထပ်နိုင်၊ ပြန်ဆောင်ရွက်နိုင်ပါတယ်။",
    "Why inspect onboarding as well as day-to-day service use?",
    "နေ့စဉ်အသုံးပြုမှုအပြင် ဝန်ဆောင်မှုစတင်အသုံးပြုရတဲ့ Onboarding အဆင့်ကို ဘာကြောင့် ပြန်စစ်သင့်လဲ။",
    "Both are touchpoints affecting the overall service journey.",
@@ -860,8 +860,8 @@ window.NOTEBOOK_CONTENT={
   ],
   [
    "1.4.5",
-   "Service quality is how well relevant needs and expectations are met. A service level uses one or more measures to describe expected or actual quality. An uptime target gives only one view: usability, satisfaction and other measures can matter too.",
-   "Service Quality က လိုအပ်ချက်နဲ့ မျှော်လင့်ချက် ဘယ်လောက်ပြည့်မီသလဲဆိုတာပါ။ Service Level က မျှော်မှန်းထားတဲ့ သို့ လက်တွေ့ရတဲ့ အရည်အသွေးကို တိုင်းတာချက်တစ်ခု သို့ အများနဲ့ ဖော်ပြပါတယ်။ Uptime တစ်ခုတည်းမဟုတ်ဘဲ အသုံးပြုလွယ်မှု၊ ကျေနပ်မှုလည်း အရေးပါနိုင်ပါတယ်။",
+   "How adequately the service meets stated and implied needs. A service level uses measures to describe expected or actual quality; uptime alone is not the whole picture.",
+   "Service Quality ဆိုတာ ဖော်ပြထားတဲ့နဲ့ အတိအကျမဖော်ပြထားပေမယ့် လိုအပ်တဲ့ အချက်တွေကို Service က ဘယ်လောက် ဖြည့်ဆည်းနိုင်သလဲဆိုတာပါ။ Service Level က မျှော်လင့်ထားတဲ့ သို့မဟုတ် လက်တွေ့ Quality ကို တိုင်းတာချက်ဖြင့် ဖော်ပြပါတယ်။ Uptime တစ်ခုတည်းနဲ့ မဆုံးဖြတ်ပါနဲ့။",
    "Is 99.9% monthly uptime a service level or overall quality?",
    "လစဉ် Uptime 99.9% ကို Service Level လို့ ခေါ်သလား၊ ဝန်ဆောင်မှုအရည်အသွေးတစ်ခုလုံးလို့ ခေါ်သလား။",
    "A service level; other quality aspects still matter.",
@@ -869,8 +869,8 @@ window.NOTEBOOK_CONTENT={
   ],
   [
    "1.4.6",
-   "An SLA documents which services are required and the agreed measures of quality. Its detail and formality depend on the relationship; meaningful user-experience measures can supplement technical targets.",
-   "SLA က လိုအပ်တဲ့ Service နဲ့ သဘောတူအရည်အသွေး သတ်မှတ်ချက်တွေကို မှတ်တမ်းတင်ပါတယ်။ အသေးစိတ်အဆင့်နဲ့ စာချုပ်ပုံစံက ဆက်ဆံရေးပေါ် မူတည်ပြီး နည်းပညာ Target အပြင် User Experience တိုင်းတာချက်တွေလည်း ထည့်နိုင်ပါတယ်။",
+   "A documented agreement between the service provider and customer about the agreed level of each service. Choose measures meaningful to the relationship, including user experience where appropriate.",
+   "SLA ဆိုတာ Service Provider နဲ့ Customer တို့က Service တစ်ခုစီအတွက် Service Level ကို သဘောတူ မှတ်တမ်းတင်ထားတာပါ။ လိုအပ်တဲ့နေရာမှာ User Experience အပါအဝင် ဆက်ဆံရေးအတွက် အရေးပါတဲ့ တိုင်းတာချက်တွေ ရွေးပါ။",
    "What distinguishes an SLA from a response-time target?",
    "SLA နဲ့ တုံ့ပြန်ရမယ့်အချိန်ကို သတ်မှတ်ထားတဲ့ Target ဘာကွာသလဲ။",
    "The target is a level; the SLA is the documented agreement.",
@@ -878,8 +878,8 @@ window.NOTEBOOK_CONTENT={
   ],
   [
    "1.4.7",
-   "A provider delivers and supports the service, coordinating resources, agreements, quality and changes. It creates conditions for consumer participation rather than assuming value merely because delivery occurred.",
-   "Provider က Service ပေးအပ်၊ ပံ့ပိုးပြီး အရင်းအမြစ်၊ သဘောတူညီချက်၊ အရည်အသွေးနဲ့ ပြောင်းလဲမှုတွေကို ချိတ်ဆက်ပါတယ်။ Service ပေးပြီးတာနဲ့ တန်ဖိုးရပြီ မယူဆဘဲ Consumer ပါဝင်နိုင်ဖို့ အခြေအနေဖန်တီးပေးပါတယ်။",
+   "An organization accountable for delivering and supporting services. Coordinating external resources does not remove agreed provider accountability; support consumer participation.",
+   "Service Provider ဆိုတာ Service ပေးအပ်မှုနဲ့ ပံ့ပိုးမှုအတွက် တာဝန်ခံတဲ့ အဖွဲ့အစည်းပါ။ ပြင်ပ Resource ညှိနှိုင်းအသုံးချရင်လည်း သဘောတူထားတဲ့ တာဝန်ခံမှု မပျောက်ပါ။ Consumer ပါဝင်နိုင်အောင် စီစဉ်ပါ။",
    "For managed email, who maintains availability and informs users about an outage?",
    "Managed Email ဝန်ဆောင်မှုရဲ့ Availability ကို ထိန်းသိမ်းပြီး ပြတ်တောက်တဲ့အခါ သုံးသူတွေကို အသိပေးတာ ဘယ်သူရဲ့ တာဝန်လဲ။",
    "The service provider, subject to agreed responsibilities.",
@@ -1202,8 +1202,8 @@ window.NOTEBOOK_CONTENT={
   ],
   [
    "4.4.3",
-   "An event is a significant observed change or signal. An incident is an unplanned interruption or reduction of service quality. Not every event becomes an incident, although events can reveal incidents.",
-   "Event ဆိုတာ စနစ် သို့ ဝန်ဆောင်မှုမှာ သတိပြုရမယ့် အပြောင်းအလဲ သို့မဟုတ် အချက်ပြမှုပါ။ Incident က မစီစဉ်ထားတဲ့ ဝန်ဆောင်မှုပြတ်တောက်မှု သို့မဟုတ် အရည်အသွေးကျဆင်းမှု ဖြစ်ပါတယ်။ Event အားလုံး Incident မဟုတ်ပေမယ့် Incident တစ်ခုကို Event ကနေ သိရှိနိုင်ပါတယ်။",
+   "An event is a change of state significant to management; an incident is an unplanned service interruption or decrease in service quality. Events can reveal incidents, but not every event is an incident.",
+   "Event ဆိုတာ စီမံခန့်ခွဲမှုအတွက် အရေးပါသော အခြေအနေပြောင်းလဲမှုပါ။ Incident ဆိုတာ မစီစဉ်ထားတဲ့ Service ပြတ်တောက်မှု သို့မဟုတ် Quality ကျဆင်းမှုပါ။ Event က Incident ကို ဖော်ထုတ်နိုင်ပေမယ့် Event အားလုံး Incident မဟုတ်ပါ။",
    "A normal nightly backup completes successfully. Event or incident?",
    "ညတိုင်း Backup ပုံမှန်အောင်မြင်ကြောင်း မှတ်တမ်းတင်ထားပါတယ်။ Event လား၊ Incident လား။",
    "An informational event, not an incident.",
@@ -1229,8 +1229,8 @@ window.NOTEBOOK_CONTENT={
   ],
   [
    "4.4.6",
-   "Reliability concerns dependable behavior over time. SRE uses engineering approaches to sustain reliability, often balancing reliability and change. Observability is the ability to infer internal system behavior from signals such as logs, metrics and traces.",
-   "Reliability ဆိုတာ သတ်မှတ်ထားတဲ့ အခြေအနေအောက်မှာ အချိန်တစ်လျှောက် ဝန်ဆောင်မှု ယုံကြည်စွာ အလုပ်လုပ်နိုင်မှုပါ။ Site Reliability Engineering (SRE) က အင်ဂျင်နီယာနည်းလမ်းတွေဖြင့် အခြေခံစနစ်နဲ့ လည်ပတ်မှုကို ယုံကြည်စိတ်ချရအောင် လုပ်ဆောင်ပါတယ်။ Observability ကတော့ Logs၊ Metrics၊ Traces စတဲ့ အချက်ပြမှုတွေကြည့်ပြီး စနစ်အတွင်း ဘာဖြစ်နေသလဲ နားလည်နိုင်မှုပါ။",
+   "Reliability concerns dependable behavior over time. Applying software engineering to infrastructure and operations to build highly reliable systems that can scale. Observability helps infer internal behavior from logs, metrics and traces.",
+   "Reliability က အချိန်တစ်လျှောက် စိတ်ချရတဲ့ လည်ပတ်မှုပါ။ SRE ဆိုတာ အရွယ်အစားတိုးချဲ့နိုင်ပြီး ယုံကြည်စိတ်ချရမှု မြင့်မားတဲ့ System တွေအတွက် Infrastructure နဲ့ Operations မှာ Software Engineering နည်းလမ်းတွေ အသုံးချတာပါ။ Observability က Log၊ Metric၊ Trace တွေကနေ System အတွင်း လုပ်ဆောင်ပုံကို ခန့်မှန်းနားလည်စေပါတယ်။",
    "Which concept helps understand why a distributed transaction is failing?",
    "Distributed Transaction တစ်ခု ဘာကြောင့် မအောင်မြင်လဲ ရှာဖို့ ဘယ် Concept က အဓိကကူညီနိုင်သလဲ။",
    "Observability; SRE can apply engineering actions based on that evidence.",
@@ -1256,8 +1256,8 @@ window.NOTEBOOK_CONTENT={
   ],
   [
    "4.4.9",
-   "An operating model describes how an organization arranges capabilities, responsibilities, resources, relationships and work to fulfill its purpose. Value chain activities and practices support the model; a diagram alone is not the model.",
-   "Operating Model ဆိုတာ အဖွဲ့အစည်းရဲ့ ရည်ရွယ်ချက်ပြည့်မီဖို့ လူ၊ တာဝန်၊ လုပ်နိုင်စွမ်း၊ အရင်းအမြစ်၊ ဆက်ဆံရေးနဲ့ အလုပ်စီးဆင်းပုံတွေကို ဘယ်လိုပေါင်းစပ်စီစဉ်ထားသလဲ ဖော်ပြတာပါ။ Value Chain Activities နဲ့ Practices တွေက Operating Model ကို ပံ့ပိုးပေးပါတယ်။ Diagram တစ်ခုတည်းကို Operating Model လို့ မယူဆပါနဲ့။",
+   "A conceptual or visual representation of how an organization co-creates value and runs its work. It relates capabilities, responsibilities, relationships and resources to purpose; an organization chart alone is insufficient.",
+   "Operating Model ဆိုတာ အဖွဲ့အစည်းက တန်ဖိုးဘယ်လို အတူဖန်တီးပြီး လုပ်ငန်းကို ဘယ်လို လည်ပတ်သလဲဆိုတာ အယူအဆ သို့မဟုတ် ပုံပြချက်နဲ့ ဖော်ပြတာပါ။ Capability၊ တာဝန်၊ ဆက်ဆံရေးနဲ့ Resource များကို ရည်ရွယ်ချက်နဲ့ ချိတ်ဆက်ပါတယ်။ Organization Chart တစ်ခုတည်း မလုံလောက်ပါ။",
    "Which describes who does work, how it flows and what capabilities support it?",
    "ဘယ်သူလုပ်မယ်၊ ဘယ်လိုအလုပ်စီးဆင်းမယ်၊ ဘာအရင်းအမြစ်နဲ့ ပံ့ပိုးမယ်ဆိုတာ ဖော်ပြတဲ့ အဖွဲ့အစည်းရဲ့ လည်ပတ်ပုံကို ဘာခေါ်သလဲ။",
    "Operating model.",
@@ -1337,8 +1337,8 @@ window.NOTEBOOK_CONTENT={
   ],
   [
    "4.5.6",
-   "A critical success factor (CSF) identifies a capability or condition essential to success; a metric measures performance or progress quantitatively. A relevant metric helps evaluate whether a CSF is being achieved.",
-   "Critical Success Factor (CSF) ဆိုတာ ရည်ရွယ်ထားတဲ့ အကျိုးရလဒ် အောင်မြင်ဖို့ မရှိမဖြစ်လိုတဲ့ အခြေအနေ သို့မဟုတ် လုပ်နိုင်စွမ်းပါ။ Metric ကတော့ စွမ်းဆောင်ရည် သို့မဟုတ် တိုးတက်မှုကို ကိန်းဂဏန်းနဲ့ တိုင်းတာဖော်ပြတာပါ။ သင့်တော်တဲ့ Metric ကို သုံးပြီး CSF ပြည့်မီမမီ သိနိုင်ပါတယ်။",
+   "A CSF is a necessary precondition for success; a metric is a measurement or calculation monitored and reported to support management and improvement. A target is a desired value, not the metric or CSF itself.",
+   "CSF ဆိုတာ အောင်မြင်ဖို့ ကြိုတင်ပြည့်မီရမယ့် မရှိမဖြစ် အခြေအနေပါ။ Metric ဆိုတာ စီမံခန့်ခွဲမှုနဲ့ တိုးတက်ရေးအတွက် စောင့်ကြည့်ပြီး အစီရင်ခံတဲ့ တိုင်းတာချက် သို့မဟုတ် တွက်ချက်ရလဒ်ပါ။ Target က ရည်မှန်းတန်ဖိုးဖြစ်ပြီး Metric သို့မဟုတ် CSF ကိုယ်တိုင် မဟုတ်ပါ။",
    "Reliable restoration is a CSF. Give a related metric.",
    "ယုံကြည်စိတ်ချစွာ ဝန်ဆောင်မှု ပြန်လည်ရရှိခြင်းက CSF တစ်ခုဆိုရင် ဆက်စပ်တဲ့ Metric တစ်ခု ဥပမာပေးပါ။",
    "For example, percentage of incidents restored within agreed targets.",
@@ -1373,8 +1373,8 @@ window.NOTEBOOK_CONTENT={
   ],
   [
    "5.1.1",
-   "A value stream is an end-to-end flow of activities from demand or opportunity toward an outcome. Core streams directly enable intended consumer value; enabling streams supply capabilities or services that support other streams.",
-   "Value Stream ဆိုတာ လိုအပ်ချက် သို့မဟုတ် အခွင့်အလမ်း ပေါ်လာချိန်ကနေ လိုချင်တဲ့ အကျိုးရလဒ်ရရှိချိန်ထိ ဆက်စပ်လုပ်ငန်းတွေ စီးဆင်းပုံပါ။ Core Value Stream က ရည်ရွယ်ထားတဲ့ သုံးစွဲသူတန်ဖိုးကို တိုက်ရိုက်ပေးပါတယ်။ Enabling Value Stream က တခြား Stream တွေ အလုပ်လုပ်နိုင်ဖို့ လိုအပ်တဲ့ စွမ်းဆောင်ရည်နဲ့ ဝန်ဆောင်မှု ပံ့ပိုးပါတယ်။",
+   "A connected sequence of work steps that creates and delivers products and services. Core streams contribute directly to intended consumer value; enabling streams create value for internal customers and support other streams.",
+   "Value Stream ဆိုတာ Product နဲ့ Service များ ဖန်တီးပေးအပ်ဖို့ ချိတ်ဆက်ဆောင်ရွက်တဲ့ အလုပ်အဆင့်တွေပါ။ Core Stream က ရည်ရွယ်ထားတဲ့ Consumer Value ကို တိုက်ရိုက်ပံ့ပိုးပြီး Enabling Stream က အတွင်းပိုင်း Customer များအတွက် တန်ဖိုးဖန်တီးကာ အခြား Stream တွေကို ကူညီပါတယ်။",
    "Compare a customer's order-to-delivery flow and staff equipment provisioning.",
    "လက်လီဆိုင်တစ်ဆိုင်ရဲ့ ဖောက်သည်အော်ဒါမှ ပစ္စည်းရရှိချိန်အထိ လုပ်ငန်းစဉ်နဲ့ ဆိုင်ဝန်ထမ်းတွေအတွက် ကွန်ပျူတာပေးအပ်တာကို ခွဲပြပါ။",
    "Order fulfillment is core for the retailer; provisioning is enabling for its teams.",
@@ -1445,8 +1445,8 @@ window.NOTEBOOK_CONTENT={
   ],
   [
    "6.1.1",
-   "AI supports activities involving pattern recognition, learning, reasoning or acting. GenAI creates new content; agentic AI can coordinate actions within authorized boundaries. The six functional capabilities describe contribution types; organizational AI maturity concerns readiness, trustworthy data, governance and effective adoption.",
-   "AI က Pattern ရှာခြင်း၊ သင်ယူခြင်း၊ သုံးသပ်ခြင်းနဲ့ လုပ်ဆောင်ခြင်းတို့ကို ကူညီပါတယ်။ GenAI က Content အသစ်ဖန်တီး၊ Agentic AI က ခွင့်ပြုနယ်ပယ်အတွင်း အလုပ်များ ချိတ်ဆောင်ရွက်နိုင်ပါတယ်။ 6C က ကူညီပုံ အမျိုးအစားဖြစ်ပြီး AI Maturity က အဆင်သင့်ဖြစ်မှု၊ Data ယုံကြည်ရမှု၊ Governance နဲ့ ထိရောက်တဲ့ အသုံးချမှုပါ။",
+   "AI supports pattern recognition, learning, reasoning or acting. GenAI creates content; agentic AI can coordinate and execute authorized actions. An organization's ability to use AI consistently, responsibly and effectively. It is not the number of AI tools.",
+   "AI က Pattern ရှာဖွေမှု၊ သင်ယူမှု၊ စဉ်းစားဆုံးဖြတ်မှု သို့မဟုတ် ဆောင်ရွက်မှုကို ကူညီပါတယ်။ GenAI က Content ဖန်တီးပြီး Agentic AI က ခွင့်ပြုထားတဲ့ အလုပ်တွေကို ညှိနှိုင်း၊ ကိုယ်တိုင်လုပ်နိုင်ပါတယ်။ AI Maturity ဆိုတာ အဖွဲ့အစည်းက AI ကို တသမတ်တည်း၊ တာဝန်ယူမှုရှိရှိနဲ့ ထိရောက်စွာ အသုံးချနိုင်တဲ့ စွမ်းရည်ပါ။ AI Tool အရေအတွက် မဟုတ်ပါ။",
    "A system plans several actions to fulfill an approved task. Which AI type best fits?",
    "AI စနစ်တစ်ခုက ခွင့်ပြုထားတဲ့ အလုပ်တစ်ခုပြီးမြောက်ဖို့ ဆောင်ရွက်ရမယ့် အဆင့်တွေကို စီစဉ်လုပ်ဆောင်ပါတယ်။ ဘယ် AI အမျိုးအစားလဲ။",
    "Agentic AI.",
@@ -1481,10 +1481,10 @@ window.NOTEBOOK_CONTENT={
   ],
   [
    "6.2.2",
-   "The ITIL AI Capability Model uses six functional capability cues (6C): Creation (generate); Curation (select/organize); Clarification (explain); Cognition (analyze/reason); Communication (exchange); Coordination (organize work). These are complementary capabilities, not sequential maturity levels.",
-   "ITIL AI Capability Model ရဲ့ လုပ်နိုင်စွမ်းခြောက်မျိုး (6C) ကို တွဲမှတ်ပါ။ Creation = အကြောင်းအရာအသစ် ဖန်တီးပေးခြင်း၊ Curation = သက်ဆိုင်ရာ အချက်အလက် ရွေးချယ်စုစည်းပေးခြင်း၊ Clarification = မရှင်းလင်းတာကို ရှင်းပြပေးခြင်း၊ Cognition = အချက်အလက် သုံးသပ်ဆင်ခြင်ပေးခြင်း၊ Communication = သတင်းအချက်အလက် ဖလှယ်ဆက်သွယ်ပေးခြင်း၊ Coordination = အလုပ်နှင့် လုပ်ဆောင်ချက်တွေ ညှိနှိုင်းပေးခြင်း။ ဒါတွေဟာ အစဉ်လိုက် Maturity Level ခြောက်ဆင့် မဟုတ်ပါဘူး။",
-   "AI chooses relevant articles, explains one and organizes a follow-up. Match the three Cs.",
-   "AI က သက်ဆိုင်တဲ့ စာတမ်းတွေ ရွေး၊ စာတမ်းတစ်ခုကို ရှင်းပြ၊ နောက်လုပ်ငန်းတာဝန်ကို စီစဉ်ပေးပါတယ်။ သက်ဆိုင်တဲ့ C သုံးမျိုးကို ပြောပါ။",
+   "The 6C capability model distinguishes Creation (generate), Curation (select/organize), Clarification (explain), Cognition (analyze/reason), Communication (exchange), and Coordination (organize and autonomously execute authorized actions). These categories may complement one another and are not maturity stages.",
+   "6C မှာ Creation (ဖန်တီး)၊ Curation (ရွေးချယ်စုစည်း)၊ Clarification (ရှင်းပြ)၊ Cognition (ဆန်းစစ်စဉ်းစား)၊ Communication (အချက်အလက်ဖလှယ်) နဲ့ Coordination (ခွင့်ပြုလုပ်ဆောင်ချက်တွေကို စီစဉ်ပြီး ကိုယ်တိုင်ဆောင်ရွက်) ပါ။ တစ်မျိုးနဲ့တစ်မျိုး ဖြည့်ဆည်းနိုင်ပြီး Maturity အဆင့်တွေ မဟုတ်ပါ။",
+   "AI chooses relevant articles, explains one and carries out an authorized follow-up action. Match the three Cs.",
+   "AI က သက်ဆိုင်တဲ့ စာတမ်းတွေ ရွေး၊ စာတမ်းတစ်ခုကို ရှင်းပြပြီး ခွင့်ပြုထားသော နောက်ဆက်တွဲလုပ်ဆောင်ချက်ကို ကိုယ်တိုင်လုပ်ပါတယ်။ သက်ဆိုင်တဲ့ C သုံးမျိုးကို ပြောပါ။",
    "Curation, Clarification, Coordination.",
    "အစဉ်လိုက် Curation၊ Clarification၊ Coordination ဖြစ်ပါတယ်။"
   ],
@@ -1702,8 +1702,8 @@ window.NOTEBOOK_CONTENT={
    ],
    "layout": "flow",
    "explain": [
-    "A service helps a consumer achieve an outcome without having to manage every related cost and risk. The output alone is not the value; experience, outcome and the consumer's context matter.",
-    "ဝန်ဆောင်မှုက သုံးစွဲသူကို သက်ဆိုင်ရာ ကုန်ကျစရိတ်နဲ့ ဆုံးရှုံးနိုင်ခြေအားလုံး ကိုယ်တိုင်မစီမံဘဲ ရည်ရွယ်တဲ့ အကျိုးရလဒ်ရအောင် ကူညီပေးတယ်။ ထုတ်ပေးလိုက်တာတစ်ခုတည်း မဟုတ်ဘဲ ရလဒ်၊ အတွေ့အကြုံနဲ့ သုံးစွဲသူအခြေအနေက တန်ဖိုးအတွက် အရေးကြီးပါတယ်။"
+    "A way to co-create value by enabling desired consumer outcomes without the consumer having to manage specific costs and risks. Output alone is not value; the perceived benefit, usefulness or importance depends on the stakeholder and context.",
+    "Service ဆိုတာ Consumer လိုချင်တဲ့ Outcome ရရှိစေပြီး သတ်မှတ်ထားတဲ့ Cost နဲ့ Risk တချို့ကို Consumer ကိုယ်တိုင် စီမံစရာမလိုဘဲ တန်ဖိုးအတူဖန်တီးနိုင်တဲ့ နည်းလမ်းပါ။ Output တစ်ခုတည်းက Value မဟုတ်ပါ။ Stakeholder နဲ့ အခြေအနေအလိုက် ခံယူတဲ့ အကျိုးကျေးဇူး၊ အသုံးဝင်မှု၊ အရေးပါမှု ကွာနိုင်ပါတယ်။"
    ],
    "nodes": [
     [
@@ -1766,19 +1766,19 @@ window.NOTEBOOK_CONTENT={
    ],
    "layout": "grid",
    "explain": [
-    "A digital product combines resources and technology into a capability. Digital services use one or more products to help consumers achieve outcomes. Digital product and service management (DPSM) coordinates the whole lifecycle, from need and creation through use, evolution and retirement; continual improvement follows evidence, not just defects.",
-    "Digital Product က အရင်းအမြစ်နဲ့ နည်းပညာကို ပေါင်းစပ်ပြီး အသုံးချနိုင်တဲ့ စွမ်းရည်တစ်ခု ဖြစ်စေတယ်။ Digital Service က ထုတ်ကုန်တစ်ခု သို့ အများအပြားကို အသုံးပြုပြီး သုံးစွဲသူရဲ့ ရည်ရွယ်ရလဒ်ရအောင် ကူညီတယ်။ Digital Product and Service Management (DPSM) မှာ လိုအပ်ချက်၊ ဖန်တီးမှု၊ အသုံးပြုမှု၊ တိုးတက်မှုနဲ့ အစားထိုးရပ်နားမှုအထိ ချိတ်ဆက်စဉ်းစားရတယ်။"
+    "A combination of digital-technology resources designed to offer consumer value. A service that depends entirely or substantially on digital products. DPSM brings specialized capabilities together to enable customer value across the lifecycle.",
+    "Digital Product ဆိုတာ Consumer အတွက် တန်ဖိုးပေးနိုင်အောင် ဒီဇိုင်းဆွဲ ပေါင်းစပ်ထားတဲ့ ဒစ်ဂျစ်တယ်နည်းပညာ အရင်းအမြစ်တွေပါ။ Digital Service ဆိုတာ Digital Product များကို အပြည့်အဝ သို့မဟုတ် အဓိကအားဖြင့် မှီခိုတဲ့ Service ပါ။ DPSM က Lifecycle တစ်လျှောက် Customer တန်ဖိုးရစေဖို့ အထူးပြု Capability တွေကို ချိတ်ဆက်အသုံးချပါတယ်။"
    ],
    "nodes": [
     [
      "Digital product",
-     "Resources combined to provide capabilities",
-     "အသုံးချနိုင်တဲ့ စွမ်းရည်ရဖို့ အရင်းအမြစ် ပေါင်းစပ်ထားမှု"
+     "Digital resources configured for consumer value",
+     "Consumer တန်ဖိုးအတွက် Digital Resource ပေါင်းစပ်မှု"
     ],
     [
      "Digital service",
-     "Uses digital products to enable outcomes",
-     "ဒစ်ဂျစ်တယ်ထုတ်ကုန်သုံး၍ ရလဒ်ရစေသော ဝန်ဆောင်မှု"
+     "Depends entirely or largely on digital products",
+     "Digital Product ကို အပြည့် သို့မဟုတ် အဓိက မှီခိုမှု"
     ],
     [
      "Lifecycle",
@@ -1787,8 +1787,8 @@ window.NOTEBOOK_CONTENT={
     ],
     [
      "Continual improvement",
-     "Use evidence to improve products, services and practices",
-     "သက်သေအချက်အလက်နဲ့ ထုတ်ကုန်၊ ဝန်ဆောင်မှု၊ လုပ်ဆောင်နည်းများ တိုးတက်စေ"
+     "Recurring improvement to meet stakeholder expectations",
+     "Stakeholder မျှော်လင့်ချက် ပြည့်မီဖို့ ထပ်တလဲလဲ တိုးတက်စေမှု"
     ]
    ],
    "note": [
@@ -1894,8 +1894,8 @@ window.NOTEBOOK_CONTENT={
     ],
     [
      "Sustainability",
-     "What are the lasting environmental, social and economic effects?",
-     "ပတ်ဝန်းကျင်၊ လူမှုရေး၊ စီးပွားရေး ရေရှည်သက်ရောက်မှု ဘာလဲ"
+     "Assurance of ongoing environmental, social and economic requirements",
+     "ဆက်လက် ပတ်ဝန်းကျင်၊ လူမှုရေးနဲ့ စီးပွားရေး လိုအပ်ချက်တွေ ပြည့်မီကြောင်း စိတ်ချရမှု"
     ]
    ],
    "note": [
@@ -2105,8 +2105,8 @@ window.NOTEBOOK_CONTENT={
    ],
    "layout": "flow",
    "explain": [
-    "The service journey follows provider and consumer actions and interactions over time, including what each party can see. A touchpoint is a point of interaction; the Band of Visibility describes the actions visible from a party’s perspective and may differ between provider and consumer. Study onboarding, ongoing use, feedback and ending the relationship from both perspectives.",
-    "Service Journey ဆိုတာ Provider နဲ့ Consumer အချိန်တစ်လျှောက် လုပ်ဆောင်၊ ဆက်ဆံကြပုံကို နှစ်ဖက်မြင်ရတဲ့ အချက်တွေအပါအဝင် စဉ်းစားတာပါ။ Touchpoint က နှစ်ဖက် ထိတွေ့ဆက်ဆံတဲ့ နေရာ/အချိန်ပါ။ Band of Visibility ဆိုတာ တစ်ဖက်စီက မြင်နိုင်တဲ့ လုပ်ဆောင်မှုအပိုင်းဖြစ်ပြီး Provider နဲ့ Consumer မြင်နိုင်တာ မတူနိုင်ပါ။ စတင်သုံး၊ အသုံးပြုဆဲ၊ အကြံပြုနဲ့ အဆုံးသတ်မှုကို နှစ်ဖက်မြင်ကွင်းက စစ်ပါ။"
+    "The service journey covers provider and consumer actions and interactions over time. Touchpoints are interactions. Band of Visibility combines the aspects of the consumer organization visible to the provider and those of the provider visible to the consumer. Consider both perspectives from onboarding to closure.",
+    "Service Journey မှာ Provider နဲ့ Consumer တို့ရဲ့ အချိန်တစ်လျှောက် လုပ်ဆောင်မှုနဲ့ အပြန်အလှန်ဆက်သွယ်မှုတွေ ပါပါတယ်။ Touchpoint က ဆက်သွယ်မှုဖြစ်ပါတယ်။ Band of Visibility ဆိုတာ Provider က မြင်နိုင်တဲ့ Consumer အဖွဲ့အစည်းရဲ့ အပိုင်းတွေနဲ့ Consumer က မြင်နိုင်တဲ့ Provider အဖွဲ့အစည်းရဲ့ အပိုင်းတွေကို ပေါင်းထားတာပါ။ Onboarding မှ ဆက်ဆံရေးပြီးဆုံးချိန်အထိ နှစ်ဖက်အမြင် သုံးသပ်ပါ။"
    ],
    "nodes": [
     [
@@ -2161,14 +2161,14 @@ window.NOTEBOOK_CONTENT={
    ],
    "layout": "grid",
    "explain": [
-    "Service quality describes how well needs and expectations are met. A service level uses measurements to describe quality; an SLA documents required services and agreed quality measures. Assess utility, warranty, user experience and sustainability together.",
-    "Service Quality က လိုအပ်ချက်နဲ့ မျှော်လင့်ချက်ကို ဘယ်လောက် ဖြည့်ဆည်းပေးနိုင်သလဲဆိုတာပါ။ Service Level က တိုင်းတာချက်တွေနဲ့ အရည်အသွေးဖော်ပြတာဖြစ်ပြီး SLA က လိုအပ်တဲ့ ဝန်ဆောင်မှုနဲ့ သဘောတူထားတဲ့ အရည်အသွေးတိုင်းတာချက်တွေ မှတ်တမ်းတင်ထားတာပါ။ Utility၊ Warranty၊ UX နဲ့ Sustainability ကို တွဲစစ်ရတယ်။"
+    "How adequately the service meets stated and implied needs. A service level expresses expected or actual quality through measures. A documented agreement between the service provider and customer about the agreed level of each service. Consider all four quality lenses.",
+    "Service Quality ဆိုတာ ဖော်ပြထားတဲ့နဲ့ အတိအကျမဖော်ပြထားပေမယ့် လိုအပ်တဲ့ အချက်တွေကို Service က ဘယ်လောက် ဖြည့်ဆည်းနိုင်သလဲဆိုတာပါ။ Service Level က မျှော်လင့်ထားတဲ့ သို့မဟုတ် လက်တွေ့ Quality ကို တိုင်းတာချက်ဖြင့် ဖော်ပြပါတယ်။ SLA ဆိုတာ Service Provider နဲ့ Customer တို့က Service တစ်ခုစီအတွက် Service Level ကို သဘောတူ မှတ်တမ်းတင်ထားတာပါ။ Quality ရှုထောင့် လေးမျိုးလုံး စစ်ပါ။"
    ],
    "nodes": [
     [
      "Service quality",
-     "How well expectations are met",
-     "မျှော်လင့်ချက်နဲ့ လိုအပ်ချက် ဖြည့်ဆည်းနိုင်မှု"
+     "How well stated and implied needs are met",
+     "ဖော်ပြထား/မဖော်ပြထားသော လိုအပ်ချက် ပြည့်မီမှု"
     ],
     [
      "Service level",
@@ -2177,8 +2177,8 @@ window.NOTEBOOK_CONTENT={
     ],
     [
      "SLA",
-     "Records required services and agreed measures",
-     "လိုအပ်သော ဝန်ဆောင်မှုနဲ့ သဘောတူ တိုင်းတာချက် မှတ်တမ်း"
+     "Provider/customer agreement on each service's level",
+     "Service တစ်ခုစီအတွက် Provider/Customer သဘောတူထားသော Level"
     ],
     [
      "Utility and warranty",
@@ -2553,8 +2553,8 @@ window.NOTEBOOK_CONTENT={
    ],
    "layout": "flow",
    "explain": [
-    "An organization starts with its purpose. Its operating model describes how responsibilities, capabilities, resources and relationships are arranged to achieve that purpose. The value chain connects work, and practices contribute repeatable capabilities across activities.",
-    "အဖွဲ့အစည်းရဲ့ ရည်ရွယ်ချက်က အစပါ။ Operating Model က အဲဒီရည်ရွယ်ချက်ရောက်ဖို့ တာဝန်များ၊ စွမ်းရည်၊ အရင်းအမြစ်နဲ့ ဆက်ဆံရေးကို ဘယ်လိုစီစဉ်ထားသလဲ ဖော်ပြပါတယ်။ Value Chain က အလုပ်တွေ ချိတ်ဆက်ပေးပြီး Practice က Activity အမျိုးမျိုးအတွက် ထပ်မံအသုံးချနိုင်တဲ့ စွမ်းရည်ထောက်ပံ့တယ်။"
+    "A conceptual or visual representation of how an organization co-creates value and runs its work. It connects capabilities, responsibilities, resources and relationships to purpose. The value chain connects activities; practices contribute repeatable capabilities.",
+    "Operating Model ဆိုတာ အဖွဲ့အစည်းက တန်ဖိုးဘယ်လို အတူဖန်တီးပြီး လုပ်ငန်းကို ဘယ်လို လည်ပတ်သလဲဆိုတာ အယူအဆ သို့မဟုတ် ပုံပြချက်နဲ့ ဖော်ပြတာပါ။ Capability၊ တာဝန်၊ Resource နဲ့ ဆက်ဆံရေးတွေကို ရည်ရွယ်ချက်နဲ့ ချိတ်ဆက်ပါတယ်။ Value Chain က Activity တွေ ချိတ်ဆက်ပြီး Practice က ထပ်လုပ်နိုင်တဲ့ Capability ပေးပါတယ်။"
    ],
    "nodes": [
     [
@@ -2564,8 +2564,8 @@ window.NOTEBOOK_CONTENT={
     ],
     [
      "Operating model",
-     "Arrange people, resources, responsibilities and relationships",
-     "လူ၊ အရင်းအမြစ်၊ တာဝန်နဲ့ ဆက်ဆံရေး စီစဉ်"
+     "Represent value co-creation and organizational work",
+     "Value အတူဖန်တီးပုံနဲ့ လုပ်ငန်းလည်ပတ်ပုံကို ကိုယ်စားပြုဖော်ပြမှု"
     ],
     [
      "Value chain",
@@ -2668,14 +2668,14 @@ window.NOTEBOOK_CONTENT={
    ],
    "layout": "compare",
    "explain": [
-    "An event is a significant observed change or signal. An incident is an unplanned interruption or reduction in service quality. An event can be informational, a warning or reveal an incident; it is not automatically a disruption.",
-    "Event က စောင့်ကြည့်ရာမှ တွေ့ရတဲ့ အရေးပါသော အပြောင်းအလဲ သို့ အချက်ပြမှုပါ။ Incident က မစီစဉ်ထားတဲ့ ဝန်ဆောင်မှုပြတ်တောက်မှု သို့ အရည်အသွေးကျဆင်းမှုပါ။ Event က သတင်းအချက်အလက်၊ သတိပေးချက် သို့ Incident ကို ဖော်ထုတ်တာဖြစ်နိုင်ပြီး အမြဲပြတ်တောက်မှု မဟုတ်ပါ။"
+    "An event is a change of state significant to management; an incident is an unplanned service interruption or decrease in service quality. An event can inform, warn or reveal an incident; it does not always indicate interruption.",
+    "Event ဆိုတာ စီမံခန့်ခွဲမှုအတွက် အရေးပါသော အခြေအနေပြောင်းလဲမှုပါ။ Incident ဆိုတာ မစီစဉ်ထားတဲ့ Service ပြတ်တောက်မှု သို့မဟုတ် Quality ကျဆင်းမှုပါ။ Event က သတင်းပေး၊ သတိပေး သို့မဟုတ် Incident ကို ဖော်ထုတ်နိုင်ပေမယ့် အမြဲတမ်း ပြတ်တောက်မှုကို မဆိုလိုပါ။"
    ],
    "nodes": [
     [
      "Event",
-     "Observed signal or significant state change",
-     "တွေ့ရှိသော အချက်ပြမှု သို့ အခြေအနေပြောင်းလဲမှု"
+     "State change significant to management",
+     "စီမံခန့်ခွဲမှုအတွက် အရေးပါသော အခြေအနေပြောင်းလဲမှု"
     ],
     [
      "Incident",
@@ -2717,8 +2717,8 @@ window.NOTEBOOK_CONTENT={
    ],
    "layout": "compare",
    "explain": [
-    "Testing observes behavior and checks results against expectations. Deployment moves components to an environment. Release makes an identified version or collection of configuration items available for use; deployment and release may occur at different times.",
-    "Testing က အခြေအနေတစ်ခုမှာ အလုပ်လုပ်ပုံ စမ်းသပ်၊ ရလဒ်ကို မျှော်လင့်ချက်နဲ့ တိုက်စစ်တာပါ။ Deployment က Component များကို Environment တစ်ခုဆီ ရွှေ့တာပါ။ Release က သတ်မှတ် Version သို့ Configuration Item စုကို အသုံးပြုနိုင်အောင် ထုတ်ပေးတာပါ။ Deployment နဲ့ Release အချိန် ကွဲနိုင်ပါတယ်။"
+    "Testing checks behavior; deployment moves components into an environment; a release is a version or collection made available for use. Deployment and release may occur at different times.",
+    "Testing က လုပ်ဆောင်ပုံ စစ်ဆေးခြင်း၊ Deployment က Component တွေကို Environment ထဲ ရွှေ့ခြင်း၊ Release က အသုံးပြုနိုင်အောင် ပေးထားတဲ့ Version သို့မဟုတ် အစုအဝေးပါ။ Deployment နဲ့ Release က အချိန်ကွာနိုင်ပါတယ်။"
    ],
    "nodes": [
     [
@@ -2733,8 +2733,8 @@ window.NOTEBOOK_CONTENT={
     ],
     [
      "Release",
-     "Make an identified version available for use",
-     "သတ်မှတ်ထားတဲ့ Version ကို အသုံးပြုနိုင်အောင် ထုတ်ပေး"
+     "Version or collection made available for use",
+     "အသုံးပြုနိုင်အောင် ပေးထားသော Version သို့မဟုတ် အစုအဝေး"
     ]
    ],
    "note": [
@@ -2815,8 +2815,8 @@ window.NOTEBOOK_CONTENT={
    ],
    "layout": "grid",
    "explain": [
-    "Reliability concerns dependable behavior over time. Site reliability engineering applies engineering to sustain reliability while enabling change. Observability uses signals such as logs, metrics and traces to infer internal behavior; it helps investigate what is happening and why.",
-    "Reliability က အချိန်တစ်လျှောက် စိတ်ချရတဲ့ လုပ်ဆောင်မှုကို ဆိုလိုတယ်။ Site Reliability Engineering (SRE) က Engineering နည်းလမ်းနဲ့ ယုံကြည်ရမှု ထိန်းသိမ်းရင်း Change လုပ်နိုင်အောင် ပံ့ပိုးတယ်။ Observability က Log၊ Metric နဲ့ Trace စတဲ့ Signal တွေကနေ စနစ်အတွင်း ဘာဖြစ်နေလဲ ဘာကြောင့်လဲ နားလည်နိုင်မှုပါ။"
+    "Reliability concerns dependable behavior over time. Applying software engineering to infrastructure and operations to build highly reliable systems that can scale. Observability helps infer internals from signals such as logs, metrics and traces.",
+    "Reliability က အချိန်တစ်လျှောက် စိတ်ချရတဲ့ လည်ပတ်မှုပါ။ SRE ဆိုတာ အရွယ်အစားတိုးချဲ့နိုင်ပြီး ယုံကြည်စိတ်ချရမှု မြင့်မားတဲ့ System တွေအတွက် Infrastructure နဲ့ Operations မှာ Software Engineering နည်းလမ်းတွေ အသုံးချတာပါ။ Observability က Log၊ Metric၊ Trace တို့မှ အတွင်းလုပ်ဆောင်ပုံ ခန့်မှန်းနားလည်စေပါတယ်။"
    ],
    "nodes": [
     [
@@ -2826,8 +2826,8 @@ window.NOTEBOOK_CONTENT={
     ],
     [
      "SRE",
-     "Engineer sustainable reliability while enabling change",
-     "ယုံကြည်ရမှု ထိန်းသိမ်းပြီး Change ပံ့ပိုးသည့် Engineering"
+     "Software engineering for scalable, reliable infrastructure and operations",
+     "တိုးချဲ့နိုင်၊ စိတ်ချရသော Infra/Ops အတွက် Software Engineering"
     ],
     [
      "Observability",
@@ -3068,19 +3068,19 @@ window.NOTEBOOK_CONTENT={
    ],
    "layout": "compare",
    "explain": [
-    "A critical success factor identifies a capability or condition essential for an intended result. A metric is a quantitative measure of progress or performance; a relevant measure can help evaluate achievement of the critical success factor.",
-    "Critical Success Factor (CSF) က ရည်ရွယ်ရလဒ်ရဖို့ မရှိမဖြစ်လိုအပ်တဲ့ စွမ်းရည် သို့ အခြေအနေပါ။ Metric က လုပ်ဆောင်မှုနဲ့ တိုးတက်မှုကို ကိန်းဂဏန်းနဲ့ တိုင်းတာချက်ပါ။ သင့်တော်တဲ့ Metric က CSF ပြည့်မီသလား အကဲဖြတ်ရာမှာ ကူညီတယ်။"
+    "A CSF is a necessary precondition for success; a metric is a measurement or calculation monitored and reported to support management and improvement. A relevant metric helps assess whether a CSF is met.",
+    "CSF ဆိုတာ အောင်မြင်ဖို့ ကြိုတင်ပြည့်မီရမယ့် မရှိမဖြစ် အခြေအနေပါ။ Metric ဆိုတာ စီမံခန့်ခွဲမှုနဲ့ တိုးတက်ရေးအတွက် စောင့်ကြည့်ပြီး အစီရင်ခံတဲ့ တိုင်းတာချက် သို့မဟုတ် တွက်ချက်ရလဒ်ပါ။ သက်ဆိုင်ရာ Metric က CSF ပြည့်မီမီ စစ်ဆေးဖို့ ကူညီပါတယ်။"
    ],
    "nodes": [
     [
      "Critical success factor",
-     "Condition or capability essential for success",
-     "အောင်မြင်ဖို့ မရှိမဖြစ် အခြေအနေ သို့ စွမ်းရည်"
+     "Necessary precondition for success",
+     "အောင်မြင်ရေးအတွက် ကြိုတင်လိုအပ်ချက်"
     ],
     [
      "Metric",
-     "Quantitative measure of progress or performance",
-     "တိုးတက်မှု သို့ လုပ်ဆောင်မှု ကိန်းဂဏန်းတိုင်းတာချက်"
+     "Monitored and reported measurement or calculation",
+     "စောင့်ကြည့်အစီရင်ခံသော တိုင်းတာချက် သို့မဟုတ် တွက်ချက်ရလဒ်"
     ],
     [
      "Evidence",
@@ -3175,8 +3175,8 @@ window.NOTEBOOK_CONTENT={
    ],
    "layout": "grid",
    "explain": [
-    "A value stream is a connected flow from demand or opportunity toward an outcome. Core streams directly enable intended consumer value; enabling streams support other streams. The classification depends on purpose and consumers. Mapping shows flow; management continuously monitors, coordinates, adapts and improves it.",
-    "Value Stream က လိုအပ်ချက် သို့ အခွင့်အလမ်းမှ ရလဒ်အထိ ချိတ်ဆက်စီးဆင်းတဲ့ အလုပ်တွေပါ။ Core Stream က သုံးစွဲသူအတွက် ရည်ရွယ်တန်ဖိုးကို တိုက်ရိုက်ရစေပြီး Enabling Stream က အခြား Stream တွေကို ထောက်ပံ့တယ်။ ဘယ်အမျိုးအစားလဲဆိုတာ ရည်ရွယ်ချက်နဲ့ Consumer ပေါ်မူတည်တယ်။ Mapping က Flow ကို ပုံဖော်၊ Management က ဆက်လက် စောင့်ကြည့်ညှိနှိုင်း၊ ပြင်ဆင်တိုးတက်စေတယ်။"
+    "A connected sequence of work steps that creates and delivers products and services. Core streams contribute directly to intended consumer value; enabling streams create value for internal customers and support other streams. Classification depends on purpose. Mapping visualizes flow; management continuously improves it.",
+    "Value Stream ဆိုတာ Product နဲ့ Service များ ဖန်တီးပေးအပ်ဖို့ ချိတ်ဆက်ဆောင်ရွက်တဲ့ အလုပ်အဆင့်တွေပါ။ Core Stream က ရည်ရွယ်ထားတဲ့ Consumer Value ကို တိုက်ရိုက်ပံ့ပိုးပြီး Enabling Stream က အတွင်းပိုင်း Customer များအတွက် တန်ဖိုးဖန်တီးကာ အခြား Stream တွေကို ကူညီပါတယ်။ ရည်ရွယ်ချက်အလိုက် ခွဲပါ။ Mapping က Flow ဖော်ပြပြီး Management က ဆက်လက်တိုးတက်စေပါတယ်။"
    ],
    "nodes": [
     [
@@ -3186,8 +3186,8 @@ window.NOTEBOOK_CONTENT={
     ],
     [
      "Enabling value stream",
-     "Supports another value stream with service or capability",
-     "အခြား Value Stream ကို Service သို့ စွမ်းရည်နဲ့ ထောက်ပံ့"
+     "Creates value for internal customers and supports other streams",
+     "အတွင်း Customer အတွက် Value ဖန်တီးပြီး အခြား Stream များ ပံ့ပိုးမှု"
     ],
     [
      "Value stream mapping",
@@ -3498,8 +3498,8 @@ window.NOTEBOOK_CONTENT={
     ],
     [
      "Coordination",
-     "Organize and coordinate work",
-     "လုပ်ငန်းတွေ စုပေါင်းညှိနှိုင်း"
+     "Organize and autonomously execute authorized actions",
+     "ခွင့်ပြုလုပ်ဆောင်ချက်တွေကို စီစဉ်ပြီး ကိုယ်တိုင်ဆောင်ရွက်"
     ]
    ],
    "note": [
@@ -3598,8 +3598,8 @@ window.NOTEBOOK_CONTENT={
    ],
    "layout": "grid",
    "explain": [
-    "AI assists work involving patterns, learning, reasoning or action. Generative AI produces new content; agentic AI can coordinate actions within authorized boundaries. Functional capabilities describe what AI can contribute; organizational maturity is readiness for effective, governed use, not a count of AI features.",
-    "AI က ပုံစံရှာခြင်း၊ သင်ယူခြင်း၊ အကြောင်းပြချက် စဉ်းစားခြင်းနဲ့ ဆောင်ရွက်မှုတွေမှာ ကူညီနိုင်တယ်။ Generative AI က Content အသစ် ဖန်တီးပြီး Agentic AI က ခွင့်ပြုသတ်မှတ်ချက်အတွင်း ဆောင်ရွက်ချက်တွေ ညှိနှိုင်းနိုင်တယ်။ AI Capability က ဘာလုပ်ပေးနိုင်လဲ၊ Organizational Maturity က ထိရောက်စွာ စနစ်တကျ အသုံးချနိုင်ဖို့ အဆင်သင့်ဖြစ်မှုကို ဆိုလိုတယ်။"
+    "AI assists patterns, learning, reasoning or action. Generative AI produces new content; agentic AI can organize and execute authorized tasks. An organization's ability to use AI consistently, responsibly and effectively. Functional capability categories and tool counts do not establish maturity.",
+    "AI က Pattern၊ သင်ယူမှု၊ စဉ်းစားမှု သို့မဟုတ် အလုပ်ကို ကူညီပါတယ်။ GenAI က Content အသစ်ဖန်တီးပြီး Agentic AI က ခွင့်ပြုထားတဲ့ Task စီစဉ် ကိုယ်တိုင်လုပ်နိုင်ပါတယ်။ AI Maturity ဆိုတာ အဖွဲ့အစည်းက AI ကို တသမတ်တည်း၊ တာဝန်ယူမှုရှိရှိနဲ့ ထိရောက်စွာ အသုံးချနိုင်တဲ့ စွမ်းရည်ပါ။ Capability အမျိုးအစားနဲ့ Tool အရေအတွက်က Maturity မသက်သေပြပါ။"
    ],
    "nodes": [
     [
@@ -3619,8 +3619,8 @@ window.NOTEBOOK_CONTENT={
     ],
     [
      "AI maturity",
-     "Readiness, reliable data, governance and effective adoption",
-     "အဆင်သင့်ဖြစ်မှု၊ စိတ်ချရတဲ့ Data၊ ကြီးကြပ်မှုနဲ့ ထိရောက် အသုံးချနိုင်မှု"
+     "Consistent, responsible and effective AI use",
+     "AI ကို တသမတ်တည်း တာဝန်ယူထိရောက်စွာ အသုံးချနိုင်မှု"
     ]
    ],
    "note": [
