@@ -13,16 +13,26 @@
  const btn=(txt,fn,cls="")=>{const n=el("button",cls,txt);n.type="button";n.addEventListener("click",fn);return n};
  const hash=s=>{let h=2166136261;for(const ch of s)h=Math.imul(h^ch.charCodeAt(0),16777619)>>>0;return h};
  const fingerprint=ready?Object.fromEntries(formLabels.map(label=>[label,hash(JSON.stringify(forms[label]))])):{};
+ // V40 used the same objective IDs, correct positions and option order, but six older wordings.
+ // Reconstruct only a precisely matching past deck. Never rewrite stored fingerprints or exposure.
+ const legacyPatches=window.NOTEBOOK_TIMED_LEGACY_V40||{},legacyHashes={A:2424839374,C:139736626},legacyDecks={};
+ if(ready)for(const label of Object.keys(legacyHashes)){
+  const deck=forms[label].map(q=>legacyPatches[q.id]||q);
+  if(validForm(label,deck)&&hash(JSON.stringify(deck))===legacyHashes[label])legacyDecks[label]=deck;
+ }
+ const deckFor=s=>!s||!formLabels.includes(s.form)?null:s.fingerprint===fingerprint[s.form]?forms[s.form]:s.fingerprint===legacyHashes[s.form]?legacyDecks[s.form]:null;
+ const priorEdition=s=>!!legacyDecks[s?.form]&&s?.fingerprint===legacyHashes[s.form];
+
  const permute=(values,seed,salt)=>{const items=[...values];let x=(seed^hash(salt))>>>0;for(let i=items.length-1;i>0;i--){x=(x+0x6d2b79f5)>>>0;let z=x;z=Math.imul(z^(z>>>15),z|1);z^=z+Math.imul(z^(z>>>7),z|61);const j=((z^(z>>>14))>>>0)%(i+1);[items[i],items[j]]=[items[j],items[i]]}return items};
- const questions=s=>permute(forms[s.form],s.seed,"question-order");
+ const questions=s=>permute(deckFor(s),s.seed,"question-order");
  const options=(s,q)=>permute([0,1,2,3],s.seed,q.id);
  const validCount=n=>Number.isInteger(n)&&n>=0;
  const historyLimit=12;
  const fresh=()=>({revision:2,counts:Object.fromEntries(formLabels.map(label=>[label,{started:0,completed:0}])),session:null,history:[]});
  const getCounts=raw=>{const counts=fresh().counts;for(const f of formLabels){const x=raw?.counts?.[f];if(validCount(x?.started)&&validCount(x?.completed)&&x.completed<=x.started)counts[f]={started:x.started,completed:x.completed}}return counts};
  const validSession=s=>{
-  if(!ready||!s||!formLabels.includes(s.form)||s.fingerprint!==fingerprint[s.form]||typeof s.token!=="string"||!Number.isInteger(s.seed)||s.seed<0||s.seed>0xffffffff||!Number.isFinite(s.startedAt)||s.deadline!==s.startedAt+duration||!Number.isInteger(s.current)||s.current<0||s.current>=40||!["active","submitted"].includes(s.status)||typeof s.previouslyExposed!=="boolean"||!Number.isInteger(s.priorCompleted)||s.priorCompleted<0)return false;
-  const ids=new Set(forms[s.form].map(q=>q.id));
+  if(!ready||!s||!formLabels.includes(s.form)||!deckFor(s)||typeof s.token!=="string"||!Number.isInteger(s.seed)||s.seed<0||s.seed>0xffffffff||!Number.isFinite(s.startedAt)||s.deadline!==s.startedAt+duration||!Number.isInteger(s.current)||s.current<0||s.current>=40||!["active","submitted"].includes(s.status)||typeof s.previouslyExposed!=="boolean"||!Number.isInteger(s.priorCompleted)||s.priorCompleted<0)return false;
+  const ids=new Set(deckFor(s).map(q=>q.id));
   if(!s.answers||!s.flags||Object.keys(s.answers).some(id=>!ids.has(id)||!Number.isInteger(s.answers[id])||s.answers[id]<0||s.answers[id]>3)||Object.keys(s.flags).some(id=>!ids.has(id)||s.flags[id]!==true))return false;
   return s.status==="active"||(Number.isFinite(s.finishedAt)&&s.finishedAt>=s.startedAt&&["manual","expired"].includes(s.reason));
  };
@@ -30,7 +40,7 @@
  // A completed attempt is an immutable snapshot of real source-ID choices and timing.
  // Scores are derived from the recorded answer evidence, never from self-ratings.
  function evidenceFor(s){
-  return forms[s.form].map(q=>({id:q.id,objective:q.objective,category:byId.get(q.objective)[1],bl:q.bl,selected:s.answers[q.id]??null,correct:q.correct,flagged:!!s.flags[q.id]}));
+  return deckFor(s).map(q=>({id:q.id,objective:q.objective,category:byId.get(q.objective)[1],bl:q.bl,selected:s.answers[q.id]??null,correct:q.correct,flagged:!!s.flags[q.id]}));
  }
  function summarize(items){
   const get=rows=>({total:rows.length,correct:rows.filter(x=>x.selected===x.correct).length,wrong:rows.filter(x=>x.selected!==null&&x.selected!==x.correct).length,skipped:rows.filter(x=>x.selected===null).length,flagged:rows.filter(x=>x.flagged).length,correctFlagged:rows.filter(x=>x.flagged&&x.selected===x.correct).length});
@@ -86,6 +96,7 @@
   const timer=el("span","timed-clock",statusText(s));timer.setAttribute("aria-label","Time remaining");timer.setAttribute("role","timer");
   const status=put(el("div","timed-status"),el("strong","","Form "+s.form),el("span","",Object.keys(s.answers).length+"/40 answered"),timer);section.append(status);
   const flow=el("div","timed-scroll");
+  if(priorEdition(s))flow.append(message("Continuing your previous version of this form. Your choices and remaining time are unchanged."));
   const question=put(el("section","timed-question"),el("h3","","Question "+(s.current+1)+" of 40"),el("p","timed-stem",q.stem));question.dataset.questionId=q.id;question.querySelector("h3").tabIndex=-1;
   const group=el("div","timed-options");group.setAttribute("role","group");group.setAttribute("aria-label","Choose one answer");
   for(const [i,j] of order.entries()){const choice=btn(String.fromCharCode(65+i)+". "+q.options[j],()=>mutate(s.token,x=>{x.answers[q.id]=j}),"timed-choice");choice.dataset.choiceId=q.id+":"+j;choice.dataset.choice=String(j);choice.setAttribute("aria-pressed",String(s.answers[q.id]===j));group.append(choice)}
@@ -106,6 +117,7 @@
  function result(s,archived=null){
   const deck=questions(s),n=deck.filter(q=>s.answers[q.id]===q.correct).length,flags=Object.keys(s.flags).length,unanswered=40-Object.keys(s.answers).length;const evidence=archived?.evidence||evidenceFor(s),summary=archived?.summary||summarize(evidence);
   const flow=put(el("section","timed-results"),el("h3","timed-score",n+"/40"),el("p","timed-threshold",n>=26?"Meets 26/40 practice pass threshold":"Below 26/40 practice pass threshold"),message("Official pass threshold: 26/40 (65%). Personal stretch target: 40/40 with no uncertainty flags. "+(n===40&&flags===0?"Target reached in this attempt; not evidence of guaranteed readiness.":"Target not reached in this attempt.")),message((s.priorCompleted===0?"First completed attempt for this form in this browser.":"Repeat completed attempt for this form.")+" "+(s.previouslyExposed?"This form was previously opened here; do not treat this score as unseen.":"No earlier opening recorded here; unseen status is not verified.")+" No official certification outcome or score prediction."),message((s.reason==="expired"?"Time elapsed · automatically submitted.":"Submitted by learner.")+" Unanswered: "+unanswered+" · flagged: "+flags+"."));
+  if(priorEdition(s))flow.append(put(el("p","timed-note timed-prior-edition","Earlier question wording (V40 or before). Original answers and score are preserved. This is not current-version readiness evidence; a new attempt is still previously exposed.")));
   const breakdown=el("div","timed-breakdown");breakdown.setAttribute("aria-label","Category score breakdown");
   areas.forEach((name,i)=>{const qs=deck.filter(q=>byId.get(q.objective)[1]===i+1),score=qs.filter(q=>s.answers[q.id]===q.correct).length;breakdown.append(put(el("div","timed-area"),el("span","",(i+1)+" · "+name),el("strong","",score+"/"+weights[i])))});flow.append(breakdown,masteryDetail(evidence,summary,s));
   const controls=el("div","timed-review-controls");
@@ -204,6 +216,7 @@
   if(!record.history.length)flow.append(message("No completed timed attempts yet."));
   for(const r of record.history){
    const s=r.session,x=r.summary.overall,date=new Date(s.finishedAt).toLocaleString(),entry=put(el("section","timed-history-entry"),el("h3","","Form "+s.form+" · "+x.correct+"/40"),message(date+" · "+(s.priorCompleted?"Repeat completion":"First completion")+" · "+(s.previouslyExposed?"Previously opened":"Unseen status unknown")),message(x.wrong+" wrong · "+x.skipped+" skipped · "+x.flagged+" flagged · "+(s.reason==="expired"?"Time expired":"Submitted")));
+   if(priorEdition(s))entry.append(message("Earlier question wording · score unchanged"));
    entry.dataset.attempt=s.token;
    entry.append(btn("Review result",()=>{selectedHistory=s.token;view="archived";reviewMode="focus";render(true)},"timed-history-review"));flow.append(entry);
   }
@@ -250,7 +263,7 @@
    const raw=JSON.parse(localStorage.getItem(key)||"null");
    return getHistory(raw).sort((a,b)=>b.session.finishedAt-a.session.finishedAt).map(r=>{
     const s=r.session,sameBlueprint=s.fingerprint===fingerprint[s.form]&&r.evidence.every(e=>byId.has(e.objective)&&byId.get(e.objective)[1]===e.category&&byId.get(e.objective)[2]===e.bl);
-    return {form:s.form,finishedAt:s.finishedAt,minutes:Math.round((s.finishedAt-s.startedAt)/60000),previouslyExposed:s.previouslyExposed,priorCompleted:s.priorCompleted,sameBlueprint,summary:r.summary,gaps:sameBlueprint?r.evidence.filter(e=>e.selected!==e.correct||e.flagged).map(e=>({id:e.objective,reason:e.selected===null?"skipped":e.selected!==e.correct?"wrong":"uncertain"})):[]};
+    return {form:s.form,finishedAt:s.finishedAt,minutes:Math.round((s.finishedAt-s.startedAt)/60000),previouslyExposed:s.previouslyExposed,priorCompleted:s.priorCompleted,priorEdition:priorEdition(s),sameBlueprint,summary:r.summary,gaps:sameBlueprint?r.evidence.filter(e=>e.selected!==e.correct||e.flagged).map(e=>({id:e.objective,reason:e.selected===null?"skipped":e.selected!==e.correct?"wrong":"uncertain"})):[]};
    });
   }catch{return []}
  }
