@@ -760,8 +760,8 @@ window.NOTEBOOK_TIMED_FORMS = {
       "correct": 3,
       "rationales": [
         [
-          "Continuous delivery keeps changes ready for release.",
-          "Continuous Delivery က Change များ Release လုပ်ရန် အသင့်ထားပါတယ်။"
+          "Continuous delivery keeps verified changes ready for production deployment; the deployment decision is made case by case.",
+          "Continuous Delivery က စစ်ဆေးပြီး Change များကို Production သို့ Deploy လုပ်ရန် အသင့်ထားပြီး အခြေအနေတစ်ခုချင်းအလိုက် Deployment ဆုံးဖြတ်ပါတယ်။"
         ],
         [
           "Continual improvement is wider ongoing evidence-led improvement.",
@@ -905,7 +905,7 @@ window.NOTEBOOK_TIMED_FORMS = {
       "id": "A-30",
       "objective": "3.1.2",
       "bl": 2,
-      "stem": "An insurance service uses the same Operate activity when processing claims and when renewing access credentials. Why is that possible?",
+      "stem": "An insurance service uses Operate to monitor and maintain the live systems supporting both claims processing and access renewal. Why can both streams include this activity?",
       "options": [
         "Each activity defines a separate product lifecycle",
         "The Operate activity replaces value stream management",
@@ -1029,10 +1029,10 @@ window.NOTEBOOK_TIMED_FORMS = {
       "id": "A-34",
       "objective": "5.3.1",
       "bl": 1,
-      "stem": "Which step comes before proposing a future-state value stream map?",
+      "stem": "What is a primary purpose of mapping the current actual value stream before proposing an improvement?",
       "options": [
         "Set a fixed improvement deadline for each team",
-        "Understand and map the current actual flow",
+        "Make the actual flow and delays visible to guide improvements",
         "Select the most expensive activity for automation",
         "Replace the current flow with a published procedure"
       ],
@@ -1043,8 +1043,8 @@ window.NOTEBOOK_TIMED_FORMS = {
           "Deadline က နောက်ပိုင်း ကူညီနိုင်ပေမဲ့ လက်ရှိ Flow ကို မဖော်ပြပါ။"
         ],
         [
-          "Evidence of the current flow establishes the basis for future improvements.",
-          "လက်ရှိအလုပ်စီးဆင်းမှု အထောက်အထားက နောင်တိုးတက်ရေးအတွက် အခြေခံ ဖြစ်ပါတယ်။"
+          "A map makes actual work, handoffs and waiting visible so improvement can use evidence.",
+          "Value Stream Map က လက်တွေ့အလုပ်၊ တာဝန်လွှဲပြောင်းမှုနဲ့ စောင့်ဆိုင်းချိန်တွေကို မြင်သာစေပြီး အထောက်အထားအရ တိုးတက်အောင်လုပ်နိုင်စေပါတယ်။"
         ],
         [
           "Automation selection should follow analysis of work and value.",
@@ -2521,7 +2521,7 @@ window.NOTEBOOK_TIMED_FORMS = {
       "id": "C-02",
       "objective": "1.1.4",
       "bl": 1,
-      "stem": "Which characteristic distinguishes ongoing product and service management from a single repair activity?",
+      "stem": "Which description best identifies continual improvement in digital product and service management?",
       "options": [
         "Continual adaptation and improvement as needs evolve",
         "Completion of corrective work against a known fault",
@@ -2531,20 +2531,20 @@ window.NOTEBOOK_TIMED_FORMS = {
       "correct": 0,
       "rationales": [
         [
-          "Management continues to develop capabilities and value rather than ending after a fix.",
-          "Management က ပြင်ဆင်မှုပြီးသည်နှင့် မရပ်ဘဲ Capability နှင့် Value ကို ဆက်လက်တိုးတက်စေသည်။"
+          "Continual improvement adapts capabilities, services and value using evidence as conditions change.",
+          "Continual Improvement က အခြေအနေပြောင်းလာသည်နှင့်အမျှ အထောက်အထားအရ Capability၊ Service နှင့် Value တိုးတက်အောင် ဆက်လက်ညှိနှိုင်းခြင်းပါ။"
         ],
         [
-          "Corrective work can restore function, but does not describe ongoing management.",
-          "Corrective Work က Function ပြန်ရနိုင်သော်လည်း ဆက်လက် စီမံမှုကို မဖော်ပြပါ။"
+          "Corrective work may restore function, but one repair does not establish continual improvement.",
+          "Corrective Work က Function ပြန်ရစေနိုင်ပေမယ့် တစ်ကြိမ်ပြင်ဆင်ခြင်းက Continual Improvement ဖြစ်ကြောင်း မပြသပါ။"
         ],
         [
-          "Acceptance is one milestone, not the continuing responsibility.",
-          "Acceptance က Milestone တစ်ခုဖြစ်ပြီး ရေရှည်တာဝန် မဟုတ်ပါ။"
+          "Acceptance is one milestone, not ongoing evidence-led improvement.",
+          "Acceptance က မှတ်တိုင်တစ်ခုသာဖြစ်ပြီး အထောက်အထားအရ ဆက်လက်တိုးတက်အောင် လုပ်ခြင်းမဟုတ်ပါ။"
         ],
         [
-          "Documentation supports management but does not establish continual adaptation.",
-          "Documentation က Management ပံ့ပိုးသော်လည်း ဆက်တိုက် ပြောင်းလဲတိုးတက်မှုကို မဖော်ပြပါ။"
+          "Documentation supports work but does not by itself establish continual adaptation.",
+          "Documentation က အလုပ်ကို ပံ့ပိုးပေမယ့် အဲဒါတစ်ခုတည်းက ဆက်လက်ညှိနှိုင်းတိုးတက်နေကြောင်း မပြသပါ။"
         ]
       ]
     },
@@ -2555,7 +2555,7 @@ window.NOTEBOOK_TIMED_FORMS = {
       "stem": "Which statement best describes the product and service lifecycle?",
       "options": [
         "It ends once a validated product is accepted for production use.",
-        "The evolving product or service life from discovery through support.",
+        "The evolving life from initial need through use, adaptation and retirement.",
         "It refers to the period during which one delivery project is authorized.",
         "It is the selected route of work for one consumer demand."
       ],
@@ -2566,8 +2566,8 @@ window.NOTEBOOK_TIMED_FORMS = {
           "Acceptance ပြီးနောက် Operational Use နှင့် Support ဆက်ရှိသည်။"
         ],
         [
-          "Lifecycle continues across evolving needs and activities.",
-          "Lifecycle က ပြောင်းလဲနေသော လိုအပ်ချက်နှင့် Activity များအတွက် သက်တမ်းတစ်လျှောက် ဆက်ရှိသည်။"
+          "The lifecycle covers the evolving life of a product or service, including use, adaptation and eventual retirement.",
+          "Lifecycle က ထုတ်ကုန် သို့မဟုတ် ဝန်ဆောင်မှု၏ ပြောင်းလဲတိုးတက်နေသည့် သက်တမ်းဖြစ်ပြီး အသုံးပြုခြင်း၊ လိုအပ်သလို ပြုပြင်ခြင်းနဲ့ နောက်ဆုံး ရပ်ဆိုင်းခြင်းတို့ကို လွှမ်းခြုံပါတယ်။"
         ],
         [
           "A project is temporary; lifecycle scope is broader.",
@@ -3544,7 +3544,7 @@ window.NOTEBOOK_TIMED_FORMS = {
       "id": "C-35",
       "objective": "4.4.11",
       "bl": 2,
-      "stem": "A council has finished Discover for an online waste-collection schedule. Which measure most directly assesses the success of Discover rather than a later activity?",
+      "stem": "A council reviews its latest Discover work for an online waste-collection schedule. Which measure most directly assesses the success of Discover rather than another activity?",
       "options": [
         "Proportion of usability tasks completed in a prototype test",
         "Share of priority needs validated with affected residents",
@@ -3558,8 +3558,8 @@ window.NOTEBOOK_TIMED_FORMS = {
           "Prototype ဖြင့် အသုံးပြုရလွယ်ကူမှု စစ်ခြင်းသည် Discover ထက် Design ဆိုင်ရာ အထောက်အထား ဖြစ်သည်။"
         ],
         [
-          "Discover identifies and validates needs and opportunities before design.",
-          "Discover တွင် Design မတိုင်မီ လိုအပ်ချက်များနှင့် Opportunity များကို ရှာဖွေ အတည်ပြုသည်။"
+          "Discover identifies and validates needs and opportunities to guide design and ongoing decisions.",
+          "Discover က Design နဲ့ ဆက်လက်ချမှတ်မည့် ဆုံးဖြတ်ချက်များကို လမ်းညွှန်ရန် လိုအပ်ချက်များနဲ့ Opportunity များကို ရှာဖွေ အတည်ပြုပါတယ်။"
         ],
         [
           "This relates primarily to a successful Transition.",
@@ -3727,4 +3727,194 @@ window.NOTEBOOK_TIMED_FORMS = {
       ]
     }
   ]
+};
+
+// Exact prior versions of six revised questions; only reconstruct an existing V40 attempt.
+window.NOTEBOOK_TIMED_LEGACY_V40 = {
+  "A-25": {
+    "id": "A-25",
+    "objective": "4.4.5",
+    "bl": 1,
+    "stem": "Which term describes frequently combining code changes and checking them automatically?",
+    "options": [
+      "Continuous delivery",
+      "Continual improvement",
+      "Continuous deployment",
+      "Continuous integration"
+    ],
+    "correct": 3,
+    "rationales": [
+      [
+        "Continuous delivery keeps changes ready for release.",
+        "Continuous Delivery က Change များ Release လုပ်ရန် အသင့်ထားပါတယ်။"
+      ],
+      [
+        "Continual improvement is wider ongoing evidence-led improvement.",
+        "Continual Improvement က ပိုကျယ်ပြန့်သော အထောက်အထားအခြေပြု ဆက်တိုက်တိုးတက်မှု ဖြစ်ပါတယ်။"
+      ],
+      [
+        "Continuous deployment automatically deploys qualifying changes.",
+        "Continuous Deployment က သတ်မှတ်ချက်ပြည့်မီသော Change များကို အလိုအလျောက် Deploy လုပ်ပါတယ်။"
+      ],
+      [
+        "Continuous integration merges and verifies changes frequently.",
+        "Continuous Integration က Change များကို မကြာခဏ ပေါင်းစပ်ပြီး စစ်ဆေးပါတယ်။"
+      ]
+    ]
+  },
+  "A-30": {
+    "id": "A-30",
+    "objective": "3.1.2",
+    "bl": 2,
+    "stem": "An insurance service uses the same Operate activity when processing claims and when renewing access credentials. Why is that possible?",
+    "options": [
+      "Each activity defines a separate product lifecycle",
+      "The Operate activity replaces value stream management",
+      "Different streams can reuse activity categories",
+      "The two services have identical end-to-end value streams"
+    ],
+    "correct": 2,
+    "rationales": [
+      [
+        "An activity is not a separate lifecycle by itself.",
+        "Activity တစ်ခုကိုယ်တိုင် သီးခြား Lifecycle မဟုတ်ပါ။"
+      ],
+      [
+        "Managing the stream remains broader than performing an activity.",
+        "Stream စီမံမှုက Activity တစ်ခု ဆောင်ရွက်ခြင်းထက် ပိုကျယ်ပါတယ်။"
+      ],
+      [
+        "Activity categories are reusable within different routes to outcomes.",
+        "Outcome ရရှိမည့် လမ်းကြောင်း မျိုးစုံမှာ Activity အမျိုးအစားများ ပြန်သုံးနိုင်ပါတယ်။"
+      ],
+      [
+        "Shared activities do not make the complete streams identical.",
+        "Activity တူရုံနဲ့ Stream တစ်ခုလုံး တူသွားတာ မဟုတ်ပါ။"
+      ]
+    ]
+  },
+  "A-34": {
+    "id": "A-34",
+    "objective": "5.3.1",
+    "bl": 1,
+    "stem": "Which step comes before proposing a future-state value stream map?",
+    "options": [
+      "Set a fixed improvement deadline for each team",
+      "Understand and map the current actual flow",
+      "Select the most expensive activity for automation",
+      "Replace the current flow with a published procedure"
+    ],
+    "correct": 1,
+    "rationales": [
+      [
+        "Deadlines can help later but do not reveal current flow.",
+        "Deadline က နောက်ပိုင်း ကူညီနိုင်ပေမဲ့ လက်ရှိ Flow ကို မဖော်ပြပါ။"
+      ],
+      [
+        "Evidence of the current flow establishes the basis for future improvements.",
+        "လက်ရှိအလုပ်စီးဆင်းမှု အထောက်အထားက နောင်တိုးတက်ရေးအတွက် အခြေခံ ဖြစ်ပါတယ်။"
+      ],
+      [
+        "Automation selection should follow analysis of work and value.",
+        "Automation ရွေးချယ်မှုက အလုပ်နှင့် Value သုံးသပ်ပြီးမှ ဖြစ်သင့်ပါတယ်။"
+      ],
+      [
+        "An ideal procedure is not a record of actual work.",
+        "အကောင်းဆုံးဟု ယူဆသော Procedure က လက်တွေ့အလုပ် မှတ်တမ်းမဟုတ်ပါ။"
+      ]
+    ]
+  },
+  "C-02": {
+    "id": "C-02",
+    "objective": "1.1.4",
+    "bl": 1,
+    "stem": "Which characteristic distinguishes ongoing product and service management from a single repair activity?",
+    "options": [
+      "Continual adaptation and improvement as needs evolve",
+      "Completion of corrective work against a known fault",
+      "Acceptance of an installed configuration at handover",
+      "Documentation of a technical solution after implementation"
+    ],
+    "correct": 0,
+    "rationales": [
+      [
+        "Management continues to develop capabilities and value rather than ending after a fix.",
+        "Management က ပြင်ဆင်မှုပြီးသည်နှင့် မရပ်ဘဲ Capability နှင့် Value ကို ဆက်လက်တိုးတက်စေသည်။"
+      ],
+      [
+        "Corrective work can restore function, but does not describe ongoing management.",
+        "Corrective Work က Function ပြန်ရနိုင်သော်လည်း ဆက်လက် စီမံမှုကို မဖော်ပြပါ။"
+      ],
+      [
+        "Acceptance is one milestone, not the continuing responsibility.",
+        "Acceptance က Milestone တစ်ခုဖြစ်ပြီး ရေရှည်တာဝန် မဟုတ်ပါ။"
+      ],
+      [
+        "Documentation supports management but does not establish continual adaptation.",
+        "Documentation က Management ပံ့ပိုးသော်လည်း ဆက်တိုက် ပြောင်းလဲတိုးတက်မှုကို မဖော်ပြပါ။"
+      ]
+    ]
+  },
+  "C-03": {
+    "id": "C-03",
+    "objective": "1.1.5",
+    "bl": 1,
+    "stem": "Which statement best describes the product and service lifecycle?",
+    "options": [
+      "It ends once a validated product is accepted for production use.",
+      "The evolving product or service life from discovery through support.",
+      "It refers to the period during which one delivery project is authorized.",
+      "It is the selected route of work for one consumer demand."
+    ],
+    "correct": 1,
+    "rationales": [
+      [
+        "Operational use and support continue after acceptance.",
+        "Acceptance ပြီးနောက် Operational Use နှင့် Support ဆက်ရှိသည်။"
+      ],
+      [
+        "Lifecycle continues across evolving needs and activities.",
+        "Lifecycle က ပြောင်းလဲနေသော လိုအပ်ချက်နှင့် Activity များအတွက် သက်တမ်းတစ်လျှောက် ဆက်ရှိသည်။"
+      ],
+      [
+        "A project is temporary; lifecycle scope is broader.",
+        "Project သည် ယာယီဖြစ်ပြီး Lifecycle Scope က ပိုကျယ်သည်။"
+      ],
+      [
+        "That describes a value stream rather than the evolving product or service life.",
+        "၎င်းက Value Stream ဖြစ်ပြီး ပြောင်းလဲနေသော Product/Service သက်တမ်း မဟုတ်ပါ။"
+      ]
+    ]
+  },
+  "C-35": {
+    "id": "C-35",
+    "objective": "4.4.11",
+    "bl": 2,
+    "stem": "A council has finished Discover for an online waste-collection schedule. Which measure most directly assesses the success of Discover rather than a later activity?",
+    "options": [
+      "Proportion of usability tasks completed in a prototype test",
+      "Share of priority needs validated with affected residents",
+      "Proportion of planned changes introduced without reversal",
+      "Proportion of live service requests fulfilled within target"
+    ],
+    "correct": 1,
+    "rationales": [
+      [
+        "This is evidence of Design rather than Discover.",
+        "Prototype ဖြင့် အသုံးပြုရလွယ်ကူမှု စစ်ခြင်းသည် Discover ထက် Design ဆိုင်ရာ အထောက်အထား ဖြစ်သည်။"
+      ],
+      [
+        "Discover identifies and validates needs and opportunities before design.",
+        "Discover တွင် Design မတိုင်မီ လိုအပ်ချက်များနှင့် Opportunity များကို ရှာဖွေ အတည်ပြုသည်။"
+      ],
+      [
+        "This relates primarily to a successful Transition.",
+        "Change များ ပြန်ဖျက်ရန် မလိုဘဲ ထည့်သွင်းနိုင်မှုသည် Transition အောင်မြင်မှုနှင့် ပိုသက်ဆိုင်သည်။"
+      ],
+      [
+        "This reflects Deliver rather than the initial discovery of needs.",
+        "Live Service Request များ Target အတွင်း ဖြည့်ဆည်းနိုင်မှုသည် အစပိုင်းလိုအပ်ချက် ရှာဖွေမှုထက် Deliver နှင့် သက်ဆိုင်သည်။"
+      ]
+    ]
+  }
 };
