@@ -669,3 +669,9 @@ html[lang=my] .readiness-caption,html[lang=my] .readiness-card p{line-height:1.9
 /* Targeted objective review stays within the readiness reference page. */
 .readiness-targeted{grid-column:1/-1;border-block-start:1px solid var(--rule);padding-top:12px}
 .targeted-body{min-width:0;overflow-wrap:anywhere}.targeted-body .case-question{margin:8px 0}.targeted-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}.targeted-nav button:disabled{opacity:.55;cursor:default}.targeted-status{font-weight:650;color:var(--accent)}
+
+/* Post-submit concept practice stays inside the review item. */
+.timed-learning,.timed-learning-note{margin:10px 0;border:1px solid var(--rule);border-radius:8px;padding:0 10px;min-width:0;overflow-wrap:anywhere}
+.timed-learning>summary,.timed-learning-note>summary{min-height:44px;padding:9px 0;line-height:1.55;cursor:pointer;color:var(--accent);font-weight:650}
+.timed-learning-body{min-width:0;padding-bottom:8px}
+#timed-practice .timed-learning .case-choice,#timed-practice .timed-learning .case-check{min-height:44px;max-width:100%;white-space:normal;text-align:left;overflow-wrap:anywhere}

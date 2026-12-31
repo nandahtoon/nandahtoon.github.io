@@ -139,3 +139,8 @@ A rolling-edge browser fixture reproduced a V36 worker caching stale V35 HTML as
 ## V38 — Bilingual teaching precision and standalone practice
 
 A seven-area review identified a small set of concrete learning gaps. Clarified Risk as a possible adverse event rather than its likelihood, Acquire as obtaining resources, all four governance labels and their non-rigid use, and Problem before investigation. Digital product vendor and Disaster checks now directly assess their mapped distinctions; related cues and examples align. Casebook questions reused as standalone objective or targeted review checks now state their needed context. Seven note rows and nine original casebook items revised; all objective IDs, original key positions, blueprint, 95-check count, 120 timed forms, 18 wording drills and local learner data remain intact. These are original learning resources, not official calibrated exam items or a guarantee of a score.
+
+
+## V39 — Repair a concept without leaving a completed result
+
+Open any question in a completed timed result, then Practice this concept. Review its objective note and answer the existing independent untimed objective check in the chosen English or Myanmar review language. The check is constructed only when opened, never during an active attempt, and does not save a score, mastery rating, readiness progress or exposure history. Switching rationale language or closing the result resets this temporary check. The original 120 timed items, 95 objective checks, 18 clinic drills, targeted review and local attempt history are unchanged.

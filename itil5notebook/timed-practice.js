@@ -51,7 +51,7 @@
  }
  function getHistory(raw){const output=[],tokens=new Set();for(const r of Array.isArray(raw?.history)?raw.history:[]){if(output.length>=historyLimit)break;if(validHistory(r)&&!tokens.has(r.session.token)){tokens.add(r.session.token);output.push(r)}}return output}
 
- let record=fresh(),storageOK=true,reviewLang="en",reviewMode="focus",confirmation="",view="auto",error="",selectedHistory=null,reviewObjective=null;
+ let record=fresh(),storageOK=true,reviewLang="en",reviewMode="focus",confirmation="",view="auto",error="",selectedHistory=null,reviewObjective=null,reviewLearning=null;
  function read(){try{const raw=JSON.parse(localStorage.getItem(key)||"null");record={revision:2,counts:getCounts(raw),session:validSession(raw?.session)?raw.session:null,history:getHistory(raw)};storageOK=true;if(record.session?.status==="submitted"&&archive(record.session))persist();return true}catch{storageOK=false;error="Local storage is unavailable. Timed attempts require a browser that can persist the deadline and responses.";return false}}
  function persist(){try{localStorage.setItem(key,JSON.stringify(record));storageOK=true;return true}catch{storageOK=false;error="Local storage is unavailable. This attempt cannot be reliably saved or resumed. No official result is recorded.";return false}}
  // Never overwrite newer state: refresh stored session before each action and check its unique token.
@@ -118,6 +118,13 @@
    const item=put(el("details","timed-review-item"),el("summary","","Question "+(i+1)+" · "+q.objective+" · "+(s.answers[q.id]===undefined?"Skipped":s.answers[q.id]===q.correct?"Correct":"Incorrect")+(s.flags[q.id]?" · Flagged":"")),el("p","timed-stem",q.stem));item.dataset.questionId=q.id;
    const order=options(s,q);
    order.forEach((src,j)=>{const choice=el("section","timed-review-option");choice.dataset.choice=String(src);const label=String.fromCharCode(65+j)+". "+q.options[src]+(src===q.correct?" · Correct answer":"")+(src===s.answers[q.id]?" · Your choice":"");const explanation=el("p","timed-rationale",q.rationales[src][reviewLang==="mm"?1:0]);explanation.lang=reviewLang==="mm"?"my":"en";choice.append(el("strong","",label),explanation);item.append(choice)});
+   if(reviewLearning){
+    const mm=reviewLang==="mm",repair=put(el("details","timed-learning"),el("summary","",mm?"ဤအယူအဆကို ပြန်လေ့ကျင့်ရန်":"Practice this concept"));
+    repair.dataset.objective=q.objective;repair.lang=mm?"my":"en";
+    // The independent check is constructed only after the learner opens it, after submission.
+    repair.addEventListener("toggle",()=>{if(repair.open&&!repair.querySelector(".timed-learning-body")){const body=reviewLearning(q.objective,reviewLang);if(body)repair.append(body);else repair.append(message(mm?"လေ့ကျင့်စစ်ဆေးချက် မရနိုင်ပါ။":"Learning check unavailable."))}});
+    item.append(repair);
+   }
    flow.append(item);
   });if(!count)flow.append(message("No missed, skipped or flagged items. Select All questions to review reasoning."));
   flow.append(put(el("div","timed-actions"),btn("Completed practice history",()=>{view="history";render(true)},"timed-history-access"),btn("Choose another attempt",()=>{view="menu";selectedHistory=null;render(true)},"timed-another")));return flow;
@@ -221,7 +228,7 @@
   if(expire()){render(true);return}
   if(panel.open){const timer=panel.querySelector(".timed-clock");if(timer&&record.session?.status==="active")timer.textContent=statusText(record.session)}
  }
- function open(onReview){if(!ready||panel.open)return;reviewObjective=typeof onReview==="function"?onReview:null;read();expire();view="auto";selectedHistory=null;confirmation="";reviewLang=document.documentElement.lang==="my"?"mm":"en";reviewMode="focus";panel.showModal();render(true)}
+ function open(onReview,onLearning){if(!ready||panel.open)return;reviewObjective=typeof onReview==="function"?onReview:null;reviewLearning=typeof onLearning==="function"?onLearning:null;read();expire();view="auto";selectedHistory=null;confirmation="";reviewLang=document.documentElement.lang==="my"?"mm":"en";reviewMode="focus";panel.showModal();render(true)}
  panel.addEventListener("close",()=>{confirmation="";document.querySelector("#tools button")?.focus({preventScroll:true})});
  window.addEventListener("storage",e=>{if(e.key===key){read();expire();confirmation="";view="auto";render()}});
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick()});window.addEventListener("focus",tick);
