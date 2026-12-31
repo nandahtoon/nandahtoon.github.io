@@ -377,3 +377,17 @@ html[lang=my] .applied-exercise p,html[lang=my] .applied-reasoning li{line-heigh
 .applied-source{padding:6px 4px}
 .applied-source-link{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);overflow-wrap:anywhere;text-decoration:underline}
 .module-applied-access,#toc .applied-all{min-height:44px;max-width:100%;border:1px solid var(--rule);border-radius:6px;color:var(--accent);background:transparent;font-size:.87rem;font-weight:650;padding:6px 9px;white-space:normal;overflow-wrap:anywhere}
+
+/* V20 contextual lifecycle matrix: 8 short responsive rows, no horizontal table scroll. */
+.lifecycle-context{max-width:100%;min-width:0;border-block:1px solid var(--rule);padding:6px 3px;margin:10px 0;overflow-wrap:anywhere}
+.lifecycle-context>summary{min-height:44px;line-height:1.55;color:var(--accent);font-weight:650;cursor:pointer;padding:8px 2px}
+.context-intro{font-size:.83rem;line-height:1.65;color:var(--muted);margin:4px 0 12px}
+.context-row{padding:8px 3px;border-block-start:1px solid var(--rule);min-width:0}
+.context-row-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px}
+.context-row-head h3{font-size:.99rem;color:var(--accent);margin:0!important}
+.context-row-head .module-recap-links{margin:0}
+.context-cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:6px;margin:6px 0}
+.context-cell{min-width:0;border-inline-start:2px solid var(--rule);padding:3px 6px}
+.context-cell dt{font-size:.77rem;font-weight:650;color:var(--accent);line-height:1.5}
+.context-cell dd{font-size:.88rem;line-height:1.65;margin:2px 0 0;overflow-wrap:anywhere}
+html[lang=my] .context-cell dd{line-height:1.9}

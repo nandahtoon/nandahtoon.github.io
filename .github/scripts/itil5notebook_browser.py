@@ -148,6 +148,9 @@ with sync_playwright() as p:
         assert "100" in source_text or "၁၀၀" in source_text
         assert "99" in source_text or "၉၉" in source_text
         assert "22" in source_text or "၂၂" in source_text
+        assert "16" in source_text or "၁၆" in source_text
+        assert "15" in source_text or "၁၅" in source_text
+        assert "29" in source_text or "၂၉" in source_text
         assert page.locator(".toc-about").get_attribute("open") is not None
         assert page.locator(".toc-about .source-link").first.get_attribute("href").startswith("https://www.peoplecert.org/")
         assert page.locator(".toc-about .source-entry").nth(1).inner_text().find("v5.0")>=0
@@ -348,6 +351,21 @@ with sync_playwright() as p:
             assert recap.locator(".module-objective-cue p").first.is_visible()
             if module==6:
                 assert recap.locator(".module-lifecycle-part").count()==10
+                matrix=recap.locator(".lifecycle-context")
+                assert matrix.count()==1 and matrix.get_attribute("open") is None
+                matrix.locator(":scope > summary").click()
+                rows=page.evaluate("window.NOTEBOOK_LIFECYCLE_CONTEXT")
+                assert len(rows)==8 and [r[1] for r in rows]==["3.2."+str(i) for i in range(1,9)]
+                assert matrix.locator(".context-row").count()==8
+                assert matrix.locator(".context-cell").count()==32
+                index=0 if language=="en" else 1
+                for row in rows:
+                    card=matrix.locator(f'.context-row[data-context-objective="{row[1]}"]')
+                    assert card.locator(".context-row-head h3").inner_text()==row[0]
+                    assert card.locator(".context-cell dd").all_text_contents()==[x[index] for x in row[2:]]
+                    assert card.locator(".recap-objective-link").inner_text()==row[1]
+                    assert card.evaluate("el=>el.scrollWidth<=el.clientWidth+1")
+                matrix.locator(":scope > summary").click()
                 recap.locator(".module-lifecycle-part").first.locator("summary").first.click()
                 assert recap.locator(".module-lifecycle-part").first.locator("p").first.is_visible()
                 recap.locator(".module-practice-roster > summary").click()
@@ -792,6 +810,12 @@ with sync_playwright() as p:
         timed.locator(".timed-close").click()
         ensure_toolbar(page);page.locator("#tools button").first.click();page.locator(".applied-access").click()
         assert page.locator(".applied-exercise").count()==12
+        matrix=page.locator("#toc .lifecycle-context")
+        assert matrix.count()==1
+        matrix.locator(":scope > summary").click()
+        assert matrix.locator(".context-row").count()==8 and matrix.locator(".context-cell dd").count()==32
+        assert matrix.locator(".context-row").first.is_visible()
+        matrix.locator(":scope > summary").click()
         first_ex=page.locator(".applied-exercise").first
         first_ex.locator(":scope > summary").click();first_ex.locator(".applied-reveal > summary").click()
         assert first_ex.locator(".applied-reasoning").is_visible()

@@ -648,3 +648,167 @@ window.NOTEBOOK_APPLIED_EXERCISES=[
     "sourceTopic": "Supplier decisions, operating-model boundaries and core/enabling streams"
   }
 ];
+
+/* Original illustrative matrix: contextual examples, not a prescribed course matrix. */
+window.NOTEBOOK_LIFECYCLE_CONTEXT=[
+  [
+    "Discover",
+    "3.2.1",
+    [
+      "Consumer feedback, strategic or context change, or periodic review",
+      "Consumer Feedback၊ မဟာဗျူဟာ/အခြေအနေ ပြောင်းလဲမှု သို့မဟုတ် ပုံမှန်ပြန်သုံးသပ်ချိန်"
+    ],
+    [
+      "Product team, service owner, relationship stakeholders",
+      "Product Team၊ Service Owner နှင့် Relationship Stakeholder များ"
+    ],
+    [
+      "Reprioritized roadmap and service-offering decisions",
+      "ဦးစားပေးမှု ပြန်စီထားသော Roadmap နှင့် Service Offering ဆုံးဖြတ်ချက်များ"
+    ],
+    [
+      "Share of prioritized roadmap items tied to verified needs",
+      "အတည်ပြုလိုအပ်ချက်နှင့် ချိတ်ဆက်ထားသော Roadmap Item အချိုး"
+    ]
+  ],
+  [
+    "Design",
+    "3.2.2",
+    [
+      "New or changed needs, performance evidence, or feedback from implementation",
+      "လိုအပ်ချက်အသစ်/ပြောင်းလဲမှု၊ Performance Evidence သို့မဟုတ် Implementation Feedback"
+    ],
+    [
+      "Multidisciplinary product team, designers, analysts, representative users",
+      "Product Team၊ Designer၊ Analyst နှင့် ကိုယ်စားပြု User များ"
+    ],
+    [
+      "Evaluated specifications and prototypes, including service interactions",
+      "အကဲဖြတ်ပြီး Specification/Prototype နှင့် Service Interaction အစီအစဉ်"
+    ],
+    [
+      "Representative users completing prototype tasks successfully",
+      "ကိုယ်စားပြု User များ Prototype Task အောင်မြင်စွာ ပြီးစီးမှု"
+    ]
+  ],
+  [
+    "Acquire",
+    "3.2.3",
+    [
+      "Validated demand for additional or reallocated resources",
+      "Resource ထပ်မံရယူရန် သို့မဟုတ် ပြန်ခွဲဝေရန် အတည်ပြုထားသော လိုအပ်ချက်"
+    ],
+    [
+      "Product/resource owners, procurement and supplier participants",
+      "Product/Resource Owner၊ Procurement နှင့် Supplier ဘက်မှ တာဝန်ရှိသူများ"
+    ],
+    [
+      "Needed internal or external resources allocated or procured",
+      "လိုအပ်သော Internal/External Resource ခွဲဝေ သို့မဟုတ် ရယူပြီးမှု"
+    ],
+    [
+      "Resources accepted against requirements, within agreed lead time",
+      "Requirement နှင့် ကိုက်ညီပြီး သဘောတူထားသော Lead Time အတွင်း လက်ခံရရှိမှု"
+    ]
+  ],
+  [
+    "Build",
+    "3.2.4",
+    [
+      "Approved solution specifications and available resources",
+      "အတည်ပြု Solution Specification နှင့် ရရှိနိုင်သော Resource"
+    ],
+    [
+      "Product engineers, developers, testers and relevant business contributors",
+      "Product Engineer၊ Developer၊ Tester နှင့် သက်ဆိုင်ရာ Business Contributor များ"
+    ],
+    [
+      "Integrated and verified solution with necessary support documentation",
+      "ပေါင်းစပ်စစ်ဆေးပြီး Solution နှင့် လိုအပ်သော Support Documentation"
+    ],
+    [
+      "Share of required functionality verified by passing evidence",
+      "လိုအပ်သော Function အနက် အောင်မြင်သည့် Evidence ဖြင့် အတည်ပြုနိုင်မှုအချိုး"
+    ]
+  ],
+  [
+    "Transition",
+    "3.2.5",
+    [
+      "New/changed capability or resources ready to enter or leave operation",
+      "Operation သို့ ဝင်ရန် သို့မဟုတ် ထွက်ရန် အသင့်ရှိသော Capability/Resource အသစ် သို့မဟုတ် Change"
+    ],
+    [
+      "Product/operations/supplier/support teams and appropriate change authorities",
+      "Product/Operations/Supplier/Support Team နှင့် သင့်တော်သော Change Authority များ"
+    ],
+    [
+      "Operationally ready capability or safely retired resource, with handover evidence",
+      "Operation အတွက် အသင့်ဖြစ်သည့် Capability သို့မဟုတ် လုံခြုံစွာ ရပ်နားပြီး Resource နှင့် Handover Evidence"
+    ],
+    [
+      "Change failure rate and verified readiness exceptions",
+      "Change Failure Rate နှင့် အတည်ပြုရာတွင် တွေ့ရှိသော Readiness ခြွင်းချက်များ"
+    ]
+  ],
+  [
+    "Operate",
+    "3.2.6",
+    [
+      "Live capability and agreed requirements; introduced changes or detected performance signals",
+      "လည်ပတ်နေသော Capability၊ သဘောတူ Requirement၊ မိတ်ဆက် Change သို့မဟုတ် တွေ့ရှိသော Performance Signal"
+    ],
+    [
+      "Product and operational engineers, platform/SRE teams as suitable",
+      "Product/Operational Engineer နှင့် သင့်တော်သလို Platform/SRE Team"
+    ],
+    [
+      "Maintained live capability, operating and performance evidence",
+      "ဆက်လက်ထိန်းသိမ်းထားသော Live Capability နှင့် Operation/Performance Evidence"
+    ],
+    [
+      "Reliability or availability during required service periods",
+      "လိုအပ်သော Service Period အတွင်း Reliability သို့မဟုတ် Availability"
+    ]
+  ],
+  [
+    "Deliver",
+    "3.2.7",
+    [
+      "Agreed service commitments, normal requests or relevant agreed service events",
+      "သဘောတူ Service Commitment၊ ပုံမှန် Request သို့မဟုတ် သက်ဆိုင်သော သဘောတူ Service Event"
+    ],
+    [
+      "Product, service delivery, user support and service desk participants",
+      "Product၊ Service Delivery၊ User Support နှင့် Service Desk ဘက်မှ တာဝန်ရှိသူများ"
+    ],
+    [
+      "Agreed goods/access/actions fulfilled with user feedback and quality evidence",
+      "သဘောတူ Goods/Access/Action ဖြည့်ဆည်းမှုနှင့် User Feedback/Quality Evidence"
+    ],
+    [
+      "Routine requests fulfilled within agreed time and user satisfaction",
+      "သဘောတူအချိန်အတွင်း Routine Request ဖြည့်ဆည်းမှုနှင့် User Satisfaction"
+    ]
+  ],
+  [
+    "Support",
+    "3.2.8",
+    [
+      "Detected or reported disruption or disaster",
+      "တွေ့ရှိ သို့မဟုတ် တင်ပြလာသော ပြတ်တောက်မှု သို့မဟုတ် Disaster"
+    ],
+    [
+      "Service desk, incident responders, operations/product specialists and recovery teams as suitable",
+      "Service Desk၊ Incident Responder၊ Operation/Product Specialist နှင့် သင့်တော်သလို Recovery Team"
+    ],
+    [
+      "Restored service or activated agreed recovery arrangements, with follow-up evidence",
+      "ပြန်လည်ရရှိသော Service သို့မဟုတ် သဘောတူ Recovery Arrangement စတင်မှုနှင့် နောက်ဆက်တွဲ Evidence"
+    ],
+    [
+      "Median restoration time and actual consumer/business impact",
+      "Service ပြန်ရချိန် Median နှင့် Consumer/Business အမှန်တကယ် ထိခိုက်မှု"
+    ]
+  ]
+];
