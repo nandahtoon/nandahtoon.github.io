@@ -231,10 +231,15 @@ with sync_playwright() as p:
         page.locator("#tools button").first.click()
         group=page.locator(".toc-reference-index")
         assert group.is_visible() and group.locator(".reference-index-link").count()==5
-        assert group.evaluate("el=>el.previousElementSibling.classList.contains('toc-list')")
+        assert group.evaluate("el=>el.parentElement.classList.contains('toc-list')&&el===el.parentElement.lastElementChild")
+        assert page.locator(".toc-list").evaluate("el=>el.clientHeight")>=100,(width,height,page.locator(".toc-list").evaluate("el=>el.clientHeight"))
+        jump=page.locator(".reference-index-jump")
+        assert jump.evaluate("el=>el.getBoundingClientRect().height>=43.9&&el.getAttribute('aria-controls')==='reference-index'")
+        jump.click()
+        assert group.locator(".reference-index-heading").evaluate("el=>{const a=el.getBoundingClientRect(),b=el.closest('.toc-list').getBoundingClientRect();return el===document.activeElement&&a.top>=b.top-1&&a.bottom<=b.bottom+1}")
         assert group.locator(".reference-index-link").evaluate_all("els=>els.every(e=>e.getBoundingClientRect().height>=43.9&&!!e.querySelector('svg')&&e.getAttribute('aria-haspopup')==='dialog'&&e.textContent.trim())")
         assert page.locator(".mind-map-access").count()==1
-        if width in (390,1366):page.screenshot(path=f"notebook-qa/reference-index-{width}.png")
+        if width in (390,844,1366):page.screenshot(path=f"notebook-qa/reference-index-{width}.png")
         page.locator(".timed-access").click()
         timed=page.locator("#timed-practice")
         assert timed.is_visible() and timed.locator(".timed-form").count()==3
@@ -291,12 +296,19 @@ with sync_playwright() as p:
         prior_context=contents_snapshot(page)
         assert prior_context["query"]=="1." and prior_context["filter"]=="area-1"
         assert [x[1] for x in prior_context["branches"]]==[True,False]
+        page.locator(".reference-index-jump").click()
+        assert page.locator(".reference-index-heading").evaluate("el=>el===document.activeElement")
         for access,back in [(".glossary-access",".glossary-head .icon-control"),(".mind-map-access",".mind-map-back"),(".clinic-access",".clinic-head .icon-control"),(".applied-access",".applied-head .icon-control")]:
-            page.locator(access).click()
+            # Scroll the destination into reach before recording the user's actual activation position.
+            destination=page.locator(access);destination.scroll_into_view_if_needed()
+            activation_context=contents_snapshot(page)
+            assert {k:v for k,v in activation_context.items() if k!="scroll"}=={k:v for k,v in prior_context.items() if k!="scroll"}
+            if width>height and height<=500:assert activation_context["scroll"]>0,activation_context
+            destination.click()
             check_reference_page(page,{".glossary-access":"glossary",".mind-map-access":"mind-map",".clinic-access":"clinic",".applied-access":"applied"}[access])
             page.locator(back).first.click()
             assert page.locator("#toc").get_attribute("data-view")=="contents"
-            assert contents_snapshot(page)==prior_context,(access,prior_context,contents_snapshot(page))
+            assert contents_snapshot(page)==activation_context,(access,activation_context,contents_snapshot(page))
             assert page.locator(access).evaluate("el=>el===document.activeElement")
         page.locator(".toc-search").fill("")
         page.locator(".exam-filter").select_option("all")
@@ -413,7 +425,7 @@ with sync_playwright() as p:
         assert "1.4.2" in page.locator(".toc-page[aria-current=page]").inner_text()
         assert page.locator(".chapter-summary").count()==10
         assert page.locator(".theme-swatch").count()==2
-        assert page.locator(".toc-list").evaluate("el=>el.clientHeight")>=100
+        assert page.locator(".toc-list").evaluate("el=>el.clientHeight")>=100,(width,height,page.locator(".toc-list").evaluate("el=>el.clientHeight"))
         assert page.evaluate("""()=>{const l=document.querySelector('.toc-list').getBoundingClientRect(),a=document.querySelector('.toc-page[aria-current=page]').getBoundingClientRect();return a.top>=l.top-1&&a.bottom<=l.bottom+1}"""),"current topic does not fit in tree"
         assert page.evaluate("()=>document.querySelector('#toc').scrollWidth<=document.querySelector('#toc').clientWidth+1")
         page.screenshot(path=f"notebook-qa/tree-{width}.png")
