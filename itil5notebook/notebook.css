@@ -288,3 +288,10 @@ html[lang=my] #toc .chapter-title,html[lang=my] #toc .toc-title{line-height:1.65
 .deep-lesson-body section p{font-size:1rem;line-height:1.75;margin:0;overflow-wrap:anywhere}
 html[lang=my] .deep-lesson-body section p{line-height:1.95}
 .deep-note{display:block;color:var(--muted);font-size:.8rem;line-height:1.65;padding:3px 0}
+
+/* V17 one original, independent objective practice check on the recall leaf. */
+.objective-practice{margin:16px 0 12px;border-block:1px solid var(--rule);max-width:100%;min-width:0;overflow-wrap:anywhere}
+.objective-practice>summary{padding:8px 4px;min-height:44px;font-weight:650;line-height:1.5;color:var(--accent);cursor:pointer}
+.objective-practice .case-question{min-width:0;margin:5px 0 12px;border-top:0;padding:5px 4px}
+.objective-practice .case-disclaimer{font-size:.8rem;color:var(--muted);line-height:1.65;margin:4px}
+.objective-practice .case-choice,.objective-practice .case-check{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere}

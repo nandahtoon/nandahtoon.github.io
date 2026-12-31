@@ -50,3 +50,6 @@ Optional native disclosures underneath the key idea add deeper original explanat
 ## V16 deeper lessons for all 95 objectives
 
 All seven categories now have original bilingual concept explanations, practical IT examples and misconception corrections in the optional Understand and apply panel. Exact 95 unique mapped IDs and 95 distinct cases. These are supplemental teaching explanations; objective mapping and learning practice are not a validated exam result. The original key ideas, check answers, glossary, atlas, visual slides, and reading state remain unchanged. Versioned V16 offline shell.
+
+## V17 full objective practice
+Each of the 95 numbered objectives has one optional original independent MCQ learning check: 40 existing weighted module casebook items reused by exact ID and 55 new objective-specific items. The separate module casebook remains unchanged. Shared keyed choice renderer preserves shuffled source IDs and rationale in either language. Feedback appears only after explicit Check; no score, formal exam readiness, recall rating or learning history changes. The V17 shell includes the objective-question dataset for offline use.
