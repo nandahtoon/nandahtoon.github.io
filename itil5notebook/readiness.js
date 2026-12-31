@@ -57,6 +57,7 @@
    const x=latest.summary.overall;
    card.append(put(el("div","readiness-scoreline"),el("strong","readiness-score",x.correct+"/"+x.total),el("span","",t("Latest completed · Form ","နောက်ဆုံးဖြေပြီး · Form ")+latest.form+" · "+latest.minutes+" min")),msg(x.wrong+" "+t("incorrect","မှား")+" · "+x.skipped+" "+t("skipped","ချန်ခဲ့")+" · "+x.correctFlagged+" "+t("correct but flagged","မှန်သော်လည်း Flag ထား")));
    card.append(msg(latest.previouslyExposed||latest.priorCompleted?t("Previously opened/repeated form; use the score for learning, not fresh readiness evidence.","ယခင် ဖွင့်ဖူး/ထပ်ဖြေထားသော Form ဖြစ်၍ လေ့လာရန်သာ သုံးပါ။"):t("First recorded completion here; unseen or closed-book conditions cannot be verified.","ဤစက်တွင် ပထမဆုံးမှတ်တမ်းတင် ဖြေဆိုမှု။ မတွေ့ဖူးသေးခြင်းနှင့် စာအုပ်မကြည့်ဘဲ ဖြေဆိုခြင်း အတည်မပြုနိုင်ပါ။")));
+   if(latest.priorEdition)card.append(msg(t("Earlier wording: score preserved; not current-version readiness evidence.","ယခင် မေးခွန်းစာသားဖြင့် ဖြေဆိုမှု ဖြစ်သည်။ မူလအမှတ်ကို ထိန်းသိမ်းထားပြီး လက်ရှိ Version အတွက် Readiness အထောက်အထား မဟုတ်ပါ။")));
    if(latest.sameBlueprint){
     const list=el("div","readiness-areas");
     for(let i=0;i<7;i++){const a=latest.summary.categories[i],line=put(el("section","readiness-area"),el("strong","",String(i+1)+" · "+names[i][mm?1:0]),el("span","",a.correct+"/"+a.total+" · "+a.flagged+" "+t("flagged","Flag")));
@@ -64,7 +65,7 @@
     card.append(el("h4","",t("Seven syllabus areas · latest attempt","သင်ရိုးအပိုင်း ခုနစ်ခု · နောက်ဆုံးဖြေဆိုမှု")),list,el("h4","",t("Review these objectives","ပြန်လေ့လာရန် သင်ရိုးအချက်များ")),gapList(latest.gaps));
    }else card.append(msg(t("An older form version is retained. Current objective mappings cannot be verified.","အစောပိုင်း Form ရလဒ်ကို ထိန်းထားသည်။ လက်ရှိသင်ရိုးအချက်နှင့် ကိုက်ညီမှု အတည်မပြုနိုင်ပါ။")));
    const history=put(el("details","readiness-history"),el("summary","",t("Completed history","ဖြေဆိုပြီး မှတ်တမ်း")+" · "+results.length));
-   for(const r of results){const x=r.summary.overall;history.append(put(el("p","readiness-history-row"),el("strong","","Form "+r.form+" · "+x.correct+"/"+x.total),el("span","",date(r.finishedAt)+" · "+(r.previouslyExposed||r.priorCompleted?t("Exposed/repeat","ယခင်ဖွင့်ဖူး/ထပ်ဖြေ"):t("First recorded; unseen unverified","ပထမဆုံးမှတ်တမ်း၊ မတွေ့ဖူးကြောင်း မစစ်နိုင်")))));}
+   for(const r of results){const x=r.summary.overall;history.append(put(el("p","readiness-history-row"),el("strong","","Form "+r.form+" · "+x.correct+"/"+x.total),el("span","",date(r.finishedAt)+(r.priorEdition?t(" · Earlier wording"," · ယခင် မေးခွန်းစာသား"):"")+" · "+(r.previouslyExposed||r.priorCompleted?t("Exposed/repeat","ယခင်ဖွင့်ဖူး/ထပ်ဖြေ"):t("First recorded; unseen unverified","ပထမဆုံးမှတ်တမ်း၊ မတွေ့ဖူးကြောင်း မစစ်နိုင်")))));}
    card.append(history,button(t("Open timed practice","အချိန်သတ်မှတ် စမ်းဖြေမှု ဖွင့်ရန်"),openTimed,"readiness-action"));return card;
   }
   function externalCard(){
