@@ -35,8 +35,8 @@ with sync_playwright() as p:
     for width,height in [(320,640),(390,844),(768,1024),(844,390),(1024,768),(1366,900)]:
         ctx=browser.new_context(viewport={"width":width,"height":height},reduced_motion="reduce")
         page=ctx.new_page(); errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
-        page.goto(url+"?v=22")
-        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="22"
+        page.goto(url+"?v=23")
+        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="23"
         if engine=="chromium":
             page.evaluate("navigator.serviceWorker.ready")
             page.wait_for_function("navigator.serviceWorker.controller !== null")
@@ -95,7 +95,7 @@ with sync_playwright() as p:
         assert page.locator("html").get_attribute("data-theme")=="night"
         assert page.locator('[data-theme="night"].paper-tag').get_attribute("aria-pressed")=="true"
         assert page.locator("#toc").is_visible()
-        assert "Notebook v22" in page.locator(".release-label").inner_text()
+        assert "Notebook v23" in page.locator(".release-label").inner_text()
         assert page.locator(".chapter").count()==10
         page.locator(".clinic-access").click()
         clinic_data=page.evaluate("window.NOTEBOOK_PRECISION_CLINIC")
@@ -230,7 +230,7 @@ with sync_playwright() as p:
         if engine=="chromium":
             page.evaluate("navigator.serviceWorker.ready")
             page.wait_for_function("navigator.serviceWorker.controller !== null")
-            assert page.evaluate("async()=>{const c=await caches.open('itil5notebook-shell-v22');return (await c.keys()).length===26}")
+            assert page.evaluate("async()=>{const c=await caches.open('itil5notebook-shell-v23');return (await c.keys()).length===27}")
             ctx.set_offline(True)
         page.reload()
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
@@ -239,11 +239,56 @@ with sync_playwright() as p:
         assert page.evaluate("JSON.parse(localStorage.getItem('svc-learning-public-v1')).history[0]")==123
         assert page.evaluate("JSON.parse(localStorage.getItem('itil5-notebook-exam-focus-v1'))['1.1.3']")== "review"
         assert set(page.evaluate("Object.keys(JSON.parse(localStorage.getItem('itil5-notebook-v1')))"))=={"id","lang","theme"}
+        ensure_toolbar(page)
+        page.locator("#tools button").first.click()
+        page.locator(".toc-search").fill("5.3.1")
+        page.locator(".toc-page").click()
+        lab=page.locator(".value-stream-lab")
+        assert lab.count()==1 and lab.get_attribute("open") is None
+        lab.locator(":scope > summary").click()
+        assert lab.locator(".lab-flow").count()==2 and lab.locator(".lab-number").count()==16
+        assert lab.locator(".lab-number").evaluate_all("els=>els.every(e=>e.getAttribute('aria-label')&&e.getBoundingClientRect().height>=43.9)")
+        assert lab.evaluate("el=>el.scrollWidth<=el.clientWidth+1") and lab.locator(".lab-flows").evaluate("el=>el.scrollWidth<=el.clientWidth+1")
+        current=lab.locator('[data-lab-flow="current"]')
+        proposed=lab.locator('[data-lab-flow="proposed"]')
+        def metric(card,name):return card.locator(f'[data-metric="{name}"]').inner_text()
+        assert [metric(current,k) for k in ("active","wait","lead","share")]==["35","180","215","16.28%"]
+        assert [metric(proposed,k) for k in ("active","wait","lead","share")]==["35","50","85","41.18%"]
+        assert "90" in metric(current,"biggest") and "25" in metric(proposed,"biggest")
+        before=page.evaluate("JSON.stringify(localStorage)")
+        proposed.locator('.lab-number[data-step="0"][data-kind="wait"]').fill("20")
+        assert metric(proposed,"lead")=="95" and "120" in lab.locator(".lab-comparison").inner_text()
+        for number in current.locator(".lab-number").all():number.fill("0")
+        assert metric(current,"lead")=="0" and "%" not in metric(current,"share")
+        current.locator(".lab-number").first.fill("-1")
+        assert current.locator(".lab-number").first.get_attribute("aria-invalid")=="true"
+        assert lab.locator(".lab-validation").is_visible() and metric(current,"lead")!="0"
+        current.locator(".lab-number").first.fill("")
+        assert current.locator(".lab-number").first.get_attribute("aria-invalid")=="true"
+        assert lab.locator(".lab-validation").is_visible()
+        lab.locator(".lab-reset").click()
+        assert metric(current,"lead")=="215" and metric(proposed,"lead")=="85"
+        current.locator('.lab-number[data-step="0"][data-kind="wait"]').fill("90")
+        assert " / " in metric(current,"biggest") and "90" in metric(current,"biggest")
+        lab.locator(".lab-reset").click()
+        assert not lab.locator(".lab-reveal p").is_visible()
+        lab.locator(".lab-reveal > summary").click()
+        assert lab.locator(".lab-reveal p").is_visible()
+        assert before==page.evaluate("JSON.stringify(localStorage)")
+        proposed.locator('.lab-number[data-step="0"][data-kind="wait"]').fill("20.5")
+        ensure_toolbar(page);page.locator("#tools .language").click()
+        assert page.locator("html").get_attribute("lang")=="en"
+        lab=page.locator(".value-stream-lab");lab.locator(":scope > summary").click()
+        proposed=lab.locator('[data-lab-flow="proposed"]')
+        assert metric(proposed,"lead")=="95.5" and "Equipment booking for a community theater" in lab.locator(".lab-intro h3").inner_text()
+        page.reload()
+        lab=page.locator(".value-stream-lab");lab.locator(":scope > summary").click()
+        assert metric(lab.locator('[data-lab-flow="proposed"]'),"lead")=="85"
         assert not errors,errors
-        ctx.close();print(engine,width,height,"PASS",flush=True)
+        ctx.close();print(engine,width,height,"PASS including value-stream lab",flush=True)
     # All ten module recap entry points, both languages and no interference with objective search.
     ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
-    page=ctx.new_page();page.goto(url+"?v=22")
+    page=ctx.new_page();page.goto(url+"?v=23")
     assert page.evaluate("""()=>{const c=window.NOTEBOOK_CASEBOOK,plan=window.NOTEBOOK_CONTENT.plan,by=new Map(plan.map(p=>[p[0],p[1]])),qs=c.flatMap(x=>x.questions),w=[12,4,4,16,2,1,1];return c.length===10&&qs.length===40&&w.every((n,i)=>qs.filter(q=>by.get(q[0])===i+1).length===n)&&new Set(qs.map(q=>q[1][0])).size===40}""")
     assert page.evaluate("""()=>{const r=window.NOTEBOOK_MODULE_RECAPS;return r.recaps.length===10&&r.recaps.reduce((n,x)=>n+x[4].length,0)===25&&new Set(r.recaps.flatMap(x=>x[3])).size===95&&r.enrichment.length===9&&r.lifecycle.length===10&&r.practice.reduce((n,x)=>n+x[2].length,0)===34&&r.activities.length===2}""")
     assert page.evaluate("""()=>{const c=window.NOTEBOOK_CASEBOOK;return c.length===10&&c.reduce((n,r)=>n+r.questions.length,0)===40}""")
@@ -495,7 +540,7 @@ with sync_playwright() as p:
     ctx.close()
     # Actual idle auto-hide and reveal control; keep keyboard and pointer entry available.
     ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
-    page=ctx.new_page();page.goto(url+"?v=22")
+    page=ctx.new_page();page.goto(url+"?v=23")
     page.wait_for_function("document.querySelector('.deskbar').dataset.hidden==='true'",timeout=10000)
     assert page.locator("#reveal-tools").is_visible()
     assert not page.locator(".deskbar").is_visible()
@@ -573,6 +618,10 @@ with sync_playwright() as p:
                     assert entry.locator(".recap-objective-link").all_text_contents()==row["objectives"]
                     assert entry.evaluate("el=>el.scrollWidth<=el.clientWidth+1")
                 assert before_clinic==page.evaluate("()=>Object.fromEntries(['itil5-notebook-v1','itil5-notebook-exam-focus-v1','itil5-notebook-timed-v1','svc-learning-public-v1'].map(k=>[k,localStorage.getItem(k)]))")
+            lab=page.locator(".value-stream-lab")
+            assert lab.count()==(1 if objective in ["5.3.1","5.3.2","5.3.3"] else 0)
+            if lab.count():
+                assert lab.get_attribute("data-lab-objective")==objective and lab.get_attribute("open") is None
             practice=page.locator(".objective-practice")
             assert practice.count()==1 and practice.get_attribute("data-practice-objective")==objective
             assert practice.get_attribute("open") is None
@@ -618,7 +667,7 @@ with sync_playwright() as p:
 
     # Independent timed engine: all 80 data rows; real UI starts, reload, result and wall-clock expiry.
     ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
-    page=ctx.new_page();page.goto(url+"?v=22")
+    page=ctx.new_page();page.goto(url+"?v=23")
     forms=page.evaluate("window.NOTEBOOK_TIMED_FORMS")
     plan=page.evaluate("window.NOTEBOOK_CONTENT.plan")
     lookup={r[0]:r for r in plan}
@@ -797,18 +846,18 @@ with sync_playwright() as p:
         page.reload();assert page.locator("#old-shell").is_visible()
         legacy=False
         # This query must bypass the old cached index and versioned JS/CSS must bypass old assets.
-        page.goto(url+"?v=22")
-        page.wait_for_function("""async()=>{const keys=await caches.keys();return keys.includes('itil5notebook-shell-v22')&&!keys.includes('itil5notebook-shell-v3')}""")
+        page.goto(url+"?v=23")
+        page.wait_for_function("""async()=>{const keys=await caches.keys();return keys.includes('itil5notebook-shell-v23')&&!keys.includes('itil5notebook-shell-v3')}""")
         # Cache deletion precedes clients.claim; wait for the actual controlling worker's response.
-        page.wait_for_function("""()=>new Promise(resolve=>{const worker=navigator.serviceWorker.controller;if(!worker){resolve(false);return}const channel=new MessageChannel();const timer=setTimeout(()=>{channel.port1.close();resolve(false)},250);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data.release==='22')};worker.postMessage({type:'notebook-version'},[channel.port2])})""")
+        page.wait_for_function("""()=>new Promise(resolve=>{const worker=navigator.serviceWorker.controller;if(!worker){resolve(false);return}const channel=new MessageChannel();const timer=setTimeout(()=>{channel.port1.close();resolve(false)},250);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data.release==='23')};worker.postMessage({type:'notebook-version'},[channel.port2])})""")
         page.wait_for_load_state("load")
-        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="22"
+        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="23"
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
         assert page.locator("html").get_attribute("data-theme")=="night"
         assert page.locator(".reader-dock,.binding").count()==0
         assert page.locator(".leaf").first.evaluate("el=>getComputedStyle(el).fontFamily").lower().find("system-ui")>=0
         page.goto(url);assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
-        ctx.set_offline(True);page.goto(url+"?v=22")
+        ctx.set_offline(True);page.goto(url+"?v=23")
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
         ensure_toolbar(page)
         page.locator("#tools button").first.click();page.locator(".glossary-access").click()
@@ -877,7 +926,7 @@ with sync_playwright() as p:
         target=first_clinic.locator(".recap-objective-link").first.inner_text()
         first_clinic.locator(".recap-objective-link").first.click()
         assert page.locator(".spread").get_attribute("data-objective")==target and page.locator(".precision-clinic").count()==1
-        print("chromium stale v3 install → versioned v22 → offline glossary + atlas + deep lesson + objective practice + timed history + applied exercises + precision clinic PASS",flush=True)
+        print("chromium stale v3 install → versioned v23 → offline glossary + atlas + deep lesson + objective practice + timed history + applied exercises + precision clinic PASS",flush=True)
         ctx.close()
     browser.close()
 server.shutdown()
