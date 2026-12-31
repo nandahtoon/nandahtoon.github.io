@@ -33,7 +33,7 @@
  const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
  const put=(parent,...items)=>{parent.append(...items);return parent};
  const button=(label,fn,cls="")=>{const b=el("button",cls,label);b.type="button";b.addEventListener("click",fn);return b};
- function build({lang,openObjective,openTimed,renderDrill}){
+ function build({lang,studyGuide,openObjective,openTimed,renderDrill}){
   const mm=lang==="mm",t=(en,my)=>mm?my:en;
   const root=el("div","toc-list readiness-list");
   const msg=(text)=>el("p","readiness-caption",text);
@@ -135,7 +135,7 @@
    renderItem();return card;
   }
   function render(){
-   root.replaceChildren(put(el("section","readiness-intro"),el("h3","",t("Exam evidence, not a prediction","စာမေးပွဲအထောက်အထားသာ၊ ခန့်မှန်းချက် မဟုတ်ပါ")),msg(t("Official pass reference: 26/40. Personal stretch target: 40/40, no uncertainty flags, on genuinely fresh practice. Neither this dashboard nor an imported score guarantees certification.","တရားဝင် အောင်မှတ် ၂၆/၄၀။ ကိုယ်ပိုင်ရည်မှန်းချက် ၄၀/၄၀၊ မသေချာသည့် Flag မရှိဘဲ အမှန်တကယ် မတွေ့ဖူးသော စမ်းဖြေမှုများတွင် ရရှိရန်ဖြစ်သည်။ Dashboard သို့မဟုတ် Import အမှတ်က အောင်မြင်မှုကို အာမမခံပါ။"))),nativeCard(),targetedCard(),externalCard());
+   root.replaceChildren(put(el("section","readiness-intro"),el("h3","",t("Exam evidence, not a prediction","စာမေးပွဲအထောက်အထားသာ၊ ခန့်မှန်းချက် မဟုတ်ပါ")),msg(t("Official pass reference: 26/40. Personal stretch target: 40/40, no uncertainty flags, on genuinely fresh practice. Neither this dashboard nor an imported score guarantees certification.","တရားဝင် အောင်မှတ် ၂၆/၄၀။ ကိုယ်ပိုင်ရည်မှန်းချက် ၄၀/၄၀၊ မသေချာသည့် Flag မရှိဘဲ အမှန်တကယ် မတွေ့ဖူးသော စမ်းဖြေမှုများတွင် ရရှိရန်ဖြစ်သည်။ Dashboard သို့မဟုတ် Import အမှတ်က အောင်မြင်မှုကို အာမမခံပါ။"))),...(typeof studyGuide==="function"?[studyGuide()]:[]),nativeCard(),targetedCard(),externalCard());
   }
   render();return root;
  }
