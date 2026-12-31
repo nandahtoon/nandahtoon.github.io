@@ -166,6 +166,13 @@ with sync_playwright() as p:
             chapter.locator(".toc-page").first.click()
             assert page.locator(".module-klps").get_attribute("data-klp-module")==str(module)
             assert page.locator(".module-klps li").first.is_visible()
+            if module==1:
+                guide=page.locator(".readiness-guide");assert guide.count()==1
+                guide.locator(":scope > summary").click()
+                assert "95/95" in guide.locator("p").first.text_content() or "၉၅/၉၅" in guide.locator("p").first.text_content()
+                assert guide.locator(".readiness-link").get_attribute("href")=="/ITIL-learn/"
+                assert guide.locator(".readiness-steps li").count()==3
+            else:assert page.locator(".readiness-guide").count()==0
             assert page.locator(".module-recap-access").is_visible()
             presentation=page.locator(".module-presentation")
             assert presentation.is_visible() and presentation.get_attribute("data-presentation-module")==str(module)
