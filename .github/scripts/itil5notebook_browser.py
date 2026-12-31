@@ -70,7 +70,7 @@ with sync_playwright() as p:
         assert page.locator("[data-rating=review]").get_attribute("aria-pressed")=="true"
         assert page.evaluate("JSON.parse(localStorage.getItem(\"itil5-notebook-exam-focus-v1\"))[\"1.1.3\"]")== "review"
         page.locator(".answer summary").click();assert page.locator(".answer p").is_visible()
-        page.locator(".diagram summary").click();assert page.locator(".visual-node").count()>0
+        page.locator(".diagram > summary").click();assert page.locator(".visual-node").count()>0
         ensure_toolbar(page)
         page.locator("#tools .language").click();assert page.locator("html").get_attribute("lang")=="my"
         ensure_toolbar(page)
@@ -185,16 +185,21 @@ with sync_playwright() as p:
                 board=presentation.locator(".visual-board")
                 assert board.count()==1 and board.locator(".visual-node").count()==len(slide["nodes"])
                 kind=board.get_attribute("data-board-kind")
-                expected_edges=len(slide["nodes"])-1 if kind=="flow" else len(slide["nodes"]) if kind in ("feedback","map","branch") else 3 if kind=="parallel" else 0
+                expected_edges=len(slide["nodes"])-1 if kind=="flow" else len(slide["nodes"]) if kind=="feedback" else len(slide["nodes"])-(1 if slide["id"] in ("module-overview-6","module-overview-9") else 0) if kind in ("map","branch") else 3 if kind=="parallel" else 0
                 page.wait_for_function("""([id,n])=>{const p=[...document.querySelectorAll('.module-presentation')].find(x=>x.dataset.slideId===id);return p&&p.querySelector('.visual-board').dataset.columns&&p.querySelectorAll('.board-connector').length===n}""",[slide["id"],expected_edges])
                 assert board.evaluate("el=>el.scrollWidth<=el.clientWidth+1&&[...el.querySelectorAll('.visual-node')].every(n=>n.getBoundingClientRect().width>30&&parseFloat(getComputedStyle(n.querySelector('.visual-term')).fontSize)>=13)")
                 if kind=="feedback":assert board.locator(".board-feedback-path").count()==1
                 if kind in ("map","branch"):assert board.locator(".board-hub").count()==1
+                if slide["id"] in ("module-overview-6","module-overview-9"):assert board.locator(".board-annotation").count()==1 and board.locator(".board-connector").count()==4
                 if kind=="parallel":assert board.locator(".board-connector[marker-end]").count()==3
                 if kind=="matrix":assert board.get_attribute("data-columns")=="2"
                 assert presentation.locator(".visual-legend").get_attribute("open") is None
                 assert presentation.locator(".board-legend dd").all_text_contents()==[node[1 if language=="en" else 2] for node in slide["nodes"]]
                 assert not presentation.locator(".board-legend dd").first.is_visible()
+                if i==0:
+                    presentation.locator(".visual-legend > summary").click()
+                    assert presentation.locator(".board-legend dd").first.is_visible()
+                    presentation.locator(".visual-legend > summary").click()
                 if i==0:
                     if module in (3,4,6,8,9):board.screenshot(path=f"notebook-qa/whiteboard-{language}-m{module}-phone.png")
                     page.set_viewport_size({"width":1366,"height":900})
