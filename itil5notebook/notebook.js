@@ -583,19 +583,490 @@ function clinicForObjective(id){
  for(const row of matches)panel.append(clinicEntry(row));return panel;
 }
 // Original unscored concept checks; no timed bank or personal results are accessed.
-const wordingDrills=[[["An office installs a scheduling screen, but staff still call to book.","ရုံးတွင် Scheduling Screen ထည့်ပြီးသော်လည်း ဝန်ထမ်းများက ဖုန်းဖြင့် ဆက်လက်စာရင်းသွင်းနေကြသည်။"],["still call to book","ဖုန်းဖြင့် ဆက်လက်စာရင်းသွင်းနေကြသည်"],[["Output delivered; intended outcome not achieved","Output ပေးပြီးသော်လည်း ရည်ရွယ် Outcome မရသေး"],["Outcome achieved because the screen exists","Screen ရှိသောကြောင့် Outcome ရပြီး"]],0,["Look at changed behavior, not only a delivered artifact.","ပေးအပ်ထားသောအရာသာမက လုပ်ဆောင်ပုံ ပြောင်းလဲမှုကို ကြည့်ပါ။"]],[["A booking kiosk provides every required function but is unavailable at busy times.","Booking Kiosk တွင် လိုအပ်သော Function အားလုံးရှိသော်လည်း လူများချိန်တွင် သုံး၍မရပါ။"],["unavailable at busy times","လူများချိန်တွင် သုံး၍မရပါ"],[["Utility","Utility"],["Warranty","Warranty"]],1,["The function exists; the gap is dependable performance.","Function ရှိပြီးသားဖြစ်၍ ယုံကြည်စိတ်ချစွာ အသုံးပြုနိုင်မှုက လိုအပ်နေသည်။"]],[["A council compares alternatives and their risks before deciding a policy.","ကောင်စီက Policy မဆုံးဖြတ်မီ ရွေးချယ်စရာများနှင့် Risk များကို နှိုင်းယှဉ်သည်။"],["compares alternatives and their risks","ရွေးချယ်စရာများနှင့် Risk များကို နှိုင်းယှဉ်"],[["Evaluate","Evaluate"],["Direct","Direct"]],0,["Assessment precedes setting direction.","ဦးတည်ချက် မချမှတ်မီ ဆန်းစစ်အကဲဖြတ်သည်။"]],[["A verified version waits for an authorized production decision.","စစ်ဆေးပြီး Version က Production သို့ တင်ရန် ခွင့်ပြုချက်ကို စောင့်နေသည်။"],["waits for an authorized production decision","တင်ရန် ခွင့်ပြုချက်ကို စောင့်နေသည်"],[["Continuous deployment","Continuous Deployment"],["Continuous delivery","Continuous Delivery"]],1,["Ready for deployment is distinct from automatic deployment.","တင်ရန် အသင့်ဖြစ်ခြင်းနှင့် အလိုအလျောက် တင်ခြင်းသည် မတူပါ။"]],[["A library reviews traces and logs to infer why its live catalogue is slow.","စာကြည့်တိုက်က Live Catalogue နှေးရသည့် အကြောင်းရင်းကို ကောက်ချက်ချရန် Trace နှင့် Log များကို ဆန်းစစ်သည်။"],["infer why","အကြောင်းရင်းကို ကောက်ချက်ချ"],[["Observability","Observability"],["Reliability","Reliability"]],0,["Inference from signals is distinct from dependable behavior itself.","Signal များမှ ကောက်ချက်ချနိုင်ခြင်းနှင့် ယုံကြည်စိတ်ချရသော လုပ်ဆောင်နိုင်မှုကို ခွဲပါ။"]],[["A team traces the specific steps and handoffs needed to issue staff badges.","Team တစ်ခုက ဝန်ထမ်း Badge ထုတ်ပေးရန် လိုအပ်သော သီးခြားအဆင့်များနှင့် Handoff များကို လေ့လာသည်။"],["specific steps and handoffs","သီးခြားအဆင့်များနှင့် Handoff များ"],[["Value chain","Value Chain"],["Value stream","Value Stream"]],1,["A particular end-to-end flow is not the reusable activity set.","သီးခြားအစမှအဆုံး လုပ်ငန်းစီးဆင်းမှုသည် ပြန်အသုံးချနိုင်သော Activity အစု မဟုတ်ပါ။"]]];
+const wordingDrills=[
+ [
+  [
+   "An office installs a scheduling screen, but staff still call to book.",
+   "ရုံးတွင် Scheduling Screen ထည့်ပြီးသော်လည်း ဝန်ထမ်းများက ဖုန်းဖြင့် ဆက်လက်စာရင်းသွင်းနေကြသည်။"
+  ],
+  [
+   "still call to book",
+   "ဖုန်းဖြင့် ဆက်လက်စာရင်းသွင်းနေကြသည်"
+  ],
+  [
+   [
+    "Output delivered; intended outcome not achieved",
+    "Output ပေးပြီးသော်လည်း ရည်ရွယ် Outcome မရသေး"
+   ],
+   [
+    "Outcome achieved because the screen exists",
+    "Screen ရှိသောကြောင့် Outcome ရပြီး"
+   ]
+  ],
+  0,
+  [
+   "The screen is the output. Outcome requires changed booking behavior; installation alone does not establish that change.",
+   "Screen က Output ဖြစ်သည်။ Outcome ရရန် စာရင်းသွင်းပုံ ပြောင်းလဲရမည်။ တပ်ဆင်ပေးပြီးရုံနှင့် Outcome ရကြောင်း မဆိုနိုင်ပါ။"
+  ],
+  "1.3.4"
+ ],
+ [
+  [
+   "A booking kiosk provides every required function but is unavailable at busy times.",
+   "Booking Kiosk တွင် လိုအပ်သော Function အားလုံးရှိသော်လည်း လူများချိန်တွင် သုံး၍မရပါ။"
+  ],
+  [
+   "unavailable at busy times",
+   "လူများချိန်တွင် သုံး၍မရပါ"
+  ],
+  [
+   [
+    "Utility",
+    "Utility"
+   ],
+   [
+    "Warranty",
+    "Warranty"
+   ]
+  ],
+  1,
+  [
+   "Utility is the needed function, which exists here. Warranty concerns dependable availability, which is missing.",
+   "Utility က လိုအပ်သည့် Function ဖြစ်ပြီး ရှိပြီးသားဖြစ်သည်။ မပြည့်မီသည့်အချက်မှာ Warranty ဆိုင်ရာ ယုံကြည်စိတ်ချစွာ ရရှိနိုင်မှုဖြစ်သည်။"
+  ],
+  "1.4.11"
+ ],
+ [
+  [
+   "A council compares alternatives and their risks before deciding a policy.",
+   "ကောင်စီက Policy မဆုံးဖြတ်မီ ရွေးချယ်စရာများနှင့် Risk များကို နှိုင်းယှဉ်သည်။"
+  ],
+  [
+   "compares alternatives and their risks",
+   "ရွေးချယ်စရာများနှင့် Risk များကို နှိုင်းယှဉ်"
+  ],
+  [
+   [
+    "Evaluate",
+    "Evaluate"
+   ],
+   [
+    "Direct",
+    "Direct"
+   ]
+  ],
+  0,
+  [
+   "Evaluate compares risks and alternatives. Direct sets policy; that decision has not happened yet.",
+   "Evaluate က Risk နှင့် ရွေးချယ်စရာများကို နှိုင်းယှဉ်သည်။ Direct က Policy ချမှတ်ခြင်းဖြစ်ပြီး ယခု မချမှတ်ရသေးပါ။"
+  ],
+  "4.3.2"
+ ],
+ [
+  [
+   "A verified version waits for an authorized production decision.",
+   "စစ်ဆေးပြီး Version က Production သို့ တင်ရန် ခွင့်ပြုချက်ကို စောင့်နေသည်။"
+  ],
+  [
+   "waits for an authorized production decision",
+   "တင်ရန် ခွင့်ပြုချက်ကို စောင့်နေသည်"
+  ],
+  [
+   [
+    "Continuous deployment",
+    "Continuous Deployment"
+   ],
+   [
+    "Continuous delivery",
+    "Continuous Delivery"
+   ]
+  ],
+  1,
+  [
+   "Delivery maintains readiness for an authorized deployment decision. Continuous deployment automatically deploys qualifying changes to production.",
+   "Continuous Delivery က ခွင့်ပြုချက်ဖြင့် Production တင်ရန် အသင့်ပြင်ထားသည်။ Continuous Deployment က သတ်မှတ်ချက်ပြည့်မီသော Change ကို အလိုအလျောက် Production သို့ တင်သည်။"
+  ],
+  "4.4.5"
+ ],
+ [
+  [
+   "A library reviews traces and logs to infer why its live catalogue is slow.",
+   "စာကြည့်တိုက်က Live Catalogue နှေးရသည့် အကြောင်းရင်းကို ကောက်ချက်ချရန် Trace နှင့် Log များကို ဆန်းစစ်သည်။"
+  ],
+  [
+   "infer why",
+   "အကြောင်းရင်းကို ကောက်ချက်ချ"
+  ],
+  [
+   [
+    "Observability",
+    "Observability"
+   ],
+   [
+    "Reliability",
+    "Reliability"
+   ]
+  ],
+  0,
+  [
+   "Observability helps infer internal behavior from signals. Reliability describes dependable service behavior over time.",
+   "Observability က Signal များမှ System အတွင်းပိုင်း လုပ်ဆောင်ပုံကို ကောက်ချက်ချနိုင်စေသည်။ Reliability က အချိန်ကာလတစ်ခုအတွင်း ယုံကြည်စိတ်ချရသော Service လုပ်ဆောင်မှုကို ဆိုလိုသည်။"
+  ],
+  "4.4.6"
+ ],
+ [
+  [
+   "A team traces the specific steps and handoffs needed to issue staff badges.",
+   "Team တစ်ခုက ဝန်ထမ်း Badge ထုတ်ပေးရန် လိုအပ်သော သီးခြားအဆင့်များနှင့် Handoff များကို လေ့လာသည်။"
+  ],
+  [
+   "specific steps and handoffs",
+   "သီးခြားအဆင့်များနှင့် Handoff များ"
+  ],
+  [
+   [
+    "Value chain",
+    "Value Chain"
+   ],
+   [
+    "Value stream",
+    "Value Stream"
+   ]
+  ],
+  1,
+  [
+   "A value stream is a particular flow through work. The value chain is the set of reusable connected activities, not this specific flow.",
+   "Value Stream က အလုပ်စီးဆင်းသော သီးခြားလမ်းကြောင်းဖြစ်သည်။ Value Chain က ပြန်အသုံးချနိုင်သည့် Activity အစုဖြစ်ပြီး ယခု Flow တစ်ခုကိုသာ မဆိုလိုပါ။"
+  ],
+  "5.1.1"
+ ],
+ [
+  [
+   "A training provider lends a portable projector for a month and retains ownership.",
+   "သင်တန်းပံ့ပိုးသူက Projector ကို တစ်လငှားပေးပြီး ပိုင်ဆိုင်မှုကို ဆက်လက်ထိန်းထားသည်။"
+  ],
+  [
+   "retains ownership",
+   "ပိုင်ဆိုင်မှုကို ဆက်လက်ထိန်းထား"
+  ],
+  [
+   [
+    "Transfer of goods",
+    "Goods လွှဲပြောင်းမှု"
+   ],
+   [
+    "Access to resources",
+    "Resource အသုံးပြုခွင့်"
+   ]
+  ],
+  1,
+  [
+   "The consumer can use the item but does not receive ownership; goods require tangible ownership transfer.",
+   "Consumer က ပစ္စည်းကို သုံးနိုင်သော်လည်း မပိုင်ဆိုင်ပါ။ Goods ဆိုသည်မှာ ရုပ်ဝတ္ထုပစ္စည်း ပိုင်ဆိုင်မှု လွှဲပြောင်းခြင်းဖြစ်သည်။"
+  ],
+  "1.2.2"
+ ],
+ [
+  [
+   "A clinic and its software provider coordinate service improvements, but the provider sets the product roadmap independently.",
+   "ဆေးခန်းနှင့် Software Provider တို့က ဝန်ဆောင်မှုတိုးတက်ရေးကို ညှိနှိုင်းပြီး Product Roadmap ကို Provider က သီးခြားသတ်မှတ်သည်။"
+  ],
+  [
+   "sets the product roadmap independently",
+   "Product Roadmap ကို Provider က သီးခြားသတ်မှတ်"
+  ],
+  [
+   [
+    "Cooperative relationship",
+    "Cooperative Relationship"
+   ],
+   [
+    "Collaborative relationship",
+    "Collaborative Relationship"
+   ]
+  ],
+  0,
+  [
+   "Cooperation can include coordinated improvement. Collaboration at this depth would involve joint strategic decisions about the product.",
+   "Cooperative Relationship တွင် တိုးတက်ရေး ပူးပေါင်းညှိနှိုင်းနိုင်သည်။ Collaborative Relationship မှာ Product မဟာဗျူဟာကိုပါ ပူးတွဲဆုံးဖြတ်သည်။"
+  ],
+  "1.4.10"
+ ],
+ [
+  [
+   "A device register is accurate, but the approval request waits between procurement and IT with no defined handoff process.",
+   "Device Register မှန်ကန်နေသော်လည်း သတ်မှတ်ထားသော Handoff Process မရှိသဖြင့် Procurement နှင့် IT ကြား Approval Request စောင့်ဆိုင်းနေရသည်။"
+  ],
+  [
+   "no defined handoff process",
+   "သတ်မှတ်ထားသော Handoff Process မရှိ"
+  ],
+  [
+   [
+    "Information and technology",
+    "Information and Technology"
+   ],
+   [
+    "Value streams and processes",
+    "Value Streams and Processes"
+   ]
+  ],
+  1,
+  [
+   "The information is accurate. The stated weakness is how work moves between teams, not the data or tool.",
+   "အချက်အလက် မှန်နေပြီးဖြစ်သည်။ ပြဿနာက Team ကြား အလုပ်လွှဲပြောင်းပုံဖြစ်ပြီး Data သို့မဟုတ် Tool မဟုတ်ပါ။"
+  ],
+  "2.1.2"
+ ],
+ [
+  [
+   "A new law mandates stronger safeguards for student records.",
+   "ကျောင်းသားမှတ်တမ်းများကို ပိုခိုင်မာစွာ ကာကွယ်ရန် ဥပဒေအသစ်က သတ်မှတ်လိုက်သည်။"
+  ],
+  [
+   "new law mandates",
+   "ဥပဒေအသစ်က သတ်မှတ်"
+  ],
+  [
+   [
+    "Legal influence",
+    "Legal သက်ရောက်မှု"
+   ],
+   [
+    "Technological influence",
+    "Technological သက်ရောက်မှု"
+   ]
+  ],
+  0,
+  [
+   "A legal obligation is the external driver. Technology may implement the response, but it is not the origin of the change.",
+   "ဥပဒေဆိုင်ရာ သတ်မှတ်ချက်က ပြင်ပမှ ပြောင်းလဲစေသောအချက်ဖြစ်သည်။ နည်းပညာက ဖြေရှင်းရာတွင် ပါဝင်နိုင်သော်လည်း ပြောင်းလဲရသည့် မူလအကြောင်းရင်း မဟုတ်ပါ။"
+  ],
+  "2.2.1"
+ ],
+ [
+  [
+   "A replacement service has passed testing; the team now checks recovery arrangements and prepares to introduce it safely into the live environment.",
+   "အစားထိုး Service က စမ်းသပ်မှုအောင်မြင်ပြီးနောက် Team က Recovery အစီအစဉ် စစ်ကာ လက်တွေ့လည်ပတ်မည့် ပတ်ဝန်းကျင်သို့ ဘေးကင်းစွာ ထည့်သွင်းရန် ပြင်ဆင်သည်။"
+  ],
+  [
+   "introduce it safely into the live environment",
+   "လက်တွေ့လည်ပတ်မည့် ပတ်ဝန်းကျင်သို့ ဘေးကင်းစွာ ထည့်သွင်း"
+  ],
+  [
+   [
+    "Build",
+    "Build"
+   ],
+   [
+    "Transition",
+    "Transition"
+   ]
+  ],
+  1,
+  [
+   "Build creates and integrates capabilities. Transition prepares and introduces verified changes safely into use.",
+   "Build က စွမ်းဆောင်နိုင်ရည်များကို တည်ဆောက်ပေါင်းစပ်သည်။ Transition က စစ်ဆေးပြီး Change ကို ဘေးကင်းစွာ အသုံးပြုနိုင်ရန် ပြင်ဆင်ထည့်သွင်းသည်။"
+  ],
+  "3.2.5"
+ ],
+ [
+  [
+   "An employee requests a pre-approved new mailbox and the service is functioning normally.",
+   "ဝန်ထမ်းက ကြိုတင်ခွင့်ပြုထားသော Mailbox အသစ် တောင်းဆိုပြီး Service က ပုံမှန်လည်ပတ်နေသည်။"
+  ],
+  [
+   "pre-approved new mailbox",
+   "ကြိုတင်ခွင့်ပြုထားသော Mailbox အသစ်"
+  ],
+  [
+   [
+    "Deliver",
+    "Deliver"
+   ],
+   [
+    "Support",
+    "Support"
+   ]
+  ],
+  0,
+  [
+   "Deliver fulfills routine agreed requests. Support primarily addresses disruption and restoration rather than standard fulfillment.",
+   "Deliver က သဘောတူထားသော ပုံမှန် Request များကို ဖြည့်ဆည်းသည်။ Support က ပုံမှန်တောင်းဆိုချက်ထက် ပြတ်တောက်မှုနှင့် ပြန်ရရှိစေရေးကို အဓိကထားသည်။"
+  ],
+  "3.2.7"
+ ],
+ [
+  [
+   "A storage alert reports rising temperature, but users experience no interruption or reduction in service quality.",
+   "Storage Alert က အပူချိန်တက်လာကြောင်း ဖော်ပြသော်လည်း User များတွင် Service ပြတ်တောက်ခြင်း သို့မဟုတ် အရည်အသွေးကျဆင်းခြင်း မရှိပါ။"
+  ],
+  [
+   "no interruption or reduction in service quality",
+   "Service ပြတ်တောက်ခြင်း သို့မဟုတ် အရည်အသွေးကျဆင်းခြင်း မရှိ"
+  ],
+  [
+   [
+    "Incident",
+    "Incident"
+   ],
+   [
+    "Event",
+    "Event"
+   ]
+  ],
+  1,
+  [
+   "A notable signal is an event; an incident requires actual unplanned service interruption or quality reduction.",
+   "သတိပြုရမည့် Signal က Event ဖြစ်သည်။ Incident ဖြစ်ရန် မစီစဉ်ထားသော Service ပြတ်တောက်မှု သို့မဟုတ် အရည်အသွေးကျဆင်းမှု လက်တွေ့ဖြစ်ပေါ်ရမည်။"
+  ],
+  "4.4.3"
+ ],
+ [
+  [
+   "Engineers have analyzed the cause of repeated sign-in failures but have not resolved the problem.",
+   "Engineer များက မကြာခဏ Sign-in ပျက်ကွက်ရသည့် အကြောင်းရင်းကို ဆန်းစစ်ပြီးသော်လည်း Problem ကို မဖြေရှင်းရသေးပါ။"
+  ],
+  [
+   "analyzed the cause",
+   "အကြောင်းရင်းကို ဆန်းစစ်ပြီး"
+  ],
+  [
+   [
+    "Known error",
+    "Known Error"
+   ],
+   [
+    "Incident",
+    "Incident"
+   ]
+  ],
+  0,
+  [
+   "An analyzed unresolved problem is a known error. Individual sign-in failures are incidents, not the analyzed cause.",
+   "ဆန်းစစ်ပြီး မဖြေရှင်းရသေးသော Problem က Known Error ဖြစ်သည်။ Sign-in ပျက်ကွက်မှု တစ်ကြိမ်ချင်းက Incident ဖြစ်ပြီး ဆန်းစစ်ပြီးသော အကြောင်းရင်း မဟုတ်ပါ။"
+  ],
+  "4.4.10"
+ ],
+ [
+  [
+   "A school wants to evaluate how well needs and strategic direction were established before designing a new portal. Its measure is the proportion of roadmap priorities reflecting needs confirmed with teachers.",
+   "ကျောင်းက Portal အသစ် Design မစမီ လိုအပ်ချက်နှင့် မဟာဗျူဟာဦးတည်ချက် မည်မျှကောင်းစွာ သတ်မှတ်ခဲ့သည်ကို အကဲဖြတ်လိုသည်။ ဆရာများနှင့် အတည်ပြုထားသော လိုအပ်ချက်ကို Roadmap ဦးစားပေးချက်များ မည်မျှထင်ဟပ်ကြောင်း တိုင်းတာသည်။"
+  ],
+  [
+   "needs confirmed with teachers",
+   "ဆရာများနှင့် အတည်ပြုထားသော လိုအပ်ချက်"
+  ],
+  [
+   [
+    "Design effectiveness",
+    "Design ထိရောက်မှု"
+   ],
+   [
+    "Discover effectiveness",
+    "Discover ထိရောက်မှု"
+   ]
+  ],
+  1,
+  [
+   "Discover measures validated needs and direction. Design evidence would assess whether a proposed capability meets those needs.",
+   "Discover က အတည်ပြုလိုအပ်ချက်နှင့် ဦးတည်ချက်ကို တိုင်းတာသည်။ Design အထောက်အထားက အဆိုပြုစွမ်းဆောင်နိုင်ရည်သည် ထိုလိုအပ်ချက်များနှင့် ကိုက်ညီမှုကို ဆန်းစစ်သည်။"
+  ],
+  "4.4.11"
+ ],
+ [
+  [
+   "A team has measured today’s wait time and agreed a measurable improvement target, but has not planned the actions or resources.",
+   "Team က လက်ရှိစောင့်ဆိုင်းချိန်ကို တိုင်းတာပြီး တိုင်းတာနိုင်သော Improvement Target သဘောတူထားသော်လည်း လုပ်ဆောင်ချက်နှင့် Resource များ မစီစဉ်ရသေးပါ။"
+  ],
+  [
+   "has not planned the actions or resources",
+   "လုပ်ဆောင်ချက်နှင့် Resource များ မစီစဉ်ရသေး"
+  ],
+  [
+   [
+    "Plan how to reach the target",
+    "Target ရောက်ရန် စီစဉ်ပါ"
+   ],
+   [
+    "Check whether the target has already been reached",
+    "Target ရောက်မရောက် စစ်ပါ"
+   ]
+  ],
+  0,
+  [
+   "The baseline and target are established. Plan and act before evaluating whether the change achieved the target.",
+   "လက်ရှိအခြေအနေနှင့် Target သတ်မှတ်ပြီးသား ဖြစ်သည်။ ပြောင်းလဲမှုက Target ရရှိမရရှိ အကဲမဖြတ်မီ အစီအစဉ်ချပြီး လုပ်ဆောင်ရမည်။"
+  ],
+  "4.6.2"
+ ],
+ [
+  [
+   "An approved AI assistant selects relevant policy documents and organizes them by topic without generating new guidance.",
+   "ခွင့်ပြုထားသော AI Assistant က သက်ဆိုင်ရာ Policy စာရွက်စာတမ်းများကို ရွေးချယ်ပြီး လမ်းညွှန်အသစ် မဖန်တီးဘဲ အကြောင်းအရာအလိုက် စုစည်းပေးသည်။"
+  ],
+  [
+   "selects relevant policy documents and organizes them",
+   "သက်ဆိုင်ရာ Policy စာရွက်စာတမ်းများကို ရွေးချယ်"
+  ],
+  [
+   [
+    "Creation",
+    "Creation"
+   ],
+   [
+    "Curation",
+    "Curation"
+   ]
+  ],
+  1,
+  [
+   "Curation selects and organizes existing information; Creation generates new material. Neither is an AI maturity stage.",
+   "Curation က ရှိပြီးသားအချက်အလက်ကို ရွေးချယ်စုစည်းပြီး Creation က Content အသစ်ဖန်တီးသည်။ နှစ်ခုစလုံး AI Maturity အဆင့်များ မဟုတ်ပါ။"
+  ],
+  "6.2.2"
+ ],
+ [
+  [
+   "A project has delivered a new network within its approved scope. The service must remain useful, supported and improved after project closure.",
+   "Project က ခွင့်ပြုထားသော Scope အတွင်း Network အသစ် ပေးအပ်ပြီးဖြစ်သည်။ Project ပိတ်ပြီးနောက် Service ကို ဆက်လက် အသုံးဝင်စေ၊ ပံ့ပိုးထိန်းသိမ်းပြီး တိုးတက်စေရမည်။"
+  ],
+  [
+   "after project closure",
+   "Project ပိတ်ပြီးနောက်"
+  ],
+  [
+   [
+    "ITIL ongoing lifecycle management",
+    "ITIL ဆက်လက် Lifecycle စီမံမှု"
+   ],
+   [
+    "PRINCE2 project control alone",
+    "PRINCE2 Project Control တစ်ခုတည်း"
+   ]
+  ],
+  0,
+  [
+   "PRINCE2 controls temporary project delivery. ITIL continues service management and value after closure; they complement one another.",
+   "PRINCE2 က ယာယီ Project ပေးအပ်မှုကို ထိန်းချုပ်သည်။ ITIL က Project ပိတ်ပြီးနောက် Service Management နှင့် Value ကို ဆက်လက်ပံ့ပိုးသည်။ နှစ်ခု အပြန်အလှန်အားဖြည့်သည်။"
+  ],
+  "7.2.2"
+ ]
+];
 function wordingDrillPanel(){
- const panel=put(node("details","clinic-wording"),node("summary","",t("Decisive wording · 6 mini-drills","အရေးကြီးစကားလုံး · လေ့ကျင့်ခန်း ၆ ခု")));
+ const panel=put(node("details","clinic-wording"),node("summary","",t("Decisive wording · 18 mini-drills","အရေးကြီးစကားလုံး · လေ့ကျင့်ခန်း ၁၈ ခု")));
  panel.append(node("p","clinic-intro",t("Choose a distinction first. The key wording and explanation appear after your choice. Independent learning only; no timed hint, score, or progress is recorded.","ကွာခြားချက်ကို အရင်ရွေးပါ။ ရွေးပြီးမှ အရေးကြီးစကားလုံးနှင့် ရှင်းလင်းချက် ပေါ်လာသည်။ သီးခြားလေ့လာမှုသာဖြစ်ပြီး Timed Practice အရိပ်အမြွက်၊ အမှတ်နှင့် တိုးတက်မှု မသိမ်းပါ။")));
+ const filter=node("select","exam-filter wording-area-filter");filter.setAttribute("aria-label",t("Filter wording by exam area","စာမေးပွဲအပိုင်းအလိုက် ရွေးရန်"));for(const [id,en,mm] of [["all","All 7 syllabus areas","သင်ရိုးအပိုင်း ၇ ခုလုံး"],...examAreas]){const option=node("option","",t(en,mm));option.value=String(id);filter.append(option)}panel.append(filter);
  for(const [i,row] of wordingDrills.entries()){
-  const [stem,phrase,options,correct,why]=row;
-  const card=node("section","clinic-wording-card");card.dataset.wordingId=String(i+1);
+  const [stem,phrase,options,correct,why,objective]=row;
+  const card=node("section","clinic-wording-card");card.dataset.wordingId=String(i+1);card.dataset.wordingObjective=objective;card.dataset.wordingArea=String(byId.get(objective)[1]);
   const question=node("p","clinic-wording-question",t(...stem));const group=node("div","clinic-wording-options");
   const result=node("p","clinic-wording-result");result.setAttribute("aria-live","polite");
   const reset=button(t("Retry","ထပ်ဖြေ"),()=>{question.textContent=t(...stem);result.textContent="";reset.hidden=true;for(const choice of group.children){choice.disabled=false;choice.removeAttribute("data-result")}group.firstElementChild.focus()},"clinic-wording-reset");reset.hidden=true;
   options.forEach((option,j)=>{const choice=button(t(...option),()=>{for(const c of group.children)c.disabled=true;choice.dataset.result=j===correct?"correct":"incorrect";const full=t(...stem),key=t(...phrase),at=full.indexOf(key);if(at>=0)question.replaceChildren(document.createTextNode(full.slice(0,at)),node("mark","clinic-wording-key",key),document.createTextNode(full.slice(at+key.length)));result.textContent=(j===correct?t("Correct. ","မှန်ပါတယ်။ "):t("Review: ","ပြန်လေ့လာရန်။ "))+t(...options[correct])+" · "+t(...why);reset.hidden=false;reset.focus()},"clinic-wording-choice");group.append(choice)});
   card.append(question,group,result,reset);panel.append(card);
  }
+ filter.addEventListener("change",()=>{for(const card of panel.querySelectorAll(".clinic-wording-card"))card.hidden=filter.value!=="all"&&card.dataset.wordingArea!==filter.value});
  return panel;
 }
 function showPrecisionClinic(trigger=null){
@@ -765,7 +1236,7 @@ function fillToc(){
     fullscreen.classList.add("drawer-action");extras.append(fullscreen);
   }
   const sources=button(t("About","အကြောင်း"),()=>{const panel=list.querySelector(".toc-about");if(!panel)return;panel.open=true;const summary=panel.querySelector("summary");summary.focus({preventScroll:true});summary.scrollIntoView({block:"start",inline:"nearest",behavior:"auto"})},"source-access");extras.append(sources);
-  extras.append(node("small","release-label","Notebook v34 · Exam readiness"));
+  extras.append(node("small","release-label","Notebook v35 · Exam readiness"));
   toc.append(extras);fill();
 }
 function showToc(){
