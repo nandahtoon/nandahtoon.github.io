@@ -188,3 +188,16 @@ html[lang=my] #toc .chapter-title,html[lang=my] #toc .toc-title{line-height:1.65
 .module-presentation .visual-flow .visual-node{position:relative}
 .module-presentation .visual-flow .visual-node:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:-11px;width:6px;height:6px;border-right:1.5px solid var(--accent);border-bottom:1.5px solid var(--accent);transform:translateX(-50%) rotate(45deg);pointer-events:none}
 .module-presentation .visual-map .visual-map-hub{border-bottom:1px solid var(--accent)}
+
+/* Original workplace examples: a compact notebook insert, not a separate dashboard. */
+.experience-teaser{display:grid;gap:3px;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--paper) 85%,var(--veil));padding:9px 12px;margin:4px 0 14px;overflow-wrap:anywhere}
+.experience-kicker{font:750 .69rem/1.5 system-ui,sans-serif;letter-spacing:.065em;color:var(--accent)}
+.experience-teaser strong{font-size:.95rem;line-height:1.5}
+.experience-open{min-height:44px;width:max-content;max-width:100%;text-align:left;background:transparent;border:0;color:var(--accent);padding:5px 0;font-weight:680;text-decoration:underline;text-underline-offset:3px;font-size:.85rem;overflow-wrap:anywhere}
+.module-experience{border-left:3px solid var(--accent)}
+.module-experience>summary{scroll-margin-top:var(--top)}
+.experience-disclaimer{color:var(--muted);font-size:.75rem;line-height:1.6;display:block}
+.module-experience h3{font-size:.86rem;color:var(--accent);margin:10px 0 4px}
+.module-experience ul{margin:4px 0 10px;padding-inline-start:18px;line-height:1.7}
+.module-experience li{overflow-wrap:anywhere;margin:3px 0}
+.module-experience .experience-answer p,.module-experience .experience-context,.module-experience .experience-reflection p{line-height:1.75;font-size:.91rem}
