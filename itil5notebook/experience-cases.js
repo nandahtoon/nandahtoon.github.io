@@ -72,8 +72,8 @@ window.NOTEBOOK_EXPERIENCE_CASES = [
     ],
     "actions": [
       [
-        "Identify the provider, consumer and supplier for each relationship. The same organization can consume an ISP service and provide a branch service.",
-        "Relationship တစ်ခုစီအတွက် Provider၊ Consumer၊ Supplier ကို ခွဲပါ။ Organization တစ်ခုက ISP Service Consumer ဖြစ်ပြီး Branch Service Provider လည်း ဖြစ်နိုင်ပါတယ်။"
+        "Identify the provider, consumer and supplier for each relationship. The same organization can consume an ISP service and provide a branch service. A digital product vendor creates and evolves its product; the service provider coordinates downstream service impact.",
+        "Relationship တစ်ခုစီအတွက် Provider၊ Consumer၊ Supplier ကို ခွဲပါ။ Organization တစ်ခုက ISP Service Consumer ဖြစ်ပြီး Branch Service Provider လည်း ဖြစ်နိုင်ပါတယ်။ Digital Product Vendor က Product တည်ဆောက်/တိုးတက်စေပြီး Provider က User-facing Service သက်ရောက်မှု ညှိပါတယ်။"
       ],
       [
         "Agree who owns requirements, who uses the service and who approves spending. Define incident reporting, escalation and supplier boundaries.",
@@ -146,8 +146,8 @@ window.NOTEBOOK_EXPERIENCE_CASES = [
       "Resilient Infrastructure Platform ဝယ်တာနဲ့ ITIL Value System ရဲ့ရည်ရွယ်ချက် ရရှိတာ ဘာကြောင့် မတူသလဲ။"
     ],
     "answer": [
-      "The resources are an input. Value depends on aligned governance, guidance, work, capabilities and improvement enabling actual outcomes with stakeholders.",
-      "Resource က Input ပါ။ Governance၊ Guiding Principle၊ Work၊ Capability၊ Improvement တို့ချိတ်ဆက်ပြီး Stakeholder Outcome တကယ်ရမှ Value ဖြစ်ပါတယ်။"
+      "Resources enable the work but are not the resulting value. Value depends on aligned governance, guidance, work, capabilities and improvement enabling actual outcomes with stakeholders.",
+      "Resource က အလုပ်ကို ပံ့ပိုးတာ ဖြစ်ပြီး ရရှိလာတဲ့ တန်ဖိုးကိုယ်တိုင် မဟုတ်ပါ။ Governance၊ Guiding Principle၊ Work၊ Capability၊ Improvement တို့ချိတ်ဆက်ပြီး Stakeholder Outcome တကယ်ရမှ Value ဖြစ်ပါတယ်။"
     ]
   },
   {
