@@ -253,3 +253,27 @@ html[lang=my] #toc .chapter-title,html[lang=my] #toc .toc-title{line-height:1.65
 .atlas-entry[hidden],.practice-roster-part[hidden]{display:none!important}
 
 #toc .source-access{min-height:44px;padding:0 7px;max-width:100%;background:transparent;border:0;color:var(--accent);font-size:.8rem;white-space:normal;overflow-wrap:anywhere}
+
+/* V14 glossary: compact independent reference, within the existing modal. */
+#toc .glossary-access,#toc .glossary-atlas{flex:0 0 auto;min-height:44px;max-width:100%;border:1px solid var(--rule);border-radius:7px;background:transparent;color:var(--accent);padding:6px 9px;text-align:left;font-size:.88rem;font-weight:650;overflow-wrap:anywhere}
+#toc .glossary-head{grid-template-columns:44px minmax(0,1fr) 44px}
+.glossary-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;flex:0 0 auto}
+#toc .glossary-filter{width:100%;min-width:0;font-size:.86rem}
+.glossary-language{display:flex;gap:1px;align-items:center;min-width:0}
+.glossary-lang{min-height:44px;min-width:44px;padding:4px;border:1px solid var(--rule);border-radius:6px;background:transparent;color:var(--muted);font-size:.76rem;font-weight:650}
+.glossary-lang[aria-pressed=true]{color:var(--accent);background:var(--veil);border-color:var(--accent)}
+.glossary-status{font-size:.78rem;line-height:1.5;color:var(--muted);margin:0 3px;flex:0 0 auto}
+.glossary-card{border-bottom:1px solid var(--rule);min-width:0;max-width:100%;overflow-wrap:anywhere}
+.glossary-card[hidden]{display:none!important}
+.glossary-card>summary{display:grid;grid-template-columns:11px minmax(0,1fr) auto;gap:7px;align-items:center;min-height:44px;padding:7px 4px;cursor:pointer;list-style:none}
+.glossary-card>summary::-webkit-details-marker{display:none}
+.glossary-card>summary::before{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg)}
+.glossary-card[open]>summary::before{transform:rotate(45deg)}
+.glossary-term{line-height:1.45;font-size:.94rem;font-weight:650}
+.glossary-scope{font-size:.65rem;color:var(--muted);max-width:86px;line-height:1.3;text-align:right}
+.glossary-fields{border-inline-start:2px solid var(--rule);padding-inline-start:10px;margin:2px 5px 8px 15px}
+.glossary-fields dt,.glossary-related{font-weight:650;color:var(--accent);font-size:.79rem;margin:8px 0 2px}
+.glossary-fields dd{margin:0 0 9px;line-height:1.65;font-size:.95rem}
+.glossary-fields dd[lang=my]{line-height:1.9}
+.glossary-related{margin-inline-start:15px}
+.glossary-card .module-recap-links{margin:5px 8px 10px 15px}

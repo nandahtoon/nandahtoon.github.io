@@ -35,8 +35,8 @@ with sync_playwright() as p:
     for width,height in [(320,640),(390,844),(768,1024),(844,390),(1024,768),(1366,900)]:
         ctx=browser.new_context(viewport={"width":width,"height":height},reduced_motion="reduce")
         page=ctx.new_page(); errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
-        page.goto(url+"?v=13")
-        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="13"
+        page.goto(url+"?v=14")
+        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="14"
         if engine=="chromium":
             page.evaluate("navigator.serviceWorker.ready")
             page.wait_for_function("navigator.serviceWorker.controller !== null")
@@ -79,8 +79,41 @@ with sync_playwright() as p:
         assert page.locator("html").get_attribute("data-theme")=="night"
         assert page.locator('[data-theme="night"].paper-tag').get_attribute("aria-pressed")=="true"
         assert page.locator("dialog").is_visible()
-        assert "Notebook v13" in page.locator(".release-label").inner_text()
+        assert "Notebook v14" in page.locator(".release-label").inner_text()
         assert page.locator(".chapter").count()==10
+        old=page.evaluate("localStorage.getItem('itil5-notebook-v1')")
+        page.locator(".glossary-access").click()
+        assert page.locator(".glossary-card").count()==108
+        assert page.locator('.glossary-card[data-scope="core"]').count()==102
+        assert page.locator('.glossary-card[data-scope="enrichment"]').count()==6
+        assert page.evaluate("new Set(window.NOTEBOOK_GLOSSARY.filter(x=>x.scope==='core').flatMap(x=>x.objectives)).size===window.NOTEBOOK_CONTENT.plan.length")
+        assert page.locator(".glossary-card .glossary-fields dd").count()==216
+        assert page.evaluate("()=>{const ids=new Set(window.NOTEBOOK_CONTENT.plan.map(x=>x[0]));return window.NOTEBOOK_GLOSSARY.every(r=>r.objectives.length>0&&r.objectives.every(x=>ids.has(x)))}")
+        assert page.locator(".glossary-atlas").is_enabled()
+        page.locator(".glossary-search").fill("Utility")
+        card=page.locator('.glossary-card[data-glossary-id="utility"]')
+        assert card.is_visible()
+        card.locator("summary").click()
+        assert card.locator(".glossary-term").inner_text()=="Utility"
+        page.locator(".glossary-lang").first.click()
+        en=card.locator(".glossary-definition").inner_text()
+        page.locator(".glossary-lang").last.click()
+        mm=card.locator(".glossary-definition").inner_text()
+        assert en!=mm and card.locator(".glossary-definition").get_attribute("lang")=="my"
+        assert "Utility" in card.locator(".glossary-term").inner_text()
+        search_mm=page.evaluate("()=>window.NOTEBOOK_GLOSSARY.find(r=>r.id==='utility').definition[1]")
+        page.locator(".glossary-search").fill(search_mm)
+        assert card.is_visible()
+        assert page.locator(".glossary-list").evaluate("el=>el.scrollWidth<=el.clientWidth+1")
+        assert page.evaluate("()=>document.querySelector('#toc').scrollWidth<=document.querySelector('#toc').clientWidth+1")
+        page.locator(".glossary-search").fill("zzzzzz_no_match")
+        assert page.locator(".glossary-card:not([hidden])").count()==0
+        page.locator(".glossary-search").fill("")
+        page.locator(".glossary-filter").select_option("enrichment")
+        assert page.locator(".glossary-card:not([hidden])").count()==page.locator('.glossary-card[data-scope="enrichment"]').count()
+        page.locator(".glossary-head .icon-control").first.click()
+        assert page.locator(".chapter").count()==10
+        assert old==page.evaluate("localStorage.getItem('itil5-notebook-v1')")
         page.locator(".source-access").click()
         assert page.locator(".toc-about .source-entry").count()==4
         assert page.locator(".toc-about").get_attribute("open") is not None
@@ -141,7 +174,7 @@ with sync_playwright() as p:
         if engine=="chromium":
             page.evaluate("navigator.serviceWorker.ready")
             page.wait_for_function("navigator.serviceWorker.controller !== null")
-            assert page.evaluate("async()=>{const c=await caches.open('itil5notebook-shell-v13');return (await c.keys()).length===19}")
+            assert page.evaluate("async()=>{const c=await caches.open('itil5notebook-shell-v14');return (await c.keys()).length===20}")
             ctx.set_offline(True)
         page.reload()
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
@@ -154,7 +187,7 @@ with sync_playwright() as p:
         ctx.close();print(engine,width,height,"PASS",flush=True)
     # All ten module recap entry points, both languages and no interference with objective search.
     ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
-    page=ctx.new_page();page.goto(url+"?v=13")
+    page=ctx.new_page();page.goto(url+"?v=14")
     assert page.evaluate("""()=>{const c=window.NOTEBOOK_CASEBOOK,plan=window.NOTEBOOK_CONTENT.plan,by=new Map(plan.map(p=>[p[0],p[1]])),qs=c.flatMap(x=>x.questions),w=[12,4,4,16,2,1,1];return c.length===10&&qs.length===40&&w.every((n,i)=>qs.filter(q=>by.get(q[0])===i+1).length===n)&&new Set(qs.map(q=>q[1][0])).size===40}""")
     assert page.evaluate("""()=>{const r=window.NOTEBOOK_MODULE_RECAPS;return r.recaps.length===10&&r.recaps.reduce((n,x)=>n+x[4].length,0)===25&&new Set(r.recaps.flatMap(x=>x[3])).size===95&&r.enrichment.length===9&&r.lifecycle.length===10&&r.practice.reduce((n,x)=>n+x[2].length,0)===34&&r.activities.length===2}""")
     assert page.evaluate("""()=>{const c=window.NOTEBOOK_CASEBOOK;return c.length===10&&c.reduce((n,r)=>n+r.questions.length,0)===40}""")
@@ -368,7 +401,7 @@ with sync_playwright() as p:
     ctx.close()
     # Actual idle auto-hide and reveal control; keep keyboard and pointer entry available.
     ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
-    page=ctx.new_page();page.goto(url+"?v=13")
+    page=ctx.new_page();page.goto(url+"?v=14")
     page.wait_for_function("document.querySelector('.deskbar').dataset.hidden==='true'",timeout=10000)
     assert page.locator("#reveal-tools").is_visible()
     assert not page.locator(".deskbar").is_visible()
@@ -414,20 +447,34 @@ with sync_playwright() as p:
         page.reload();assert page.locator("#old-shell").is_visible()
         legacy=False
         # This query must bypass the old cached index and versioned JS/CSS must bypass old assets.
-        page.goto(url+"?v=13")
-        page.wait_for_function("""async()=>{const keys=await caches.keys();return keys.includes('itil5notebook-shell-v13')&&!keys.includes('itil5notebook-shell-v3')}""")
+        page.goto(url+"?v=14")
+        page.wait_for_function("""async()=>{const keys=await caches.keys();return keys.includes('itil5notebook-shell-v14')&&!keys.includes('itil5notebook-shell-v3')}""")
         # Cache deletion precedes clients.claim; wait for the actual controlling worker's response.
-        page.wait_for_function("""()=>new Promise(resolve=>{const worker=navigator.serviceWorker.controller;if(!worker){resolve(false);return}const channel=new MessageChannel();const timer=setTimeout(()=>{channel.port1.close();resolve(false)},250);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data.release==='13')};worker.postMessage({type:'notebook-version'},[channel.port2])})""")
+        page.wait_for_function("""()=>new Promise(resolve=>{const worker=navigator.serviceWorker.controller;if(!worker){resolve(false);return}const channel=new MessageChannel();const timer=setTimeout(()=>{channel.port1.close();resolve(false)},250);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data.release==='14')};worker.postMessage({type:'notebook-version'},[channel.port2])})""")
         page.wait_for_load_state("load")
-        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="13"
+        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="14"
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
         assert page.locator("html").get_attribute("data-theme")=="night"
         assert page.locator(".reader-dock,.binding").count()==0
         assert page.locator(".leaf").first.evaluate("el=>getComputedStyle(el).fontFamily").lower().find("system-ui")>=0
         page.goto(url);assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
-        ctx.set_offline(True);page.goto(url+"?v=13")
+        ctx.set_offline(True);page.goto(url+"?v=14")
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
-        print("chromium stale v3 install → versioned v13 → normal online → offline PASS",flush=True)
+        ensure_toolbar(page)
+        page.locator("#tools button").first.click();page.locator(".glossary-access").click()
+        assert page.locator(".glossary-card").count()==108
+        page.locator(".glossary-search").fill("Utility")
+        card=page.locator('.glossary-card[data-glossary-id="utility"]')
+        card.locator("summary").click()
+        target=card.locator(".recap-objective-link").first.inner_text()
+        card.locator(".recap-objective-link").first.click()
+        assert page.locator(".spread").get_attribute("data-objective")==target
+        assert not page.locator("#toc").is_visible()
+        ensure_toolbar(page);page.locator("#tools button").first.click();page.locator(".glossary-access").click()
+        page.locator(".glossary-atlas").click()
+        assert page.locator(".module-practice-roster").get_attribute("open") is not None
+        assert page.locator(".atlas-card").count()==34
+        print("chromium stale v3 install → versioned v14 → normal online → offline glossary objective + atlas PASS",flush=True)
         ctx.close()
     browser.close()
 server.shutdown()
