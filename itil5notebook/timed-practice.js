@@ -226,5 +226,15 @@
  window.addEventListener("storage",e=>{if(e.key===key){read();expire();confirmation="";view="auto";render()}});
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick()});window.addEventListener("focus",tick);
  read();expire();if(ready)setInterval(tick,1000);
- window.NOTEBOOK_TIMED={ready,open};
+ // Read-only recent completed evidence for the notebook study queue. No answer keys or active attempts are exposed.
+ function recentGaps(){
+  if(!ready)return null;
+  try{
+   const raw=JSON.parse(localStorage.getItem(key)||"null"),latest=getHistory(raw).sort((a,b)=>b.session.finishedAt-a.session.finishedAt)[0];
+   if(!latest)return null;
+   const gaps=latest.evidence.filter(e=>byId.has(e.objective)&&byId.get(e.objective)[1]===e.category&&byId.get(e.objective)[2]===e.bl&&(e.selected!==e.correct||e.flagged)).map(e=>({id:e.objective,reason:e.selected===null?"skipped":e.selected!==e.correct?"wrong":"uncertain"}));
+   return {form:latest.session.form,finishedAt:latest.session.finishedAt,previouslyExposed:latest.session.previouslyExposed,gaps};
+  }catch{return null}
+ }
+ window.NOTEBOOK_TIMED={ready,open,recentGaps};
 })();
