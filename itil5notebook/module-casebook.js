@@ -31,26 +31,26 @@ window.NOTEBOOK_CASEBOOK = [
         1,
         [
           [
-            "Teachers spend less time waiting",
-            "ဆရာ စောင့်ချိန်လျော့",
+            "Reduced waiting time during lessons",
+            "စာသင်ချိန်အတွင်း စောင့်ချိန် လျော့နည်းမှု",
             "This is an enabled outcome.",
             "Outcome ဖြစ်ပါတယ်။"
           ],
           [
-            "Managed laptop and identity configuration",
-            "စီမံထားသော Laptop နှင့် Identity Configuration",
+            "Managed laptops and identity settings",
+            "စီမံထားသော Laptop နှင့် Identity Setting",
             "This is a resource configuration that supports services.",
             "Service ပံ့ပိုးနိုင်တဲ့ အရင်းအမြစ်အစုပါ။"
           ],
           [
-            "A successful lesson",
-            "သင်ခန်းစာအောင်မြင်မှု",
+            "Teachers completing lesson preparation",
+            "ဆရာများ သင်ခန်းစာ ပြင်ဆင်ပြီးမြောက်မှု",
             "This is a consumer result.",
             "Consumer ရလဒ်ပါ။"
           ],
           [
-            "The perceived benefit of dependable lessons",
-            "ယုံကြည်ရသောသင်ခန်းစာ၏ အကျိုးခံစားမှု",
+            "Benefits perceived from reliable teaching",
+            "ယုံကြည်စိတ်ချရသော စာသင်မှုကြောင့် ခံစားရသည့် အကျိုးတန်ဖိုး",
             "This describes value, not the product.",
             "တန်ဖိုးပါ၊ Product မဟုတ်ပါ။"
           ]
@@ -65,28 +65,28 @@ window.NOTEBOOK_CASEBOOK = [
         2,
         [
           [
-            "Goods",
-            "Goods",
-            "No ownership transfers.",
-            "ပိုင်ဆိုင်မှု မလွှဲပါ။"
+            "Transfer of goods",
+            "ကျောင်းသို့ Goods လွှဲပေး",
+            "Goods require ownership to transfer.",
+            "Goods ဆိုလျှင် ပိုင်ဆိုင်မှုလွှဲပေးရသည်။"
           ],
           [
-            "Service outcome",
-            "Service Outcome",
-            "The outcome is achieved using the access; it is not an offering component.",
-            "Access အသုံးချပြီး ရလဒ်ရပါတယ်၊ Offering Component မဟုတ်ပါ။"
+            "Storage management by provider",
+            "Provider က Storage စီမံပေး",
+            "This would be a service action, not use of rented storage.",
+            "ဒါက Service Action ဖြစ်ပြီး ငှားသုံးခွင့်ကို မဆိုလိုပါ။"
           ],
           [
-            "Access to resources",
-            "အရင်းအမြစ် အသုံးပြုခွင့်",
+            "Access to rented resources",
+            "ငှားရမ်းထားသော အရင်းအမြစ် သုံးခွင့်",
             "The school receives use without taking ownership.",
             "ပိုင်ဆိုင်မှုမရဘဲ သုံးခွင့်ရပါတယ်။"
           ],
           [
-            "Sponsor approval",
-            "Sponsor အတည်ပြုမှု",
-            "This is a consumer role activity.",
-            "Consumer Role အလုပ်တစ်ခုပါ။"
+            "Improved access to teachers' files",
+            "ဆရာများ၏ ဖိုင်အသုံးပြုနိုင်မှု ပိုကောင်းလာ",
+            "This is a possible consumption outcome, not an offering component.",
+            "သုံးစွဲမှုမှ ရနိုင်သော Outcome ဖြစ်သည်။ Offering အစိတ်အပိုင်း မဟုတ်ပါ။"
           ]
         ]
       ],
@@ -99,28 +99,28 @@ window.NOTEBOOK_CASEBOOK = [
         0,
         [
           [
-            "Goods, access, service actions",
+            "Goods; access; service actions",
             "Goods၊ Access၊ Service Actions",
             "Ownership, use permission and work performed are distinct.",
             "ပိုင်ဆိုင်မှု၊ သုံးခွင့်နဲ့ လုပ်ဆောင်ပေးမှု ခွဲထားတာပါ။"
           ],
           [
-            "Access, goods, service actions",
+            "Access; goods; service actions",
             "Access၊ Goods၊ Service Actions",
             "The purchased laptops transfer ownership, not access only.",
             "ဝယ်တဲ့ Laptop က ပိုင်ဆိုင်မှု လွှဲတာပါ။"
           ],
           [
-            "All goods",
-            "အားလုံး Goods",
-            "Rental and configuration do not transfer ownership.",
-            "ငှားရမ်းမှုနဲ့ Configuration က ပိုင်ဆိုင်မှု မလွှဲပါ။"
+            "Goods; service actions; access",
+            "Goods၊ Service Actions၊ Access",
+            "Storage rental is access, and account configuration is work performed.",
+            "Storage ငှားခြင်းက Access ဖြစ်ပြီး Account ပြင်ဆင်ပေးခြင်းက Service Action ဖြစ်သည်။"
           ],
           [
-            "All service actions",
-            "အားလုံး Service Actions",
-            "The offer combines all three distinct components.",
-            "Offering မှာ အပိုင်းသုံးခု ကွဲပြားပါဝင်ပါတယ်။"
+            "Service actions; access; goods",
+            "Service Actions၊ Access၊ Goods",
+            "The laptop purchase transfers ownership; configuring an account does not.",
+            "Laptop ဝယ်ယူခြင်းမှာ ပိုင်ဆိုင်မှုလွှဲသည်။ Account ပြင်ဆင်ပေးခြင်းမှာ မလွှဲပါ။"
           ]
         ]
       ],
@@ -133,26 +133,26 @@ window.NOTEBOOK_CASEBOOK = [
         3,
         [
           [
-            "Number of laptops delivered",
-            "ပေးပို့ Laptop အရေအတွက်",
+            "Percentage of managed laptops delivered by deadline",
+            "သတ်မှတ်ချိန်အတွင်း ပေးပို့ပြီးသော Laptop ရာခိုင်နှုန်း",
             "An output count alone shows delivery.",
             "ပေးပို့သော Output အရေအတွက်သာပါ။"
           ],
           [
-            "Number of accounts created",
-            "ဖွင့်ပေးတဲ့ Account အရေအတွက်",
+            "Percentage of staff accounts configured on schedule",
+            "အချိန်ဇယားအတိုင်း ပြင်ဆင်ပြီးသော Staff Account ရာခိုင်နှုန်း",
             "This is an output; it doesn't show actual successful use.",
             "Output ပါ၊ တကယ်သုံးနိုင်မှု မပြပါ။"
           ],
           [
-            "Number of technicians assigned",
-            "တာဝန်ပေး Technician အရေအတွက်",
+            "Percentage of IT support staff assigned",
+            "တာဝန်ပေးထားသော IT Support ဝန်ထမ်း ရာခိုင်နှုန်း",
             "This is an input.",
             "Resource/Input ပါ။"
           ],
           [
-            "Teachers who can prepare lessons on time",
-            "အချိန်မီ သင်ခန်းစာပြင်နိုင်သော ဆရာအရေအတွက်",
+            "Percentage of teachers preparing lessons on time",
+            "အချိန်မီ သင်ခန်းစာ ပြင်ဆင်နိုင်သော ဆရာ ရာခိုင်နှုန်း",
             "This measures the change enabled for teachers.",
             "ဆရာအတွက် တကယ်ဖြစ်လာတဲ့ ရလဒ်ကိုတိုင်းတာပါတယ်။"
           ]
@@ -167,26 +167,26 @@ window.NOTEBOOK_CASEBOOK = [
         1,
         [
           [
-            "The fixed subscription fee",
-            "ပုံသေ Subscription ကြေး",
+            "Annual storage subscription cost",
+            "နှစ်စဉ် Storage Subscription စရိတ်",
             "This is monetary cost.",
             "ငွေကြေး Cost ပါ။"
           ],
           [
-            "Potential interruption to lesson preparation",
-            "သင်ခန်းစာပြင်ဆင်မှု ပြတ်တောက်နိုင်ခြေ",
+            "Potential disruption to lesson preparation",
+            "သင်ခန်းစာ ပြင်ဆင်မှု ပြတ်တောက်နိုင်ခြေ",
             "A potential event could obstruct the intended objective.",
             "ရည်ရွယ်ချက်ကို ထိခိုက်စေနိုင်တဲ့ ဖြစ်ရပ်ပါ။"
           ],
           [
-            "The actual number of working laptops",
-            "အလုပ်လုပ်တဲ့ Laptop အရေအတွက်",
+            "Measured proportion of working school laptops",
+            "အလုပ်လုပ်သော ကျောင်းသုံး Laptop များ၏ တိုင်းတာထားသည့် အချိုး",
             "This is measurable evidence, not a potential harmful event.",
             "တိုင်းတာချက်ပါ၊ ဖြစ်နိုင်တဲ့ ထိခိုက်မှု မဟုတ်ပါ။"
           ],
           [
-            "The provider's written offer",
-            "Provider ရဲ့ စာဖြင့် Offering",
+            "Current scope of the written service offer",
+            "စာဖြင့်ရေးထားသော လက်ရှိ Service Offering အတိုင်းအတာ",
             "This describes potential service terms.",
             "Service Offering အခြေအနေ ဖော်ပြချက်ပါ။"
           ]
@@ -201,28 +201,28 @@ window.NOTEBOOK_CASEBOOK = [
         2,
         [
           [
-            "Count every account as a successful outcome",
-            "Account အားလုံးကို အောင်မြင်ရလဒ်အဖြစ်တွက်",
-            "Access is only potential value.",
-            "Access က ရနိုင်မယ့်တန်ဖိုးသာပါ။"
+            "Report account activations to teachers and management",
+            "Account ဖွင့်ပြီးမှု ဆရာများနှင့် Management ထံ အစီရင်ခံ",
+            "Useful activity data, but it does not resolve the training conflict.",
+            "အသုံးဝင်သော အချက်အလက်ဖြစ်သော်လည်း Training အချိန်မကိုက်မှုကို မဖြေရှင်းပါ။"
           ],
           [
-            "Require all users to attend one unsuitable session",
-            "မကိုက်တဲ့ အချိန်တစ်ခုတည်း တက်ခိုင်း",
-            "This ignores consumer context.",
-            "Consumer အခြေအနေ မစဉ်းစားပါ။"
+            "Publish recordings on the planned schedule",
+            "စီစဉ်ထားသည့်အတိုင်း သင်တန်းမှတ်တမ်း ထုတ်ပေး",
+            "This may help access but does not establish jointly agreed training and support.",
+            "သုံးခွင့် ပိုရနိုင်သော်လည်း နှစ်ဖက် သဘောတူညီထားသော Training နှင့် Support မဖြစ်သေးပါ။"
           ],
           [
-            "Agree usable training times and support with teachers",
-            "ဆရာတွေနဲ့ သင့်တော်တဲ့ Training/Support အချိန်ညှိ",
+            "Agree training and support times with teachers",
+            "Training နှင့် Support အချိန် ဆရာများနှင့် ညှိနှိုင်း",
             "Both parties contribute so the service can be used effectively.",
             "နှစ်ဖက်ပါဝင်မှ လက်တွေ့ထိရောက်စွာ သုံးနိုင်ပါတယ်။"
           ],
           [
-            "Stop tracking outcomes after delivery",
-            "Delivery ပြီးလျှင် Outcome မတိုင်းတော့",
-            "The intended benefit still needs evaluation.",
-            "ရည်ရွယ်ထားတဲ့ အကျိုး ဆက်စစ်ဖို့လိုပါတယ်။"
+            "Offer more sessions during the existing lesson timetable",
+            "လက်ရှိ စာသင်ချိန်ဇယားအတွင်း Training အကြိမ် ပိုစီစဉ်",
+            "More sessions in the same conflicting period may not help teachers use the service.",
+            "အချိန်တိုက်ဆိုင်နေသေးသဖြင့် Training တိုးပေးရုံဖြင့် ဆရာများ Service သုံးနိုင်မှု မတိုးနိုင်ပါ။"
           ]
         ]
       ],
@@ -235,28 +235,28 @@ window.NOTEBOOK_CASEBOOK = [
         0,
         [
           [
-            "Compare expected outcomes, monetary costs and risks for this school",
-            "ကျောင်းအတွက် Outcome၊ ငွေကြေး Cost နှင့် Risk ကို ချိန်ဆ",
+            "Compare the school's expected outcomes, costs and risks",
+            "ကျောင်းအတွက် မျှော်မှန်း Outcome၊ Cost နှင့် Risk ကို ချိန်ဆ",
             "Value is contextual; one price or metric is insufficient.",
             "တန်ဖိုးက အခြေအနေအလိုက်ပါ၊ စျေးတစ်ခုတည်း မလုံလောက်ပါ။"
           ],
           [
-            "Always buy the cheapest",
-            "အမြဲစျေးအသက်သာဆုံး ဝယ်",
-            "Low price may introduce unacceptable loss of service.",
-            "စျေးသက်သာတာက Service ဆုံးရှုံးမှု တိုးနိုင်ပါတယ်။"
+            "Compare subscription and replacement costs",
+            "Subscription နှင့် အစားထိုးစရိတ်ကို နှိုင်းယှဉ်",
+            "Useful cost comparison, but it does not establish whether reliability and recovery needs are met.",
+            "စရိတ်နှိုင်းယှဉ်ရာတွင် အသုံးဝင်သော်လည်း Reliability နှင့် Recovery လိုအပ်ချက် ပြည့်မပြည့် မသိနိုင်ပါ။"
           ],
           [
-            "Always buy the most expensive",
-            "အမြဲစျေးအကြီးဆုံး ဝယ်",
-            "Higher price does not prove benefit.",
-            "စျေးပိုတာနဲ့ အကျိုးပိုမယ် မသေချာပါ။"
+            "Compare recovery targets and scheduled availability levels",
+            "Recovery Target နှင့် သတ်မှတ် Availability Level ကို နှိုင်းယှဉ်",
+            "These are important warranty considerations, but costs and actual outcomes must also be assessed.",
+            "Warranty အတွက် အရေးကြီးသော်လည်း Cost နှင့် တကယ့် Outcome ကိုလည်း သုံးသပ်ရမည်။"
           ],
           [
-            "Compare only number of devices",
-            "Device အရေအတွက်သာ နှိုင်း",
-            "This ignores reliability and actual outcomes.",
-            "Reliability နှင့် Outcome ကို လျစ်လျူရှုပါတယ်။"
+            "Compare equipment specifications and quantities",
+            "စက်ပစ္စည်း Specification နှင့် အရေအတွက်ကို နှိုင်းယှဉ်",
+            "This compares inputs and outputs rather than the full balance of benefits, costs and risks.",
+            "အကျိုးတန်ဖိုး၊ Cost၊ Risk အားလုံးကို ချိန်ဆမည့်အစား Input နှင့် Output ကိုသာ နှိုင်းယှဉ်သည်။"
           ]
         ]
       ]
@@ -326,28 +326,28 @@ window.NOTEBOOK_CASEBOOK = [
         1,
         [
           [
-            "Basic",
-            "Basic",
+            "Basic with standard terms",
+            "စံသတ်မှတ်ချက်ဖြင့် Basic",
             "Basic emphasizes standard transactions; these parties negotiate improvements.",
             "Basic က စံပုံစံ အဓိက၊ ဒီမှာ Improvement ညှိနေပါတယ်။"
           ],
           [
-            "Cooperative",
-            "Cooperative",
+            "Cooperative with joint adjustments",
+            "နှစ်ဖက် ညှိနှိုင်းပြင်ဆင်သော Cooperative",
             "Negotiated needs and coordinated improvement fit this relationship.",
             "လိုအပ်ချက်နဲ့ Improvement ညှိနှိုင်းလို့ ကိုက်ညီပါတယ်။"
           ],
           [
-            "Collaborative partnership",
-            "Collaborative Partnership",
+            "Collaborative with shared strategic investment",
+            "Strategic Investment အတူမျှဝေသော Collaborative",
             "Deep joint innovation and strategic commitments aren't shown.",
             "နက်ရှိုင်းတဲ့ Joint Innovation နဲ့ Strategy မဖော်ပြထားပါ။"
           ],
           [
-            "No service relationship",
-            "ဆက်ဆံရေးမရှိ",
-            "The parties have an ongoing agreed service.",
-            "ဆက်လက်ပေးနေတဲ့ သဘောတူ Service ရှိပါတယ်။"
+            "Basic with routine support requests",
+            "ပုံမှန် Support Request ရှိသော Basic",
+            "Routine request fulfilment is possible in a basic relationship, but the joint adjustments described show a more cooperative arrangement.",
+            "Basic Relationship တွင် ပုံမှန် Request ဆောင်ရွက်နိုင်သော်လည်း နှစ်ဖက်ညှိ၍ ပြင်ဆင်ခြင်းက ပိုမိုပူးပေါင်းသော Cooperative Relationship ကို ဖော်ပြသည်။"
           ]
         ]
       ],
@@ -360,28 +360,28 @@ window.NOTEBOOK_CASEBOOK = [
         2,
         [
           [
-            "Warranty only",
-            "Warranty တစ်ခုတည်း",
-            "Dependability is already evidenced by uptime; other lenses matter.",
-            "Uptime က ယုံကြည်ရမှုတစ်ပိုင်းပြတယ်၊ တခြားရှုထောင့်လိုပါတယ်။"
+            "Utility and warranty",
+            "Utility နှင့် Warranty",
+            "Neither lens directly captures both confusion and energy impact.",
+            "ဒီနှစ်မျိုးက အသုံးပြုရခက်ခဲမှုနှင့် စွမ်းအင်သက်ရောက်မှု နှစ်ခုလုံးကို တိုက်ရိုက် မဖော်ပြပါ။"
           ],
           [
-            "Utility only",
-            "Utility တစ်ခုတည်း",
-            "Function alone doesn't address experience or sustainability.",
-            "လုပ်ဆောင်ချက်တစ်ခုနဲ့ Experience/Sustainability မပြည့်ပါ။"
+            "Utility and user experience",
+            "Utility နှင့် User Experience",
+            "Experience matters, but energy impact is not captured by utility.",
+            "Experience ပါသော်လည်း စွမ်းအင်သက်ရောက်မှုကို Utility က မဖော်ပြပါ။"
           ],
           [
-            "User experience and sustainability",
-            "User Experience နှင့် Sustainability",
+            "Experience and sustainability",
+            "Experience နှင့် Sustainability",
             "Confusion is experience; energy use affects environmental/economic impact.",
             "ရှုပ်ထွေးတာ Experience၊ စွမ်းအင်သုံးမှုက ပတ်ဝန်းကျင်/စီးပွားသက်ရောက်မှုပါ။"
           ],
           [
-            "Cost only",
-            "Cost တစ်ခုတည်း",
-            "Both concerns go beyond the monetary cost.",
-            "စရိတ်တစ်ခုတည်းထက် ပိုကျယ်ပါတယ်။"
+            "Warranty and environmental sustainability",
+            "Warranty နှင့် ပတ်ဝန်းကျင်ဆိုင်ရာ Sustainability",
+            "Sustainability captures energy concerns, but warranty does not capture ease of use.",
+            "Sustainability က စွမ်းအင်ကို ဖော်ပြသော်လည်း Warranty က သုံးရလွယ်ကူမှုကို မဖော်ပြပါ။"
           ]
         ]
       ],
@@ -400,22 +400,22 @@ window.NOTEBOOK_CASEBOOK = [
             "သဘောတူ Service နဲ့ Quality Level ကို မှတ်တမ်းတင်ပါတယ်။"
           ],
           [
-            "An incident",
-            "Incident",
-            "No unexpected interruption is described.",
-            "မမျှော်လင့် Service ပြတ်တောက်မှု မရှိပါ။"
+            "Service catalogue of available offerings",
+            "ရနိုင်မည့် Offering များ၏ Service Catalogue",
+            "A catalogue describes available services; it is not the specific mutual agreement about quality levels.",
+            "Catalogue က ရနိုင်သော Service များကို ဖော်ပြသည်။ Quality Level အတွက် နှစ်ဖက် သီးသန့်သဘောတူညီမှု မဟုတ်ပါ။"
           ],
           [
-            "A service level metric alone",
-            "Service Level Metric တစ်ခုတည်း",
-            "The agreement covers services and commitments, not just one number.",
-            "Service နဲ့ သဘောတူချက်များ ပါတယ်၊ ကိန်းဂဏန်းတစ်ခုတည်း မဟုတ်ပါ။"
+            "Service performance report",
+            "Service Performance Report",
+            "A report measures performance against commitments, not the agreement that establishes them.",
+            "Report က သဘောတူထားသည့် Target နှင့် ရလဒ်ကို တိုင်းတာသည်။ Target သတ်မှတ်သည့် သဘောတူညီမှု မဟုတ်ပါ။"
           ],
           [
-            "A product prototype",
-            "Product Prototype",
-            "A prototype tests design assumptions.",
-            "Prototype က Design ယူဆချက် စမ်းသပ်တာပါ။"
+            "Service design specification",
+            "Service Design Specification",
+            "A specification describes requirements or design, not the provider-consumer quality agreement.",
+            "Specification က လိုအပ်ချက် သို့မဟုတ် Design ဖော်ပြသည်။ Provider နှင့် Consumer အကြား Quality သဘောတူညီမှု မဟုတ်ပါ။"
           ]
         ]
       ],
@@ -428,26 +428,26 @@ window.NOTEBOOK_CASEBOOK = [
         3,
         [
           [
-            "Sponsor only",
-            "Sponsor တစ်ဦးတည်း",
+            "Sponsor approving change funding",
+            "Change စရိတ် အတည်ပြုသော Sponsor",
             "Funding approval isn't the rollout responsibility.",
             "စရိတ်အတည်ပြုတာ Rollout တာဝန်မဟုတ်ပါ။"
           ],
           [
-            "Users alone",
-            "User များသာ",
-            "Users provide feedback, not sole service coordination.",
-            "User က Feedback ပေး၊ Service ညှိတာ တစ်ဦးတည်း မဟုတ်ပါ။"
+            "Customer representative setting acceptance expectations",
+            "လက်ခံနိုင်မည့် မျှော်မှန်းချက် သတ်မှတ်သော Customer ကိုယ်စားလှယ်",
+            "The customer contributes requirements and expectations, but the question asks who coordinates introduction to the service.",
+            "Customer က လိုအပ်ချက်နှင့် မျှော်မှန်းချက်ပေးသော်လည်း Service ထဲ မိတ်ဆက်ခြင်းကို ညှိနှိုင်းသူအား မေးထားသည်။"
           ],
           [
-            "Vendor always decides for every consumer",
-            "Vendor က Consumer တိုင်းအတွက် ဆုံးဖြတ်",
+            "Digital product vendor coordinating product release",
+            "Product Release ကို ညှိနှိုင်းသော Digital Product Vendor",
             "The vendor evolves its product; providers coordinate consumer-facing service impact.",
             "Vendor က Product ပြင်၊ Provider က User-facing သက်ရောက်မှု ညှိပါတယ်။"
           ],
           [
-            "Service provider with relevant stakeholders and vendor",
-            "Service Provider က သက်ဆိုင်သူနှင့် Vendor တို့ဖြင့် ညှိ",
+            "Service provider coordinating rollout and stakeholders",
+            "Rollout နှင့် Stakeholder ကို ညှိနှိုင်းသော Service Provider",
             "The provider coordinates readiness and service impact under agreed responsibilities.",
             "သဘောတူတာဝန်အရ Readiness နဲ့ Service သက်ရောက်မှု ညှိပါတယ်။"
           ]
@@ -485,28 +485,28 @@ window.NOTEBOOK_CASEBOOK = [
         2,
         [
           [
-            "Utility, warranty, experience, sustainability, demand",
-            "Utility၊ Warranty၊ Experience၊ Sustainability၊ Demand",
-            "These concern qualities and an input, not system components.",
-            "Quality ရှုထောင့်နဲ့ Input ပါ၊ VS အပိုင်းမဟုတ်ပါ။"
+            "Utility, warranty, experience, sustainability, service quality",
+            "Utility၊ Warranty၊ Experience၊ Sustainability၊ Service Quality",
+            "These are quality lenses and an overall quality concept, not the five system components.",
+            "Quality ရှုထောင့်များနဲ့ Quality အယူအဆပါ၊ VS အပိုင်းငါးခု မဟုတ်ပါ။"
           ],
           [
             "Discover, Design, Acquire, Build, Transition",
             "Discover၊ Design၊ Acquire၊ Build၊ Transition",
-            "These are a subset of lifecycle activities.",
-            "Lifecycle Activity တချို့ပါ။"
+            "These are five of eight lifecycle activities, not the system components.",
+            "Lifecycle Activity ရှစ်ခုထဲက ငါးခုသာဖြစ်ပြီး VS အပိုင်း မဟုတ်ပါ။"
           ],
           [
             "Guiding principles, governance, value chain, practices, continual improvement",
             "Guiding Principles၊ Governance၊ Value Chain၊ Practices၊ Continual Improvement",
-            "These five combine to support value creation.",
-            "၅ ခုလုံးက တန်ဖိုးဖန်တီးမှုကို ချိတ်ဆက်ပံ့ပိုးပါတယ်။"
+            "The five components combine to enable ongoing value co-creation.",
+            "အပိုင်းငါးခုက ဆက်လက်တန်ဖိုးအတူရစေဖို့ ပေါင်းစပ်ပါတယ်။"
           ],
           [
-            "People, suppliers, technology, processes, budget",
-            "လူ၊ Supplier၊ Technology၊ Process၊ Budget",
-            "This mixes the dimensions and a resource.",
-            "Dimension ရှုထောင့်နဲ့ Resource ရောနေပါတယ်။"
+            "Organizations and people, information and technology, partners and suppliers, value streams, processes",
+            "Organizations and People၊ Information and Technology၊ Partners and Suppliers၊ Value Streams၊ Processes",
+            "These separate the last of the four dimensions into two parts, not five system components.",
+            "Dimension လေးခုရဲ့ နောက်ဆုံးအပိုင်းကို နှစ်ပိုင်းခွဲထားတာပါ၊ VS အပိုင်းငါးခု မဟုတ်ပါ။"
           ]
         ]
       ],
@@ -519,28 +519,28 @@ window.NOTEBOOK_CASEBOOK = [
         0,
         [
           [
-            "Use governance, work, feedback and improvement to realign with patient outcomes",
-            "Governance၊ Work၊ Feedback၊ Improvement နဲ့ လူနာ Outcome ပြန်ညှိ",
-            "The system coordinates stakeholder value rather than optimizing one output.",
-            "System က Output တစ်ခုထက် Stakeholder Value ကို ချိတ်ပါတယ်။"
+            "Realign direction, work and improvement with patient outcomes",
+            "ဦးတည်ချက်၊ လုပ်ငန်း၊ Improvement ကို လူနာ Outcome နှင့် ပြန်ညှိ",
+            "This links feedback and governance to end-to-end stakeholder value.",
+            "Feedback/Governance ကို အစအဆုံး Stakeholder Value နှင့် ချိတ်ပါတယ်။"
           ],
           [
-            "Stop collecting feedback because bookings rose",
-            "Booking တိုးလို့ Feedback ရပ်",
-            "That ignores evidence of poor outcomes.",
-            "Outcome အားနည်းတဲ့ သက်သေကို လျစ်လျူရှုပါတယ်။"
+            "Optimize booking throughput and expand appointment capacity",
+            "Booking Throughput ပိုကောင်းအောင်လုပ်ပြီး ရက်ချိန်း Capacity တိုး",
+            "More capacity may help but does not address why missed visits or complaints increased.",
+            "Capacity ပိုရနိုင်ပေမယ့် လူနာမလာဖြစ်မှု/Complaint တိုးတဲ့အကြောင်း မဖြေရှင်းသေးပါ။"
           ],
           [
-            "Increase booking volume regardless of outcomes",
-            "Outcome မစဉ်းစားဘဲ Booking ပိုလုပ်",
-            "Output growth is not value by itself.",
-            "Output တိုးရုံ တန်ဖိုးမဟုတ်ပါ။"
+            "Improve the booking interface and measure completed reservations",
+            "Booking Interface ပြင်ပြီး ပြီးမြောက် Reservation အရေအတွက်တိုင်း",
+            "The interface may matter, but counting bookings misses the stated outcome problem.",
+            "Interface က အရေးပါနိုင်ပေမယ့် Booking အရေအတွက်သာတိုင်းလို့ Outcome ပြဿနာ မဖော်ထုတ်ပါ။"
           ],
           [
-            "Replace all practices with one activity",
-            "Practice အားလုံး Activity တစ်ခုနဲ့ အစားထိုး",
-            "Practices and activities serve complementary purposes.",
-            "Practice နဲ့ Activity က အပြန်အလှန် ပံ့ပိုးပါတယ်။"
+            "Review the support team's ticket handling against its targets",
+            "Support Team Ticket ဖြေရှင်းပုံကို Target များနှင့် တိုက်စစ်",
+            "This measures one practice, not the combined system and patient outcomes.",
+            "Practice တစ်ခုကို တိုင်းတာတာသာဖြစ်ပြီး System တစ်ခုလုံးနဲ့ လူနာ Outcome မဟုတ်ပါ။"
           ]
         ]
       ]
@@ -576,28 +576,28 @@ window.NOTEBOOK_CASEBOOK = [
         1,
         [
           [
-            "Scheduling routine backup jobs",
-            "ပုံမှန် Backup Job ဇယားဆွဲ",
-            "This implements the agreed policy.",
-            "သဘောတူမူဝါဒကို လက်တွေ့လုပ်တာပါ။"
+            "Schedule backup jobs and review their execution logs",
+            "Backup Job စီစဉ်ပြီး Execution Log ပြန်စစ်",
+            "This is routine execution and control within management.",
+            "ဒါက Management အတွင်း လက်တွေ့လုပ်ဆောင်မှု/ထိန်းချုပ်မှုပါ။"
           ],
           [
-            "Setting the continuity policy and retaining oversight",
-            "Continuity Policy သတ်မှတ်ပြီး ကြီးကြပ်တာဝန်ယူ",
-            "This is direction and control at governing level.",
-            "Governing Level မှာ ဦးတည်ထိန်းချုပ်တာပါ။"
+            "Set continuity policy and oversee compliance with it",
+            "Continuity Policy သတ်မှတ်ပြီး လိုက်နာမှုကြီးကြပ်",
+            "The governing body directs and retains oversight.",
+            "Governing Body က ဦးတည်ချက်ပေးပြီး ကြီးကြပ်တာဝန်ယူပါတယ်။"
           ],
           [
-            "Replacing a failed backup device",
-            "ပျက်နေတဲ့ Backup Device လဲ",
-            "This is an operational management task.",
-            "Operation Management အလုပ်ပါ။"
+            "Select replacement hardware within the approved budget",
+            "အတည်ပြု Budget အတွင်း အစားထိုး Hardware ရွေး",
+            "This implements an already agreed budget and direction.",
+            "သဘောတူပြီးသား Budget နှင့် ဦးတည်ချက်ကို လက်တွေ့လုပ်တာပါ။"
           ],
           [
-            "Recording individual test tickets",
-            "Test Ticket တစ်ခုစီ မှတ်တမ်းတင်",
-            "This supports execution and evidence.",
-            "အလုပ်လုပ်ခြင်းနဲ့ Evidence ပံ့ပိုးတာပါ။"
+            "Arrange recovery drills and record the test evidence",
+            "Recovery Drill စီစဉ်ပြီး Test Evidence မှတ်တမ်းတင်",
+            "This generates evidence for oversight but is a management task.",
+            "ကြီးကြပ်ဖို့ Evidence ထုတ်ပေးပေမယ့် Management အလုပ်ပါ။"
           ]
         ]
       ],
@@ -610,28 +610,28 @@ window.NOTEBOOK_CASEBOOK = [
         3,
         [
           [
-            "Monitor; Engage",
-            "Monitor၊ Engage",
-            "Monitoring checks ongoing results; engaging consults stakeholders.",
-            "Monitor ဆက်လက်ရလဒ်စစ်၊ Engage သက်ဆိုင်သူနဲ့ ဆွေးနွေးပါတယ်။"
+            "Engage; Direct",
+            "Engage၊ Direct",
+            "Engagement concerns stakeholder involvement; comparing evidence is Evaluate.",
+            "Engage က Stakeholder ပါဝင်မှု၊ Evidence နှိုင်းက Evaluate ပါ။"
           ],
           [
             "Direct; Evaluate",
             "Direct၊ Evaluate",
-            "The order here is evidence assessment before setting direction.",
-            "ဒီဖြစ်ရပ်မှာ သက်သေသုံးသပ်ပြီးမှ မူဝါဒချပါတယ်။"
+            "The sequence reverses the assessment and approval described.",
+            "ဖော်ပြထားတဲ့ သုံးသပ်မှုနဲ့ အတည်ပြုမှု အစဉ်ပြောင်းပြန်ပါ။"
           ],
           [
-            "Engage; Monitor",
-            "Engage၊ Monitor",
-            "These do not describe comparing options then approving direction.",
-            "ရွေးချယ်စရာချိန်ဆပြီး ဦးတည်ချက်ဆုံးဖြတ်တာ မဖော်ပြပါ။"
+            "Evaluate; Monitor",
+            "Evaluate၊ Monitor",
+            "Approval sets a new direction, rather than checking results against it.",
+            "အတည်ပြုတာက Direction အသစ်ချတာ၊ ရလဒ်တိုက်စစ်တာ မဟုတ်ပါ။"
           ],
           [
             "Evaluate; Direct",
             "Evaluate၊ Direct",
-            "Evaluate weighs evidence; Direct approves policy or priority.",
-            "Evaluate သက်သေချိန်ဆ၊ Direct မူဝါဒ ဦးစားပေးဆုံးဖြတ်ပါတယ်။"
+            "The board weighs evidence and then sets the new recovery target.",
+            "Board က Evidence ချိန်ဆပြီး Recovery Target အသစ်ချပါတယ်။"
           ]
         ]
       ]
@@ -667,28 +667,28 @@ window.NOTEBOOK_CASEBOOK = [
         2,
         [
           [
-            "Number of automated scripts",
-            "Automation Script အရေအတွက်",
-            "This counts tools, not stakeholder outcomes.",
-            "Tool အရေအတွက်သာ၊ Stakeholder Outcome မဟုတ်ပါ။"
+            "Account approval completion within internal target",
+            "Internal Target အတွင်း Account Approval ပြီးနှုန်း",
+            "Useful flow evidence, but approval completion does not prove productive access.",
+            "Flow အတွက် အသုံးဝင်ပေမယ့် Approval ပြီးရုံ အလုပ်လုပ်နိုင်မှုမပြပါ။"
           ],
           [
-            "Number of approvals added",
-            "ထပ်တိုး Approval အရေအတွက်",
-            "More approvals do not necessarily improve value.",
-            "Approval တိုးရုံ တန်ဖိုးတိုးမယ် မဟုတ်ပါ။"
+            "Approved requests processed by automation",
+            "Automation ဖြင့် Approved Request ပြီးနှုန်း",
+            "Measures use of the tool, not the employees' intended outcome.",
+            "Tool သုံးမှုကိုတိုင်းပြီး Employee လိုချင်တဲ့ Outcome မဟုတ်ပါ။"
           ],
           [
-            "Employees regain productive access securely within agreed time",
-            "ဝန်ထမ်းများ သဘောတူချိန်အတွင်း လုံခြုံစွာ Access ပြန်ရ",
-            "It expresses a useful consumer outcome with appropriate controls.",
-            "Control ပါတဲ့ Consumer Outcome ကို ဖော်ပြပါတယ်။"
+            "Employees able to work securely within agreed time",
+            "သဘောတူချိန်အတွင်း လုံခြုံစွာ အလုပ်လုပ်နိုင်သူ",
+            "Directly reflects the intended consumer outcome and necessary security.",
+            "လိုချင်တဲ့ Consumer Outcome နဲ့ လိုအပ် Security ကို တိုက်ရိုက်ဖော်ပြပါတယ်။"
           ],
           [
-            "Hours spent coding",
-            "Code ရေးချိန်",
-            "Effort is not the intended outcome.",
-            "အားထုတ်မှုက Outcome မဟုတ်ပါ။"
+            "Percentage of access records passing security audit",
+            "Security Audit အောင်သည့် Access Record ရာခိုင်နှုန်း",
+            "Important assurance evidence, but alone it does not show employees can do their work.",
+            "အရေးကြီး Assurance Evidence ဖြစ်ပေမယ့် Employee အလုပ်လုပ်နိုင်မှု မပြည့်စုံပါ။"
           ]
         ]
       ],
@@ -703,26 +703,26 @@ window.NOTEBOOK_CASEBOOK = [
           [
             "Start where you are",
             "Start where you are",
-            "Observe reality and retain useful existing capabilities.",
-            "လက်တွေ့အခြေအနေကို ကြည့်၊ အလုပ်ဖြစ်နေတဲ့ စွမ်းရည် ထိန်းပါ။"
+            "Evaluate actual work and existing capability before deciding what to change.",
+            "ဘာပြင်မလဲ မဆုံးဖြတ်မီ လက်တွေ့အလုပ်နဲ့ လက်ရှိစွမ်းရည် စစ်ပါတယ်။"
           ],
           [
             "Optimize and automate",
             "Optimize and automate",
-            "This will become relevant after understanding the work.",
-            "လက်ရှိအလုပ် နားလည်ပြီးမှ ပိုသက်ဆိုင်ပါတယ်။"
+            "This guides improvement and automation after understanding current work.",
+            "လက်ရှိအလုပ်နားလည်ပြီးနောက် ပြင်ဆင် Automation လုပ်ရာ လမ်းညွှန်ပါတယ်။"
           ],
           [
             "Progress iteratively with feedback",
             "Progress iteratively with feedback",
-            "No incremental test has yet been described.",
-            "အဆင့်လိုက် စမ်းသပ်တာ မဖော်ပြသေးပါ။"
+            "The scenario describes assessment, not yet a tested increment.",
+            "ဥပမာမှာ လက်ရှိကိုစစ်နေတာ၊ အပိုင်းလိုက် စမ်းသပ်မှု မဟုတ်သေးပါ။"
           ],
           [
             "Keep it simple and practical",
             "Keep it simple and practical",
-            "Simplification is a next decision, not the initial assessment.",
-            "ရိုးရှင်းအောင်လုပ်တာ နောက်ဆုံးဖြတ်ချက်၊ အရင်စစ်ဆေးတာ မဟုတ်ပါ။"
+            "Removing unnecessary complexity is a subsequent decision, not the initial evidence gathering.",
+            "အပိုရှုပ်ထွေးမှုဖယ်တာ နောက်ဆုံးဖြတ်ချက်ပါ၊ လက်ရှိ Evidence စုဆောင်းမှု မဟုတ်ပါ။"
           ]
         ]
       ],
@@ -735,28 +735,28 @@ window.NOTEBOOK_CASEBOOK = [
         3,
         [
           [
-            "Automate every step as written",
-            "ရေးထားသမျှ အဆင့်တိုင်း Automation လုပ်",
-            "This can multiply waste.",
-            "အပိုအလုပ် ပိုများစေနိုင်ပါတယ်။"
+            "Install the workflow tool and digitize the existing approval route",
+            "Workflow Tool တင်ပြီး လက်ရှိ Approval Route ကို Digital ပြောင်း",
+            "Digitizing the same steps may preserve unnecessary approvals.",
+            "လက်ရှိ Step အတိုင်း Digital ပြောင်းလို့ မလိုတဲ့ Approval ကျန်နိုင်ပါတယ်။"
           ],
           [
-            "Remove all security controls",
-            "Security Control အားလုံးဖယ်",
-            "Simplification must preserve necessary safeguards.",
-            "ရိုးရှင်းအောင်လုပ်ပေမယ့် လိုအပ် Control ထားရပါတယ်။"
+            "Set time targets and add reviewers",
+            "အချိန် Target ချပြီး Reviewer ပိုထည့်",
+            "This may manage delays but does not first remove duplicate work.",
+            "စောင့်ချိန်စီမံနိုင်ပေမယ့် အရင် ထပ်နေတဲ့အလုပ် မဖယ်သေးပါ။"
           ],
           [
-            "Increase the number of approvers",
-            "Approver အရေအတွက်တိုး",
-            "This may add work without benefit.",
-            "တန်ဖိုးမတိုးဘဲ အလုပ်တိုးနိုင်ပါတယ်။"
+            "Pilot the existing approval sequence with a new interface",
+            "လက်ရှိ Approval အစဉ်ကို Interface အသစ်နဲ့ Pilot စမ်း",
+            "A pilot alone does not optimize the identified duplicate steps.",
+            "Pilot တစ်ခုတည်းနဲ့ ထပ်နေတဲ့ Step တွေကို မပြင်သေးပါ။"
           ],
           [
-            "Simplify and optimize the process, then automate suitable steps",
-            "Process ရိုးရှင်း/Optimize လုပ်ပြီး သင့်တော်တဲ့ Step Automation လုပ်",
-            "Improve the workflow and check controls before scaling it.",
-            "Workflow ပြင်၊ Control စစ်ပြီးမှ အတိုင်းအတာချဲ့ပါ။"
+            "Remove duplication, retain controls and automate suitable steps",
+            "ထပ်နေမှုဖယ်၊ Control ထား၊ သင့်တော် Step Automation လုပ်",
+            "Optimization precedes automation; essential controls remain.",
+            "Automation မတိုင်မီ Optimize လုပ်ပြီး လိုအပ် Control ထားပါတယ်။"
           ]
         ]
       ],
@@ -769,28 +769,28 @@ window.NOTEBOOK_CASEBOOK = [
         1,
         [
           [
-            "Only one principle can apply",
-            "မူတစ်ခုသာ အသုံးချနိုင်",
-            "Principles work together.",
-            "Guiding Principle တွေ ပေါင်းသုံးနိုင်ပါတယ်။"
+            "Focus on value, then prioritize automation of existing steps",
+            "Focus on Value ပြီး လက်ရှိ Step Automation ဦးစားပေး",
+            "Both principles matter, but this overlooks removal of duplication and pilot feedback.",
+            "မူနှစ်ခုလုံး သက်ဆိုင်ပေမယ့် ထပ်နေမှုဖယ်ခြင်းနဲ့ Pilot Feedback မပါပါ။"
           ],
           [
-            "Collaboration, simplicity and iteration with feedback complement one another",
-            "Collaboration၊ Simplicity နှင့် Iteration/Feedback တို့ အပြန်အလှန်အားဖြည့်",
-            "Select relevant principles together for the context.",
-            "အခြေအနေအလိုက် သက်ဆိုင်တဲ့မူတွေ ပေါင်းသုံးပါ။"
+            "Collaboration, simplicity and iterative feedback complement each other",
+            "Collaboration၊ Simplicity၊ Iterative Feedback အတူဖြည့်စွက်",
+            "The actions illustrate collaborating, simplifying and experimenting with feedback together.",
+            "ပူးပေါင်း၊ ရိုးရှင်း၊ Feedback ဖြင့် စမ်းသပ်ခြင်းကို အတူပြပါတယ်။"
           ],
           [
-            "A fixed principle order is mandatory",
-            "Principle ပုံသေအစဉ် မဖြစ်မနေ လို",
-            "There is no universal sequence.",
-            "ပုံသေအစဉ် မရှိပါ။"
+            "Start where you are by benchmarking the current approval route",
+            "လက်ရှိ Approval Route တိုင်းတာပြီး Start where you are လုပ်",
+            "Baseline evidence helps, but this conclusion overlooks the actions already taken.",
+            "Baseline Evidence ကူနိုင်ပေမယ့် လုပ်ပြီးသား အဆင့်များ မပါပါ။"
           ],
           [
-            "Collaboration requires sharing every confidential record",
-            "Collaboration အတွက် လျှို့ဝှက်မှတ်တမ်း အားလုံးပေးရ",
-            "Visibility is appropriate and role-based, not indiscriminate.",
-            "သင့်တော်တဲ့ ထိန်းချုပ်မှုနဲ့အညီ မြင်သာစေပါ။"
+            "Think holistically by studying dependencies before deciding a solution",
+            "Solution မဆုံးဖြတ်မီ Dependency စစ်ပြီး Think holistically လုပ်",
+            "A useful lens, but does not fully capture the described simplification and pilot.",
+            "အသုံးဝင်တဲ့ ရှုထောင့်ဖြစ်ပေမယ့် ဖော်ပြထားတဲ့ ရိုးရှင်းမှု/Pilot ကို မပြည့်စုံပါ။"
           ]
         ]
       ]
@@ -832,14 +832,14 @@ window.NOTEBOOK_CASEBOOK = [
           [
             "Discover",
             "Discover",
-            "It continuously aligns priorities with needs and strategy.",
-            "လိုအပ်ချက် Strategy နဲ့ ဆက်လက်ညှိပါတယ်။"
+            "Discovery identifies stakeholder needs and opportunities and uses them to align strategic priorities.",
+            "Discover မှာ Stakeholder လိုအပ်ချက်/အခွင့်အလမ်းကို ဖော်ထုတ်ပြီး ဦးစားပေးမှု ညှိနှိုင်းပါတယ်။"
           ],
           [
-            "Build",
-            "Build",
-            "Build creates and integrates components.",
-            "Component တည်ဆောက်ပေါင်းစပ်ပါတယ်။"
+            "Transition",
+            "Transition",
+            "Transition introduces new or changed capabilities into use; the scenario is about prioritizing needs.",
+            "Transition က ပြောင်းလဲထားသည့် စွမ်းရည်ကို လက်တွေ့အသုံးချစေသည်။ ဒီအခြေအနေက လိုအပ်ချက်ကို ဦးစားပေးခြင်းပါ။"
           ],
           [
             "Deliver",
@@ -864,28 +864,28 @@ window.NOTEBOOK_CASEBOOK = [
         2,
         [
           [
-            "Discover",
-            "Discover",
+            "Discover: opportunity assessment",
+            "Discover: အခွင့်အလမ်း သုံးသပ်ချက်",
             "Discovery aligns the roadmap, not go-live readiness.",
             "Roadmap ညှိတာပါ၊ Go-live Ready မဟုတ်ပါ။"
           ],
           [
-            "Build",
-            "Build",
+            "Build: component integration and verification",
+            "Build: Component ပေါင်းစပ် အတည်ပြုစစ်ဆေးခြင်း",
             "The product is already tested; operational introduction remains.",
             "Product Test အောင်ပြီး Operation ထဲ စတင်တင်ဖို့ကျန်တာပါ။"
           ],
           [
-            "Transition",
-            "Transition",
+            "Transition: deployment readiness",
+            "Transition: Deployment အဆင်သင့်ဖြစ်မှု",
             "It prepares the safe introduction of new or changed service capability.",
             "အသစ်/ပြောင်းလဲထားတဲ့ Service Capability ကို လုံခြုံစွာ စတင်တင်ဖို့ ပြင်ပါတယ်။"
           ],
           [
-            "Deliver",
-            "Deliver",
-            "Delivery fulfils agreed consumer service.",
-            "Consumer အတွက် သဘောတူ Service ဖြည့်တာပါ။"
+            "Operate: maintain live service reliability",
+            "Operate: လည်ပတ်နေသော Service Reliability ထိန်းသိမ်းခြင်း",
+            "Operate keeps a live service reliable; the tested change has not yet been introduced.",
+            "Operate က လက်ရှိလည်ပတ်နေသော Service တည်ငြိမ်မှု ထိန်းသိမ်းသည်။ စမ်းသပ်ပြီး Change ကို မိတ်မဆက်ရသေးပါ။"
           ]
         ]
       ],
@@ -966,28 +966,28 @@ window.NOTEBOOK_CASEBOOK = [
         0,
         [
           [
-            "It was deployed but not released to users",
-            "Deploy ဖြစ်ပြီး User အတွက် Release မဖြစ်သေး",
-            "Deployment moves components; release makes capability available.",
-            "Deployment က Component တင်၊ Release က သုံးနိုင်အောင်လုပ်တာပါ။"
+            "Deployed to production; release to users pending",
+            "Production Deploy ပြီး၊ User Release လုပ်ရန်ကျန်",
+            "Deployment moves components; release makes them available for use.",
+            "Deployment က Component ရွှေ့၊ Release က သုံးခွင့်ပေးပါတယ်။"
           ],
           [
-            "It was released merely because code was tested",
-            "Test အောင်လို့ Release ဖြစ်",
-            "Testing verifies; it does not make functionality available.",
-            "Testing က စစ်တာ၊ Functionality ကို သုံးခွင့်ပေးတာ မဟုတ်ပါ။"
+            "Released to intended users; deployment still requires approval",
+            "User အတွက် Release ပြီး၊ Deployment အတည်ပြုချက်လို",
+            "The code is already deployed and the flag prevents the intended users' access.",
+            "Code တင်ပြီး၊ Flag ကြောင့် User သုံးခွင့်မရသေးပါ။"
           ],
           [
-            "It was not deployed because users cannot access it",
-            "User မသုံးရလို့ Deploy မဖြစ်",
-            "Installed production code is deployed even with a flag off.",
-            "Flag ပိတ်ထားပေမယ့် Code Production မှာ တင်ပြီးပါပြီ။"
+            "Tested for production; installation in production is pending",
+            "Production အတွက် Test အောင်၊ Production တင်ရန်ကျန်",
+            "The stem explicitly says the code is installed in production.",
+            "မေးခွန်းမှာ Code Production တင်ပြီးသားလို့ ဖော်ပြထားပါတယ်။"
           ],
           [
-            "It is automatically an incident",
-            "Incident အလိုအလျောက် ဖြစ်",
-            "No unexpected service degradation is described.",
-            "မမျှော်လင့် Service အရည်အသွေးကျမှု မဖော်ပြပါ။"
+            "Available to users; usage monitoring remains",
+            "User သုံးနိုင်ပြီး Monitoring ကျန်",
+            "A disabled feature flag means the feature is not yet available to intended users.",
+            "Flag ပိတ်ထားလို့ ရည်ရွယ် User တွေ Feature သုံးမရသေးပါ။"
           ]
         ]
       ],
@@ -1002,26 +1002,26 @@ window.NOTEBOOK_CASEBOOK = [
           [
             "Continuous deployment",
             "Continuous Deployment",
-            "Production deployment is not fully automatic in this scenario.",
-            "ဒီဖြစ်ရပ်မှာ Production Deployment အပြည့်အဝ Automated မဟုတ်ပါ။"
+            "Production deployment would be automatic for verified changes, unlike the described manual approval.",
+            "စစ်ပြီး Change ကို Production အလိုအလျောက်တင်တာဖြစ်ရမယ်၊ ဒီမှာ လူအတည်ပြုချက်လိုပါတယ်။"
           ],
           [
             "Continuous integration only",
             "Continuous Integration တစ်ခုသာ",
-            "The described capability also keeps changes deployable.",
-            "Change တင်နိုင်အောင် အသင့်ပါ ထားတာပါ။"
+            "Frequent integration and testing alone do not establish the continuously releasable state described.",
+            "ပေါင်းစပ်စစ်ရုံဖြင့် အမြဲ Release အသင့်ဖြစ်မှုကို မဖော်ပြပါ။"
           ],
           [
             "Continuous delivery",
             "Continuous Delivery",
-            "Changes are ready; production rollout still has a decision.",
-            "Change အသင့်ရှိပြီး Production တင်ဖို့ ဆုံးဖြတ်ချက်ကျန်တယ်။"
+            "Changes are kept releasable while retaining a production decision.",
+            "Change တွေ ထုတ်ရန်အသင့်ရှိပြီး Production ဆုံးဖြတ်ချက် ကျန်ပါတယ်။"
           ],
           [
-            "One-time manual build",
-            "တစ်ကြိမ် Manual Build",
-            "The pipeline continuously prepares changes.",
-            "Pipeline က Change တွေ ဆက်အသင့်ပြင်ပါတယ်။"
+            "Scheduled batch release",
+            "ရက်သတ်မှတ် Batch Release",
+            "A periodic release window alone does not demonstrate the continuous preparation described.",
+            "ရက်သတ်မှတ် Release တစ်ခုတည်းနဲ့ အမြဲထုတ်ရန်အသင့်ဖြစ်မှု မပြပါ။"
           ]
         ]
       ],
@@ -1034,28 +1034,28 @@ window.NOTEBOOK_CASEBOOK = [
         1,
         [
           [
-            "Service request",
-            "Service Request",
-            "This is not agreed routine fulfilment.",
-            "သဘောတူ ပုံမှန် Request မဟုတ်ပါ။"
+            "Incident under restoration",
+            "ပြန်ရစေရန် ဖြေရှင်းဆဲ Incident",
+            "An incident is a disruption; the question addresses its analyzed underlying cause.",
+            "Incident က ပြတ်တောက်မှု၊ မေးခွန်းက သုံးသပ်ပြီးသား အကြောင်းရင်းကိုမေးပါတယ်။"
           ],
           [
-            "Known error",
-            "Known Error",
-            "A problem has been analyzed but not resolved.",
-            "Problem ကို သုံးသပ်ပြီး မဖြေရှင်းရသေးပါ။"
+            "Unresolved known error",
+            "မဖြေရှင်းရသေးသော Known Error",
+            "An analyzed problem that remains unresolved fits the definition.",
+            "သုံးသပ်ပြီး မဖြေရှင်းရသေးတဲ့ Problem ဖြစ်လို့ ကိုက်ညီပါတယ်။"
           ],
           [
-            "Disaster",
-            "Disaster",
-            "No severe loss meeting disaster conditions is established.",
-            "Disaster သတ်မှတ်ချက်ပြည့် ဆိုးရွားဆုံးရှုံးမှု မဖော်ပြပါ။"
+            "Problem awaiting cause analysis",
+            "အကြောင်းရင်း သုံးသပ်ရန် စောင့်သော Problem",
+            "The cause has already been confirmed and analyzed.",
+            "အကြောင်းရင်းကို အတည်ပြုသုံးသပ်ပြီးသားပါ။"
           ],
           [
-            "Unclassified event only",
-            "အမျိုးအစားမခွဲ Event သာ",
-            "The underlying issue has been analyzed.",
-            "အခြေခံပြဿနာကို သုံးသပ်ပြီးသားပါ။"
+            "Disaster requiring recovery",
+            "Recovery လိုသော Disaster",
+            "No severe loss preventing critical functions for a defined period is established.",
+            "သတ်မှတ်ကာလအထိ အရေးကြီးလုပ်ငန်း မဆောင်ရွက်နိုင်တဲ့ ဆုံးရှုံးမှုကြီး မဖော်ပြပါ။"
           ]
         ]
       ],
@@ -1068,28 +1068,28 @@ window.NOTEBOOK_CASEBOOK = [
         3,
         [
           [
-            "Number of roadmap proposals",
-            "Roadmap Proposal အရေအတွက်",
-            "This is more relevant to Discover, not restoration.",
-            "Discover နဲ့ပိုကိုက်၊ ပြန်ရစေမှု မဟုတ်ပါ။"
+            "Median time to fulfil approved login-access requests",
+            "Approved Login Access Request ပြည့်မီကြာချိန် Median",
+            "Measures Deliver's routine request fulfillment, not restoration.",
+            "Deliver မှာ ပုံမှန် Request ဖြည့်ချိန်တိုင်းတာတာ၊ ပြန်ရစေမှု မဟုတ်ပါ။"
           ],
           [
-            "Number of code changes",
-            "Code Change အရေအတွက်",
-            "Build output volume is not restored service.",
-            "Build Output ပမာဏက Service ပြန်ရတာ မဟုတ်ပါ။"
+            "Percentage of login-service changes requiring rollback",
+            "Login Service Change များ Rollback လိုအပ်မှုနှုန်း",
+            "Measures Transition change quality, rather than restoring incidents.",
+            "Transition Change Quality တိုင်းတာတာ၊ Incident ပြန်ရချိန် မဟုတ်ပါ။"
           ],
           [
-            "Supplier sourcing lead time",
-            "Supplier Sourcing Lead Time",
-            "This is more appropriate for Acquire.",
-            "Acquire နဲ့ ပိုကိုက်ပါတယ်။"
+            "Percentage of successful login attempts during operation",
+            "Operation အတွင်း Login အောင်မြင်မှုနှုန်း",
+            "Measures ongoing Operate reliability, not the speed of Support recovery.",
+            "Operate Reliability တိုင်းတာတာ၊ Support ပြန်ရမှုမြန်နှုန်း မဟုတ်ပါ။"
           ],
           [
-            "Median time to restore affected login service",
-            "Login Service ပြန်ရကြာချိန် Median",
-            "It directly measures restoration, the purpose of Support.",
-            "Support ရည်ရွယ်ချက်ဖြစ်တဲ့ Service ပြန်ရမှုကို တိုက်ရိုက်တိုင်းပါတယ်။"
+            "Median time to restore login service after an incident",
+            "Incident ပြီးနောက် Login Service ပြန်ရချိန် Median",
+            "Directly measures Support restoring interrupted service.",
+            "Support က ပြတ်တောက် Service ပြန်ရစေမှုကို တိုက်ရိုက်တိုင်းပါတယ်။"
           ]
         ]
       ],
@@ -1110,20 +1110,20 @@ window.NOTEBOOK_CASEBOOK = [
           [
             "Incident management; risk management",
             "Incident Management၊ Risk Management",
-            "The two groups are reversed.",
-            "အုပ်စုအစဉ် ပြောင်းပြန် ဖြစ်နေပါတယ်။"
+            "These are the correct groups in reverse order.",
+            "အုပ်စုမှန်သော်လည်း အစဉ်ပြောင်းပြန်ပါ။"
           ],
           [
             "Service desk; deployment management",
             "Service Desk၊ Deployment Management",
-            "Both are product/service management practices.",
-            "နှစ်ခုလုံး Product/Service Management Practice ပါ။"
+            "Both belong to product/service management.",
+            "နှစ်ခုလုံး Product/Service Management ပါ။"
           ],
           [
             "Portfolio management; strategy management",
             "Portfolio Management၊ Strategy Management",
-            "Both are general management practices.",
-            "နှစ်ခုလုံး General Management Practice ပါ။"
+            "Both belong to general management.",
+            "နှစ်ခုလုံး General Management ပါ။"
           ]
         ]
       ],
@@ -1136,28 +1136,28 @@ window.NOTEBOOK_CASEBOOK = [
         2,
         [
           [
-            "The 90% figure itself",
-            "90% ကိန်းဂဏန်းကိုယ်တိုင်",
-            "This is a target for a measure.",
-            "Metric အတွက် Target ပါ။"
+            "Target of 90% restored within agreed time",
+            "သဘောတူချိန်အတွင်း ပြန်ရမှု 90% Target",
+            "This is a numerical target for the restoration metric.",
+            "Restoration Metric အတွက် ကိန်းဂဏန်း Target ပါ။"
           ],
           [
-            "Number of help desk staff",
-            "Help Desk လူအရေအတွက်",
-            "A resource count is not necessarily the required success condition.",
-            "Resource အရေအတွက်က မရှိမဖြစ် Success Condition မဟုတ်နိုင်ပါ။"
+            "Number of available incident responders per shift",
+            "Shift တစ်ခုစီ Incident ဖြေရှင်းနိုင်သူ အရေအတွက်",
+            "A staffing measure may help but is not the stated essential condition.",
+            "လူအင်အားတိုင်းတာမှု ကူနိုင်ပေမယ့် ဖော်ပြထားတဲ့ မရှိမဖြစ်အခြေအနေ မဟုတ်ပါ။"
           ],
           [
-            "Capability to restore service rapidly",
-            "Service ကို အမြန်ပြန်ရစေနိုင်စွမ်း",
-            "It is the essential condition supporting successful restoration.",
-            "အောင်မြင်စွာ ပြန်ရစေဖို့ မရှိမဖြစ် အခြေအနေပါ။"
+            "Ability to restore interrupted services rapidly",
+            "ပြတ်တောက် Service အမြန်ပြန်ရစေနိုင်မှု",
+            "This expresses the essential capability for successful restoration.",
+            "အောင်မြင်စွာ ပြန်ရစေဖို့ မရှိမဖြစ် စွမ်းရည်ဖော်ပြပါတယ်။"
           ],
           [
-            "The name of a dashboard",
-            "Dashboard အမည်",
-            "A tool name does not describe the required condition.",
-            "Tool နာမည်က လိုအပ်အခြေအနေ မဖော်ပြပါ။"
+            "Median duration of service interruptions",
+            "Service ပြတ်တောက်ကြာချိန် Median",
+            "A quantitative metric helps evaluate the CSF, not the CSF itself.",
+            "ကိန်းဂဏန်း Metric က CSF ပြည့်မီမမီ စစ်နိုင်ပေမယ့် CSF ကိုယ်တိုင် မဟုတ်ပါ။"
           ]
         ]
       ]
@@ -1193,28 +1193,28 @@ window.NOTEBOOK_CASEBOOK = [
         1,
         [
           [
-            "Core educational outcome stream itself",
-            "Core ပညာရေး Outcome Stream ကိုယ်တိုင်",
+            "Core educational value stream",
+            "ပညာရေး၏ Core Value Stream",
             "Provisioning supports teaching but is not teaching's direct learner outcome.",
             "Provisioning က သင်ကြားရေးကူညီပေမယ့် ကျောင်းသားရလဒ် တိုက်ရိုက်မဟုတ်ပါ။"
           ],
           [
-            "Enabling value stream",
-            "Enabling Value Stream",
+            "Enabling value stream supporting teaching",
+            "သင်ကြားမှုကို ပံ့ပိုးသော Enabling Value Stream",
             "It provides a capability supporting a core educational stream.",
             "Core Education Stream ပံ့ပိုးတဲ့ Capability ရစေပါတယ်။"
           ],
           [
-            "An unimportant stream",
-            "အရေးမပါ Stream",
-            "Enabling work can be essential to the core outcome.",
-            "Enabling က Core Outcome အတွက် မရှိမဖြစ် ဖြစ်နိုင်ပါတယ်။"
+            "Management practice used across value streams",
+            "Value Stream များတွင် သုံးသော Management Practice",
+            "A practice is a capability/resource set; this scenario describes a stream of work.",
+            "Practice က စွမ်းရည်နှင့် အရင်းအမြစ်အစုဖြစ်သည်။ ဒီဥပမာမှာ အလုပ်စီးဆင်းမှုကို ဖော်ပြသည်။"
           ],
           [
-            "A value system component by itself",
-            "Value System Component ကိုယ်တိုင်",
-            "A specific flow is not the full value system.",
-            "Flow တစ်ခုက Value System တစ်ခုလုံး မဟုတ်ပါ။"
+            "Value chain activity organizing categories of work",
+            "အလုပ်အမျိုးအစား စုစည်းသော Value Chain Activity",
+            "A value chain activity is a general work category, while provisioning here is a concrete flow.",
+            "Value Chain Activity က အလုပ်အမျိုးအစားဖြစ်ပြီး ဤ Provisioning က လက်တွေ့ အလုပ်စီးဆင်းမှု ဖြစ်သည်။"
           ]
         ]
       ],
@@ -1227,26 +1227,26 @@ window.NOTEBOOK_CASEBOOK = [
         3,
         [
           [
-            "Only total number of employees",
-            "ဝန်ထမ်းအရေအတွက်သာ",
-            "This does not identify where work waits.",
-            "အလုပ်ဘယ်မှာ စောင့်နေလဲ မပြပါ။"
+            "Headcount and scheduled hours by department",
+            "ဌာနအလိုက် ဝန်ထမ်းအရေအတွက်နှင့် သတ်မှတ်အလုပ်ချိန်",
+            "Capacity information may help later, but does not locate waits or handoffs in the actual flow.",
+            "လုပ်နိုင်စွမ်း အချက်အလက်က နောက်ပိုင်း အသုံးဝင်နိုင်သော်လည်း လက်တွေ့စီးဆင်းမှုမှာ စောင့်ဆိုင်းနေရာကို မပြပါ။"
           ],
           [
-            "Only the final completed ticket count",
-            "ပြီး Ticket အရေအတွက်သာ",
-            "Output count hides waiting between steps.",
-            "Output Count က အဆင့်ကြား စောင့်ချိန် မပြပါ။"
+            "Completed tickets and weekly workload",
+            "Team အလိုက် ပြီးဆုံး Ticket နှင့် အပတ်စဉ် အလုပ်ပမာဏ",
+            "Aggregate output hides where individual tickets wait.",
+            "စုစုပေါင်း Output က Ticket တစ်ခုချင်းစီ မည်သည့်နေရာတွင် စောင့်နေရကြောင်း မပြပါ။"
           ],
           [
-            "Only the ideal procedure diagram",
-            "Ideal Procedure Diagram သာ",
-            "It may omit real queues and rework.",
-            "လက်တွေ့ Queue/Rework မပါနိုင်ပါ။"
+            "Standard procedure and planned processing times",
+            "Standard Procedure နှင့် စီစဉ်ထားသော လုပ်ဆောင်ချိန်",
+            "Planned procedures may omit actual queues and rework.",
+            "စီစဉ်ထားသော Procedure တွင် လက်တွေ့ Queue နှင့် ပြန်လုပ်ရမှုများ မပါနိုင်ပါ။"
           ],
           [
-            "Actual processing, waiting, queues, actors and handoffs",
-            "လက်တွေ့ Processing၊ Waiting၊ Queue၊ Actor၊ Handoff",
+            "Actual processing, waiting, queues and handoffs",
+            "လက်တွေ့ လုပ်ချိန်၊ စောင့်ချိန်နှင့် လွှဲပြောင်းမှု",
             "These distinguish work time from total lead time and show bottlenecks.",
             "အလုပ်ချိန်နဲ့ စုစုပေါင်းကြာချိန်ခွဲပြီး အတားအဆီးပြပါတယ်။"
           ]
@@ -1284,28 +1284,28 @@ window.NOTEBOOK_CASEBOOK = [
         2,
         [
           [
-            "Implement immediately",
-            "ချက်ချင်း Implement",
-            "Without a target, success cannot be evaluated coherently.",
-            "Target မရှိရင် အောင်မြင်မှု တိတိကျကျ မစစ်နိုင်ပါ။"
+            "Plan the revised runbook pilot",
+            "ပြင်ထားသော Runbook Pilot စီစဉ်",
+            "Planning follows an agreed target, which is missing at this step.",
+            "Planning မတိုင်မီ Target သဘောတူရမယ်၊ ဒီအဆင့်မှာ မရှိသေးပါ။"
           ],
           [
-            "Stop measurement",
-            "တိုင်းတာမှုရပ်",
-            "Baseline evidence remains necessary.",
-            "Baseline Evidence လိုနေသေးပါတယ်။"
+            "Compare recovery results with the target",
+            "Recovery Result ကို Target နှင့် နှိုင်း",
+            "Assessment follows action and requires an agreed target.",
+            "ရလဒ်စစ်တာ Action ပြီးမှလုပ်ပြီး Target လိုပါတယ်။"
           ],
           [
-            "Agree the measurable target state",
-            "တိုင်းနိုင်တဲ့ Target State သဘောတူ",
-            "The improvement model establishes where the organization wants to be.",
-            "Improvement Model က ရောက်ချင်တဲ့ အခြေအနေ သတ်မှတ်ပါတယ်။"
+            "Agree the measurable recovery target",
+            "တိုင်းနိုင်သော Recovery Target သဘောတူ",
+            "The baseline is known; next determine the desired measurable state.",
+            "Baseline သိပြီးသား၊ နောက်တစ်ဆင့် လိုချင်တဲ့ တိုင်းနိုင်အခြေအနေ သတ်မှတ်ပါ။"
           ],
           [
-            "Assume the baseline is the target",
-            "Baseline ကို Target လို့ယူ",
-            "Current and desired states are distinct.",
-            "လက်ရှိနဲ့ လိုချင်တဲ့အခြေအနေ ကွဲပါတယ်။"
+            "Embed the tested runbook in daily work",
+            "စမ်းပြီး Runbook ကို နေ့စဉ်အလုပ်မှာ ထည့်",
+            "Embedding follows evidence of success, not initial target setting.",
+            "အောင်မြင်မှု Evidence ရပြီးမှ ထည့်သွင်းတာ၊ Target အရင်သတ်မှတ်ရမှာပါ။"
           ]
         ]
       ],
@@ -1319,27 +1319,27 @@ window.NOTEBOOK_CASEBOOK = [
         [
           [
             "How do we keep improvement relevant?",
-            "Improvement ကို ဆက်အသုံးဝင်အောင် ဘယ်လိုလုပ်မလဲ။",
-            "Sustain benefits and adapt to changing context.",
-            "အကျိုးထိန်းပြီး အခြေအနေပြောင်းရင် ပြန်ညှိပါ။"
+            "Improvement ဆက်အသုံးဝင်အောင် ဘယ်လိုလုပ်မလဲ။",
+            "Sustain the achieved benefit and adapt as circumstances change.",
+            "ရရှိတဲ့ အကျိုးကို ထိန်းပြီး အခြေအနေပြောင်းရင် ပြန်ညှိပါ။"
           ],
           [
-            "Never review the runbook again",
-            "Runbook လုံးဝပြန်မစစ်တော့",
-            "Context and usefulness can change.",
-            "အခြေအနေနဲ့ အသုံးဝင်မှု ပြောင်းနိုင်ပါတယ်။"
+            "Where do we want to be?",
+            "ဘယ်အခြေအနေကို ရောက်ချင်သလဲ။",
+            "This establishes the desired target before planning the improvement.",
+            "Improvement မစီမံမီ လိုချင် Target သတ်မှတ်တာပါ။"
           ],
           [
-            "Ignore feedback",
-            "Feedback မစဉ်းစား",
-            "Feedback supports ongoing relevance.",
-            "Feedback က ဆက်အသုံးဝင်မှု ပံ့ပိုးပါတယ်။"
+            "How do we get there?",
+            "အဲဒီအခြေအနေ ဘယ်လိုရောက်မလဲ။",
+            "This concerns planning actions to achieve an agreed target.",
+            "သဘောတူ Target ရောက်ဖို့ Action စီမံတာပါ။"
           ],
           [
-            "Replace every process immediately",
-            "Process အားလုံး ချက်ချင်းလဲ",
-            "Successful changes should be retained and adapted as appropriate.",
-            "အောင်မြင်တဲ့ Change ထိန်းပြီး သင့်တော်သလိုညှိပါ။"
+            "How are we doing?",
+            "လက်ရှိ ဆောင်ရွက်မှု ဘယ်လိုရှိသလဲ။",
+            "This evaluates progress; the question states the pilot met the target and asks the final prompt.",
+            "တိုးတက်မှုကို စစ်တာပါ၊ ဒီမှာ Pilot Target ပြည့်ပြီး နောက်ဆုံး Prompt မေးထားပါတယ်။"
           ]
         ]
       ]
@@ -1375,10 +1375,10 @@ window.NOTEBOOK_CASEBOOK = [
         1,
         [
           [
-            "Utility, warranty, experience, sustainability",
-            "Utility၊ Warranty၊ Experience၊ Sustainability",
-            "These are quality/value lenses, not the four dimensions.",
-            "Quality/Value ရှုထောင့်ပါ၊ Dimension ၄ ခု မဟုတ်ပါ။"
+            "Organizations and people; partners and suppliers; information and technology; utility and warranty",
+            "Organizations & People၊ Partners & Suppliers၊ Information & Technology၊ Utility & Warranty",
+            "The first three are dimensions; utility and warranty are service quality lenses, not the fourth dimension.",
+            "ပထမသုံးခုက Dimension ဖြစ်၍ Utility နှင့် Warranty က Service Quality ရှုထောင့်ဖြစ်သည်၊ စတုတ္ထ Dimension မဟုတ်ပါ။"
           ],
           [
             "Organizations and people; partners and suppliers; information and technology; value streams and processes",
@@ -1387,16 +1387,16 @@ window.NOTEBOOK_CASEBOOK = [
             "အပြန်အလှန်ဖြည့်စွက်တဲ့ Perspective ၄ ခုပါ။"
           ],
           [
-            "Engage, Evaluate, Direct, Monitor",
-            "Engage၊ Evaluate၊ Direct၊ Monitor",
-            "These are governance activities.",
-            "Governance Activity တွေပါ။"
+            "Organizations and people; guiding principles and governance; information and technology; value streams and processes",
+            "Organizations & People၊ Guiding Principles & Governance၊ Information & Technology၊ Value Streams & Processes",
+            "Guiding principles and governance are Value System components, not a substitute for partners and suppliers.",
+            "Guiding Principle နှင့် Governance က Value System အစိတ်အပိုင်းများ ဖြစ်၍ Partners & Suppliers နေရာကို အစားမထိုးနိုင်ပါ။"
           ],
           [
-            "Discover, Design, Build, Support",
-            "Discover၊ Design၊ Build၊ Support",
-            "These are selected lifecycle activities, not dimensions.",
-            "Lifecycle Activity တချို့ပါ၊ Dimension မဟုတ်ပါ။"
+            "Organizations and people; partners and suppliers; digital product design and build; value streams and processes",
+            "Organizations & People၊ Partners & Suppliers၊ Digital Product Design & Build၊ Value Streams & Processes",
+            "Design and build are lifecycle activities, not a substitute for the information and technology dimension.",
+            "Design နှင့် Build က Lifecycle Activity ဖြစ်၍ Information & Technology Dimension နေရာကို အစားမထိုးနိုင်ပါ။"
           ]
         ]
       ],
@@ -1415,14 +1415,14 @@ window.NOTEBOOK_CASEBOOK = [
             "အဓိကအကြောင်းရင်းအဖြစ် External Contract မဖော်ပြပါ။"
           ],
           [
-            "Information and technology only",
-            "Information & Technology တစ်ခုသာ",
+            "Information and technology",
+            "Information & Technology",
             "Tools matter, but the stated issue is staff capability and responsibility.",
             "Tool ဆက်စပ်နိုင်ပေမယ့် လူစွမ်းရည်/တာဝန်က ပြဿနာပါ။"
           ],
           [
-            "Value streams and processes only",
-            "Value Streams & Processes တစ်ခုသာ",
+            "Value streams and processes",
+            "Value Streams & Processes",
             "Workflow may be affected, but role and training are the direct concern.",
             "Workflow ထိခိုက်နိုင်ပေမယ့် Role/Training က အဓိကပါ။"
           ],
@@ -1449,20 +1449,20 @@ window.NOTEBOOK_CASEBOOK = [
             "ဥပဒေ/စည်းမျဉ်း ကန့်သတ်တာပါ။"
           ],
           [
-            "Social only",
-            "Social တစ်ခုသာ",
+            "Social",
+            "Social",
             "Societal expectations may matter, but the stated constraint is law.",
             "လူမှုမျှော်လင့်ချက် ဆက်စပ်နိုင်ပေမယ့် ဥပဒေက ကန့်သတ်ထားတာပါ။"
           ],
           [
-            "Economic only",
-            "Economic တစ်ခုသာ",
+            "Economic",
+            "Economic",
             "The scenario is not primarily a financial change.",
             "အဓိက ငွေကြေးပြောင်းလဲမှု မဟုတ်ပါ။"
           ],
           [
-            "Technological only",
-            "Technological တစ်ခုသာ",
+            "Technological",
+            "Technological",
             "Technology is affected, but regulation is the external influence.",
             "နည်းပညာ သက်ရောက်ပေမယ့် ပြင်ပဥပဒေက အကြောင်းရင်းပါ။"
           ]
@@ -1477,28 +1477,28 @@ window.NOTEBOOK_CASEBOOK = [
         2,
         [
           [
-            "Upgrade the model only",
-            "Model တစ်ခုသာ Upgrade",
-            "Tool improvement does not resolve roles, agreements or flow.",
-            "Tool ပြင်ရုံ Role၊ Agreement၊ Flow မရှင်းနိုင်ပါ။"
+            "Improve model controls and escalation; defer role and supplier review",
+            "Model Control နှင့် Escalation ပြင်၊ Role နှင့် Supplier Review နောက်ရွှေ့",
+            "This improves technology and flow, but leaves staff accountability and supplier terms unresolved.",
+            "Technology နှင့် Flow တိုးတက်သော်လည်း Staff တာဝန်နှင့် Supplier သဘောတူချက် မပြေလည်ပါ။"
           ],
           [
-            "Rewrite the supplier contract only",
-            "Supplier Contract တစ်ခုသာ ပြန်ရေး",
-            "This overlooks people, data quality and handoffs.",
-            "လူ၊ Data Quality နဲ့ Handoff လိုနေပါသေးတယ်။"
+            "Review supplier terms and train staff; measure speed rather than escalation",
+            "Supplier Term ပြန်စစ်၊ Staff သင်တန်းပေး၊ Escalation အစား Speed တိုင်း",
+            "Staff and supplier issues are considered, but technology verification and flow still need attention.",
+            "Staff နှင့် Supplier ကို စဉ်းစားထားသော်လည်း Technology စိစစ်မှုနှင့် Flow ကို ဆက်ညှိရန်လိုသည်။"
           ],
           [
-            "Clarify roles, review supplier terms, verify data/tool controls and map escalation flow",
-            "Role ရှင်း၊ Supplier Term စစ်၊ Data/Tool Control အတည်ပြု၊ Escalation Flow Map ဆွဲ",
+            "Review roles, supplier terms, model/data controls and escalation flow",
+            "Staff Role၊ Supplier Term၊ Model/Data Control နှင့် Escalation Flow ပြန်လည်စစ်ညှိ",
             "Each perspective is explicitly addressed together.",
             "ရှုထောင့် အားလုံးကို ချိတ်ဆက်ဖြေရှင်းပါတယ်။"
           ],
           [
-            "Ignore the issues because speed improved",
-            "မြန်လာလို့ ပြဿနာတွေ မစစ်",
-            "Local speed does not establish safe and effective outcomes.",
-            "မြန်ရုံနဲ့ လုံခြုံထိရောက်တဲ့ Outcome မသေချာပါ။"
+            "Map escalation and staff roles; extend the pilot under existing supplier terms",
+            "Escalation နှင့် Staff Role ပုံဖော်၊ လက်ရှိ Supplier Term နဲ့ Pilot တိုး",
+            "This improves people and processes but does not review supplier data terms or verify tool controls.",
+            "People နှင့် Process ကောင်းလာသော်လည်း Supplier Data Term နှင့် Tool Control ကို မစစ်ဆေးပါ။"
           ]
         ]
       ],
@@ -1529,10 +1529,10 @@ window.NOTEBOOK_CASEBOOK = [
             "အစဉ်ပြောင်းပြန်ဖြစ်ပြီး အလုပ်စီတာ Creation မဟုတ်ပါ။"
           ],
           [
-            "Three maturity levels",
-            "Maturity Level သုံးခု",
-            "The 6Cs describe functional contributions, not maturity stages.",
-            "6C က ကူညီနိုင်စွမ်း၊ Maturity အဆင့်မဟုတ်ပါ။"
+            "Cognition, Communication, Coordination",
+            "Cognition၊ Communication၊ Coordination",
+            "Task coordination fits, but selecting articles is curation and explaining meaning is clarification.",
+            "Task Coordination ကိုက်ညီသော်လည်း Article ရွေးခြင်းက Curation ဖြစ်၍ အဓိပ္ပာယ်ရှင်းပြခြင်းက Clarification ဖြစ်သည်။"
           ]
         ]
       ]
@@ -1568,28 +1568,28 @@ window.NOTEBOOK_CASEBOOK = [
         2,
         [
           [
-            "PRINCE2 replaces ongoing service management",
-            "PRINCE2 က ဆက်လက် Service Management အစားထိုး",
-            "Project management addresses temporary delivery, not the whole ongoing service lifecycle.",
-            "Project Management က ယာယီ Delivery ကိုင်တွယ်၊ Service Lifecycle တစ်ခုလုံး မဟုတ်ပါ။"
+            "PRINCE2 governs delivery and the project remains responsible for ongoing operations",
+            "PRINCE2 က Delivery ကြီးကြပ်၊ Project က လည်ပတ်မှု ဆက်တာဝန်ယူ",
+            "Project governance is for temporary delivery; ongoing operations require service management arrangements.",
+            "Project Governance က ယာယီ Delivery အတွက်ဖြစ်ပြီး ဆက်လက်လည်ပတ်မှုတွင် Service Management လိုအပ်သည်။"
           ],
           [
-            "DevOps eliminates the need for appropriate governance",
-            "DevOps က Governance လိုတာ အကုန်ဖယ်",
-            "DevOps and risk-appropriate governance can coexist.",
-            "DevOps နဲ့ သင့်တော် Governance တွဲသုံးနိုင်ပါတယ်။"
+            "ITIL supports the service; DevOps automates changes and project decisions",
+            "ITIL က Service ပံ့ပိုး၊ DevOps က Change နှင့် Project ဆုံးဖြတ်ချက် Automation လုပ်",
+            "Automation does not replace project governance or decision accountability.",
+            "Automation က Project Governance နှင့် ဆုံးဖြတ်မှုတာဝန်ခံမှုကို အစားမထိုးနိုင်ပါ။"
           ],
           [
-            "PRINCE2 controls project decisions; ITIL connects readiness, support and continued value, complemented by DevOps feedback",
-            "PRINCE2 Project ဆုံးဖြတ်ချက်ထိန်း၊ ITIL Ready/Support/Value ချိတ်၊ DevOps Feedback ဖြည့်စွက်",
+            "PRINCE2 governs project; ITIL manages service value; DevOps supports feedback",
+            "PRINCE2 Project ကြီးကြပ်၊ ITIL Service Value စီမံ၊ DevOps Feedback ပံ့ပိုး",
             "Each approach addresses complementary needs over the lifecycle.",
             "Approach တစ်ခုစီက Lifecycle လိုအပ်ချက်တွေ အပြန်အလှန်ဖြည့်ပါတယ်။"
           ],
           [
-            "Project output alone proves all benefits",
-            "Project Output ရုံနဲ့ Benefit အကုန်သေချာ",
-            "Outputs must be used to achieve actual consumer outcomes.",
-            "Output ကို အသုံးချပြီး တကယ် Consumer Outcome ရဖို့လိုပါတယ်။"
+            "PRINCE2 governs the project; DevOps supports delivery; milestones establish benefits",
+            "PRINCE2 က Project ကြီးကြပ်၊ DevOps က Delivery ပံ့ပိုး၊ Milestone က Benefit သတ်မှတ်",
+            "Delivery milestones show progress, but actual benefits require ongoing service use and outcomes.",
+            "Delivery Milestone က တိုးတက်မှုကို ပြသသော်လည်း တကယ့် Benefit အတွက် Service သုံးစွဲမှုနှင့် Outcome ကို ဆက်စစ်ရမည်။"
           ]
         ]
       ]
