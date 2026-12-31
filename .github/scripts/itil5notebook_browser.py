@@ -186,7 +186,7 @@ with sync_playwright() as p:
                 assert board.count()==1 and board.locator(".visual-node").count()==len(slide["nodes"])
                 kind=board.get_attribute("data-board-kind")
                 expected_edges=len(slide["nodes"])-1 if kind=="flow" else len(slide["nodes"]) if kind=="feedback" else len(slide["nodes"])-(1 if slide["id"] in ("module-overview-6","module-overview-9") else 0) if kind in ("map","branch") else 3 if kind=="parallel" else 0
-                page.wait_for_function("""([id,n])=>{const p=[...document.querySelectorAll('.module-presentation')].find(x=>x.dataset.slideId===id);return p&&p.querySelector('.visual-board').dataset.columns&&p.querySelectorAll('.board-connector').length===n}""",[slide["id"],expected_edges])
+                page.wait_for_function("""([id,n])=>{const p=[...document.querySelectorAll('.module-presentation')].find(x=>x.dataset.slideId===id);return p&&p.querySelector('.visual-board').dataset.columns&&p.querySelectorAll('.board-connector').length===n}""",arg=[slide["id"],expected_edges])
                 assert board.evaluate("el=>el.scrollWidth<=el.clientWidth+1&&[...el.querySelectorAll('.visual-node')].every(n=>n.getBoundingClientRect().width>30&&parseFloat(getComputedStyle(n.querySelector('.visual-term')).fontSize)>=13)")
                 if kind=="feedback":assert board.locator(".board-feedback-path").count()==1
                 if kind in ("map","branch"):assert board.locator(".board-hub").count()==1
