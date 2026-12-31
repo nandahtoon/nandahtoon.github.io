@@ -105,6 +105,13 @@ function returnReference(){
  if(origin?.kind!=="contents"){closeReference();return}
  referenceOrigin=null;toc.dataset.view="contents";toc.replaceChildren(...origin.children);
  const list=toc.querySelector(".toc-list");
+ if(origin.ratingChanged&&list){
+  const branches=new Map([...list.querySelectorAll(".chapter")].map(c=>[c.querySelector(".chapter-number")?.textContent,c.open])),about=list.querySelector(".toc-about")?.open;
+  toc.querySelector(".toc-search")?.dispatchEvent(new Event("input"));
+  const dueOption=toc.querySelector(".exam-filter option[value=due]");if(dueOption){const count=pages.filter(p=>recallDue(p.row[0])).length;dueOption.textContent=t("Recall due ("+count+")","ပြန်မှတ်ရန် ("+count+")")}
+  for(const c of list.querySelectorAll(".chapter")){const key=c.querySelector(".chapter-number")?.textContent;if(branches.has(key))c.open=branches.get(key)}
+  if(about)list.querySelector(".toc-about").open=true;
+ }
  if(origin.focus?.isConnected)origin.focus.focus({preventScroll:true});else toc.querySelector("#toc-title")?.focus({preventScroll:true});
  if(list)list.scrollTop=origin.scroll;
 }
@@ -414,6 +421,90 @@ function showNextSteps(trigger=null){
  toc.append(head,list);if(!toc.open)toc.showModal();clearTimeout(toolbarTimer);title.focus({preventScroll:true});
 }
 
+// Guided study is a small, resumable daily queue, never a mock exam.
+const dailyKey="itil5-notebook-daily-study-v1",dailyLimit=5;
+const dailyReasons=new Set(["recall","wrong","skipped","uncertain","unrated"]);
+let dailyMemory=null,dailyStorage=true;
+function localStudyDay(now=new Date()){
+ return [now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");
+}
+function validDaily(session,day){
+ return session?.day===day&&Array.isArray(session.entries)&&session.entries.length>0&&session.entries.length<=dailyLimit&&new Set(session.entries.map(e=>e?.id)).size===session.entries.length&&session.entries.every(e=>examRows.has(e?.id)&&dailyReasons.has(e.reason))&&Number.isInteger(session.position)&&session.position>=0&&session.position<=session.entries.length;
+}
+function makeDaily(day){
+ const recent=window.NOTEBOOK_TIMED?.recentGaps?.(),weights=new Map(examAreas.map(a=>[a[0],a[3]]));
+ const weight=id=>weights.get(byId.get(id)[1])||0;
+ const due=pages.filter(p=>recallDue(p.row[0])).map(p=>({id:p.row[0],reason:"recall"})).sort((a,b)=>Number(examRatings[b.id]==="review")-Number(examRatings[a.id]==="review")||weight(b.id)-weight(a.id));
+ // A later confident recall postpones a gap until its scheduled review, not proof of mastery.
+ const gaps=(recent?.gaps||[]).filter(e=>examRows.has(e.id)&&dailyReasons.has(e.reason)&&!(examRatings[e.id]==="confident"&&validRecallRecord(recallSchedule[e.id])&&recallSchedule[e.id].ratedAt>=recent.finishedAt&&!recallDue(e.id))).sort((a,b)=>Number(a.reason==="uncertain")-Number(b.reason==="uncertain")||weight(b.id)-weight(a.id));
+ const unrated=pages.filter(p=>!examRatings[p.row[0]]).map(p=>({id:p.row[0],reason:"unrated"}));
+ const entries=[],seen=new Set();
+ function add(pool,limit){let n=0;for(const e of pool){if(entries.length>=dailyLimit||n>=limit)break;if(seen.has(e.id))continue;seen.add(e.id);entries.push({id:e.id,reason:e.reason});n++}}
+ add(due,2);add(gaps,2);add(unrated,1);add(due,dailyLimit);add(gaps,dailyLimit);add(unrated,dailyLimit);
+ return {day,entries,position:0};
+}
+function dailySession(){
+ const day=localStudyDay();
+ try{const saved=JSON.parse(localStorage.getItem(dailyKey)||"null");if(validDaily(saved,day)){dailyMemory=saved;return saved}}catch{dailyStorage=false}
+ if(validDaily(dailyMemory,day))return dailyMemory;
+ dailyMemory=makeDaily(day);return dailyMemory;
+}
+function saveDaily(session){
+ dailyMemory=session;try{localStorage.setItem(dailyKey,JSON.stringify(session));dailyStorage=true}catch{dailyStorage=false}
+}
+function dailyReason(reason){
+ return {recall:t("Recall due","ပြန်မှတ်ရမည့်အချက်"),wrong:t("Incorrect in completed practice","နောက်ဆုံးဖြေပြီးသော Practice တွင် မှားခဲ့သည်"),skipped:t("Skipped in completed practice","နောက်ဆုံးဖြေပြီးသော Practice တွင် ချန်ခဲ့သည်"),uncertain:t("Correct but flagged in completed practice","နောက်ဆုံး Practice တွင် မှန်သော်လည်း မသေချာဟု Flag ထားသည်"),unrated:t("Not yet self-rated","ကိုယ်တိုင် အကဲမဖြတ်ရသေး")} [reason];
+}
+function showDailyStudy(trigger=null){
+ if(!examReady)return;
+ const session=dailySession();
+ beginReference(trigger);toc.dataset.view="daily-study";toc.replaceChildren();
+ const title=node("h2","",t("Guided daily study","နေ့စဉ် လေ့လာမှု လမ်းညွှန်"));title.id="toc-title";title.tabIndex=-1;
+ const head=referencePageHeader("daily-head",control("back",referenceBackLabel(),returnReference),title,control("close",t("Close daily study","နေ့စဉ်လေ့လာမှု ပိတ်ရန်"),closeReference));
+ const list=node("div","toc-list daily-list");
+ function renderDaily(focus=false){
+  list.replaceChildren();
+  const count=session.entries.length,position=session.position;
+  const status=node("p","daily-progress",position+" / "+count+" "+t("reviewed today","ယနေ့ ပြန်လေ့လာပြီး"));status.setAttribute("role","status");
+  const guide=put(node("section","daily-plan"),node("h3","",t("Today's study plan","ယနေ့ လေ့လာမည့် အစီအစဉ်")),status,node("p","daily-note",t("Up to five distinct objectives: due recall, gaps from the latest completed practice when the plan starts, and unrated topics. Practice gaps are not proof of current weakness; unrated means no self-rating, not unseen.","သင်ရိုးအချက် ငါးခုအထိ ရွေးထားသည်။ ပြန်မှတ်ရမည့်အချက်၊ နောက်ဆုံးဖြေပြီးသော Practice မှ ကွာဟချက်နှင့် အကဲမဖြတ်ရသေးသော အချက်များ ပါဝင်သည်။ Practice အမှားသည် လက်ရှိအားနည်းချက်ဖြစ်ကြောင်း အတည်မပြုပါ။ အကဲမဖြတ်ရသေးခြင်းသည် မလေ့လာဖူးဟု မဆိုလိုပါ။")));
+  const queue=node("ol","daily-queue");
+  for(const [i,e] of session.entries.entries()){
+   const row=byId.get(e.id),item=put(node("li","daily-item"),node("strong","",row[0]+" · "+t(row[3],row[4])),node("small","",dailyReason(e.reason)),node("span","daily-item-state",i<position?t("Reviewed","ပြန်လေ့လာပြီး"):i===position?t("Current","ယခုလေ့လာရန်"):t("Queued","ဆက်လေ့လာရန်")));
+   item.dataset.objective=e.id;item.dataset.reason=e.reason;if(i===position)item.setAttribute("aria-current","step");queue.append(item);
+  }
+  guide.append(queue);
+  if(!dailyStorage||!examStorage)guide.append(node("p","daily-note",t("Local storage is unavailable; progress may not survive closing this page.","ဤစက်တွင် မှတ်တမ်းမသိမ်းနိုင်သောကြောင့် စာမျက်နှာပိတ်ပြီးနောက် တိုးတက်မှု မကျန်နိုင်ပါ။")));
+  list.append(guide);
+  const card=node("section","daily-card");
+  if(position>=count){
+   const done=node("h3","daily-card-title",count?t("Today's plan complete","ယနေ့အစီအစဉ် ပြီးစီးပြီ"):t("No items due in this plan","ယခုအစီအစဉ်တွင် ပြန်လေ့လာရန် အချက်မရှိပါ"));done.tabIndex=-1;
+   card.append(done,node("p","",count?t("The five-item limit keeps the session manageable. Review-again ratings remain due; a self-rating is not evidence of an exam pass.","အချိန်တိုအတွင်း လေ့လာနိုင်ရန် ငါးခုအထိသာ ထားပါသည်။ ထပ်လေ့လာရန် သတ်မှတ်သောအချက်များ ဆက်လက်ပြန်မှတ်ရပါမည်။ မိမိအကဲဖြတ်မှုသည် စာမေးပွဲအောင်မြင်ကြောင်း သက်သေမဟုတ်ပါ။"):t("Use the Contents to study any objective or take a timed practice when ready. No readiness score is inferred.","မာတိကာမှ သင်ရိုးအချက်များကို ပြန်လေ့လာနိုင်ပြီး အသင့်ဖြစ်လျှင် အချိန်သတ်မှတ်၍ စမ်းဖြေနိုင်ပါသည်။ Readiness အမှတ် မခန့်မှန်းထားပါ။")));
+   card.append(button(t("Back to contents","မာတိကာသို့ ပြန်ရန်"),returnReference,"daily-return"));list.append(card);if(focus)done.focus({preventScroll:true});return;
+  }
+  const entry=session.entries[position],row=byId.get(entry.id),note=notes.get(entry.id),r=examRows.get(entry.id);
+  card.dataset.objective=entry.id;
+  const heading=node("h3","daily-card-title",row[0]+" · "+t(row[3],row[4]));heading.tabIndex=-1;
+  const instructions=node("p","daily-method",entry.reason==="unrated"?t("Study the idea, close the note, then explain from memory.","အယူအဆကို ဖတ်ပြီး မှတ်စုကို ပိတ်ပါ။ အဖြေမကြည့်ဘဲ ပြန်ရှင်းပါ။"):t("Explain the answer from memory before opening the note or answer.","မှတ်စု သို့မဟုတ် အဖြေမကြည့်မီ မိမိမှတ်ဉာဏ်ဖြင့် ရှင်းပြပါ။"));
+  const study=put(node("details","daily-note-disclosure"),node("summary","",t("Study note","လေ့လာရန် မှတ်စု")),node("p","",t(note[1],note[2])));
+  const check=put(node("section","daily-check"),node("h4","",t("Recall check","ပြန်မှတ်စမ်းသပ်ချက်")+" · BL"+r[1]),node("p","daily-prompt",t(r[6],r[7])));
+  const answer=put(node("details","daily-answer"),node("summary","",t("Reveal answer","အဖြေကို ကြည့်ရန်")),node("p","daily-rationale",t(r[8],r[9])),node("p","daily-trap",t(r[4],r[5])),node("p","daily-note",t("Choose an honest self-rating; the review date updates, not your exam score.","ကိုယ်တိုင် ရိုးသားစွာ အကဲဖြတ်ပါ။ ပြန်လေ့လာရမည့်နေ့ကိုသာ ပြောင်းပြီး စာမေးပွဲအမှတ် မပြောင်းပါ။")));
+  const actions=node("div","daily-ratings");
+  for(const [value,en,mm] of [["review","Review again","ထပ်လေ့လာရန်"],["confident","Confident","နားလည်ပြီ"]]){
+   const b=button(t(en,mm),()=>{
+    if(!answer.open||session.position!==position)return;
+    // A second open tab may have advanced today's plan; do not overwrite it.
+    try{const persisted=JSON.parse(localStorage.getItem(dailyKey)||"null");if(validDaily(persisted,session.day)&&(persisted.position!==position||JSON.stringify(persisted.entries)!==JSON.stringify(session.entries))){Object.assign(session,persisted);renderDaily(true);return}}catch{}
+    rateExam(entry.id,value);if(referenceOrigin)referenceOrigin.ratingChanged=true;session.position++;saveDaily(session);renderDaily(true);
+   },"exam-rating daily-rate");b.dataset.rating=value;actions.append(b);
+  }
+  answer.append(actions);
+  const full=button(t("Open full lesson","သင်ခန်းစာ အပြည့်အစုံ"),()=>{toc.close();openPage(pages.findIndex(p=>p.row[0]===entry.id))},"daily-full-lesson");
+  card.append(heading,instructions,study,check,answer,full);list.append(card);
+  if(focus){list.scrollTop=0;heading.focus({preventScroll:true});heading.scrollIntoView({block:"nearest",inline:"nearest"})}
+ }
+ toc.append(head,list);renderDaily();if(!toc.open)toc.showModal();clearTimeout(toolbarTimer);title.focus({preventScroll:true});
+}
+
 function moduleRecap(num){
  const r=recapRows.get(num);if(!r)return null;
  const block=put(node("details","module-recap"),node("summary","",t("Module recap","သင်ခန်းစာ အနှစ်ချုပ်")+" · M"+num));
@@ -616,6 +707,7 @@ function fillToc(){
   };
   search.oninput=fill;
   const references=node("div","toc-references");
+  if(examReady)references.append(referencePageButton("check",t("Guided daily study","နေ့စဉ် လေ့လာရန်"),"daily-access",e=>showDailyStudy(e.currentTarget)));
   if(glossaryReady)references.append(referencePageButton("glossary",t("Glossary · 108 terms","ဝေါဟာရ · ၁၀၈ ခု"),"glossary-access",e=>showGlossary(null,e.currentTarget)));
   if(window.NOTEBOOK_TIMED?.ready)references.append(referencePageButton("timer",t("Timed practice","အချိန်သတ်မှတ် လေ့ကျင့်ရန်"),"timed-access",()=>{toc.close();clearTimeout(toolbarTimer);window.NOTEBOOK_TIMED.open(id=>{const i=pages.findIndex(p=>p.row[0]===id);if(i>=0)openPage(i)})}));
   if(appliedReady)references.append(referencePageButton("worksheet",t("Applied exercises","လက်တွေ့ အသုံးချမှု"),"applied-access",e=>showAppliedExercises(null,e.currentTarget)));
@@ -647,7 +739,7 @@ function fillToc(){
     fullscreen.classList.add("drawer-action");extras.append(fullscreen);
   }
   const sources=button(t("About","အကြောင်း"),()=>{const panel=list.querySelector(".toc-about");if(!panel)return;panel.open=true;const summary=panel.querySelector("summary");summary.focus({preventScroll:true});summary.scrollIntoView({block:"start",inline:"nearest",behavior:"auto"})},"source-access");extras.append(sources);
-  extras.append(node("small","release-label","Notebook v30 · Spaced recall"));
+  extras.append(node("small","release-label","Notebook v31 · Daily study"));
   toc.append(extras);fill();
 }
 function showToc(){

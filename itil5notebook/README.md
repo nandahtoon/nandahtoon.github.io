@@ -107,3 +107,7 @@ Self-rated objectives can be revisited via Contents → exam filter → Recall d
 The reader uses a short About disclosure with a plain independent-study disclaimer and official study information; the project link is omitted from the reader. Detailed provenance remains in repository documentation.
 
 The ENG/MY switch is the single language selector for the reading page. The duplicate alternate-language disclosure is removed; both full explanations remain available through the same selector.
+
+
+## V31 — Guided daily study
+Contents → Reference pages → Guided daily study. One plan per local calendar day, up to five distinct objectives. Select up to two due recalls, two valid latest completed practice gaps (incorrect/skipped/flagged), one unrated objective, then fill remaining slots in that order. Later confident reviews postpone gaps until due, but are not exam evidence. New learners receive sequential unrated objectives without invented weaknesses. Open a note if needed, retrieve the candidate answer before revealing, and self-rate honestly. Ratings reuse the existing recall schedule; the daily plan is locally persisted only after rating and resumes at the next item. No exam scores, active timed attempt content or new assessed syllabus material are generated. The reference view keeps the existing toolbar, navigation, themes and offline support.
