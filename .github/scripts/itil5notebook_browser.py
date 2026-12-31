@@ -45,7 +45,7 @@ def check_reference_page(page,view):
     assert drawer.locator(".reference-page-head .reference-page-kicker").is_visible()
     assert drawer.locator(".reference-page-head .icon-control").count()==2
     assert_paper_surface(drawer)
-    if view in ("glossary","applied","clinic","next-steps","daily-study"):
+    if view in ("glossary","applied","clinic","next-steps","daily-study","readiness"):
         list=drawer.locator(".toc-list")
         expected=2 if width>height and width>=760 else 1
         assert list.evaluate("el=>getComputedStyle(el).display")=="grid"
@@ -118,7 +118,7 @@ with sync_playwright() as p:
     # Single canonical-content audit per browser, separate from viewport interaction checks.
     content_ctx=browser.new_context()
     content_page=content_ctx.new_page()
-    content_page.goto(url+"?v=31")
+    content_page.goto(url+"?v=32")
     consistency=content_page.evaluate("""()=>{
  const c=window.NOTEBOOK_CONTENT,plan=new Map(c.plan.map(r=>[r[0],r[2]]));
  const setMatches=ids=>new Set(ids).size===plan.size&&ids.every(id=>plan.has(id));
@@ -158,10 +158,51 @@ with sync_playwright() as p:
     assert content_page.locator(".toc-about .terms-item").count()==2
     assert content_page.locator(".toc-about a[href*='udemy']").count()==0
     content_ctx.close()
+    # Independent synthetic import fixture: never commit personal results or paid assessment content.
+    import json
+    ready_ctx=browser.new_context(viewport={"width":390,"height":844})
+    ready_page=ready_ctx.new_page();ready_page.goto(url+"?v=32")
+    ensure_toolbar(ready_page);ready_page.locator("#tools button").first.click();ready_page.locator(".readiness-access").click()
+    check_reference_page(ready_page,"readiness")
+    assert "No completed timed attempts yet" in ready_page.locator(".readiness-native").inner_text()
+    assert ready_page.locator(".readiness-area").count()==0
+    fixture={"schema":"itil5-readiness-summary-v1","attempts":[{"id":"synthetic-a","source":"Synthetic test fixture","label":"Practice Example","date":"2026-01-01","total":40,"correct":34,"incorrect":5,"skipped":1,"unanswered":0,"minutes":41,"threshold":80,"exposure":"previously-opened","gaps":[{"id":"4.2.9","reason":"wrong","note":["Original test note","မြန်မာစမ်းသပ် မှတ်စု"]},{"id":"3.1.1","reason":"skipped"}]},{"id":"synthetic-blank","source":"Synthetic test fixture","label":"Blank example","date":"2026-01-02","total":40,"correct":0,"incorrect":0,"skipped":0,"unanswered":40,"minutes":0,"durationSeconds":4,"threshold":None,"exposure":"unverified","gaps":[]}]}
+    def import_fixture(data):
+        ready_page.locator(".readiness-import").set_input_files({"name":"fixture.json","mimeType":"application/json","buffer":json.dumps(data).encode("utf8")})
+    invalid=json.loads(json.dumps(fixture));invalid["attempts"][0]["correct"]=40
+    import_fixture(invalid)
+    ready_page.locator(".readiness-import-status").filter(has_text="Not imported").wait_for()
+    assert ready_page.evaluate("localStorage.getItem('itil5-notebook-external-readiness-v1')") is None
+    import_fixture(fixture)
+    ready_page.locator(".readiness-import-status").filter(has_text="Imported 2").wait_for()
+    assert ready_page.locator(".readiness-external-attempt").count()==2
+    assert ready_page.locator(".readiness-external-attempt").first.get_attribute("data-attempt")=="synthetic-a"
+    assert ready_page.locator(".readiness-gap").count()==2
+    blank=ready_page.locator('[data-attempt="synthetic-blank"]')
+    blank.locator("summary").click()
+    assert "40 unanswered" in blank.inner_text() and "not interpret unanswered" in blank.inner_text()
+    assert ready_page.evaluate("localStorage.getItem('itil5-notebook-timed-v1')") is None
+    imported=ready_page.evaluate("localStorage.getItem('itil5-notebook-external-readiness-v1')")
+    import_fixture(fixture)
+    ready_page.locator(".readiness-import-status").filter(has_text="Imported 2").wait_for()
+    assert ready_page.locator(".readiness-external-attempt").count()==2 and ready_page.evaluate("localStorage.getItem('itil5-notebook-external-readiness-v1')")==imported
+    ready_page.reload()
+    ensure_toolbar(ready_page);ready_page.locator("#tools .language").click()
+    ensure_toolbar(ready_page);ready_page.locator("#tools button").first.click();ready_page.locator(".readiness-access").click()
+    assert ready_page.locator(".readiness-head h2").inner_text()=="စာမေးပွဲ အဆင်သင့်ဖြစ်မှု"
+    assert "မြန်မာစမ်းသပ် မှတ်စု" in ready_page.locator(".readiness-gap[data-objective='4.2.9']").inner_text()
+    ready_page.locator(".readiness-gap[data-objective='4.2.9'] .readiness-link").click()
+    assert ready_page.locator(".spread").get_attribute("data-objective")=="4.2.9"
+    ensure_toolbar(ready_page);ready_page.locator("#tools button").first.click();ready_page.locator(".readiness-access").click()
+    ready_page.locator('[data-attempt="synthetic-a"] .readiness-remove').click()
+    assert ready_page.locator(".readiness-external-attempt").count()==1
+    assert ready_page.evaluate("JSON.parse(localStorage.getItem('itil5-notebook-external-readiness-v1')).attempts[0].id")=="synthetic-blank"
+    ready_ctx.close()
+    print(engine,"external readiness / empty history / reject invalid / duplicate-safe import / blank distinction / bilingual / resume / linked note / remove PASS",flush=True)
     # Dated recall stays independent of timed scores and preserves legacy ratings.
     recall_ctx=browser.new_context(viewport={"width":390,"height":844})
     recall_page=recall_ctx.new_page()
-    recall_page.goto(url+"?v=31")
+    recall_page.goto(url+"?v=32")
     recall_page.evaluate("""()=>{localStorage.setItem('itil5-notebook-v1',JSON.stringify({id:'1.1.3',lang:'en',theme:'parchment'}));localStorage.setItem('itil5-notebook-exam-focus-v1',JSON.stringify({'1.1.3':'confident','1.1.4':'review','1.1.5':'confident'}));localStorage.setItem('itil5-notebook-recall-v1',JSON.stringify({'1.1.5':{days:99,ratedAt:1,dueAt:9999999999999},'unknown':{days:1,ratedAt:1,dueAt:86400001}}));}""")
     recall_page.reload()
     timed_before=recall_page.evaluate("localStorage.getItem('itil5-notebook-timed-v1')")
@@ -206,7 +247,7 @@ with sync_playwright() as p:
     recall_ctx.close()
     # A clean browser has no detected exam gaps; it receives sequential, unrated objectives only.
     daily_ctx=browser.new_context(viewport={"width":390,"height":844})
-    daily_page=daily_ctx.new_page();daily_page.goto(url+"?v=31")
+    daily_page=daily_ctx.new_page();daily_page.goto(url+"?v=32")
     ensure_toolbar(daily_page);daily_page.locator("#tools button").first.click()
     before_daily=daily_page.evaluate("JSON.stringify(localStorage)")
     daily_page.locator(".daily-access").click();check_reference_page(daily_page,"daily-study")
@@ -250,8 +291,8 @@ with sync_playwright() as p:
     for width,height in [(320,640),(390,844),(768,1024),(844,390),(1024,768),(1366,900)]:
         ctx=browser.new_context(viewport={"width":width,"height":height},reduced_motion="reduce")
         page=ctx.new_page(); errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
-        page.goto(url+"?v=31")
-        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="31"
+        page.goto(url+"?v=32")
+        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="32"
         if engine=="chromium":
             page.evaluate("navigator.serviceWorker.ready")
             page.wait_for_function("navigator.serviceWorker.controller !== null")
@@ -332,7 +373,7 @@ with sync_playwright() as p:
         ensure_toolbar(page)
         page.locator("#tools button").first.click()
         group=page.locator(".toc-reference-index")
-        assert group.is_visible() and group.locator(".reference-index-link").count()==7
+        assert group.is_visible() and group.locator(".reference-index-link").count()==8
         assert group.evaluate("el=>el.parentElement.classList.contains('toc-list')&&el===el.parentElement.lastElementChild")
         assert page.locator(".toc-list").evaluate("el=>el.clientHeight")>=100,(width,height,page.locator(".toc-list").evaluate("el=>el.clientHeight"))
         jump=page.locator(".reference-index-jump")
@@ -393,7 +434,7 @@ with sync_playwright() as p:
         assert page.locator("html").get_attribute("data-theme")=="night"
         assert page.locator('[data-theme="night"].paper-tag').get_attribute("aria-pressed")=="true"
         assert page.locator("#toc").is_visible()
-        assert "Notebook v31" in page.locator(".release-label").inner_text()
+        assert "Notebook v32" in page.locator(".release-label").inner_text()
         assert page.locator(".chapter").count()==10
         # A reference Back returns the exact in-session Contents context, not a reset search/tree.
         page.locator(".exam-filter").select_option("area-1")
@@ -406,14 +447,14 @@ with sync_playwright() as p:
         assert [x[1] for x in prior_context["branches"]]==[True,False]
         page.locator(".reference-index-jump").click()
         assert page.locator(".reference-index-heading").evaluate("el=>el===document.activeElement")
-        for access,back in [(".glossary-access",".glossary-head .icon-control"),(".mind-map-access",".mind-map-back"),(".clinic-access",".clinic-head .icon-control"),(".applied-access",".applied-head .icon-control"),(".next-steps-access",".next-steps-head .icon-control"),(".daily-access",".daily-head .icon-control")]:
+        for access,back in [(".glossary-access",".glossary-head .icon-control"),(".mind-map-access",".mind-map-back"),(".clinic-access",".clinic-head .icon-control"),(".applied-access",".applied-head .icon-control"),(".next-steps-access",".next-steps-head .icon-control"),(".daily-access",".daily-head .icon-control"),(".readiness-access",".readiness-head .icon-control")]:
             # Scroll the destination into reach before recording the user's actual activation position.
             destination=page.locator(access);destination.scroll_into_view_if_needed()
             activation_context=contents_snapshot(page)
             assert {k:v for k,v in activation_context.items() if k!="scroll"}=={k:v for k,v in prior_context.items() if k!="scroll"}
             if width>height and height<=500:assert activation_context["scroll"]>0,activation_context
             destination.click()
-            check_reference_page(page,{".glossary-access":"glossary",".mind-map-access":"mind-map",".clinic-access":"clinic",".applied-access":"applied",".next-steps-access":"next-steps",".daily-access":"daily-study"}[access])
+            check_reference_page(page,{".glossary-access":"glossary",".mind-map-access":"mind-map",".clinic-access":"clinic",".applied-access":"applied",".next-steps-access":"next-steps",".daily-access":"daily-study",".readiness-access":"readiness"}[access])
             page.locator(back).first.click()
             assert page.locator("#toc").get_attribute("data-view")=="contents"
             assert contents_snapshot(page)==activation_context,(access,activation_context,contents_snapshot(page))
@@ -591,7 +632,7 @@ with sync_playwright() as p:
         if engine=="chromium":
             page.evaluate("navigator.serviceWorker.ready")
             page.wait_for_function("navigator.serviceWorker.controller !== null")
-            assert page.evaluate("async()=>{const c=await caches.open('itil5notebook-shell-v31');return (await c.keys()).length===29}")
+            assert page.evaluate("async()=>{const c=await caches.open('itil5notebook-shell-v32');return (await c.keys()).length===30}")
             ctx.set_offline(True)
         page.reload()
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
@@ -657,7 +698,7 @@ with sync_playwright() as p:
         ctx.close();print(engine,width,height,"PASS including value-stream lab",flush=True)
     # All ten module recap entry points, both languages and no interference with objective search.
     ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
-    page=ctx.new_page();page.goto(url+"?v=31")
+    page=ctx.new_page();page.goto(url+"?v=32")
     assert page.evaluate("""()=>{const c=window.NOTEBOOK_CASEBOOK,plan=window.NOTEBOOK_CONTENT.plan,by=new Map(plan.map(p=>[p[0],p[1]])),qs=c.flatMap(x=>x.questions),w=[12,4,4,16,2,1,1];return c.length===10&&qs.length===40&&w.every((n,i)=>qs.filter(q=>by.get(q[0])===i+1).length===n)&&new Set(qs.map(q=>q[1][0])).size===40}""")
     assert page.evaluate("""()=>{const r=window.NOTEBOOK_MODULE_RECAPS;return r.recaps.length===10&&r.recaps.reduce((n,x)=>n+x[4].length,0)===25&&new Set(r.recaps.flatMap(x=>x[3])).size===95&&r.enrichment.length===9&&r.lifecycle.length===10&&r.practice.reduce((n,x)=>n+x[2].length,0)===34&&r.activities.length===2}""")
     assert page.evaluate("""()=>{const c=window.NOTEBOOK_CASEBOOK;return c.length===10&&c.reduce((n,r)=>n+r.questions.length,0)===40}""")
@@ -915,7 +956,7 @@ with sync_playwright() as p:
     ctx.close()
     # Actual idle auto-hide and reveal control; keep keyboard and pointer entry available.
     ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
-    page=ctx.new_page();page.goto(url+"?v=31")
+    page=ctx.new_page();page.goto(url+"?v=32")
     page.wait_for_function("document.querySelector('.deskbar').dataset.hidden==='true'",timeout=10000)
     assert page.locator("#reveal-tools").is_visible()
     assert not page.locator(".deskbar").is_visible()
@@ -1044,7 +1085,7 @@ with sync_playwright() as p:
 
     # Independent timed engine: all 80 data rows; real UI starts, reload, result and wall-clock expiry.
     ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
-    page=ctx.new_page();page.goto(url+"?v=31")
+    page=ctx.new_page();page.goto(url+"?v=32")
     forms=page.evaluate("window.NOTEBOOK_TIMED_FORMS")
     plan=page.evaluate("window.NOTEBOOK_CONTENT.plan")
     lookup={r[0]:r for r in plan}
@@ -1152,7 +1193,7 @@ with sync_playwright() as p:
     gap_ids={e["objective"] for e in h[0]["evidence"] if e["selected"]!=e["correct"] or e["flagged"]}
     due_ids=[row[0] for row in lookup.values() if row[0] not in gap_ids][:2]
     mixed_ctx=browser.new_context(viewport={"width":844,"height":390})
-    mixed_page=mixed_ctx.new_page();mixed_page.goto(url+"?v=31")
+    mixed_page=mixed_ctx.new_page();mixed_page.goto(url+"?v=32")
     mixed_page.evaluate("""([r,ids])=>{localStorage.setItem('itil5-notebook-timed-v1',JSON.stringify(r));localStorage.setItem('itil5-notebook-exam-focus-v1',JSON.stringify(Object.fromEntries(ids.map(id=>[id,'review']))));}""",[saved_timed(),due_ids])
     mixed_page.reload()
     before_mixed=mixed_page.evaluate("localStorage.getItem('itil5-notebook-timed-v1')")
@@ -1165,7 +1206,15 @@ with sync_playwright() as p:
     assert sorted(x[1] for x in entries)==["recall","recall","skipped","unrated","wrong"]
     mixed_page.locator(".daily-answer > summary").click();mixed_page.locator(".daily-rate[data-rating=review]").click()
     assert before_mixed==mixed_page.evaluate("localStorage.getItem('itil5-notebook-timed-v1')")
+    mixed_page.locator(".daily-head .icon-control").first.click()
+    mixed_page.locator(".readiness-access").click();check_reference_page(mixed_page,"readiness")
+    assert mixed_page.locator(".readiness-score").inner_text()=="38/40"
+    assert mixed_page.locator(".readiness-area").count()==7
+    assert mixed_page.locator(".readiness-native .readiness-gap").count()==3
+    assert set(mixed_page.locator(".readiness-native .readiness-gap").evaluate_all("els=>els.map(e=>e.dataset.objective)"))==gap_ids
+    assert mixed_page.evaluate("localStorage.getItem('itil5-notebook-timed-v1')")==before_mixed
     mixed_ctx.close()
+    print(engine,"native readiness / seven areas / genuine completed outcomes / score isolation PASS",flush=True)
     print(engine,"guided daily study mixed sources / actual completed attempt / distinct and score isolation PASS",flush=True)
     assert timed.locator(".timed-bloom-row").count()==2
     timed.locator(".timed-area-evidence > summary").click()
@@ -1345,18 +1394,18 @@ with sync_playwright() as p:
         page.reload();assert page.locator("#old-shell").is_visible()
         legacy=False
         # This query must bypass the old cached index and versioned JS/CSS must bypass old assets.
-        page.goto(url+"?v=31")
-        page.wait_for_function("""async()=>{const keys=await caches.keys();return keys.includes('itil5notebook-shell-v31')&&!keys.includes('itil5notebook-shell-v3')}""")
+        page.goto(url+"?v=32")
+        page.wait_for_function("""async()=>{const keys=await caches.keys();return keys.includes('itil5notebook-shell-v32')&&!keys.includes('itil5notebook-shell-v3')}""")
         # Cache deletion precedes clients.claim; wait for the actual controlling worker's response.
-        page.wait_for_function("""()=>new Promise(resolve=>{const worker=navigator.serviceWorker.controller;if(!worker){resolve(false);return}const channel=new MessageChannel();const timer=setTimeout(()=>{channel.port1.close();resolve(false)},250);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data.release==='31')};worker.postMessage({type:'notebook-version'},[channel.port2])})""")
+        page.wait_for_function("""()=>new Promise(resolve=>{const worker=navigator.serviceWorker.controller;if(!worker){resolve(false);return}const channel=new MessageChannel();const timer=setTimeout(()=>{channel.port1.close();resolve(false)},250);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data.release==='32')};worker.postMessage({type:'notebook-version'},[channel.port2])})""")
         page.wait_for_load_state("load")
-        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="31"
+        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="32"
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
         assert page.locator("html").get_attribute("data-theme")=="night"
         assert page.locator(".reader-dock,.binding").count()==0
         assert page.locator(".leaf").first.evaluate("el=>getComputedStyle(el).fontFamily").lower().find("system-ui")>=0
         page.goto(url);assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
-        ctx.set_offline(True);page.goto(url+"?v=31")
+        ctx.set_offline(True);page.goto(url+"?v=32")
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
         ensure_toolbar(page)
         page.locator("#tools button").first.click();page.locator(".glossary-access").click()
@@ -1442,7 +1491,10 @@ with sync_playwright() as p:
         ensure_toolbar(page);page.locator("#tools button").first.click();page.locator(".daily-access").click()
         assert page.locator(".daily-item").count()>0 and page.locator(".daily-card").is_visible()
         page.locator(".daily-head .icon-control").last.click()
-        print("chromium stale v3 install → versioned v31 → offline glossary + atlas + deep lesson + objective practice + timed history + applied exercises + precision clinic PASS",flush=True)
+        ensure_toolbar(page);page.locator("#tools button").first.click();page.locator(".readiness-access").click()
+        assert page.locator(".readiness-native").is_visible() and page.locator(".readiness-external").is_visible()
+        page.locator(".readiness-head .icon-control").last.click()
+        print("chromium stale v3 install → versioned v32 → offline glossary + atlas + deep lesson + objective practice + timed history + applied exercises + precision clinic PASS",flush=True)
         ctx.close()
     browser.close()
 server.shutdown()

@@ -540,19 +540,19 @@ html[lang=my] #toc .toc-reference-index .reference-index-link{line-height:1.65}
  #toc .toc-reference-index .reference-index-link svg{width:16px;height:16px}
  #toc .toc-reference-index .reference-index-link:last-child:nth-child(odd){grid-column:auto}
 }
-#toc:is([data-view=glossary],[data-view=applied],[data-view=clinic],[data-view=mind-map],[data-view=next-steps],[data-view=daily-study]){
+#toc:is([data-view=glossary],[data-view=applied],[data-view=clinic],[data-view=mind-map],[data-view=next-steps],[data-view=daily-study],[data-view=readiness]){
  --reference-measure:780px;
  inset:0;width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:100dvh;margin:0;border:0;box-shadow:none;
  background:var(--paper);padding:calc(8px + env(safe-area-inset-top,0px)) max(clamp(14px,3vw,46px),env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(clamp(14px,3vw,46px),env(safe-area-inset-left,0px));gap:7px;
 }
-#toc:is([data-view=glossary],[data-view=applied],[data-view=clinic],[data-view=mind-map],[data-view=next-steps],[data-view=daily-study])>*{width:min(100%,var(--reference-measure));min-width:0;margin-inline:auto}
+#toc:is([data-view=glossary],[data-view=applied],[data-view=clinic],[data-view=mind-map],[data-view=next-steps],[data-view=daily-study],[data-view=readiness])>*{width:min(100%,var(--reference-measure));min-width:0;margin-inline:auto}
 #toc .reference-page-head{grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;border-block-end:1px solid var(--rule);padding-block-end:6px;min-height:52px}
 .reference-page-heading{min-width:0;text-align:center}
 .reference-page-kicker{display:block;color:var(--muted);font-size:.68rem;line-height:1.35;letter-spacing:.07em;font-weight:650;margin:0}
 #toc .reference-page-head h2{font-size:clamp(1.15rem,2.35vw,1.55rem);line-height:1.45;font-weight:650;margin:2px 0;overflow-wrap:anywhere}
 html[lang=my] .reference-page-kicker{letter-spacing:normal;line-height:1.7}
 html[lang=my] #toc .reference-page-head h2{line-height:1.65}
-#toc:is([data-view=glossary],[data-view=applied],[data-view=clinic],[data-view=next-steps],[data-view=daily-study]) .toc-list{
+#toc:is([data-view=glossary],[data-view=applied],[data-view=clinic],[data-view=next-steps],[data-view=daily-study],[data-view=readiness]) .toc-list{
  display:grid;grid-template-columns:minmax(0,1fr);align-content:start;align-items:start;gap:6px 0;padding:5px 4px 20px;
 }
 #toc[data-view=glossary] .glossary-atlas{min-height:44px;max-width:100%;justify-self:start;border:0;border-block-end:1px solid var(--rule);border-radius:0;grid-column:1/-1;color:var(--accent);background:transparent;padding:7px 2px;text-decoration:underline;text-underline-offset:3px}
@@ -566,13 +566,13 @@ html[lang=my] #toc:is([data-view=glossary],[data-view=applied],[data-view=clinic
 #toc[data-view=glossary] .glossary-fields dd[lang=my]{line-height:1.95}
 #toc[data-view=mind-map] .mind-workspace{padding:5px 4px 18px}
 @media(orientation:landscape) and (min-width:760px){
- #toc:is([data-view=glossary],[data-view=applied],[data-view=clinic],[data-view=mind-map],[data-view=next-steps],[data-view=daily-study]){--reference-measure:1180px}
- #toc:is([data-view=glossary],[data-view=applied],[data-view=clinic],[data-view=next-steps],[data-view=daily-study]) .toc-list{
+ #toc:is([data-view=glossary],[data-view=applied],[data-view=clinic],[data-view=mind-map],[data-view=next-steps],[data-view=daily-study],[data-view=readiness]){--reference-measure:1180px}
+ #toc:is([data-view=glossary],[data-view=applied],[data-view=clinic],[data-view=next-steps],[data-view=daily-study],[data-view=readiness]) .toc-list{
   grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,4vw,48px);padding-inline:8px;
  }
 }
 @media(orientation:landscape) and (max-height:500px){
- #toc:is([data-view=glossary],[data-view=applied],[data-view=clinic],[data-view=mind-map],[data-view=next-steps],[data-view=daily-study]){gap:4px;padding-block:calc(4px + env(safe-area-inset-top,0px)) calc(4px + env(safe-area-inset-bottom,0px))}
+ #toc:is([data-view=glossary],[data-view=applied],[data-view=clinic],[data-view=mind-map],[data-view=next-steps],[data-view=daily-study],[data-view=readiness]){gap:4px;padding-block:calc(4px + env(safe-area-inset-top,0px)) calc(4px + env(safe-area-inset-bottom,0px))}
  #toc .reference-page-head{min-height:44px;padding-block-end:3px}
  #toc .reference-page-head h2{font-size:1.12rem;margin:0}
 }
@@ -630,3 +630,30 @@ html[lang=my] .next-steps-card p,html[lang=my] .next-steps-points li,html[lang=m
 .daily-full-lesson{border:0;text-decoration:underline;background:transparent;padding-inline:0}
 html[lang=my] .daily-card p,html[lang=my] .daily-item,html[lang=my] .daily-note{line-height:1.95}
 @media(orientation:portrait){.daily-card{order:-1}.daily-plan{border-block-start:1px solid var(--rule)}}
+
+/* Evidence-only readiness, printed notebook layout rather than a crowded dashboard. */
+.readiness-list{min-width:0;overflow-wrap:anywhere}
+.readiness-intro{grid-column:1/-1;padding:4px 0 10px;border-block-end:1px solid var(--rule)}
+.readiness-intro h3,.readiness-card h3{font-size:1.1rem;color:var(--accent);margin:6px 0;line-height:1.5}
+.readiness-card{min-width:0;padding:6px 2px}
+.readiness-card h4{font-size:1rem;color:var(--accent);margin:18px 0 8px}
+.readiness-caption,.readiness-card p{font-size:.91rem;line-height:1.72;margin:6px 0 9px}
+.readiness-caption{color:var(--muted)}
+.readiness-scoreline{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;padding:8px 0}
+.readiness-score{font-size:2rem;color:var(--accent);font-variant-numeric:tabular-nums}
+.readiness-area{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 8px;padding:7px 0;border-block-end:1px solid var(--rule);font-size:.89rem}
+.readiness-area span{text-align:end;color:var(--muted)}
+.readiness-area progress{grid-column:1/-1;width:100%;height:8px;accent-color:var(--accent)}
+.readiness-gaps{list-style:none;margin:0;padding:0}
+.readiness-gap{border-block-end:1px solid var(--rule);padding:6px 0}
+.readiness-gap small{display:block;color:var(--muted);font-size:.79rem}
+.readiness-link,.readiness-action,.readiness-remove{min-height:44px;color:var(--accent);font-weight:650;border:0;background:transparent;text-align:start;padding:5px 2px;overflow-wrap:anywhere}
+.readiness-link{width:100%;text-decoration:underline;text-underline-offset:3px}
+.readiness-action{border:1px solid var(--rule);border-radius:4px;padding:8px 10px}
+.readiness-import-label{display:block;font-size:.9rem;font-weight:650;color:var(--accent);margin:10px 0}
+.readiness-import{display:block;max-width:100%;min-height:44px;border:1px solid var(--rule);padding:6px;margin:6px 0;border-radius:4px}
+.readiness-import-status{color:var(--accent);min-height:1em}
+.readiness-external-attempt,.readiness-history{border:1px solid var(--rule);border-radius:5px;padding:8px 10px;margin:10px 0}
+.readiness-external-attempt summary,.readiness-history summary{cursor:pointer;font-weight:650;min-height:44px;display:flex;align-items:center;line-height:1.6;color:var(--accent)}
+.readiness-history-row strong,.readiness-history-row span{display:block}
+html[lang=my] .readiness-caption,html[lang=my] .readiness-card p{line-height:1.95}

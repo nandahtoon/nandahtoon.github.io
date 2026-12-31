@@ -455,6 +455,14 @@ function saveDaily(session){
 function dailyReason(reason){
  return {recall:t("Recall due","ပြန်မှတ်ရမည့်အချက်"),wrong:t("Incorrect in completed practice","နောက်ဆုံးဖြေပြီးသော Practice တွင် မှားခဲ့သည်"),skipped:t("Skipped in completed practice","နောက်ဆုံးဖြေပြီးသော Practice တွင် ချန်ခဲ့သည်"),uncertain:t("Correct but flagged in completed practice","နောက်ဆုံး Practice တွင် မှန်သော်လည်း မသေချာဟု Flag ထားသည်"),unrated:t("Not yet self-rated","ကိုယ်တိုင် အကဲမဖြတ်ရသေး")} [reason];
 }
+function showReadiness(trigger=null){
+ if(!window.NOTEBOOK_READINESS)return;
+ beginReference(trigger);toc.dataset.view="readiness";toc.replaceChildren();
+ const title=node("h2","",t("Exam readiness","စာမေးပွဲ အဆင်သင့်ဖြစ်မှု"));title.id="toc-title";title.tabIndex=-1;
+ const head=referencePageHeader("readiness-head",control("back",referenceBackLabel(),returnReference),title,control("close",t("Close exam readiness","စာမေးပွဲ အဆင်သင့်ဖြစ်မှု ပိတ်ရန်"),closeReference));
+ const content=window.NOTEBOOK_READINESS.build({lang:state.lang,openObjective:id=>{const i=pages.findIndex(p=>p.row[0]===id);if(i>=0){toc.close();openPage(i)}},openTimed:()=>{toc.close();clearTimeout(toolbarTimer);window.NOTEBOOK_TIMED.open(id=>{const i=pages.findIndex(p=>p.row[0]===id);if(i>=0)openPage(i)})}});
+ toc.append(head,content);if(!toc.open)toc.showModal();clearTimeout(toolbarTimer);title.focus({preventScroll:true});
+}
 function showDailyStudy(trigger=null){
  if(!examReady)return;
  const session=dailySession();
@@ -707,6 +715,7 @@ function fillToc(){
   };
   search.oninput=fill;
   const references=node("div","toc-references");
+  if(window.NOTEBOOK_READINESS&&window.NOTEBOOK_TIMED?.ready)references.append(referencePageButton("check",t("Exam readiness","စာမေးပွဲ အဆင်သင့်ဖြစ်မှု"),"readiness-access",e=>showReadiness(e.currentTarget)));
   if(examReady)references.append(referencePageButton("check",t("Guided daily study","နေ့စဉ် လေ့လာရန်"),"daily-access",e=>showDailyStudy(e.currentTarget)));
   if(glossaryReady)references.append(referencePageButton("glossary",t("Glossary · 108 terms","ဝေါဟာရ · ၁၀၈ ခု"),"glossary-access",e=>showGlossary(null,e.currentTarget)));
   if(window.NOTEBOOK_TIMED?.ready)references.append(referencePageButton("timer",t("Timed practice","အချိန်သတ်မှတ် လေ့ကျင့်ရန်"),"timed-access",()=>{toc.close();clearTimeout(toolbarTimer);window.NOTEBOOK_TIMED.open(id=>{const i=pages.findIndex(p=>p.row[0]===id);if(i>=0)openPage(i)})}));
@@ -739,7 +748,7 @@ function fillToc(){
     fullscreen.classList.add("drawer-action");extras.append(fullscreen);
   }
   const sources=button(t("About","အကြောင်း"),()=>{const panel=list.querySelector(".toc-about");if(!panel)return;panel.open=true;const summary=panel.querySelector("summary");summary.focus({preventScroll:true});summary.scrollIntoView({block:"start",inline:"nearest",behavior:"auto"})},"source-access");extras.append(sources);
-  extras.append(node("small","release-label","Notebook v31 · Daily study"));
+  extras.append(node("small","release-label","Notebook v32 · Exam readiness"));
   toc.append(extras);fill();
 }
 function showToc(){
