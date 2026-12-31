@@ -60,6 +60,36 @@ def check_mind_map(page,expected_id,all_areas=False):
 with sync_playwright() as p:
     engine=os.environ.get("NOTEBOOK_BROWSER","chromium")
     browser=getattr(p,engine).launch()
+    # Single canonical-content audit per browser, separate from viewport interaction checks.
+    content_ctx=browser.new_context()
+    content_page=content_ctx.new_page()
+    content_page.goto(url+"?v=26")
+    consistency=content_page.evaluate("""()=>{
+ const c=window.NOTEBOOK_CONTENT,plan=new Map(c.plan.map(r=>[r[0],r[2]]));
+ const setMatches=ids=>new Set(ids).size===plan.size&&ids.every(id=>plan.has(id));
+ const uniqueMatches=ids=>ids.length===plan.size&&setMatches(ids);
+ const sequence=(a,b)=>Array.isArray(a)&&Array.isArray(b)&&a.length===b.length&&a.every((id,i)=>id===b[i]);
+ const focus=[...window.NOTEBOOK_EXAM_CATEGORY4,...window.NOTEBOOK_EXAM_OTHER];
+ const recaps=window.NOTEBOOK_MODULE_RECAPS.recaps,overviews=window.NOTEBOOK_MODULE_VISUALS;
+ const glossary=window.NOTEBOOK_GLOSSARY,core=glossary.filter(r=>r.scope==="core");
+ const casebook=window.NOTEBOOK_CASEBOOK,caseQuestions=casebook.flatMap(m=>m.questions);
+ const extraQuestions=window.NOTEBOOK_OBJECTIVE_QUESTIONS;
+ return {
+  plan:c.plan.length===95&&plan.size===95,
+  chapters:c.chapters.length===10&&new Set(c.chapters.map(r=>r[0])).size===10&&uniqueMatches(c.chapters.flatMap(r=>r[3])),
+  notes:uniqueMatches(c.notes.map(r=>r[0])),
+  deep:uniqueMatches(window.NOTEBOOK_DEEP_LESSONS.map(r=>r[0])),
+  focus:uniqueMatches(focus.map(r=>r[0]))&&focus.every(r=>r[1]===plan.get(r[0])),
+  recaps:recaps.length===c.chapters.length&&new Set(recaps.map(r=>r[0])).size===c.chapters.length&&c.chapters.every(chapter=>sequence(recaps.find(r=>r[0]===chapter[0])?.[3],chapter[3])),
+  overviews:overviews.length===c.chapters.length&&new Set(overviews.map(r=>r.module)).size===c.chapters.length&&c.chapters.every(chapter=>sequence(overviews.find(r=>r.module===chapter[0])?.objectives,chapter[3])),
+  objectiveVisuals:c.visuals.length===36&&setMatches(c.visuals.flatMap(r=>r.objectives)),
+  glossary:glossary.length===108&&core.length===102&&setMatches(core.flatMap(r=>r.objectives))&&glossary.every(r=>r.objectives.every(id=>plan.has(id))),
+  learningChecks:caseQuestions.length===40&&extraQuestions.length===55&&uniqueMatches([...caseQuestions,...extraQuestions].map(q=>q[0]))&&casebook.every(m=>m.questions.every(q=>c.chapters.find(ch=>ch[0]===m.module)?.[3].includes(q[0])))
+ };
+}""")
+    assert consistency and all(consistency.values()),consistency
+    print("canonical content consistency PASS: "+", ".join(consistency),flush=True)
+    content_ctx.close()
     for width,height in [(320,640),(390,844),(768,1024),(844,390),(1024,768),(1366,900)]:
         ctx=browser.new_context(viewport={"width":width,"height":height},reduced_motion="reduce")
         page=ctx.new_page(); errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
