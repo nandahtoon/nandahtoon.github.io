@@ -35,8 +35,8 @@ with sync_playwright() as p:
     for width,height in [(320,640),(390,844),(768,1024),(844,390),(1024,768),(1366,900)]:
         ctx=browser.new_context(viewport={"width":width,"height":height},reduced_motion="reduce")
         page=ctx.new_page(); errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
-        page.goto(url+"?v=10")
-        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="10"
+        page.goto(url+"?v=11")
+        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="11"
         if engine=="chromium":
             page.evaluate("navigator.serviceWorker.ready")
             page.wait_for_function("navigator.serviceWorker.controller !== null")
@@ -79,7 +79,7 @@ with sync_playwright() as p:
         assert page.locator("html").get_attribute("data-theme")=="night"
         assert page.locator('[data-theme="night"].paper-tag').get_attribute("aria-pressed")=="true"
         assert page.locator("dialog").is_visible()
-        assert "Notebook v10" in page.locator(".release-label").inner_text()
+        assert "Notebook v11" in page.locator(".release-label").inner_text()
         assert page.locator(".chapter").count()==10
         page.locator(".exam-filter").select_option("review")
         assert page.locator(".toc-page").count()==1 and "1.1.3" in page.locator(".toc-page").inner_text()
@@ -133,7 +133,7 @@ with sync_playwright() as p:
         if engine=="chromium":
             page.evaluate("navigator.serviceWorker.ready")
             page.wait_for_function("navigator.serviceWorker.controller !== null")
-            assert page.evaluate("async()=>{const c=await caches.open('itil5notebook-shell-v10');return (await c.keys()).length===17}")
+            assert page.evaluate("async()=>{const c=await caches.open('itil5notebook-shell-v11');return (await c.keys()).length===17}")
             ctx.set_offline(True)
         page.reload()
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
@@ -146,7 +146,7 @@ with sync_playwright() as p:
         ctx.close();print(engine,width,height,"PASS",flush=True)
     # All ten module recap entry points, both languages and no interference with objective search.
     ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
-    page=ctx.new_page();page.goto(url+"?v=10")
+    page=ctx.new_page();page.goto(url+"?v=11")
     assert page.evaluate("""()=>{const c=window.NOTEBOOK_CASEBOOK,plan=window.NOTEBOOK_CONTENT.plan,by=new Map(plan.map(p=>[p[0],p[1]])),qs=c.flatMap(x=>x.questions),w=[12,4,4,16,2,1,1];return c.length===10&&qs.length===40&&w.every((n,i)=>qs.filter(q=>by.get(q[0])===i+1).length===n)&&new Set(qs.map(q=>q[1][0])).size===40}""")
     assert page.evaluate("""()=>{const r=window.NOTEBOOK_MODULE_RECAPS;return r.recaps.length===10&&r.recaps.reduce((n,x)=>n+x[4].length,0)===25&&new Set(r.recaps.flatMap(x=>x[3])).size===95&&r.enrichment.length===9&&r.lifecycle.length===10&&r.practice.reduce((n,x)=>n+x[2].length,0)===34&&r.activities.length===2}""")
     assert page.evaluate("""()=>{const c=window.NOTEBOOK_CASEBOOK;return c.length===10&&c.reduce((n,r)=>n+r.questions.length,0)===40}""")
@@ -182,10 +182,24 @@ with sync_playwright() as p:
                 assert presentation.locator(".visual-node").count()==len(slide["nodes"])
                 assert presentation.locator(".visual-node svg path").count()==len(slide["nodes"])
                 assert presentation.evaluate("el=>el.scrollWidth<=el.clientWidth+1&&[...el.querySelectorAll('button')].every(b=>b.getBoundingClientRect().height>=43.9)")
-                assert presentation.locator(".visual-nodes").evaluate("el=>getComputedStyle(el).gridTemplateColumns.split(' ').length")==1
+                board=presentation.locator(".visual-board")
+                assert board.count()==1 and board.locator(".visual-node").count()==len(slide["nodes"])
+                kind=board.get_attribute("data-board-kind")
+                expected_edges=len(slide["nodes"])-1 if kind=="flow" else len(slide["nodes"]) if kind in ("feedback","map","branch") else 3 if kind=="parallel" else 0
+                page.wait_for_function("""([id,n])=>{const p=[...document.querySelectorAll('.module-presentation')].find(x=>x.dataset.slideId===id);return p&&p.querySelector('.visual-board').dataset.columns&&p.querySelectorAll('.board-connector').length===n}""",[slide["id"],expected_edges])
+                assert board.evaluate("el=>el.scrollWidth<=el.clientWidth+1&&[...el.querySelectorAll('.visual-node')].every(n=>n.getBoundingClientRect().width>30&&parseFloat(getComputedStyle(n.querySelector('.visual-term')).fontSize)>=13)")
+                if kind=="feedback":assert board.locator(".board-feedback-path").count()==1
+                if kind in ("map","branch"):assert board.locator(".board-hub").count()==1
+                if kind=="parallel":assert board.locator(".board-connector[marker-end]").count()==3
+                if kind=="matrix":assert board.get_attribute("data-columns")=="2"
+                assert presentation.locator(".visual-legend").get_attribute("open") is None
+                assert presentation.locator(".board-legend dd").all_text_contents()==[node[1 if language=="en" else 2] for node in slide["nodes"]]
+                assert not presentation.locator(".board-legend dd").first.is_visible()
                 if i==0:
+                    if module in (3,4,6,8,9):board.screenshot(path=f"notebook-qa/whiteboard-{language}-m{module}-phone.png")
                     page.set_viewport_size({"width":1366,"height":900})
                     assert presentation.evaluate("el=>el.scrollWidth<=el.clientWidth+1")
+                    if module in (3,6):board.screenshot(path=f"notebook-qa/whiteboard-{language}-m{module}-desktop.png")
                     page.set_viewport_size({"width":390,"height":844})
                 presentation_ids.append(slide["id"])
                 if i+1<len(expected_slides):controls.last.click()
@@ -268,7 +282,7 @@ with sync_playwright() as p:
             assert not page.locator(".case-feedback").first.is_visible()
         assert len(cue_ids)==95 and len(set(cue_ids))==95
         assert len(presentation_ids)==46 and len(set(presentation_ids))==46
-        print(engine,language,"visible KLPs, 46 slides, 10 anonymized workplace reflections, first drawer recaps, all 95 memory cues and 40 original practice interactions PASS",flush=True)
+        print(engine,language,"visible KLPs, 46 original marker boards, 10 anonymized workplace reflections, first drawer recaps, all 95 memory cues and 40 original practice interactions PASS",flush=True)
     ensure_toolbar(page);page.locator("#tools button").first.click()
     page.locator(".toc-search").fill("1.1.4")
     assert page.locator(".toc-recap").count()==0 and page.locator(".toc-page").count()==1
@@ -278,7 +292,7 @@ with sync_playwright() as p:
     ctx.close()
     # Actual idle auto-hide and reveal control; keep keyboard and pointer entry available.
     ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
-    page=ctx.new_page();page.goto(url+"?v=10")
+    page=ctx.new_page();page.goto(url+"?v=11")
     page.wait_for_function("document.querySelector('.deskbar').dataset.hidden==='true'",timeout=10000)
     assert page.locator("#reveal-tools").is_visible()
     assert not page.locator(".deskbar").is_visible()
@@ -324,20 +338,20 @@ with sync_playwright() as p:
         page.reload();assert page.locator("#old-shell").is_visible()
         legacy=False
         # This query must bypass the old cached index and versioned JS/CSS must bypass old assets.
-        page.goto(url+"?v=10")
-        page.wait_for_function("""async()=>{const keys=await caches.keys();return keys.includes('itil5notebook-shell-v10')&&!keys.includes('itil5notebook-shell-v3')}""")
+        page.goto(url+"?v=11")
+        page.wait_for_function("""async()=>{const keys=await caches.keys();return keys.includes('itil5notebook-shell-v11')&&!keys.includes('itil5notebook-shell-v3')}""")
         # Cache deletion precedes clients.claim; wait for the actual controlling worker's response.
-        page.wait_for_function("""()=>new Promise(resolve=>{const worker=navigator.serviceWorker.controller;if(!worker){resolve(false);return}const channel=new MessageChannel();const timer=setTimeout(()=>{channel.port1.close();resolve(false)},250);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data.release==='10')};worker.postMessage({type:'notebook-version'},[channel.port2])})""")
+        page.wait_for_function("""()=>new Promise(resolve=>{const worker=navigator.serviceWorker.controller;if(!worker){resolve(false);return}const channel=new MessageChannel();const timer=setTimeout(()=>{channel.port1.close();resolve(false)},250);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data.release==='11')};worker.postMessage({type:'notebook-version'},[channel.port2])})""")
         page.wait_for_load_state("load")
-        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="10"
+        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="11"
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
         assert page.locator("html").get_attribute("data-theme")=="night"
         assert page.locator(".reader-dock,.binding").count()==0
         assert page.locator(".leaf").first.evaluate("el=>getComputedStyle(el).fontFamily").lower().find("system-ui")>=0
         page.goto(url);assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
-        ctx.set_offline(True);page.goto(url+"?v=10")
+        ctx.set_offline(True);page.goto(url+"?v=11")
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
-        print("chromium stale v3 install → versioned v10 → normal online → offline PASS",flush=True)
+        print("chromium stale v3 install → versioned v11 → normal online → offline PASS",flush=True)
         ctx.close()
     browser.close()
 server.shutdown()
