@@ -29,6 +29,13 @@ def ensure_toolbar(page):
     if page.locator(".deskbar").get_attribute("data-hidden")=="true":
         page.locator("#reveal-tools").click()
 
+def assert_paper_surface(surface):
+    # Portrait leaves are transparent over the ruled spread. Resolve the theme token
+    # independently and compare the actual page surface, not the transparent child.
+    diagnostic=surface.evaluate("""el=>{const probe=document.createElement('span');probe.hidden=true;probe.style.backgroundColor='var(--paper)';document.body.append(probe);const paper=getComputedStyle(probe).backgroundColor;probe.remove();return {actual:getComputedStyle(el).backgroundColor,paper,spread:getComputedStyle(document.querySelector('.spread')).backgroundColor,leaf:getComputedStyle(document.querySelector('.leaf')).backgroundColor,scroll:el.scrollWidth,client:el.clientWidth,viewport:innerWidth,theme:document.documentElement.dataset.theme}}""")
+    assert diagnostic["actual"]==diagnostic["paper"]==diagnostic["spread"],diagnostic
+    assert diagnostic["scroll"]<=diagnostic["client"]+1,diagnostic
+
 def check_reference_page(page,view):
     drawer=page.locator("#toc")
     assert drawer.is_visible() and drawer.get_attribute("data-view")==view
@@ -37,7 +44,7 @@ def check_reference_page(page,view):
     assert abs(bounds["x"])<=1 and abs(bounds["y"])<=1 and abs(bounds["width"]-width)<=1 and abs(bounds["height"]-height)<=1,(view,bounds,width,height)
     assert drawer.locator(".reference-page-head .reference-page-kicker").is_visible()
     assert drawer.locator(".reference-page-head .icon-control").count()==2
-    assert drawer.evaluate("el=>getComputedStyle(el).backgroundColor===getComputedStyle(document.querySelector('.leaf')).backgroundColor&&el.scrollWidth<=el.clientWidth+1")
+    assert_paper_surface(drawer)
     if view in ("glossary","applied","clinic"):
         list=drawer.locator(".toc-list")
         expected=2 if width>height and width>=760 else 1
@@ -233,7 +240,7 @@ with sync_playwright() as p:
         assert timed.is_visible() and timed.locator(".timed-form").count()==3
         timed_bounds=timed.bounding_box()
         assert abs(timed_bounds["x"])<=1 and abs(timed_bounds["y"])<=1 and abs(timed_bounds["width"]-width)<=1 and abs(timed_bounds["height"]-height)<=1,timed_bounds
-        assert timed.evaluate("el=>getComputedStyle(el).backgroundColor===getComputedStyle(document.querySelector('.leaf')).backgroundColor")
+        assert_paper_surface(timed)
         assert not page.locator("#toc").is_visible()
         if width in (390,1366):page.screenshot(path=f"notebook-qa/reference-timed-{width}.png")
         timed.locator('[data-form="A"] .timed-form-start').click()
