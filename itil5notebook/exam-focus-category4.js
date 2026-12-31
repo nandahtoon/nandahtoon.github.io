@@ -148,10 +148,10 @@ window.NOTEBOOK_EXAM_CATEGORY4 = [
   [
     "4.3.2",
     2,
-    "EEDM: Engage, Evaluate, Direct, Monitor",
-    "EEDM: သက်ဆိုင်သူပါဝင်၊ သုံးသပ်၊ ဦးတည်၊ ကြီးကြပ်",
-    "Evaluate weighs options; Direct chooses policy; Monitor checks results.",
-    "Evaluate ရွေးချယ်စရာချိန်ဆ၊ Direct မူဝါဒဆုံးဖြတ်၊ Monitor ရလဒ်စစ်ပါတယ်။",
+    "Engage stakeholders, Evaluate, Direct, Monitor: four complementary governance activities.",
+    "Engage stakeholders၊ Evaluate၊ Direct၊ Monitor — အပြန်အလှန်အားဖြည့်သော Governance Activity လေးခု။",
+    "Evaluate weighs options; Direct sets policy; Monitor checks results. Engage stakeholders works alongside them, not as a compulsory first step.",
+    "Evaluate က ရွေးချယ်စရာတွေကို ချိန်ဆ၊ Direct က Policy ချမှတ်၊ Monitor က ရလဒ်စစ်ပါတယ်။ Engage stakeholders က အခြား Activity တွေနဲ့အတူ ဆောင်ရွက်ရပြီး မဖြစ်မနေ ပထမဆုံးဖြစ်ရမယ့် အဆင့် မဟုတ်ပါ။",
     "Board reviews backup alternatives, sets policy and checks test results. Identify activities.",
     "Board က Backup ရွေးချယ်စရာသုံးသပ်၊ Recovery မူဝါဒချ၊ စမ်းသပ်ရလဒ်စစ်။ Activity တွေကဘာလဲ။",
     "Evaluate, Direct, Monitor; engaging affected stakeholders complements all three.",
@@ -248,10 +248,10 @@ window.NOTEBOOK_EXAM_CATEGORY4 = [
     "Disaster ဆုံးရှုံးမှုကြီး၊ Problem အကြောင်းရင်း၊ Error ချို့ယွင်း၊ Known Error သုံးသပ်ပြီး မဖြေရှင်းရ",
     "Not every major incident meets disaster criteria.",
     "Major Incident တိုင်း Disaster မဟုတ်ပါ။",
-    "Investigation confirms a recurring cause but remediation remains. Term?",
-    "ထပ်ဖြစ် Fault အကြောင်းရင်းသုံးသပ်ပြီး ပြုပြင်မှုကျန်သေး။ ဘာလဲ။",
-    "Known error, because the problem is analyzed but unresolved.",
-    "Known Error ပါ၊ Problem သုံးသပ်ပြီး မဖြေရှင်းရသေးလို့ပါ။"
+    "What extra criterion distinguishes a disaster from a major incident?",
+    "Major Incident တစ်ခုကို Disaster နဲ့ ခွဲခြားပေးတဲ့ အပိုသတ်မှတ်ချက်က ဘာလဲ။",
+    "Severe loss or damage prevents critical functions for the defined minimum period.",
+    "ပြင်းထန်သော ပျက်စီးဆုံးရှုံးမှုကြောင့် အရေးကြီးလုပ်ငန်းတွေကို သတ်မှတ်အနည်းဆုံးကာလအထိ ဆောင်ရွက်နိုင်ခြင်း မရှိတာပါ။"
   ],
   [
     "4.4.9",
