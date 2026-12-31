@@ -127,8 +127,8 @@ window.NOTEBOOK_CASEBOOK = [
       [
         "1.3.4",
         [
-          "Which measure is closest to the intended teacher outcome?",
-          "ဆရာတွေရဲ့ လိုချင်တဲ့ Outcome နဲ့ အနီးဆုံးတိုင်းတာချက် ဘာလဲ။"
+          "Teachers need to prepare lessons on time using a managed laptop service. Which measure is closest to their intended outcome?",
+          "ဆရာတွေက Managed Laptop Service ကို သုံးပြီး သင်ခန်းစာတွေ အချိန်မီ ပြင်ဆင်ချင်ကြပါတယ်။ ရည်ရွယ်ထားတဲ့ Outcome နဲ့ အနီးစပ်ဆုံး တိုင်းတာချက်က ဘာလဲ။"
         ],
         3,
         [
@@ -173,8 +173,8 @@ window.NOTEBOOK_CASEBOOK = [
             "ငွေကြေး Cost ပါ။"
           ],
           [
-            "Potential disruption to lesson preparation",
-            "သင်ခန်းစာ ပြင်ဆင်မှု ပြတ်တောက်နိုင်ခြေ",
+            "A possible outage disrupting lesson preparation",
+            "သင်ခန်းစာ ပြင်ဆင်မှုကို ပြတ်တောက်စေနိုင်တဲ့ အနာဂတ် Outage",
             "A potential event could obstruct the intended objective.",
             "ရည်ရွယ်ချက်ကို ထိခိုက်စေနိုင်တဲ့ ဖြစ်ရပ်ပါ။"
           ],
@@ -182,7 +182,7 @@ window.NOTEBOOK_CASEBOOK = [
             "Measured proportion of working school laptops",
             "အလုပ်လုပ်သော ကျောင်းသုံး Laptop များ၏ တိုင်းတာထားသည့် အချိုး",
             "This is measurable evidence, not a potential harmful event.",
-            "တိုင်းတာချက်ပါ၊ ဖြစ်နိုင်တဲ့ ထိခိုက်မှု မဟုတ်ပါ။"
+            "၎င်းက တိုင်းတာထားသော လက်ရှိအချက်အလက်ဖြစ်ပြီး အနာဂတ်တွင် ထိခိုက်စေနိုင်သည့် ဖြစ်ရပ် မဟုတ်ပါ။"
           ],
           [
             "Current scope of the written service offer",
@@ -321,7 +321,7 @@ window.NOTEBOOK_CASEBOOK = [
         "1.4.10",
         [
           "The provider and customer jointly adjust retention settings and reports, but do not share strategic product investment. Which relationship best fits?",
-          "Provider/Customer Retention၊ Report အတူညှိပေမယ့် Product Strategy ရင်းနှီးမှု မမျှဝေရင် ဘယ်ဆက်ဆံရေးလဲ။"
+          "Provider နဲ့ Customer က Retention Setting နဲ့ Report တွေကို အတူညှိနှိုင်းပြင်ဆင်ကြပေမယ့် Product အတွက် မဟာဗျူဟာမြောက် ရင်းနှီးမြှုပ်နှံမှုတွေကို ပူးတွဲ မဆုံးဖြတ်ကြပါဘူး။ ဘယ် Relationship Depth နဲ့ အကိုက်ညီဆုံးလဲ။"
         ],
         1,
         [
@@ -422,34 +422,34 @@ window.NOTEBOOK_CASEBOOK = [
       [
         "1.4.9",
         [
-          "The identity vendor announces a fix that may interrupt staff login. Who coordinates introducing the fix into the staff service?",
-          "Identity Vendor က Staff Login ထိခိုက်နိုင်တဲ့ Fix ထုတ်ရင် Staff Service ထဲ တင်ဖို့ ဘယ်သူညှိမလဲ။"
+          "An identity platform is used by several staff-portal providers. Which responsibility belongs specifically to the digital product vendor?",
+          "Identity Platform တစ်ခုကို Staff Portal Provider အများအပြား အသုံးပြုနေကြပါတယ်။ Digital Product Vendor ရဲ့ သီးခြားတာဝန်က ဘာလဲ။"
         ],
         3,
         [
           [
-            "Sponsor approving change funding",
-            "Change စရိတ် အတည်ပြုသော Sponsor",
-            "Funding approval isn't the rollout responsibility.",
-            "စရိတ်အတည်ပြုတာ Rollout တာဝန်မဟုတ်ပါ။"
+            "Authorize the portal consumer's funding",
+            "Portal Consumer ရဲ့ အသုံးစရိတ်ကို အတည်ပြုခြင်း",
+            "That is the sponsor's role, rather than product creation and evolution.",
+            "အဲဒါက Sponsor ရဲ့ တာဝန်ဖြစ်ပြီး Product ဖန်တီးတိုးတက်စေတဲ့ တာဝန် မဟုတ်ပါ။"
           ],
           [
-            "Customer representative setting acceptance expectations",
-            "လက်ခံနိုင်မည့် မျှော်မှန်းချက် သတ်မှတ်သော Customer ကိုယ်စားလှယ်",
-            "The customer contributes requirements and expectations, but the question asks who coordinates introduction to the service.",
-            "Customer က လိုအပ်ချက်နှင့် မျှော်မှန်းချက်ပေးသော်လည်း Service ထဲ မိတ်ဆက်ခြင်းကို ညှိနှိုင်းသူအား မေးထားသည်။"
+            "Define staff portal usage requirements on behalf of the consumer",
+            "Consumer ကိုယ်စား Staff Portal သုံးစွဲမှုလိုအပ်ချက် သတ်မှတ်ခြင်း",
+            "This is the customer role; a vendor may consider those needs when evolving the product.",
+            "ဒါက Customer ရဲ့ တာဝန်ပါ။ Vendor က Product တိုးတက်ရေးမှာ အဲဒီလိုအပ်ချက်တွေကို ထည့်စဉ်းစားနိုင်ပါတယ်။"
           ],
           [
-            "Digital product vendor coordinating product release",
-            "Product Release ကို ညှိနှိုင်းသော Digital Product Vendor",
-            "The vendor evolves its product; providers coordinate consumer-facing service impact.",
-            "Vendor က Product ပြင်၊ Provider က User-facing သက်ရောက်မှု ညှိပါတယ်။"
+            "Coordinate each portal's service rollout and user-facing support",
+            "Portal တစ်ခုချင်းရဲ့ Service Rollout နဲ့ User Support ကို ညှိနှိုင်းခြင်း",
+            "This describes service-provider work under each service arrangement, not the vendor's product-evolution role.",
+            "ဒါက Service သဘောတူညီချက်အရ Provider ရဲ့ အလုပ်ကို ဖော်ပြတာဖြစ်ပြီး Vendor ရဲ့ Product တိုးတက်စေမှု တာဝန် မဟုတ်ပါ။"
           ],
           [
-            "Service provider coordinating rollout and stakeholders",
-            "Rollout နှင့် Stakeholder ကို ညှိနှိုင်းသော Service Provider",
-            "The provider coordinates readiness and service impact under agreed responsibilities.",
-            "သဘောတူတာဝန်အရ Readiness နဲ့ Service သက်ရောက်မှု ညှိပါတယ်။"
+            "Create and continually improve the identity platform and related offerings",
+            "Identity Platform နဲ့ ဆက်စပ် Offering တွေကို ဖန်တီးပြီး ဆက်လက်တိုးတက်စေခြင်း",
+            "The digital product vendor is responsible for creating and evolving its product and related offerings; service providers can use those capabilities.",
+            "Digital Product Vendor က မိမိ Product နဲ့ ဆက်စပ် Offering တွေကို ဖန်တီးပြီး ဆက်လက်တိုးတက်စေဖို့ တာဝန်ယူပါတယ်။ Service Provider များက အဲဒီစွမ်းဆောင်နိုင်ရည်တွေကို အသုံးချနိုင်ပါတယ်။"
           ]
         ]
       ]
@@ -661,8 +661,8 @@ window.NOTEBOOK_CASEBOOK = [
       [
         "4.2.2",
         [
-          "Which success measure best reflects Focus on value?",
-          "Focus on Value အတွက် အကောင်းဆုံး အောင်မြင်မှုတိုင်းတာချက် ဘာလဲ။"
+          "A service desk wants employees to obtain secure, productive access within agreed time. Which success measure best reflects Focus on value?",
+          "Service Desk က ဝန်ထမ်းတွေကို သဘောတူထားသောအချိန်အတွင်း လုံခြုံစွာ ဝင်ရောက်အသုံးပြုပြီး အလုပ်လုပ်နိုင်စေချင်ပါတယ်။ Focus on value နဲ့ အကိုက်ညီဆုံး အောင်မြင်မှုတိုင်းတာချက်က ဘာလဲ။"
         ],
         2,
         [
@@ -729,8 +729,8 @@ window.NOTEBOOK_CASEBOOK = [
       [
         "4.2.8",
         [
-          "What should happen before automating the approval route?",
-          "Approval Route ကို Automation မလုပ်မီ ဘာလုပ်သင့်လဲ။"
+          "Evidence shows duplicate approvals delay routine account requests. Which approach best applies Optimize and automate?",
+          "ပုံမှန် Account Request တွေမှာ ထပ်နေတဲ့ Approval တွေကြောင့် နှောင့်နှေးနေတာကို အထောက်အထားက ပြပါတယ်။ Optimize and automate ကို ဘယ်နည်းလမ်းက အကောင်းဆုံး အသုံးချသလဲ။"
         ],
         3,
         [
@@ -1028,42 +1028,42 @@ window.NOTEBOOK_CASEBOOK = [
       [
         "4.4.8",
         [
-          "Investigation has confirmed and analyzed a recurring network fault, but permanent remediation is pending. What term applies?",
-          "ထပ်ဖြစ် Network Fault ကို သုံးသပ်အတည်ပြုပြီး အပြီးပြုပြင်မှုကျန်ရင် ဘာလဲ။"
+          "Which situation most clearly meets the distinction for a disaster?",
+          "ဘယ်အခြေအနေက Disaster ရဲ့ သတ်မှတ်လက္ခဏာနဲ့ အရှင်းဆုံး ကိုက်ညီသလဲ။"
         ],
         1,
         [
           [
-            "Incident under restoration",
-            "ပြန်ရစေရန် ဖြေရှင်းဆဲ Incident",
-            "An incident is a disruption; the question addresses its analyzed underlying cause.",
-            "Incident က ပြတ်တောက်မှု၊ မေးခွန်းက သုံးသပ်ပြီးသား အကြောင်းရင်းကိုမေးပါတယ်။"
+            "A portal interruption is restored in minutes without preventing critical business functions",
+            "Portal ပြတ်တောက်မှုကို မိနစ်ပိုင်းအတွင်း ပြန်ပြင်နိုင်ပြီး အရေးကြီး Business Function များ မရပ်ဆိုင်းသွားခြင်း",
+            "An incident may be serious, but this does not establish severe loss preventing critical functions for the defined period.",
+            "Incident က အရေးကြီးနိုင်သော်လည်း သတ်မှတ်ကာလအထိ အရေးကြီးလုပ်ငန်း မဆောင်ရွက်နိုင်သော ပြင်းထန်ဆုံးရှုံးမှု မဖော်ပြပါ။"
           ],
           [
-            "Unresolved known error",
-            "မဖြေရှင်းရသေးသော Known Error",
-            "An analyzed problem that remains unresolved fits the definition.",
-            "သုံးသပ်ပြီး မဖြေရှင်းရသေးတဲ့ Problem ဖြစ်လို့ ကိုက်ညီပါတယ်။"
+            "Unexpected flood damage prevents critical functions for longer than the organization's defined disaster threshold",
+            "မမျှော်လင့်ထားသော ရေကြီးပျက်စီးမှုကြောင့် အဖွဲ့အစည်းက သတ်မှတ်ထားသည့် Disaster ကာလထက် ကျော်လွန်ပြီး အရေးကြီးလုပ်ငန်းများ မဆောင်ရွက်နိုင်ခြင်း",
+            "Sudden severe damage and the defined period of critical-function disruption establish the disaster distinction.",
+            "ရုတ်တရက် ပြင်းထန်ပျက်စီးမှုနှင့် သတ်မှတ်ထားသောကာလအထိ အရေးကြီးလုပ်ငန်း မဆောင်ရွက်နိုင်မှုက Disaster ကို ခွဲသတ်မှတ်ပေးပါတယ်။"
           ],
           [
-            "Problem awaiting cause analysis",
-            "အကြောင်းရင်း သုံးသပ်ရန် စောင့်သော Problem",
-            "The cause has already been confirmed and analyzed.",
-            "အကြောင်းရင်းကို အတည်ပြုသုံးသပ်ပြီးသားပါ။"
+            "A recurring fault's cause has been analyzed but not yet permanently corrected",
+            "ထပ်ခါတလဲလဲ ဖြစ်ပေါ်သော Fault ၏ အကြောင်းရင်းကို သုံးသပ်ပြီးသော်လည်း အပြီးသတ် မပြင်ရသေးခြင်း",
+            "This identifies a known error; it does not establish disaster impact.",
+            "ဒီအခြေအနေက Known Error ကို ဖော်ပြတာဖြစ်ပြီး Disaster ရဲ့ သက်ရောက်မှုကို မဖော်ပြပါ။"
           ],
           [
-            "Disaster requiring recovery",
-            "Recovery လိုသော Disaster",
-            "No severe loss preventing critical functions for a defined period is established.",
-            "သတ်မှတ်ကာလအထိ အရေးကြီးလုပ်ငန်း မဆောင်ရွက်နိုင်တဲ့ ဆုံးရှုံးမှုကြီး မဖော်ပြပါ။"
+            "A recovery drill temporarily pauses a test environment as planned",
+            "Recovery Drill တစ်ခုက စီစဉ်ထားသည့်အတိုင်း Test Environment ကို ခေတ္တရပ်ဆိုင်းခြင်း",
+            "A planned test activity is not an unexpected severe loss of critical business functions.",
+            "စီစဉ်ထားတဲ့ Test လုပ်ငန်းက မမျှော်လင့်ဘဲ အရေးကြီးလုပ်ငန်း ဆောင်ရွက်နိုင်မှု ပြင်းထန်စွာ ဆုံးရှုံးခြင်း မဟုတ်ပါ။"
           ]
         ]
       ],
       [
         "4.4.11",
         [
-          "Which metric best measures the Support activity's intended outcome in this case?",
-          "ဒီအခြေအနေ Support Activity ရည်ရွယ်ရလဒ်နဲ့ ကိုက်ညီဆုံး Metric ဘာလဲ။"
+          "A college wants to measure how effectively Support restores interrupted login services. Which metric best matches that intended outcome?",
+          "ကောလိပ်တစ်ခုက Login Service ပြတ်တောက်တဲ့အခါ Support က ဘယ်လောက်ထိရောက်စွာ ပြန်ရအောင် လုပ်ပေးနိုင်သလဲ တိုင်းတာချင်ပါတယ်။ ရည်ရွယ်တဲ့ Outcome နဲ့ အကိုက်ညီဆုံး Metric က ဘာလဲ။"
         ],
         3,
         [
@@ -1278,8 +1278,8 @@ window.NOTEBOOK_CASEBOOK = [
       [
         "4.6.2",
         [
-          "Earlier, after measuring the 60-minute baseline but before leaders agreed the 40-minute target, what should happen next?",
-          "အစောပိုင်းမှာ လက်ရှိ Median ၆၀ မိနစ် သိပြီး Target ၄၀ မိနစ် မသဘောတူရသေးခင် ဘာဆက်လုပ်သင့်သလဲ။"
+          "A support team has measured its median recovery time at 60 minutes. A proposed 40-minute target has not yet been agreed. What should happen next?",
+          "Support Team က လက်ရှိ Recovery Time Median ကို မိနစ် ၆၀ ဟု တိုင်းတာပြီးဖြစ်ပါတယ်။ အဆိုပြု Target မိနစ် ၄၀ ကိုတော့ သဘောမတူရသေးပါဘူး။ နောက်တစ်ဆင့် ဘာလုပ်သင့်သလဲ။"
         ],
         2,
         [
