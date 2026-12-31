@@ -753,8 +753,8 @@ window.NOTEBOOK_GLOSSARY = [
       "3.2.5"
     ],
     "definition": [
-      "Prepare and introduce new or changed capability safely into operational use.",
-      "Transition ဆိုတာ အသစ် သို့မဟုတ် ပြောင်းလဲထားသော စွမ်းရည်ကို လက်တွေ့လည်ပတ်သုံးနိုင်အောင် လုံခြုံစွာ ပြင်ဆင်မိတ်ဆက်ခြင်း ဖြစ်ပါတယ်။"
+      "Prepare and safely introduce, change or retire operational resources and capabilities, including supplier entry or exit as needed.",
+      "Transition ဆိုတာ လည်ပတ်အသုံးပြုမည့် အရင်းအမြစ်နှင့် စွမ်းရည်များကို ဘေးကင်းစွာ စတင်ထည့်သွင်း၊ ပြောင်းလဲ သို့မဟုတ် ရပ်ဆိုင်းနိုင်ရန် ပြင်ဆင်ဆောင်ရွက်ခြင်း ဖြစ်ပါတယ်။ လိုအပ်ပါက Supplier ဝင်ရောက်ခြင်းနှင့် နုတ်ထွက်ခြင်းတို့လည်း ပါဝင်နိုင်ပါတယ်။"
     ],
     "distinction": [
       "Training, recovery readiness and controlled rollout support Transition.",
@@ -1407,7 +1407,7 @@ window.NOTEBOOK_GLOSSARY = [
       "CSF ဆိုတာ အောင်မြင်ဖို့ မရှိမဖြစ်အခြေအနေ သို့ စွမ်းရည် ဖြစ်ပါတယ်။ Metric က Performance ကို ကိန်းဂဏန်းဖြင့် တိုင်းတာချက် ဖြစ်ပါတယ်။"
     ],
     "distinction": [
-      "Rapid restoration is a CSF; median restoration duration measures it.",
+      "The capability to restore disrupted services rapidly is a CSF; median restoration duration is a metric that helps assess it.",
       "အမြန်ပြန်ရစေနိုင်မှုက CSF၊ Median Restoration Time က Metric ပါ။"
     ]
   },
