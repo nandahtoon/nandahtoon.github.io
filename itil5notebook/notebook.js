@@ -391,13 +391,13 @@ function showAppliedExercises(num=null,trigger=null){
 
 function sourceGuide(disclaimer){
  const terms=nextStepsReady?nextSteps.terms:null;
- const panel=put(node("details","toc-about"),node("summary","",terms?t(...terms.title):t("Terms & conditions","အသုံးပြုမှု စည်းကမ်းချက်များ")));
+ const panel=put(node("details","toc-about"),node("summary","",terms?t(...terms.title):t("About","အကြောင်း")));
  if(terms){for(const pair of terms.items)panel.append(node("p","terms-item",t(...pair)));if(!storageAvailable)panel.append(node("p","",t("Reading position cannot be saved.","ဖတ်လက်စနေရာ မသိမ်းနိုင်ပါ။")))}
  else panel.append(node("p","",disclaimer));
  // Detailed provenance remains in the data and repository documentation, not the reader disclosure.
  const source=window.NOTEBOOK_SOURCE_GUIDE?.sources?.[0];
  if(source?.[1]&&source[1].startsWith("https://www.peoplecert.org/")){const official=node("a","source-link",t("Official study information","တရားဝင် သင်ယူမှု အချက်အလက်"));official.href=source[1];panel.append(official)}
- const link=node("a","source-link",t("Project repository","Project Repository"));link.href="https://github.com/nandahtoon/nandahtoon.github.io";panel.append(link);return panel;
+ return panel;
 }
 function showNextSteps(trigger=null){
  if(!nextStepsReady)return;
@@ -646,7 +646,7 @@ function fillToc(){
     const fullscreen=control("fullscreen",document.fullscreenElement?t("Exit full screen","မျက်နှာပြင်အပြည့်မှ ထွက်ရန်"):t("Full screen","မျက်နှာပြင်အပြည့်"),async()=>{toc.close();try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}});
     fullscreen.classList.add("drawer-action");extras.append(fullscreen);
   }
-  const sources=button(t("Terms & conditions","အသုံးပြုမှု စည်းကမ်းချက်များ"),()=>{const panel=list.querySelector(".toc-about");if(!panel)return;panel.open=true;const summary=panel.querySelector("summary");summary.focus({preventScroll:true});summary.scrollIntoView({block:"start",inline:"nearest",behavior:"auto"})},"source-access");extras.append(sources);
+  const sources=button(t("About","အကြောင်း"),()=>{const panel=list.querySelector(".toc-about");if(!panel)return;panel.open=true;const summary=panel.querySelector("summary");summary.focus({preventScroll:true});summary.scrollIntoView({block:"start",inline:"nearest",behavior:"auto"})},"source-access");extras.append(sources);
   extras.append(node("small","release-label","Notebook v30 · Spaced recall"));
   toc.append(extras);fill();
 }

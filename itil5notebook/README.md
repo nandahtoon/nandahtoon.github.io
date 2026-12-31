@@ -103,3 +103,5 @@ Original bilingual contextual reference page for exam technique and continuing p
 
 ## V30 — Spaced recall
 Self-rated objectives can be revisited via Contents → exam filter → Recall due. The original ratings and reading place retain their existing storage format. A separate local schedule uses 1, 3, 7 and 14 day intervals after confident retrieval; early repeats do not advance an interval. Review again resets the interval and is immediately due. Older ratings without dates and invalid dates are due until reviewed, while unrated objectives remain a separate filter. No background notifications, cross-device sync, score changes or readiness guarantee. All 95 objectives and timed forms remain unchanged.
+
+The reader uses a short About disclosure with a plain independent-study disclaimer and official study information; the project link is omitted from the reader. Detailed provenance remains in repository documentation.

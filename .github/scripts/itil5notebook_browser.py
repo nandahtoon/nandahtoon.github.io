@@ -154,7 +154,7 @@ with sync_playwright() as p:
     assert "26/40 (65%)" in content_page.locator('.next-steps-card[data-section="exam-strategy"]').inner_text()
     content_page.locator(".next-steps-head .icon-control").first.click()
     content_page.locator(".source-access").click()
-    assert content_page.locator(".toc-about > summary").inner_text()=="Terms & conditions"
+    assert content_page.locator(".toc-about > summary").inner_text()=="About"
     assert content_page.locator(".toc-about .terms-item").count()==2
     assert content_page.locator(".toc-about a[href*='udemy']").count()==0
     content_ctx.close()
@@ -473,7 +473,7 @@ with sync_playwright() as p:
         assert terms.locator("a[href*='udemy'],.applied-source-entry,.source-entry").count()==0
         assert "Udemy" not in terms.inner_text() and "Arno Esterhuizen" not in terms.inner_text()
         assert terms.locator(".source-link").first.get_attribute("href").startswith("https://www.peoplecert.org/")
-        assert terms.locator(".source-link").last.get_attribute("href")=="https://github.com/nandahtoon/nandahtoon.github.io"
+        assert terms.locator(".source-link").count()==1 and terms.locator("a[href*='github.com']").count()==0
         before_next=page.evaluate("JSON.stringify(localStorage)")
         page.locator(".next-steps-access").click()
         check_reference_page(page,"next-steps")

@@ -105,22 +105,22 @@ window.NOTEBOOK_NEXT_STEPS={
   ],
   "terms": {
     "title": [
-      "Terms & conditions",
-      "အသုံးပြုမှု စည်းကမ်းချက်များ"
+      "About",
+      "အကြောင်း"
     ],
     "items": [
       [
-        "Independent educational aid. Not affiliated with, approved by or endorsed by PeopleCert. No guarantee of an exam score or certification.",
-        "သီးခြား ပညာရေးအထောက်အကူဖြစ်ပြီး PeopleCert နှင့် တရားဝင်ဆက်နွယ်မှု၊ ခွင့်ပြုမှု သို့မဟုတ် ထောက်ခံမှု မရှိပါ။ စာမေးပွဲအမှတ်နှင့် အောင်လက်မှတ်ရလဒ်ကို အာမမခံပါ။"
+        "An independent English–Myanmar study companion for ITIL 5 Foundation. Not affiliated with or endorsed by PeopleCert; no exam score or certification is guaranteed.",
+        "ITIL 5 Foundation အတွက် English–မြန်မာ နှစ်ဘာသာဖြင့် သီးခြားလေ့လာနိုင်သည့် စာအုပ်ဖြစ်ပါတယ်။ PeopleCert နှင့် တရားဝင်ဆက်နွယ်မှု သို့မဟုတ် ထောက်ခံမှုမရှိပါ။ စာမေးပွဲအမှတ်နှင့် အောင်လက်မှတ်ရလဒ်ကို အာမမခံပါ။"
       ],
       [
-        "Original study explanations and practice examples; no reproduction of licensed course files, paid assessment questions or real exam questions. Use your own authorized official study materials and respect copyright.",
-        "သီးခြားဖန်တီးထားသော ရှင်းလင်းချက်နှင့် လေ့ကျင့်ခန်းနမူနာများ ဖြစ်ပါတယ်။ လိုင်စင်ဖြင့်သာ အသုံးပြုခွင့်ရှိသော သင်တန်းဖိုင်၊ အခပေးစစ်ဆေးမှုမေးခွန်းနှင့် စာမေးပွဲမေးခွန်းအစစ်များကို ပြန်ကူးယူထုတ်ဝေထားခြင်း မရှိပါ။ ကိုယ်တိုင် အသုံးပြုခွင့်ရထားသော တရားဝင်သင်ယူမှုရင်းမြစ်ကို သုံးပြီး မူပိုင်ခွင့်ကို လေးစားပါ။"
+        "Original explanations and practice exercises, not actual exam questions or licensed course materials. Use authorized official resources for exam preparation and respect copyright.",
+        "ကိုယ်ပိုင်ရှင်းလင်းချက်များနှင့် လေ့ကျင့်ခန်းများသာဖြစ်ပြီး စာမေးပွဲမေးခွန်းအစစ်များ သို့မဟုတ် လိုင်စင်ရသင်တန်းပစ္စည်းများ မဟုတ်ပါ။ စာမေးပွဲပြင်ဆင်ရာတွင် အသုံးပြုခွင့်ရ တရားဝင်ရင်းမြစ်များကို အသုံးပြုပြီး မူပိုင်ခွင့်ကို လေးစားပါ။"
       ]
     ],
     "exercise": [
-      "Original fictional examples for independent learning; not scored, not official exam items. See Terms & conditions.",
-      "သီးခြားလေ့လာရန် ဖန်တီးထားသော ဖြစ်ရပ်နမူနာများသာ ဖြစ်ပါတယ်။ အမှတ်မပေးပါ၊ တရားဝင်စာမေးပွဲမေးခွန်းများ မဟုတ်ပါ။ အသုံးပြုမှုစည်းကမ်းချက်များကို ကြည့်ပါ။"
+      "Original fictional examples for independent learning; not scored or official exam items. See About.",
+      "သီးခြားလေ့လာရန် ဖန်တီးထားသော ဖြစ်ရပ်နမူနာများသာဖြစ်ပြီး အမှတ်မပေးပါ။ တရားဝင်စာမေးပွဲမေးခွန်းများ မဟုတ်ပါ။ အကြောင်းအရာအပိုင်းကို ကြည့်ပါ။"
     ]
   }
 };
