@@ -65,10 +65,10 @@ window.NOTEBOOK_CASEBOOK = [
         2,
         [
           [
-            "Transfer of goods",
-            "ကျောင်းသို့ Goods လွှဲပေး",
-            "Goods require ownership to transfer.",
-            "Goods ဆိုလျှင် ပိုင်ဆိုင်မှုလွှဲပေးရသည်။"
+            "Goods (tangible resources available for ownership transfer)",
+            "Goods (ပိုင်ဆိုင်မှုလွှဲပေးနိုင်သော ရုပ်ဝတ္ထုပစ္စည်း)",
+            "Goods are tangible resources available for ownership transfer; the rented resource remains owned by the supplier.",
+            "Goods က ပိုင်ဆိုင်မှုလွှဲပေးနိုင်တဲ့ ရုပ်ဝတ္ထုပစ္စည်းဖြစ်ပါတယ်။ ငှားသုံးတဲ့ Resource ကို Supplier က ဆက်ပိုင်ပါတယ်။"
           ],
           [
             "Storage management by provider",
@@ -1130,8 +1130,8 @@ window.NOTEBOOK_CASEBOOK = [
       [
         "4.5.6",
         [
-          "Rapid restoration is essential; 90% of incidents restored within target is measured. Which is the critical success factor?",
-          "ပြန်ရမှုမြန်ဖို့ မရှိမဖြစ်၊ Incident 90% ကို သတ်မှတ်ချိန်အတွင်း ပြန်ရမှုတိုင်းရင် CSF ဘာလဲ။"
+          "Rapid restoration is essential; the target is 90% restored within agreed time, and last month's measured result was 84%. Which is the critical success factor?",
+          "ဝန်ဆောင်မှု မြန်မြန်ပြန်ရဖို့ မရှိမဖြစ်လိုတယ်။ သဘောတူချိန်အတွင်း 90% ပြန်ရဖို့ ရည်မှန်းထားပြီး ပြီးခဲ့တဲ့လမှာ 84% ရခဲ့တယ်။ CSF က ဘာလဲ။"
         ],
         2,
         [
