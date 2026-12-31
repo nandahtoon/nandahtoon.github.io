@@ -93,7 +93,7 @@ with sync_playwright() as p:
         page.locator('[data-theme="night"].paper-tag').click()
         assert page.locator("html").get_attribute("data-theme")=="night"
         assert page.locator('[data-theme="night"].paper-tag').get_attribute("aria-pressed")=="true"
-        assert page.locator("dialog").is_visible()
+        assert page.locator("#toc").is_visible()
         assert "Notebook v18" in page.locator(".release-label").inner_text()
         assert page.locator(".chapter").count()==10
         old=page.evaluate("localStorage.getItem('itil5-notebook-v1')")
