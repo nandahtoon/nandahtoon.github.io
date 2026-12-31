@@ -160,3 +160,31 @@ html[lang=my] #toc .chapter-title,html[lang=my] #toc .toc-title{line-height:1.65
 @media(max-width:420px){.module-klps{padding:9px}.case-options{gap:6px}}
 
 .case-all-reasoning{margin-top:9px}.case-choice-reason{padding:7px 0;border-bottom:1px dashed var(--rule)}.case-choice-reason strong{font-size:.86rem;color:var(--ink)}.case-choice-reason p{margin:3px 0;line-height:1.55}
+
+/* Lightweight original presentation slides: render only the selected diagram. */
+.module-presentation{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:10px 0;margin:6px 0 15px;min-width:0;overflow-wrap:anywhere}
+.leaf .module-presentation .presentation-heading{font-size:1.04rem;color:var(--accent);margin:0 0 8px}
+.presentation-nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center;justify-items:center;padding:4px 0 8px}
+.presentation-progress{font:700 .8rem/1.4 system-ui,sans-serif;color:var(--accent);font-variant-numeric:tabular-nums}
+.presentation-slide{min-width:0;background:color-mix(in srgb,var(--paper) 93%,var(--veil));padding:10px;border:1px solid var(--rule);border-radius:7px}
+.leaf .presentation-badge{font-size:.69rem;line-height:1.5;font-weight:750;letter-spacing:.085em;color:var(--accent);margin:0 0 3px}
+.leaf .presentation-slide-heading h3{font-size:1rem;margin:0 0 7px;color:var(--ink);line-height:1.5}
+.module-presentation .visual-figure{margin:4px 0 9px;gap:7px}.module-presentation .visual-caption{font-size:.76rem}
+.module-presentation .visual-nodes{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:6px;min-width:0}
+.module-presentation .visual-flow .visual-nodes{grid-template-columns:1fr}
+.module-presentation .visual-node{min-width:0;padding:7px;grid-template-columns:29px minmax(0,1fr)}
+.module-presentation .visual-node-symbol{width:28px;height:28px}
+.module-presentation .visual-symbol{width:22px;height:22px}
+.module-presentation .visual-node-copy strong{font-size:.8rem;line-height:1.4;overflow-wrap:anywhere}
+.module-presentation .visual-node-copy p,.module-presentation .visual-note{font-size:.82rem;line-height:1.65;margin:4px 0}
+.module-presentation .visual-map-hub{font-size:.82rem;line-height:1.4}
+.leaf .presentation-explain{font-size:.9rem;line-height:1.7;margin:7px 0}
+.module-presentation details{padding:6px 8px;margin:7px 0 0}
+@media(orientation:portrait){.module-presentation .visual-nodes{grid-template-columns:1fr}.module-presentation .presentation-slide{padding:9px}}
+@media(max-width:360px){.module-presentation .visual-node{grid-template-columns:25px minmax(0,1fr);gap:5px}.module-presentation .visual-node-symbol{width:24px;height:24px}}
+
+/* Small visual connectors emphasize direction without a heavy fixed-size graphic. */
+.module-presentation .visual-flow .visual-nodes{gap:15px}
+.module-presentation .visual-flow .visual-node{position:relative}
+.module-presentation .visual-flow .visual-node:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:-11px;width:6px;height:6px;border-right:1.5px solid var(--accent);border-bottom:1.5px solid var(--accent);transform:translateX(-50%) rotate(45deg);pointer-events:none}
+.module-presentation .visual-map .visual-map-hub{border-bottom:1px solid var(--accent)}
