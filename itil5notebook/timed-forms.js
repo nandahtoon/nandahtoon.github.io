@@ -2494,7 +2494,7 @@ window.NOTEBOOK_TIMED_FORMS = {
       "options": [
         "Manage technology components primarily against asset utilization",
         "Control delivery projects until technical acceptance is complete",
-        "Coordinate digital product and service management to enable value",
+        "Sustain stakeholder value across the life of digital products and services",
         "Describe service commitments independently of product capabilities"
       ],
       "correct": 2,
@@ -2645,30 +2645,30 @@ window.NOTEBOOK_TIMED_FORMS = {
       "id": "C-06",
       "objective": "1.3.4",
       "bl": 2,
-      "stem": "A public transit office publishes a digital journey guide intended to reduce missed connections. The guide is available, but riders still miss the last connection because information is outdated. Which result is not yet achieved?",
+      "stem": "A public transit office publishes a digital journey guide intended to reduce missed connections. Which is the intended consumer outcome that the office should measure?",
       "options": [
-        "The guide being published online",
-        "A digital artifact available to passengers",
+        "A published digital journey guide",
+        "Easier access to the journey guide",
         "Fewer missed passenger connections",
-        "Completion of the page production work"
+        "Faster updates to guide content"
       ],
       "correct": 2,
       "rationales": [
         [
-          "This is an output already delivered.",
-          "ထုတ်ပြန်ပြီး Output ဖြစ်သည်။"
+          "Publication is a delivered output rather than the intended effect on passenger journeys.",
+          "Guide ထုတ်ပြန်ခြင်းက ပေးအပ်ပြီး Output ဖြစ်ပြီး ခရီးသည် ခရီးစဉ်အပေါ် ရည်ရွယ်ထားသည့် ရလဒ် မဟုတ်ပါ။"
         ],
         [
-          "An available artifact is a capability/output, not proof of improved journeys.",
-          "ရရှိနိုင်သော Artifact က Capability/Output ဖြစ်ပြီး ခရီးပိုကောင်းခြင်းကို မသက်သေပြပါ။"
+          "Easy access can support the outcome but does not establish whether passengers make their connections.",
+          "Guide ရယူသုံးရန် လွယ်ကူမှုက Outcome ပံ့ပိုးနိုင်သော်လည်း ခရီးသည် ဆက်ရမည့်ယာဉ် အချိန်မီမီသလား မသက်သေပြပါ။"
         ],
         [
-          "This is the intended consumer outcome, not merely publication.",
-          "ဤရလဒ်က ထုတ်ပြန်ခြင်းသာမက Consumer ရည်ရွယ်ထားသည့် Outcome ဖြစ်သည်။"
+          "Fewer missed connections is the intended change for passengers enabled by the guide.",
+          "Guide ကြောင့် ဆက်ရမည့်ယာဉ် လွတ်သွားမှု လျော့နည်းခြင်းက ခရီးသည်အတွက် ရည်ရွယ် Outcome ဖြစ်သည်။"
         ],
         [
-          "This describes work completion, not the intended traveler outcome.",
-          "အလုပ်ပြီးစီးမှုကို ဖော်ပြပြီး ခရီးသည် ရည်ရွယ်ရလဒ် မဟုတ်ပါ။"
+          "Update speed is an operational measure, not the stated consumer result.",
+          "Content Update မြန်နှုန်းက Operational Metric ဖြစ်ပြီး ဖော်ပြထားသော Consumer Result မဟုတ်ပါ။"
         ]
       ]
     },
@@ -2926,28 +2926,28 @@ window.NOTEBOOK_TIMED_FORMS = {
       "bl": 2,
       "stem": "A municipal recycling service optimizes contractor route speed. Collection vehicles now arrive before crews have completed safety checks, causing delays and missed collections. What should managers assess?",
       "options": [
-        "Only contractor route speed against its original target",
-        "Only the workforce's ability to complete checks earlier",
-        "Effects across all four dimensions and service outcomes",
-        "The cost of the route-optimization software in isolation"
+        "Track contractor travel time and collection punctuality",
+        "Review crew check duration and staffing availability",
+        "Assess interactions across all four dimensions and outcomes",
+        "Compare routing software cost and route efficiency"
       ],
       "correct": 2,
       "rationales": [
         [
-          "A local speed target misses delays and collection outcomes.",
-          "Local Speed Target က Delay နှင့် Collection Outcome ကို မဖော်ပြပါ။"
+          "These measures show route and collection performance but do not reveal all dependencies causing the missed collections.",
+          "Route နှင့် Collection Performance ကို ပြသသော်လည်း Collection လွတ်ရသည့် မှီခိုမှုများ အားလုံးကို မဖော်ပြနိုင်ပါ။"
         ],
         [
-          "This assumes a people-only solution despite cross-dimensional dependencies.",
-          "Dimension များကြား မှီခိုမှုရှိသော်လည်း People တစ်ဘက်သာ ပြင်ရမည်ဟု ယူဆထားသည်။"
+          "Crew readiness matters, but it must be coordinated with contractor timing, routing technology and the complete work flow.",
+          "Crew Ready ဖြစ်မှု အရေးကြီးသော်လည်း Contractor Timing၊ Routing Technology နှင့် အစအဆုံး Workflow တို့ကို အတူညှိရမည်။"
         ],
         [
-          "A local supplier optimization changes other dimensions and can reduce overall service value.",
-          "Supplier ဘက် တိုးတက်မှုတစ်ခုက အခြား Dimensions ကို သက်ရောက်၍ Service Value လျော့နိုင်သည်။"
+          "A local supplier optimization affects other dimensions; holistic assessment considers these interactions and service outcomes.",
+          "Supplier ဘက် တိုးတက်မှုက အခြား Dimensions ကို သက်ရောက်နိုင်၍ အပြန်အလှန် သက်ရောက်မှုနှင့် Outcome ကို အတူစစ်ရမည်။"
         ],
         [
-          "Software cost does not explain the interaction causing missed collections.",
-          "Software Cost သီးခြားစစ်ရုံဖြင့် Collection လွတ်သွားရသည့် အပြန်အလှန်သက်ရောက်မှုကို မရှင်းနိုင်ပါ။"
+          "Software costs and route efficiency are informative but may miss the safety checks and supplier–crew handoff.",
+          "Software Cost နှင့် Route Efficiency က အသုံးဝင်သော်လည်း Safety Check နှင့် Supplier–Crew အလုပ်လွှဲပုံ ချန်နိုင်သည်။"
         ]
       ]
     },
@@ -2957,28 +2957,28 @@ window.NOTEBOOK_TIMED_FORMS = {
       "bl": 2,
       "stem": "A wildlife rehabilitation center plans a digital intake service. Demand has grown following changes in community awareness, but funding and staffing remain constrained. Which review best applies both external context and the four dimensions?",
       "options": [
-        "Evaluate demand and funding, staff roles, partners, secure technology and intake flow",
-        "Estimate demand and select intake software before examining staffing",
-        "Review the budget and external supplier rates, assuming current workflow remains suitable",
-        "Focus on staff capacity and review technology only after launch"
+        "Review demand, funding, staff roles, partners, technology and intake flow",
+        "Review demand, staff capacity, intake tools and internal work steps",
+        "Review funding, supplier terms, staff roles and existing intake sequence",
+        "Review demand, staff training, supplier capacity and information security"
       ],
       "correct": 0,
       "rationales": [
         [
-          "This connects external social/economic influences with all four dimensions.",
-          "ပြင်ပ Social/Economic သက်ရောက်မှုကို Dimensions လေးမျိုးလုံးနှင့် ချိတ်ဆက်ထားသည်။"
+          "This connects external social/economic influences with all four dimensions, including the actual work flow.",
+          "ပြင်ပ Social/Economic သက်ရောက်မှုကို အမှန်တကယ် Workflow ပါဝင်သော Dimensions လေးမျိုးလုံးနှင့် ချိတ်ဆက်သည်။"
         ],
         [
-          "This omits how people, suppliers and workflow may constrain delivery.",
-          "People၊ Supplier နှင့် Workflow က Delivery ကို မည်သို့ ကန့်သတ်နိုင်သည် ချန်ထားသည်။"
+          "Staff, tools and work steps are relevant, but supplier partnerships and funding constraints are not addressed.",
+          "Staff၊ Tool နှင့် Work Step သက်ဆိုင်သော်လည်း Supplier Partnership နှင့် Funding ကန့်သတ်မှု မပါဝင်ပါ။"
         ],
         [
-          "Economic and supplier concerns are relevant but not sufficient to cover changed demand.",
-          "Economic/Supplier ပိုင်းက သက်ဆိုင်သော်လည်း Demand ပြောင်းလဲမှုအတွက် မလုံလောက်ပါ။"
+          "The review considers funding, partners and people, but assumes the existing sequence and omits relevant technology and updated demand.",
+          "Funding၊ Partner နှင့် People ပါဝင်သော်လည်း ရှိပြီးသား Sequence ကို အဓိကထားပြီး Technology နှင့် Demand အသစ် မပါပါ။"
         ],
         [
-          "People are important but information, supplier and workflow needs should be addressed together.",
-          "People အရေးကြီးသော်လည်း Information၊ Supplier နှင့် Workflow လိုအပ်ချက်ကို အတူကြည့်သင့်သည်။"
+          "People, partners and information security matter, but end-to-end intake flow and funding constraints also need review.",
+          "People၊ Partner နှင့် Information Security အရေးကြီးသော်လည်း အစအဆုံး Intake Flow နှင့် Funding ကန့်သတ်မှုလည်း ပြန်စစ်ရမည်။"
         ]
       ]
     },
@@ -3701,28 +3701,28 @@ window.NOTEBOOK_TIMED_FORMS = {
       "bl": 2,
       "stem": "A conservation charity's software team uses automated testing, shared developer/operator responsibility and rapid feedback. The service manager wants sustainable service outcomes and accountable risk decisions. Which approach best combines ITIL and DevOps?",
       "options": [
-        "Separate developers and operators into independent approval workflows",
-        "Use DevOps automation as the measure of service value without stakeholder input",
-        "Turn continuous improvement into a periodic project after every release",
+        "Prioritize deployment throughput and review service metrics separately",
+        "Expand automated tests without connecting operational incident learning",
+        "Standardize delivery approvals while retaining separate team ownership",
         "Connect DevOps collaboration to governance, outcomes and support"
       ],
       "correct": 3,
       "rationales": [
         [
-          "ITIL does not prescribe undoing collaborative DevOps responsibilities.",
-          "ITIL က ပူးပေါင်း DevOps တာဝန်များကို သီးခြားခွဲရန် မသတ်မှတ်ပါ။"
+          "Throughput and service metrics are useful, but separate reviews miss the link between delivery and consumer results.",
+          "Throughput နှင့် Service Metric အသုံးဝင်သော်လည်း သီးခြားသုံးသပ်ခြင်းက Delivery နှင့် Consumer Result ဆက်စပ်မှုကို မဖော်ပြပါ။"
         ],
         [
-          "Automation helps delivery but does not replace assessment of stakeholder outcomes.",
-          "Automation က Delivery ကူညီသော်လည်း Stakeholder Outcome အကဲဖြတ်မှုကို အစားမထိုးပါ။"
+          "Testing supports reliable delivery, but incident feedback and ongoing service evidence should guide changes.",
+          "Testing က ယုံကြည်ရသော Delivery ကို ပံ့ပိုးသော်လည်း Incident Feedback နှင့် ဆက်လက် Service အထောက်အထားဖြင့် Change ကို လမ်းညွှန်ရမည်။"
         ],
         [
-          "Improvement can be ongoing and embedded throughout product and service work.",
-          "Improvement က Product/Service အလုပ်တစ်လျှောက် ဆက်တိုက် ပါဝင်နိုင်သည်။"
+          "Suitable approval controls can coexist with shared responsibility; keeping silos weakens collaboration and flow.",
+          "သင့်လျော်သော Approval Control နှင့် ပူးပေါင်းတာဝန်ယူမှု အတူရှိနိုင်သည်။ Team သီးခြားထားခြင်းက Collaboration နှင့် Flow အားနည်းစေသည်။"
         ],
         [
-          "The approaches complement rather than replace one another.",
-          "နည်းလမ်းနှစ်မျိုးက အစားထိုးခြင်း မဟုတ်ဘဲ အပြန်အလှန် ဖြည့်ဆည်းနိုင်သည်။"
+          "The approaches complement one another by connecting collaborative delivery to governance, service outcomes and ongoing support.",
+          "ပူးပေါင်း Delivery ကို Governance၊ Service Outcome နှင့် ဆက်လက် Support တို့ ချိတ်ဆက်၍ နည်းလမ်းနှစ်မျိုး အပြန်အလှန် ဖြည့်ဆည်းသည်။"
         ]
       ]
     }
