@@ -32,3 +32,6 @@ Every training module includes an anonymous composite enterprise IT reflection w
 
 ## V11 marker boards
 Original semantic HTML term nodes and SVG connector paths form responsive flowcharts, feedback loops, hub-and-branch diagrams, comparison panels and matrices. Parallel demand/opportunity inputs are shown independently. The board prints concise terms, with bilingual explanations in a separate expandable legend. No course figures, external assets or new study state. Versioned v11 shell.
+
+## V12 practice choice quality
+Per-module shuffled choice order uses stable original choice IDs, deterministic per-question permutations and an isolated local browser preference (`itil5-notebook-choice-order-v1`). Language switching and reopening retain letters; an explicit new order clears only transient selections for that open module practice. Correctness and every bilingual explanation follow the original choice ID, never the display position. No exam score or learner history changes. V12 shell versioned.
