@@ -98,8 +98,11 @@ with sync_playwright() as p:
         assert page.locator(".chapter").count()==10
         page.locator(".clinic-access").click()
         clinic_data=page.evaluate("window.NOTEBOOK_PRECISION_CLINIC")
-        assert 12<=len(clinic_data)<=16 and len({r["id"] for r in clinic_data})==len(clinic_data)
+        assert len(clinic_data)==16 and len({r["id"] for r in clinic_data})==len(clinic_data)
         assert page.locator("#toc .clinic-entry").count()==len(clinic_data)
+        assert sum(r["scope"]=="core" for r in clinic_data)==13 and sum(r["scope"]=="enrichment" for r in clinic_data)==3
+        assert sum(len(r["objectives"]) for r in clinic_data)==70 and len({i for r in clinic_data for i in r["objectives"]})==64
+        assert page.evaluate("()=>{const ids=new Set(window.NOTEBOOK_CONTENT.plan.map(r=>r[0]));const links=new Set([...window.NOTEBOOK_APPLIED_EXERCISES,...window.NOTEBOOK_PRECISION_CLINIC].flatMap(r=>r.objectives));return links.size===95&&[...links].every(id=>ids.has(id))}")
         page.locator(".clinic-filter").select_option("core")
         assert page.locator("#toc .clinic-entry:not([hidden])").count()==sum(r["scope"]=="core" for r in clinic_data)
         page.locator(".clinic-filter").select_option("enrichment")
@@ -519,7 +522,7 @@ with sync_playwright() as p:
     assert not set(q[0] for q in original_q).intersection(q[0] for q in extra_q)
     stable_orders={}
     clinic_rows=page.evaluate("window.NOTEBOOK_PRECISION_CLINIC")
-    assert 12<=len(clinic_rows)<=16 and len({r["id"] for r in clinic_rows})==len(clinic_rows)
+    assert len(clinic_rows)==16 and len({r["id"] for r in clinic_rows})==len(clinic_rows)
     assert all(set(r["objectives"]).issubset(ids) and r["scope"] in ["core","enrichment"] for r in clinic_rows)
     for language in ["en","my"]:
         ensure_toolbar(page)
@@ -866,7 +869,7 @@ with sync_playwright() as p:
         first_ex.locator(".recap-objective-link").first.click()
         assert page.locator(".spread").get_attribute("data-objective")==target
         ensure_toolbar(page);page.locator("#tools button").first.click();page.locator(".clinic-access").click()
-        assert 12<=page.locator("#toc .clinic-entry").count()<=16
+        assert page.locator("#toc .clinic-entry").count()==16
         first_clinic=page.locator("#toc .clinic-entry").first
         first_clinic.locator(":scope > summary").click();first_clinic.locator(".clinic-reveal > summary").click()
         assert first_clinic.locator(".clinic-answer").is_visible()

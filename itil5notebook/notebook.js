@@ -390,7 +390,7 @@ function deepLesson(id){
 
 
 const clinicRows=Array.isArray(window.NOTEBOOK_PRECISION_CLINIC)?window.NOTEBOOK_PRECISION_CLINIC:[];
-const clinicReady=clinicRows.length>=12&&clinicRows.length<=16&&new Set(clinicRows.map(x=>x?.id)).size===clinicRows.length&&clinicRows.every(x=>x&&typeof x.id==="string"&&x.id.trim()&&["core","enrichment"].includes(x.scope)&&[x.title,x.prompt,x.answer].every(validPair)&&Array.isArray(x.objectives)&&x.objectives.length&&new Set(x.objectives).size===x.objectives.length&&x.objectives.every(validId)&&Array.isArray(x.contrast)&&x.contrast.length&&x.contrast.every(validPair));
+const clinicReady=clinicRows.length===16&&new Set(clinicRows.map(x=>x?.id)).size===clinicRows.length&&clinicRows.every(x=>x&&typeof x.id==="string"&&x.id.trim()&&["core","enrichment"].includes(x.scope)&&[x.title,x.prompt,x.answer].every(validPair)&&Array.isArray(x.objectives)&&x.objectives.length&&new Set(x.objectives).size===x.objectives.length&&x.objectives.every(validId)&&Array.isArray(x.contrast)&&x.contrast.length&&x.contrast.every(validPair));
 function clinicEntry(row,inDrawer=false){
  const card=put(node("details","clinic-entry"),node("summary","",t(...row.title)));card.dataset.clinicId=row.id;card.dataset.scope=row.scope;
  card.append(node("span","clinic-scope",row.scope==="core"?t("Core syllabus distinction","အဓိက သင်ရိုး ကွာခြားချက်"):t("Contextual enrichment · not additional exam scope","ဆက်စပ် ထပ်ဆောင်းလေ့လာမှု · စာမေးပွဲသင်ရိုး အသစ် မဟုတ်ပါ")),node("h3","",t("Understand the distinction","ကွာခြားချက် နားလည်ရန်")));
