@@ -1,6 +1,402 @@
 "use strict";
-/* Original decision-focused learning expansions. Category 4 priority; no exam score or official question claims. */
+/* Original independent bilingual supplemental lessons for all 95 mapped syllabus objectives. */
 window.NOTEBOOK_DEEP_LESSONS = [
+  [
+    "1.1.1",
+    "Digital product and service management connects decisions about what to create with decisions about how it will be used, operated and improved. A technically sound product is only one part of the work: the service must fit the consumer's circumstances, and feedback from real use should inform later decisions.",
+    "Digital Product and Service Management က ဘာဖန်တီးမလဲဆိုသည့် ဆုံးဖြတ်ချက်နှင့် ထို Product ကို ဘယ်လိုသုံးမလဲ၊ လည်ပတ်မလဲ၊ တိုးတက်အောင်လုပ်မလဲဆိုသည့် ဆုံးဖြတ်ချက်များကို ချိတ်ဆက်ပေးပါတယ်။ နည်းပညာအရ ကောင်းမွန်သော Product ရှိရုံနဲ့ မလုံလောက်ပါ။ Service က Consumer ရဲ့ လုပ်ငန်းအခြေအနေနှင့် ကိုက်ညီပြီး လက်တွေ့အသုံးပြုမှုမှ ရရှိလာသော Feedback ကို နောက်ပိုင်းဆုံးဖြတ်ချက်များတွင် အသုံးပြုရပါတယ်။",
+    "A team develops a password-reset portal, teaches staff how to use it, monitors successful resets and changes the workflow when users struggle.",
+    "အဖွဲ့တစ်ခုက Password Reset Portal ပြုလုပ်ပြီး ဝန်ထမ်းများကို အသုံးပြုပုံ သင်ပေးပါတယ်။ Reset အောင်မြင်မှုကို စောင့်ကြည့်ပြီး အသုံးပြုသူများ အခက်တွေ့ပါက လုပ်ငန်းစဉ်ကို ပြင်ဆင်ပါတယ်။",
+    "Finishing a software build is not the same as managing its service throughout use.",
+    "Software Build ပြီးဆုံးခြင်းက Service ကို အသုံးပြုနေသည့်ကာလတစ်လျှောက် စီမံခြင်းနှင့် မတူပါ။"
+  ],
+  [
+    "1.1.2",
+    "A product bundles resources into a usable configuration; a service enables an outcome under an arrangement that allocates responsibilities, costs and risks. One product may support different service offerings, and a single service may require several products. Follow the relationship, not the name printed on the interface.",
+    "Product ဆိုတာ အရင်းအမြစ်များကို အသုံးချနိုင်မည့် ပုံစံတစ်ခုအဖြစ် စုစည်းထားခြင်း ဖြစ်ပါတယ်။ Service က တာဝန်၊ Cost နှင့် Risk များကို ဘယ်သူယူမလဲ သတ်မှတ်ထားသည့် အစီအစဉ်အောက်တွင် Outcome ရရှိစေပါတယ်။ Product တစ်ခုက Service Offering အမျိုးမျိုးကို ပံ့ပိုးနိုင်သလို Service တစ်ခုမှာ Product အများအပြား လိုနိုင်ပါတယ်။ မျက်နှာပြင်ပေါ်က အမည်ထက် အဲဒီဆက်နွယ်မှုကို ကြည့်ပါ။",
+    "A database platform supports payroll and inventory services; the payroll service also needs identity and network products.",
+    "Database Platform တစ်ခုက Payroll နှင့် Inventory Service များကို ပံ့ပိုးပါတယ်။ Payroll Service မှာ Identity နှင့် Network Product များလည်း လိုပါတယ်။",
+    "A product is not automatically a service simply because customers can use it.",
+    "Customer က သုံးနိုင်ရုံနဲ့ Product တစ်ခုကို Service ဟု အလိုအလျောက် သတ်မှတ်လို့ မရပါ။"
+  ],
+  [
+    "1.1.3",
+    "Digital technology is central to a digital product's capabilities. A digital service depends substantially on such products to enable consumer outcomes. A web interface alone does not establish an outcome; ask whether the example describes a capability-bearing product or the service arrangement through which users achieve a result.",
+    "Digital Product ရဲ့ စွမ်းဆောင်နိုင်မှုမှာ Digital Technology က အဓိကကျပါတယ်။ Digital Service က အဲဒီ Product များကို အဓိက မှီခိုပြီး Consumer အတွက် Outcome ရရှိစေပါတယ်။ Web Interface ရှိရုံနဲ့ Outcome ရရှိပြီဟု မဆိုနိုင်ပါ။ ဥပမာမှာ စွမ်းဆောင်နိုင်မှု ပေးသည့် Product ကို ဖော်ပြတာလား၊ User များ ရလဒ်ရရှိစေသည့် Service အစီအစဉ်ကို ဖော်ပြတာလား ခွဲကြည့်ပါ။",
+    "A scheduling application is a digital product; the appointment-booking service helps employees arrange appointments without managing the underlying servers.",
+    "Scheduling Application က Digital Product ဖြစ်ပြီး Appointment Booking Service က ဝန်ထမ်းများအား နောက်ခံ Server များကို ကိုယ်တိုင်မစီမံဘဲ ရက်ချိန်းယူနိုင်စေပါတယ်။",
+    "Digital service does not mean that every contributing activity must be automated.",
+    "Digital Service ဖြစ်တာနဲ့ ပံ့ပိုးသော Activity တိုင်းကို အလိုအလျောက် လုပ်ဆောင်ရမည်ဟု မဆိုလိုပါ။"
+  ],
+  [
+    "1.1.4",
+    "Improvement is ongoing because demands, constraints and capabilities change. Choose a worthwhile improvement using evidence of the current state, a desired result and feedback after the change. It is possible to improve an already healthy service by addressing an opportunity rather than waiting for failure.",
+    "လိုအပ်ချက်၊ ကန့်သတ်ချက်နှင့် စွမ်းဆောင်နိုင်မှုများ ပြောင်းလဲနေသဖြင့် Continual Improvement လိုအပ်ပါတယ်။ လက်ရှိအခြေအနေအထောက်အထား၊ ရည်မှန်းရလဒ်နှင့် ပြင်ဆင်ပြီးနောက် Feedback ပေါ်မူတည်၍ အကျိုးရှိမည့် Improvement ကို ရွေးပါတယ်။ Service က ပုံမှန်အလုပ်လုပ်နေရင်တောင် တိုးတက်စရာအခွင့်အရေးကို အသုံးချနိုင်ပါတယ်။ ပျက်စီးသည်အထိ စောင့်ဖို့ မလိုပါ။",
+    "A working help portal receives feedback that staff cannot find forms. The team measures search success, improves navigation and measures again.",
+    "Help Portal က အလုပ်လုပ်နေပေမဲ့ Form ရှာရခက်သည်ဟု Feedback ရပါတယ်။ အဖွဲ့က ရှာဖွေမှုအောင်မြင်နှုန်းကို တိုင်းပြီး Navigation ပြင်ဆင်ကာ ပြန်တိုင်းပါတယ်။",
+    "Continual improvement is not limited to fixing incidents or conducting an annual project.",
+    "Continual Improvement ကို Incident ပြုပြင်ခြင်း သို့မဟုတ် နှစ်စဉ် Project တစ်ခု ဆောင်ရွက်ခြင်းအဖြစ်သာ မကန့်သတ်သင့်ပါ။"
+  ],
+  [
+    "1.1.5",
+    "Lifecycle decisions concern the product or service as it changes from an initial opportunity through development, operation, improvement and retirement. Activities can be revisited or run in parallel; evidence from support may trigger fresh discovery and design. A release is therefore a milestone, not the end of accountability.",
+    "Lifecycle ဆုံးဖြတ်ချက်များက Product သို့မဟုတ် Service ကို ကနဦးအခွင့်အရေးမှ စတင်၍ ဖွံ့ဖြိုးမှု၊ လည်ပတ်မှု၊ တိုးတက်မှုနှင့် အသုံးပြုခြင်းရပ်နားသည့်အထိ သက်တမ်းတစ်လျှောက် သက်ဆိုင်ပါတယ်။ Activity များကို ပြန်လည်လုပ်ဆောင်နိုင်သလို တစ်ပြိုင်နက်လည်း လုပ်နိုင်ပါတယ်။ Support မှ အထောက်အထားက Discover နှင့် Design ကို ပြန်စတင်စေနိုင်ပါတယ်။ ထို့ကြောင့် Release က အရေးပါသော မှတ်တိုင်ဖြစ်ပြီး တာဝန်ဆုံးသွားခြင်း မဟုတ်ပါ။",
+    "Repeated accessibility requests lead an operating portal team to discover new needs and redesign an existing screen.",
+    "လည်ပတ်နေသော Portal အတွက် Accessibility လိုအပ်ချက်များ ထပ်ခါတလဲလဲ ရောက်လာသောအခါ အဖွဲ့က လိုအပ်ချက်အသစ်များ ရှာဖွေပြီး ရှိပြီးသား Screen ကို ပြန်ဒီဇိုင်းလုပ်ပါတယ်။",
+    "The eight activities are not a mandatory one-way sequence.",
+    "Activity ရှစ်ခုကို တစ်လမ်းတည်း အစဉ်လိုက် မဖြစ်မနေ ဆောင်ရွက်ရမည် မဟုတ်ပါ။"
+  ],
+  [
+    "1.1.6",
+    "To identify goods in an offering, examine the ownership arrangement for a tangible resource. The consumer receives title and the associated rights and responsibilities, rather than merely permission to use a resource that another party continues to own.",
+    "Offering တစ်ခုတွင် Goods ရှိမရှိ သိရန် ရုပ်ဝတ္ထုပစ္စည်း၏ ပိုင်ဆိုင်ခွင့် အစီအစဉ်ကို ကြည့်ပါ။ Consumer က ပိုင်ဆိုင်ခွင့်နှင့် ဆက်စပ်အခွင့်အရေး၊ တာဝန်များကို လက်ခံရရှိတာ ဖြစ်ပါတယ်။ အခြားသူ ဆက်ပိုင်နေသော ပစ္စည်းကို အသုံးပြုခွင့်ရရုံမျိုး မဟုတ်ပါ။",
+    "A monitor sold to a customer transfers ownership; a monitor loaned under a managed-device service may remain provider-owned.",
+    "Customer ကို ရောင်းလိုက်သော Monitor က ပိုင်ဆိုင်ခွင့် လွှဲပြောင်းသွားပါတယ်။ Managed Device Service အောက်မှာ ငှားထားသော Monitor ကတော့ Provider ပိုင်အဖြစ် ဆက်ရှိနိုင်ပါတယ်။",
+    "Receiving an item physically does not by itself prove goods ownership has transferred.",
+    "ပစ္စည်းကို လက်ဝယ်ရရှိရုံနဲ့ Goods ပိုင်ဆိုင်ခွင့် လွှဲပြောင်းပြီးပြီဟု မဆိုနိုင်ပါ။"
+  ],
+  [
+    "1.1.7",
+    "The four lenses test different aspects of service quality: useful capability, dependable agreed conditions, the user's lived interaction, and whether effects remain viable over time. A strong result in one lens can coexist with weaknesses in another, so do not use one metric as the whole judgement.",
+    "Service Quality ကို ရှုထောင့်လေးမျိုးဖြင့် စစ်နိုင်ပါတယ်။ Utility က အသုံးဝင်မှု၊ Warranty က သဘောတူထားသော အခြေအနေတွင် ယုံကြည်စိတ်ချရမှု၊ User Experience က User ကိုယ်တိုင် ကြုံတွေ့ခံစားရမှု၊ Sustainability က အချိန်ကြာလာသော်လည်း ဆက်လက်တည်တံ့နိုင်မှုတို့ ဖြစ်ပါတယ်။ ရှုထောင့်တစ်ခု ကောင်းမွန်နေချိန်မှာ အခြားတစ်ခု အားနည်းနေနိုင်သဖြင့် Metric တစ်ခုတည်းနဲ့ အားလုံး မဆုံးဖြတ်ပါနဲ့။",
+    "A printer service meets printing needs and availability targets but has confusing controls and produces unnecessary waste.",
+    "Printer Service က ပုံနှိပ်လိုအပ်ချက်နှင့် Availability Target ပြည့်မီပေမဲ့ ခလုတ်အသုံးပြုပုံ ခက်ခဲပြီး မလိုအပ်သော စွန့်ပစ်ပစ္စည်းများ ဖြစ်ပေါ်စေပါတယ်။",
+    "Utility and warranty do not automatically establish good user experience or sustainability.",
+    "Utility နှင့် Warranty ကောင်းရုံနဲ့ User Experience နှင့် Sustainability ကောင်းမွန်မည်ဟု အလိုအလျောက် မဆိုနိုင်ပါ။"
+  ],
+  [
+    "1.2.1",
+    "A service offering describes what a provider proposes for a defined consumer group before the parties agree to consume it. It makes potential value discussable by specifying the service scope and conditions. A single product may underpin offerings with different support or access arrangements.",
+    "Service Offering က Provider မှ သတ်မှတ်ထားသည့် Consumer အုပ်စုအတွက် အသုံးပြုရန် သဘောတူညီမှုမတိုင်မီ အဆိုပြုထားသော Service ကို ဖော်ပြပါတယ်။ Service Scope နှင့် အခြေအနေများကို ရှင်းလင်းပြီး ရရှိနိုင်မည့် Value ကို ဆွေးနွေးနိုင်စေပါတယ်။ Product တစ်ခုတည်းပေါ်မှာ Support နှင့် Access အစီအစဉ် မတူသည့် Offering များ ရှိနိုင်ပါတယ်။",
+    "A storage platform offers standard file access and a separate managed backup service for departments with recovery needs.",
+    "Storage Platform က ပုံမှန် File Access Offering နှင့် Recovery လိုအပ်သော ဌာနများအတွက် သီးခြား Managed Backup Service Offering ပေးနိုင်ပါတယ်။",
+    "An offering is not proof that a consumer has already achieved its intended outcome.",
+    "Offering ရှိရုံနဲ့ Consumer က ရည်မှန်းထားသော Outcome ကို ရရှိပြီးပြီဟု မဆိုနိုင်ပါ။"
+  ],
+  [
+    "1.2.2",
+    "Separate three offering components by what changes for the parties. Goods involve ownership of tangible resources, access permits use while ownership remains elsewhere, and service actions involve work for or with consumers. An offering may combine them in whatever mix serves its intended group.",
+    "Offering အစိတ်အပိုင်းသုံးမျိုးကို နှစ်ဖက်ကြား ဘာပြောင်းသွားသလဲဆိုတာနဲ့ ခွဲပါ။ Goods မှာ ရုပ်ဝတ္ထုပစ္စည်း ပိုင်ဆိုင်ခွင့် လွှဲပြောင်းပါတယ်။ Access မှာ ပိုင်ဆိုင်ခွင့် မလွှဲဘဲ သုံးခွင့်ပေးပါတယ်။ Service Action မှာ Consumer အတွက် သို့မဟုတ် Consumer နှင့်အတူ အလုပ်ဆောင်ရွက်ပါတယ်။ Offering တစ်ခုမှာ ရည်ရွယ်ထားသော အုပ်စုလိုအပ်ချက်အလိုက် သုံးမျိုးလုံး ပေါင်းနိုင်ပါတယ်။",
+    "A new starter receives a purchased headset, cloud storage access and a technician-led account setup.",
+    "ဝန်ထမ်းအသစ်က ဝယ်ယူထားသော Headset ပိုင်ဆိုင်ခွင့်၊ Cloud Storage သုံးခွင့်နှင့် Technician က Account ပြင်ဆင်ပေးခြင်းတို့ ရရှိပါတယ်။",
+    "A service action can use equipment without transferring ownership of that equipment.",
+    "Service Action လုပ်ဆောင်ရာမှာ ပစ္စည်းအသုံးပြုနိုင်ပေမဲ့ အဲဒီပစ္စည်းရဲ့ ပိုင်ဆိုင်ခွင့် မလွှဲပြောင်းဘဲ ရှိနိုင်ပါတယ်။"
+  ],
+  [
+    "1.2.3",
+    "Tailoring an offering aligns the proposed scope, conditions, price and responsibilities with a group's particular needs. It helps avoid both unneeded complexity and missing capabilities. Acceptance establishes agreed terms for service consumption; later usage and feedback determine whether potential value is realized.",
+    "Offering ကို လိုအပ်ချက်အလိုက် ပြင်ဆင်ခြင်းက အဆိုပြု Scope၊ အခြေအနေ၊ ဈေးနှုန်းနှင့် တာဝန်များကို Consumer အုပ်စုရဲ့ သီးခြားလိုအပ်ချက်များနှင့် ကိုက်ညီစေပါတယ်။ မလိုအပ်သော ရှုပ်ထွေးမှုနှင့် လိုအပ်သည့် စွမ်းဆောင်နိုင်မှု မပါဝင်ခြင်းတို့ကို ရှောင်လွှဲနိုင်ပါတယ်။ လက်ခံသဘောတူပြီးနောက် Service အသုံးပြုမည့် စည်းကမ်းသတ်မှတ်ချက်များ ရှိလာပြီး လက်တွေ့သုံးစွဲမှုနှင့် Feedback က ရရှိနိုင်မည့် Value ကို အမှန်တကယ် ရရှိမရရှိ သိစေပါတယ်။",
+    "A department handling sensitive records chooses storage with enhanced support and recovery, while another selects ordinary file access.",
+    "အရေးကြီးအချက်အလက်များ ကိုင်တွယ်သည့် ဌာနက Support နှင့် Recovery ပိုမိုပါဝင်သော Storage ကို ရွေးပါတယ်။ အခြားဌာနက ပုံမှန် File Access ကို ရွေးနိုင်ပါတယ်။",
+    "Every consumer does not need the most expensive or comprehensive offering.",
+    "Consumer တိုင်းအတွက် ဈေးအကြီးဆုံး သို့မဟုတ် အစုံလင်ဆုံး Offering ကို ရွေးဖို့ မလိုပါ။"
+  ],
+  [
+    "1.2.4",
+    "In a scenario, classify the specific thing supplied rather than the whole package. Title transfer makes a tangible resource goods; a subscription or temporary entitlement may provide access; installation, coaching or troubleshooting may be service actions. Agreement details settle ambiguous cases.",
+    "Scenario မှာ Package တစ်ခုလုံးထက် ပေးအပ်သည့် အချက်တစ်ခုချင်းကို ခွဲပါ။ ရုပ်ဝတ္ထုပစ္စည်း ပိုင်ဆိုင်ခွင့် လွှဲပြောင်းလျှင် Goods၊ Subscription သို့မဟုတ် ယာယီအသုံးပြုခွင့်ရလျှင် Access ဖြစ်နိုင်ပါတယ်။ Installation၊ Coaching သို့မဟုတ် Troubleshooting က Service Action ဖြစ်နိုင်ပါတယ်။ မရှင်းလင်းသည့်အခါ Agreement ကို စစ်ပါ။",
+    "A workplace package includes an employee-owned keyboard, a monthly collaboration entitlement and a guided migration appointment.",
+    "လုပ်ငန်းခွင် Package မှာ ဝန်ထမ်းပိုင် Keyboard၊ လစဉ် Collaboration အသုံးပြုခွင့်နှင့် Migration လုပ်ဆောင်ပေးမည့် ရက်ချိန်းတို့ ပါဝင်ပါတယ်။",
+    "Subscription payment does not imply ownership of the underlying provider resources.",
+    "Subscription အတွက် ငွေပေးရုံနဲ့ Provider ရဲ့ နောက်ခံအရင်းအမြစ်များကို ပိုင်ဆိုင်လာသည်ဟု မဆိုပါ။"
+  ],
+  [
+    "1.3.1",
+    "Value depends on a stakeholder's perception of benefit, usefulness or importance. Delivering an output creates an opportunity for value, while consumers' participation and resulting outcomes help realize it. The same technical capability may be valuable to one stakeholder and less useful to another.",
+    "Value ဆိုတာ Stakeholder က အကျိုးကျေးဇူး၊ အသုံးဝင်မှု သို့မဟုတ် အရေးပါမှုကို မည်သို့ခံယူသလဲဆိုတာနှင့် ဆိုင်ပါတယ်။ Output ပေးအပ်ခြင်းက Value ရရှိရန် အခွင့်အရေး ဖန်တီးပေးပြီး Consumer ပူးပေါင်းပါဝင်မှုနှင့် ဖြစ်ပေါ်သော Outcome များက Value ရရှိစေပါတယ်။ နည်းပညာစွမ်းဆောင်နိုင်မှုတစ်ခုတည်းကို Stakeholder တစ်ဦးက တန်ဖိုးထားနိုင်ပြီး အခြားတစ်ဦးအတွက် အသုံးဝင်မှု နည်းနိုင်ပါတယ်။",
+    "A new dashboard helps operations staff identify delays; if they do not use it to make better decisions, its potential benefit remains unrealized.",
+    "Dashboard အသစ်က Operations ဝန်ထမ်းများကို နှောင့်နှေးမှု ရှာဖွေစေပါတယ်။ ဒါကို အသုံးပြုပြီး ပိုကောင်းသော ဆုံးဖြတ်ချက် မချနိုင်သေးလျှင် ရရှိနိုင်မည့် အကျိုးကျေးဇူးကို အမှန်တကယ် မရရှိသေးပါ။",
+    "Provider effort and technical sophistication are not sufficient proof of consumer value.",
+    "Provider အလုပ်ကြိုးစားမှုနှင့် နည်းပညာခေတ်မီမှုက Consumer အတွက် Value ရရှိကြောင်း သက်သေ မလုံလောက်ပါ။"
+  ],
+  [
+    "1.3.2",
+    "Cost is monetary expenditure on an activity or resource; time and effort also influence perceived value, but should not be silently substituted for the ITIL cost definition. Risk concerns a possible event and its harmful consequences or obstruction of objectives. In a service, both removed and introduced costs and risks matter.",
+    "Cost ဆိုတာ Activity သို့မဟုတ် Resource အတွက် သုံးစွဲသော ငွေကြေးပမာဏ ဖြစ်ပါတယ်။ အချိန်နှင့် အားထုတ်မှုကလည်း ခံယူသော Value ကို သက်ရောက်နိုင်ပေမဲ့ ITIL ရဲ့ Cost အဓိပ္ပါယ်ကို အဲဒီအချက်များနဲ့ အစားမထိုးသင့်ပါ။ Risk က ဖြစ်လာနိုင်သည့် ဖြစ်ရပ်နှင့် ယင်းကြောင့် ထိခိုက်ဆုံးရှုံးနိုင်မှု သို့မဟုတ် ရည်မှန်းချက်ကို အဟန့်အတား ဖြစ်စေနိုင်မှုနှင့် သက်ဆိုင်ပါတယ်။ Service မှ ဖယ်ရှားပေးသည့် Cost/Risk နှင့် အသစ်ဖြစ်စေနိုင်သည့် Cost/Risk နှစ်မျိုးလုံး စဉ်းစားပါ။",
+    "Hosted email removes server-purchase expenditure but introduces subscription charges and dependency on connectivity.",
+    "Hosted Email က Server ဝယ်ယူစရိတ်ကို ဖယ်ရှားပေးပေမဲ့ Subscription အခကြေးငွေ ပေးရပြီး Internet ဆက်သွယ်မှုအပေါ် မှီခိုလာရပါတယ်။",
+    "Less effort is a potential benefit, not automatically a monetary cost saving unless supported by financial evidence.",
+    "အားထုတ်မှု လျော့လာခြင်းက အကျိုးကျေးဇူး ဖြစ်နိုင်ပါတယ်။ ငွေကြေးအထောက်အထား မရှိဘဲ Cost သက်သာသည်ဟု အလိုအလျောက် မဆိုနိုင်ပါ။"
+  ],
+  [
+    "1.3.3",
+    "An output answers what was produced; an outcome answers what changed or was achieved as a consequence. The outcome often depends on how consumers adopt and use delivered outputs. Value adds a further judgement of the importance and usefulness of those results to stakeholders.",
+    "Output က ဘာထုတ်လုပ်ပေးအပ်ခဲ့သလဲဆိုတာကို ဖြေပါတယ်။ Outcome က အဲဒီအကျိုးဆက်ကြောင့် ဘာပြောင်းလဲခဲ့သလဲ သို့မဟုတ် ဘာရရှိခဲ့သလဲဆိုတာကို ဖြေပါတယ်။ Outcome က Consumer တွေ ပေးအပ်ထားသော Output ကို လက်ခံအသုံးပြုပုံအပေါ် မကြာခဏ မူတည်ပါတယ်။ Value မှာတော့ ထိုရလဒ်ရဲ့ အရေးပါမှုနှင့် အသုံးဝင်မှုကို Stakeholder က ထပ်မံအကဲဖြတ်ပါတယ်။",
+    "A report delivered on schedule is an output; managers spotting stock shortages earlier is an outcome; avoiding disruption is a potential benefit they value.",
+    "အချိန်မီ ပေးအပ်သော Report က Output ဖြစ်ပါတယ်။ Manager များက Stock ပြတ်လပ်မည့်အခြေအနေကို ပိုစောစောသိနိုင်ခြင်းက Outcome ဖြစ်ပါတယ်။ လုပ်ငန်းပြတ်တောက်မှုကို ရှောင်ရှားနိုင်ခြင်းက သူတို့တန်ဖိုးထားမည့် အကျိုးကျေးဇူး ဖြစ်နိုင်ပါတယ်။",
+    "Counting reports or tickets alone does not establish achieved outcomes.",
+    "Report သို့မဟုတ် Ticket အရေအတွက်သာ ရေတွက်ခြင်းက Outcome ရရှိကြောင်း မသက်သေပြပါ။"
+  ],
+  [
+    "1.3.4",
+    "When a scenario supplies a delivered item or completed task, look one step further for the consumer's desired change. The same output could produce different outcomes depending on circumstances. Do not assume a completed activity guarantees the desired result.",
+    "Scenario မှာ ပေးအပ်လိုက်သော ပစ္စည်း သို့မဟုတ် ပြီးစီးသော အလုပ်ကို ဖော်ပြလျှင် Consumer လိုချင်သည့် ပြောင်းလဲမှုကို နောက်တစ်ဆင့် ရှာပါ။ Output တစ်ခုတည်းမှ အခြေအနေကွာခြားမှုအလိုက် Outcome မတူဘဲ ဖြစ်လာနိုင်ပါတယ်။ Activity ပြီးသွားရုံနဲ့ ရည်မှန်းရလဒ် ရပြီဟု မယူဆပါနဲ့။",
+    "An account was unlocked, but the employee still cannot access the needed application; the task output exists while the desired working outcome remains unmet.",
+    "Account ကို Unlock လုပ်ပြီးသော်လည်း ဝန်ထမ်းက လိုအပ်သော Application ကို မဝင်နိုင်သေးပါ။ အလုပ်၏ Output ရှိပေမဲ့ လုပ်ငန်းပြန်လုပ်နိုင်မည့် Outcome မရသေးပါ။",
+    "Ticket closure is not necessarily restoration of productive work.",
+    "Ticket ပိတ်လိုက်ခြင်းက လုပ်ငန်းကို ပြန်လည်ထိရောက်စွာ ဆောင်ရွက်နိုင်ခြင်းနှင့် အမြဲမတူပါ။"
+  ],
+  [
+    "1.3.5",
+    "Value realization often requires consumers to share information, use a service correctly and integrate its capabilities into daily work. Providers create suitable conditions and support, but cannot unilaterally determine whether consumers achieve the desired benefit. Feedback from both sides helps improve the arrangement.",
+    "Value အမှန်တကယ် ရရှိရန် Consumer များက အချက်အလက်မျှဝေခြင်း၊ Service ကို သင့်တော်စွာအသုံးပြုခြင်းနှင့် စွမ်းဆောင်နိုင်မှုကို နေ့စဉ်လုပ်ငန်းမှာ အသုံးချခြင်းတို့ လိုတတ်ပါတယ်။ Provider က သင့်တော်သော အခြေအနေနှင့် Support ပေးနိုင်ပေမဲ့ Consumer ရည်ရွယ်သည့် အကျိုးကျေးဇူး ရရှိမရရှိကို တစ်ဖက်သတ် မဆုံးဖြတ်နိုင်ပါ။ နှစ်ဖက် Feedback က အစီအစဉ်ကို ပိုကောင်းစေပါတယ်။",
+    "A backup service becomes valuable when users identify critical files and agree recovery priorities, and the provider verifies usable recovery.",
+    "User များက အရေးကြီး File များကို သတ်မှတ်ပြီး Recovery ဦးစားပေးချက် ညှိနှိုင်းကာ Provider က အမှန်တကယ် ပြန်ယူသုံးနိုင်မှုကို စစ်ဆေးသောအခါ Backup Service က တန်ဖိုးရှိလာပါတယ်။",
+    "Value co-creation does not require consumers to operate all provider infrastructure.",
+    "Value Co-creation ဖြစ်ရန် Consumer က Provider ရဲ့ Infrastructure အားလုံးကို ကိုယ်တိုင်လည်ပတ်ရန် မလိုပါ။"
+  ],
+  [
+    "1.3.6",
+    "Compare desired outcomes with the costs and risks that an arrangement reduces, leaves with consumers or introduces. The decision is contextual, because different consumers value reliability, flexibility and price differently. Monetary cost and nonmonetary effort should remain distinguishable in the comparison.",
+    "လိုချင်သော Outcome များနှင့် Service အစီအစဉ်က လျော့ချပေးသော၊ Consumer ထံ ဆက်ကျန်စေသော၊ အသစ်ဖြစ်ပေါ်စေသော Cost နှင့် Risk များကို နှိုင်းယှဉ်ပါ။ Consumer အလိုက် Reliability၊ ပြောင်းလွယ်ပြင်လွယ်ရှိမှုနှင့် ဈေးနှုန်းကို တန်ဖိုးထားပုံ ကွာနိုင်သဖြင့် အခြေအနေကို မူတည်ဆုံးဖြတ်ရပါတယ်။ ငွေကြေး Cost နှင့် ငွေကြေးမဟုတ်သော အားထုတ်မှုကို နှိုင်းယှဉ်ရာမှာ သီးခြားထားပါ။",
+    "A cheaper network link may be suitable for noncritical browsing but less valuable for time-sensitive transactions if outages could interrupt work.",
+    "ဈေးသက်သာသော Network Link က အရေးမကြီးသည့် Browsing အတွက် ကိုက်ညီနိုင်ပေမဲ့ Outage ဖြစ်လျှင် လုပ်ငန်းပြတ်တောက်နိုင်သည့် အချိန်မီ Transaction များအတွက် Value နည်းနိုင်ပါတယ်။",
+    "The lowest monthly charge is not automatically the highest value.",
+    "လစဉ်စရိတ် အနည်းဆုံးဖြစ်ရုံနဲ့ Value အမြင့်ဆုံး မဖြစ်ပါ။"
+  ],
+  [
+    "1.4.1",
+    "An organization comprises a person or group with responsibilities, authority and relationships arranged to pursue objectives. Provider, consumer and digital product vendor describe roles within a relationship rather than permanent labels. Identify who performs the relevant responsibility in the particular service arrangement.",
+    "Organization ဆိုတာ ရည်မှန်းချက်အောင်မြင်ရန် တာဝန်၊ ဆုံးဖြတ်ပိုင်ခွင့်နှင့် အလုပ်ဆက်နွယ်မှုများ စီစဉ်ထားသော လူတစ်ဦး သို့မဟုတ် လူအုပ်စု ဖြစ်ပါတယ်။ Provider၊ Consumer နှင့် Digital Product Vendor က ဆက်ဆံရေးတစ်ခုထဲမှာ ထမ်းဆောင်သည့် Role များဖြစ်ပြီး အဖွဲ့အစည်းအပေါ် အမြဲတမ်း သတ်မှတ်ထားသည့် အမည်များ မဟုတ်ပါ။ Service အစီအစဉ်တစ်ခုချင်းတွင် ဘယ်သူက သက်ဆိုင်ရာတာဝန်ကို ထမ်းဆောင်သလဲ စစ်ပါ။",
+    "An IT department consumes a cloud platform, provides identity services to employees, and may create and improve an internal digital product.",
+    "IT ဌာနက Cloud Platform ကို Consumer အဖြစ် သုံးပြီး ဝန်ထမ်းများအတွက် Identity Service ကို Provider အဖြစ် ပေးပါတယ်။ Internal Digital Product တစ်ခုကို ဖန်တီးတိုးတက်စေလျှင် Vendor Role လည်း ထမ်းဆောင်နိုင်ပါတယ်။",
+    "The word organization does not identify which service relationship role it performs.",
+    "Organization ဟူသော စကားလုံးတစ်ခုတည်းက Service Relationship အတွင်း မည်သည့် Role ထမ်းဆောင်နေသည်ကို မပြောနိုင်ပါ။"
+  ],
+  [
+    "1.4.2",
+    "Relationship depth reflects the way parties coordinate decisions and improvements. A basic arrangement emphasizes standard terms; a cooperative arrangement includes negotiation and shared coordination; a collaborative relationship jointly shapes strategic direction or innovation. Fit the depth to the intended results and resources.",
+    "Relationship Depth က နှစ်ဖက် ဆုံးဖြတ်ချက်နှင့် Improvement များကို ဘယ်လိုညှိနှိုင်းသလဲဆိုတာ ဖော်ပြပါတယ်။ Basic Relationship မှာ ပုံမှန်သတ်မှတ်ချက်များကို ဦးစားပေးပါတယ်။ Cooperative Relationship မှာ ညှိနှိုင်းသဘောတူမှုနှင့် ပူးပေါင်းဆောင်ရွက်မှု ပါဝင်ပါတယ်။ Collaborative Relationship မှာ မဟာဗျူဟာဦးတည်ချက် သို့မဟုတ် Innovation ကို ပူးတွဲဖော်ဆောင်ပါတယ်။ ရည်ရွယ်ရလဒ်နှင့် ရရှိနိုင်သော အရင်းအမြစ်များအလိုက် သင့်တော်သော အဆင့်ရွေးပါ။",
+    "Ordinary office connectivity may use standard terms, while a new shared service platform may need agreed improvements and eventually joint roadmap decisions.",
+    "ပုံမှန် Office Connectivity အတွက် Standard Terms သုံးနိုင်ပါတယ်။ Shared Service Platform အသစ်အတွက်တော့ Improvement များ ညှိနှိုင်းပြီး နောက်ပိုင်း Roadmap ဆုံးဖြတ်ချက်များ ပူးတွဲချမှတ်ဖို့ လိုနိုင်ပါတယ်။",
+    "Collaborative is not automatically better than basic for every service.",
+    "Service တိုင်းတွင် Collaborative Relationship က Basic Relationship ထက် အမြဲပိုကောင်းသည် မဟုတ်ပါ။"
+  ],
+  [
+    "1.4.3",
+    "A service journey considers actions and interactions of provider and consumer over time, including preparation and activities not visible to the other side. Visible encounters are only part of the journey; examining both perspectives helps identify friction, expectation gaps and opportunities to improve.",
+    "Service Journey က အချိန်တစ်လျှောက် Provider နှင့် Consumer တို့၏ လုပ်ဆောင်ချက်များနှင့် အပြန်အလှန်ဆက်သွယ်မှုများကို ကြည့်ပါတယ်။ အခြားတစ်ဖက် မမြင်နိုင်သော ပြင်ဆင်လုပ်ဆောင်မှုများလည်း ပါပါတယ်။ မြင်ရသော ဆက်သွယ်မှုတွေက Journey ရဲ့ တစ်စိတ်တစ်ပိုင်းသာ ဖြစ်ပါတယ်။ နှစ်ဖက်ရှုထောင့်ကို လေ့လာပါက အခက်အခဲ၊ မျှော်လင့်ချက်ကွာဟမှုနှင့် တိုးတက်စရာအခွင့်အရေးကို ဖော်ထုတ်နိုင်ပါတယ်။",
+    "A new employee requests an account, a technician prepares it out of sight, the employee signs in and later reports a problem.",
+    "ဝန်ထမ်းအသစ်က Account တောင်းပါတယ်။ Technician က User မမြင်သော နောက်ခံအဆင့်မှာ Account ပြင်ဆင်ပြီး ဝန်ထမ်းက Sign In လုပ်ကာ နောက်ပိုင်း ပြဿနာရှိလျှင် သတင်းပို့ပါတယ်။",
+    "A service journey is broader than a list of consumer-visible touchpoints or an internal technical process alone.",
+    "Service Journey ဆိုတာ Consumer မြင်နိုင်သည့် Touchpoint စာရင်း သို့မဟုတ် အတွင်းပိုင်း Technical Process တစ်ခုတည်းထက် ပိုကျယ်ပြန့်ပါတယ်။"
+  ],
+  [
+    "1.4.4",
+    "The customer sets service requirements and takes responsibility for consumption outcomes; the user directly uses the service; the sponsor authorizes budget for consumption. These are distinct responsibilities, not necessarily three different people. Read scenarios for decision authority rather than job titles.",
+    "Customer က Service လိုအပ်ချက် သတ်မှတ်ပြီး အသုံးပြုခြင်းမှ ရရှိမည့် Outcome အတွက် တာဝန်ယူပါတယ်။ User က Service ကို တိုက်ရိုက်အသုံးပြုပါတယ်။ Sponsor က Service အသုံးပြုရန် Budget ကို အတည်ပြုပေးပါတယ်။ တာဝန်များ ကွာခြားသော်လည်း လူသုံးယောက် သီးခြားဖြစ်ရန် မလိုပါ။ Scenario မှာ အလုပ်ရာထူးထက် ဆုံးဖြတ်ပိုင်ခွင့်ကို ကြည့်ပါ။",
+    "A department manager defines reporting requirements, analysts use the reporting service, and a finance executive approves the spending.",
+    "ဌာန Manager က Report လိုအပ်ချက် သတ်မှတ်ပြီး Analyst များက Reporting Service အသုံးပြုပါတယ်။ Finance Executive ကတော့ အသုံးစရိတ်ကို အတည်ပြုပါတယ်။",
+    "A user does not automatically authorize spending or own the consumption outcomes.",
+    "User ဖြစ်ရုံနဲ့ အသုံးစရိတ်အတည်ပြုခွင့် သို့မဟုတ် Consumption Outcome အတွက် တာဝန် အလိုအလျောက် မရှိပါ။"
+  ],
+  [
+    "1.4.5",
+    "Service quality concerns how well relevant needs and expectations are met; a service level expresses quality through measurable characteristics. Choose measures that represent the consumer's meaningful experience and desired results rather than relying on a single technically convenient indicator.",
+    "Service Quality က သက်ဆိုင်သော လိုအပ်ချက်နှင့် မျှော်လင့်ချက်များ မည်မျှပြည့်မီသလဲဆိုတာ ဖြစ်ပါတယ်။ Service Level က အရည်အသွေးကို တိုင်းတာနိုင်သော လက္ခဏာများဖြင့် ဖော်ပြပါတယ်။ နည်းပညာအရ တိုင်းရလွယ်သော Indicator တစ်ခုတည်းထက် Consumer ရဲ့ အရေးပါသော အတွေ့အကြုံနှင့် ရည်မှန်းရလဒ်များကို ကိုယ်စားပြုသည့် Metric များ ရွေးပါ။",
+    "An application has high uptime, yet employees frequently abandon tasks because response times are slow. Both availability and task completion deserve analysis.",
+    "Application က Uptime မြင့်နေသော်လည်း Response Time နှေးလို့ ဝန်ထမ်းများ မကြာခဏ အလုပ်ဆက်မလုပ်နိုင်ပါ။ Availability နှင့် Task Completion နှစ်မျိုးလုံးကို သုံးသပ်ရပါတယ်။",
+    "Meeting one service-level measure is not proof of overall service quality.",
+    "Service Level Metric တစ်ခုပြည့်မီခြင်းက Service Quality အားလုံး ကောင်းကြောင်း မသက်သေပြပါ။"
+  ],
+  [
+    "1.4.6",
+    "An SLA records the agreed services and quality expectations between provider and consumer. Measures should have shared meaning, including the scope and conditions under which they are assessed. The agreement supports conversations about performance and changes; it is not merely a penalty schedule.",
+    "SLA က Provider နှင့် Consumer တို့ သဘောတူထားသော Service များနှင့် Quality မျှော်လင့်ချက်များကို မှတ်တမ်းတင်ပါတယ်။ Metric တိုင်းမှာ တိုင်းတာမည့် Scope နှင့် အခြေအနေများအပါအဝင် နှစ်ဖက်နားလည်မှု တူညီရပါတယ်။ Agreement က စွမ်းဆောင်ရည်နှင့် ပြောင်းလဲမှုများကို ဆွေးနွေးနိုင်စေပြီး ဒဏ်ကြေးသတ်မှတ်စာရင်းတစ်ခုတည်း မဟုတ်ပါ။",
+    "For a help service, the provider and consumers agree covered hours, restoration expectations and how exceptions will be reviewed.",
+    "Help Service တစ်ခုအတွက် Provider နှင့် Consumer တို့က ဝန်ဆောင်မှုပေးမည့် အချိန်၊ ပြန်လည်ရရှိရန် မျှော်လင့်ချက်နှင့် ခြွင်းချက်များကို သုံးသပ်မည့်နည်းလမ်းတို့ ညှိနှိုင်းသတ်မှတ်ပါတယ်။",
+    "A technical monitoring target alone does not constitute the whole SLA.",
+    "Technical Monitoring Target တစ်ခုတည်းသည် SLA တစ်ခုလုံး မဟုတ်ပါ။"
+  ],
+  [
+    "1.4.7",
+    "The provider coordinates capabilities and work needed to deliver and support a service, including dependencies on other organizations. It remains responsible for agreed provider obligations even when parts of the service are sourced externally. Consumer participation is still necessary where the arrangement requires it.",
+    "Provider က Service ပေးအပ်ရန်နှင့် Support လုပ်ရန် လိုအပ်သော စွမ်းဆောင်နိုင်မှုများ၊ အလုပ်များနှင့် အခြားအဖွဲ့အစည်းများအပေါ် မှီခိုမှုကို ညှိနှိုင်းပါတယ်။ Service အချို့ကို ပြင်ပမှ ရယူသုံးစွဲသော်လည်း သဘောတူထားသော Provider တာဝန်များကို ဆက်ယူရပါတယ်။ Agreement မှာ လိုအပ်သည့်အတိုင်း Consumer လည်း ပါဝင်ရပါတယ်။",
+    "An internal IT team supplies collaboration services using a third-party platform and coordinates incidents, updates and support with that vendor.",
+    "Internal IT အဖွဲ့က Third-party Platform အသုံးပြု၍ Collaboration Service ပေးပြီး Incident၊ Update နှင့် Support ကိစ္စများကို Vendor နှင့် ညှိနှိုင်းပါတယ်။",
+    "Using an external supplier does not automatically transfer all provider obligations to that supplier.",
+    "ပြင်ပ Supplier သုံးလိုက်ရုံနဲ့ Provider ရဲ့ တာဝန်အားလုံး Supplier ထံ လွှဲပြောင်းသွားတာ မဟုတ်ပါ။"
+  ],
+  [
+    "1.4.8",
+    "The consumer contributes goals, accurate requirements, agreed participation and feedback while obtaining and using a service. Some responsibilities may be allocated to the provider, but consumers retain those stated in their arrangement. Without appropriate consumer input, the provider may deliver a functional service that fails to meet the actual need.",
+    "Consumer က Service ရယူအသုံးပြုရင်း ရည်ရွယ်ချက်၊ မှန်ကန်သော လိုအပ်ချက်၊ သဘောတူပါဝင်မှုနှင့် Feedback ကို ပံ့ပိုးပါတယ်။ တာဝန်အချို့ Provider ထံ လွှဲထားနိုင်ပေမဲ့ Agreement ထဲတွင် Consumer ယူရန် သတ်မှတ်ထားသော တာဝန်များ ဆက်ရှိပါတယ်။ သင့်တော်သော Consumer Input မရလျှင် Provider က နည်းပညာအရ အလုပ်လုပ်သော Service ပေးနိုင်ပေမဲ့ အမှန်တကယ်လိုအပ်ချက် မပြည့်မီနိုင်ပါ။",
+    "A department using backup services must identify important records and explain retention needs instead of assuming the provider knows them.",
+    "Backup Service သုံးသည့် ဌာနက Provider သိပြီးသားဟု မယူဆဘဲ အရေးကြီးမှတ်တမ်းများနှင့် သိမ်းထားရမည့် ကာလလိုအပ်ချက်တို့ကို ဖော်ပြရပါတယ်။",
+    "Service consumption does not mean consumers can ignore every requirement, risk or responsibility.",
+    "Service အသုံးပြုခြင်းက Consumer များအား လိုအပ်ချက်၊ Risk နှင့် တာဝန်အားလုံးကို လျစ်လျူရှုနိုင်စေသည် မဟုတ်ပါ။"
+  ],
+  [
+    "1.4.9",
+    "A digital product vendor creates and continually improves digital products and their related offerings. A service provider may depend on these capabilities to enable consumer outcomes. Distinguish responsibility for product evolution from the provider's responsibilities for delivering the agreed service; one organization can perform both roles.",
+    "Digital Product Vendor က Digital Product များနှင့် ဆက်စပ် Offering များကို ဖန်တီးပြီး ဆက်လက်တိုးတက်စေပါတယ်။ Service Provider က Consumer Outcome ရရှိစေရန် အဲဒီစွမ်းဆောင်နိုင်မှုများကို မှီခိုအသုံးပြုနိုင်ပါတယ်။ Product ကို ဆင့်ကဲတိုးတက်စေသည့် တာဝန်နှင့် သဘောတူထားသော Service ပေးအပ်ရမည့် Provider တာဝန်ကို ခွဲပါ။ အဖွဲ့အစည်းတစ်ခုက Role နှစ်မျိုးလုံး ထမ်းဆောင်နိုင်ပါတယ်။",
+    "A software vendor improves the identity platform; a service provider evaluates the release and arranges safe adoption for employees.",
+    "Software Vendor က Identity Platform ကို တိုးတက်စေပါတယ်။ Service Provider က Release ကို အကဲဖြတ်ပြီး ဝန်ထမ်းများအတွက် အန္တရာယ်ကင်းကင်း အသုံးချနိုင်ရန် စီစဉ်ပါတယ်။",
+    "A vendor's product roadmap does not automatically replace the service provider's consumer commitments.",
+    "Vendor ရဲ့ Product Roadmap က Service Provider နှင့် Consumer ကြား သဘောတူတာဝန်များကို အလိုအလျောက် အစားမထိုးပါ။"
+  ],
+  [
+    "1.4.10",
+    "Choose relationship depth based on consumer needs, risks, mutual dependence and the value of coordinating decisions. Standardized terms may be sufficient for straightforward use; shared improvement may need cooperative arrangements; strategic co-development may justify collaboration. Revisit depth as circumstances change.",
+    "Relationship Depth ကို Consumer လိုအပ်ချက်၊ Risk၊ တစ်ဖက်နှင့်တစ်ဖက် မှီခိုမှုနှင့် ဆုံးဖြတ်ချက်များ ပူးတွဲညှိနှိုင်းခြင်းမှရမည့် Value ပေါ်မူတည်၍ ရွေးပါ။ ရိုးရှင်းသော အသုံးပြုမှုအတွက် Standard Terms လုံလောက်နိုင်ပါတယ်။ ပူးတွဲ Improvement အတွက် Cooperative Arrangement လိုနိုင်ပြီး မဟာဗျူဟာအရ အတူဖွံ့ဖြိုးမှုမှာ Collaborative Relationship သင့်တော်နိုင်ပါတယ်။ အခြေအနေပြောင်းလာလျှင် Relationship Depth ကို ပြန်သုံးသပ်ပါ။",
+    "A standard software subscription can stay basic until major integrations require shared improvements; joint product planning might later justify a collaborative arrangement.",
+    "ပုံမှန် Software Subscription က အရေးပါသော Integration များအတွက် ပူးတွဲ Improvement မလိုမချင်း Basic အဆင့်မှာ ရှိနိုင်ပါတယ်။ နောက်ပိုင်း Product Planning ပူးတွဲလုပ်ဖို့ လိုလာပါက Collaborative Arrangement ကို ရွေးနိုင်ပါတယ်။",
+    "A high-priced contract alone is not evidence of a collaborative relationship.",
+    "ဈေးကြီးသော Contract တစ်ခုတည်းက Collaborative Relationship ဖြစ်ကြောင်း အထောက်အထား မဟုတ်ပါ။"
+  ],
+  [
+    "1.4.11",
+    "Apply all four lenses to a proposed service. Utility asks whether necessary functions exist; warranty asks whether agreed conditions are dependable; user experience examines functional and emotional interactions; sustainability examines lasting environmental, social and economic impacts. Trade-offs should be explicitly discussed rather than hidden behind technical success.",
+    "အဆိုပြု Service တစ်ခုကို ရှုထောင့်လေးမျိုးစလုံးဖြင့် ကြည့်ပါ။ Utility က လိုအပ်သည့် Function ရှိမရှိ၊ Warranty က သဘောတူထားသော အခြေအနေများတွင် ယုံကြည်စိတ်ချရမှု ရှိမရှိ၊ User Experience က အသုံးပြုပုံနှင့် စိတ်ခံစားမှုဆိုင်ရာ ကြုံတွေ့မှုများ၊ Sustainability က ပတ်ဝန်းကျင်၊ လူမှုရေးနှင့် စီးပွားရေးအပေါ် ရေရှည်သက်ရောက်မှုကို သုံးသပ်ပါတယ်။ နည်းပညာအရ အောင်မြင်မှုနောက်မှာ အပြန်အလှန် အလျှော့အတင်းလုပ်ရမည့် အချက်တွေကို ဖုံးကွယ်မထားဘဲ ရှင်းလင်းဆွေးနွေးပါ။",
+    "For remote work, assess needed collaboration features, reliable and secure access, how easily staff use them, and long-term resource use and operating affordability.",
+    "Remote Work အတွက် လိုအပ်သော Collaboration Feature များ၊ ယုံကြည်စိတ်ချရပြီး လုံခြုံသော Access၊ ဝန်ထမ်းများ အသုံးပြုရလွယ်ကူမှုနှင့် ရေရှည် Resource အသုံးပြုမှု၊ လည်ပတ်စရိတ် ခံနိုင်မှုတို့ကို အကဲဖြတ်ပါ။",
+    "A service can meet utility and warranty yet still fail to satisfy user experience or sustainability needs.",
+    "Utility နှင့် Warranty ပြည့်မီသော Service တစ်ခုတောင် User Experience သို့မဟုတ် Sustainability လိုအပ်ချက်များ မပြည့်မီဘဲ ရှိနိုင်ပါတယ်။"
+  ],
+  [
+    "2.1.1",
+    "The four dimensions are complementary lenses for examining a product or service: organizations and people; partners and suppliers; information and technology; value streams and processes. Each lens reveals different constraints and opportunities; decisions should consider them together.",
+    "Four dimensions သည် Product သို့မဟုတ် Service တစ်ခုကို ရှုထောင့်အမျိုးမျိုးမှ ဆန်းစစ်ရန် ဖြစ်သည်။ Organizations and people၊ Partners and suppliers၊ Information and technology၊ Value streams and processes ဟူသော လေးမျိုးကို အတူစဉ်းစားမှ အားနည်းချက်နှင့် အခွင့်အလမ်းကို ပြည့်စုံစွာ မြင်နိုင်မည်။",
+    "For a branch connectivity service, assess technician skills and authority, telecom contracts, network equipment and configuration data, and the incident-to-restoration workflow.",
+    "ရုံးခွဲကွန်ရက်ဝန်ဆောင်မှုအတွက် နည်းပညာရှင်၏ ကျွမ်းကျင်မှုနှင့် လုပ်ပိုင်ခွင့်၊ ဆက်သွယ်ရေးကုမ္ပဏီနှင့် စာချုပ်၊ ကွန်ရက်စက်ပစ္စည်းနှင့် Configuration Data၊ ပြတ်တောက်မှုမှ ပြန်လည်အသုံးပြုနိုင်သည်အထိ လုပ်ငန်းစဉ်တို့ကို ဆန်းစစ်ပါ။",
+    "The dimensions are not four sequential lifecycle stages or four departments; all can influence every activity.",
+    "Dimensions လေးမျိုးသည် Lifecycle အဆင့်လေးဆင့် သို့မဟုတ် ဌာနလေးခု မဟုတ်ပါ။ လုပ်ငန်းဆောင်ရွက်ချက်တိုင်းကို သက်ရောက်နိုင်သည်။"
+  ],
+  [
+    "2.1.2",
+    "Identify the primary evidence in a scenario rather than matching isolated keywords. Accountability, skills and safe culture point to organizations and people; external arrangements to partners and suppliers; data and tools to information and technology; queues, handoffs and work design to value streams and processes. One scenario may involve several lenses.",
+    "Scenario မှာ စကားလုံးတစ်လုံးကိုသာ ကြည့်မည့်အစား အဓိက အထောက်အထားကို ခွဲခြားပါ။ တာဝန်ခံမှု၊ ကျွမ်းကျင်မှုနှင့် လုံခြုံစိတ်ချစွာ ပြောဆိုနိုင်သည့် ယဉ်ကျေးမှုက Organizations and people၊ ပြင်ပအဖွဲ့များနှင့် သဘောတူညီမှုက Partners and suppliers၊ Data နှင့် Tools က Information and technology၊ စောင့်ဆိုင်းမှုနှင့် အလုပ်လွှဲပြောင်းပုံက Value streams and processes နှင့် သက်ဆိုင်သည်။",
+    "An engineer notices recurring VPN failures but hesitates to raise them because blame follows incident reports. Start with organizations and people, while also reviewing monitoring and supplier escalation.",
+    "VPN မကြာခဏပြတ်သည်ကို Engineer သိသော်လည်း အပြစ်တင်ခံရမည်စိုး၍ မတင်ပြရဲပါက Organizations and people ကို အဓိကကြည့်ပါ။ Monitoring နှင့် Supplier ထံ ပြဿနာတင်ပြပုံကိုလည်း ဆက်စစ်ပါ။",
+    "The presence of a network tool does not automatically make every issue an information-and-technology issue.",
+    "Network Tool ပါဝင်သည်ဆိုရုံဖြင့် ပြဿနာတိုင်းကို Information and technology ဟု မသတ်မှတ်သင့်ပါ။"
+  ],
+  [
+    "2.1.3",
+    "A local improvement may transfer cost or delay elsewhere. Examine how a decision changes skills, responsibilities, external dependencies, information quality, and end-to-end work before judging overall value. Optimize interactions, not individual measures in isolation.",
+    "နေရာတစ်ခုတွင် တိုးတက်သွားသည့် အလုပ်က အခြားနေရာ၏ ကုန်ကျစရိတ် သို့မဟုတ် စောင့်ဆိုင်းချိန်ကို တိုးစေနိုင်သည်။ ဆုံးဖြတ်ချက်က ကျွမ်းကျင်မှု၊ တာဝန်၊ Supplier မှီခိုမှု၊ Data အရည်အသွေးနှင့် အစအဆုံး လုပ်ငန်းစီးဆင်းပုံတို့ကို မည်သို့ပြောင်းမည်ကို စစ်ပြီးမှ တန်ဖိုးကို ဆုံးဖြတ်ပါ။",
+    "A ticket portal replacement cuts form-entry time, but supplier tickets still require manual rekeying and analysts have no new training. Pilot the integrated workflow and compare restoration time and user effort before rollout.",
+    "Ticket Portal အသစ်က Form ဖြည့်ချိန် လျော့ပေးသော်လည်း Supplier Ticket ကို လက်ဖြင့် ပြန်ဖြည့်ရပြီး Analyst များကို သင်ကြားမထားပါက အစအဆုံး Workflow ကို စမ်းသပ်ပါ။ ဖြေရှင်းချိန်နှင့် User အားထုတ်မှုကို တိုင်းပြီးမှ ဖြန့်ချိပါ။",
+    "Buying faster technology is not proof that the whole service improved; check consequences across all four dimensions.",
+    "နည်းပညာ ပိုမြန်သည်ဆိုရုံဖြင့် Service တစ်ခုလုံး တိုးတက်သည်ဟု မဆိုနိုင်ပါ။ Dimensions လေးမျိုးအပေါ် သက်ရောက်မှု စစ်ရမည်။"
+  ],
+  [
+    "2.2.1",
+    "PESTLE is a way to scan external political, economic, social, technological, legal and environmental conditions. These influences may change service demand, feasibility, risks or constraints; consider how they affect each of the four dimensions.",
+    "PESTLE သည် ပြင်ပနိုင်ငံရေး၊ စီးပွားရေး၊ လူမှုရေး၊ နည်းပညာ၊ ဥပဒေနှင့် ပတ်ဝန်းကျင်ဆိုင်ရာ အခြေအနေများကို ခြုံငုံဆန်းစစ်ရန် အသုံးပြုသည်။ ၎င်းတို့က Service လိုအပ်ချက်၊ လုပ်ဆောင်နိုင်ခြေ၊ Risk နှင့် ကန့်သတ်ချက်တို့ကို ပြောင်းလဲစေနိုင်၍ Dimensions လေးမျိုးတွင် သက်ရောက်ပုံကို စဉ်းစားပါ။",
+    "Before hosting a citizen portal, review budget inflation, accessibility expectations, new platform capabilities, data-protection requirements and power resilience.",
+    "အများပြည်သူသုံး Portal မတည်ဆောက်မီ ဈေးနှုန်းမြင့်တက်မှု၊ လူတိုင်း အသုံးပြုနိုင်ရန် လိုအပ်ချက်၊ Platform စွမ်းရည်အသစ်၊ Data ကာကွယ်ရေး သတ်မှတ်ချက်နှင့် လျှပ်စစ်ပြတ်တောက်မှုအန္တရာယ်ကို စစ်ပါ။",
+    "PESTLE is not an additional ITIL dimension or a substitute for internal capability assessment.",
+    "PESTLE သည် ITIL Dimension အသစ်တစ်မျိုး မဟုတ်သလို အဖွဲ့အစည်းအတွင်း စွမ်းဆောင်ရည် ဆန်းစစ်မှုကို အစားမထိုးပါ။"
+  ],
+  [
+    "2.2.2",
+    "Use a single service as the unit of analysis. Ask who performs and owns work, which internal/external arrangements are needed, what information and technology support it, and how demand moves through actual activities to outcomes. Revisit these answers when external conditions change.",
+    "Service တစ်ခုတည်းကို အခြေခံ၍ မည်သူ လုပ်ကိုင်တာဝန်ယူသလဲ၊ မည်သည့် အတွင်း/ပြင်ပ သဘောတူညီမှုလိုသလဲ၊ မည်သည့် Data/Technology က ပံ့ပိုးသလဲ၊ လိုအပ်ချက်မှ ရလဒ်အထိ အလုပ် အမှန်တကယ် မည်သို့စီးဆင်းသလဲ စစ်ပါ။ ပြင်ပအခြေအနေ ပြောင်းလျှင် ပြန်လည်သုံးသပ်ပါ။",
+    "For secure account onboarding, assign HR and IT ownership, agree identity-provider support, protect directory data and access logs, and map approvals through usable account delivery. Review each lens when privacy rules change.",
+    "Account ဖွင့်ပေးသည့် Service အတွက် HR နှင့် IT တာဝန်ခွဲ၊ Identity Provider ပံ့ပိုးမှုကို သဘောတူ၊ Directory Data နှင့် Access Log ကို ကာကွယ်၊ ခွင့်ပြုချက်မှ Account အသုံးပြုနိုင်သည်အထိ စီးဆင်းပုံကို ရေးဆွဲပါ။ Privacy စည်းမျဉ်း ပြောင်းလဲလျှင် ရှုထောင့်တိုင်း ပြန်စစ်ပါ။",
+    "Four separate checklists are insufficient if they fail to explain how people, suppliers, technology and work influence one another.",
+    "Checklists လေးခု ခွဲရေးရုံ မလုံလောက်ပါ။ လူ၊ Supplier၊ Technology နှင့် Workflow အချင်းချင်း သက်ရောက်ပုံကို ချိတ်ဆက်ကြည့်ရမည်။"
+  ],
+  [
+    "3.1.1",
+    "Recall the eight activity terms exactly: Discover, Design, Acquire, Build, Transition, Operate, Deliver and Support. These labels describe types of work across the product and service lifecycle, not an obligation to complete one activity only once.",
+    "Lifecycle တွင် ပါဝင်သည့် Activity အမည် ရှစ်ခုကို အတိအကျ မှတ်ပါ။ Discover, Design, Acquire, Build, Transition, Operate, Deliver, Support ဖြစ်သည်။ အလုပ်အမျိုးအစားကို ဖော်ပြခြင်းဖြစ်ပြီး တစ်ခုစီကို တစ်ကြိမ်သာ ပြုလုပ်ရမည် မဟုတ်ပါ။",
+    "A new staff portal can involve discovering user needs, designing flows, acquiring hosting, building features, transitioning safely, operating the portal, delivering accounts and supporting incidents.",
+    "ဝန်ထမ်း Portal အသစ်တွင် User လိုအပ်ချက် ရှာဖွေခြင်း၊ Flow ဒီဇိုင်းဆွဲခြင်း၊ Hosting ရယူခြင်း၊ Feature တည်ဆောက်ခြင်း၊ လုံခြုံစွာ ပြောင်းရွှေ့ခြင်း၊ လည်ပတ်ထိန်းသိမ်းခြင်း၊ Account ပေးခြင်းနှင့် Incident ဖြေရှင်းခြင်း ပါဝင်နိုင်သည်။",
+    "Do not substitute earlier-edition activity names, omit Acquire, or treat the list as an inflexible sequence.",
+    "ယခင် Version မှ Activity အမည်များဖြင့် အစားမထိုးပါနှင့်။ Acquire ကို မချန်ဘဲ အစဉ်လိုက် မပြောင်းမလဲ လုပ်ရမည့် စည်းမျဉ်းဟု မယူဆပါနှင့်။"
+  ],
+  [
+    "3.1.2",
+    "The lifecycle concerns the evolving existence of a product or service; value-chain activities categorize the work that enables it. A value stream is the selected end-to-end route for a particular demand or opportunity. Different streams can use the same activity category in different ways.",
+    "Lifecycle သည် Product သို့မဟုတ် Service ၏ တိုးတက်ပြောင်းလဲနေသော သက်တမ်းဖြစ်သည်။ Value chain က ထိုသက်တမ်းကို ပံ့ပိုးသည့် အလုပ်အမျိုးအစားကို ဖော်ပြပြီး Value stream က လိုအပ်ချက် သို့မဟုတ် အခွင့်အလမ်းတစ်ခုမှ ရလဒ်အထိ ရွေးချယ်ထားသော လမ်းကြောင်း ဖြစ်သည်။",
+    "Restoring staff access may use Support, Operate and Deliver; introducing a new access option may combine Discover, Design, Acquire, Build and Transition with later operation and delivery.",
+    "ဝန်ထမ်း Account ပြန်ဝင်နိုင်ရန် Support၊ Operate နှင့် Deliver လိုနိုင်သည်။ Access နည်းလမ်းအသစ် ဖန်တီးရန် Discover၊ Design၊ Acquire၊ Build၊ Transition နှင့် နောက်ဆက်တွဲ လည်ပတ်ပေးအပ်မှုတို့ ပေါင်းစပ်နိုင်သည်။",
+    "The lifecycle is not the same as one value stream; one product or service can have many streams throughout its life.",
+    "Lifecycle နှင့် Value stream တစ်ခုတည်း မတူသည်ကို ခွဲမှတ်ပါ။ Product/Service တစ်ခု၏ သက်တမ်းတစ်လျှောက် Value stream များစွာ ရှိနိုင်သည်။"
+  ],
+  [
+    "3.1.3",
+    "Activities may repeat, run in parallel or be revisited when evidence changes. Decide the next work from the context, risks, dependencies and feedback; this flexibility does not remove readiness checks or other necessary controls.",
+    "အထောက်အထား ပြောင်းလဲလာလျှင် Activity အချို့ကို ပြန်လုပ်နိုင်ပြီး တချို့ကို တစ်ပြိုင်နက် ဆောင်ရွက်နိုင်သည်။ Context၊ Risk၊ မှီခိုမှုနှင့် Feedback အပေါ်မူတည်၍ နောက်အလုပ်ကို ရွေးပါ။ ပြောင်းလွယ်ပြင်လွယ် ဖြစ်သည်ဆို၍ လိုအပ်သော ထိန်းချုပ်မှုများ မပယ်ရပါ။",
+    "When pilot users struggle with a new form, revisit Design and Build while Operate and Support continue for the existing portal. Transition the revision only after suitable checks.",
+    "Pilot User များ Form အသစ်သုံးရ ခက်ပါက Portal အဟောင်းအတွက် Operate နှင့် Support ဆက်လုပ်ရင်း Design နှင့် Build ကို ပြန်လုပ်ပါ။ လိုအပ်သည့် စစ်ဆေးမှုများ ပြီးမှ အသစ်ကို Transition လုပ်ပါ။",
+    "Iteration does not mean random work, uncontrolled release or skipping evidence of readiness.",
+    "Iteration ဆိုသည်မှာ စနစ်မရှိဘဲ လုပ်ခြင်း၊ ထိန်းချုပ်မှုမရှိဘဲ Release လုပ်ခြင်း၊ အဆင်သင့်ဖြစ်ကြောင်း မစစ်ဆေးခြင်း မဟုတ်ပါ။"
+  ],
+  [
+    "3.2.1",
+    "Discover examines current and emerging needs and opportunities, connects them to strategy, and informs product roadmaps and service offerings. It is ongoing, not a single initial requirements exercise.",
+    "Discover သည် လက်ရှိနှင့် အသစ်ပေါ်ပေါက်လာသော လိုအပ်ချက်၊ အခွင့်အလမ်းများကို ရှာဖွေ၍ အဖွဲ့အစည်း၏ Strategy နှင့် တိုက်ဆိုင်စစ်ပြီး Product Roadmap နှင့် Service Offering ဆုံးဖြတ်ချက်များကို အထောက်အပံ့ပေးသည်။ စတင်ချိန်တစ်ကြိမ်သာ လုပ်ခြင်းမဟုတ်ပါ။",
+    "Compare patterns in staff support requests with interviews to decide whether mobile account recovery should move ahead of a cosmetic portal redesign.",
+    "ဝန်ထမ်းအကူအညီတောင်းခံမှု ပုံစံများနှင့် Interview ရလဒ်ကို နှိုင်းယှဉ်၍ Portal အလှဆင်မှုထက် ဖုန်းဖြင့် Account ပြန်ရယူနိုင်ရေးကို ဦးစားပေးသင့်မသင့် ဆုံးဖြတ်ပါ။",
+    "Discover is principally about understanding and prioritizing needs, not writing the final implementation or buying resources.",
+    "Discover ၏ အဓိကမှာ လိုအပ်ချက်နားလည်ပြီး ဦးစားပေးရွေးခြင်းဖြစ်သည်။ နောက်ဆုံးကုဒ်ရေးခြင်း သို့မဟုတ် ပစ္စည်းဝယ်ခြင်း မဟုတ်ပါ။"
+  ],
+  [
+    "3.2.2",
+    "Design turns needs into a coherent plan for functionality, user experience, service interactions and operating arrangements. Specifications and prototypes help evaluate alternatives before committing to a solution.",
+    "Design သည် လိုအပ်ချက်မှ လုပ်ဆောင်ချက်၊ User Experience၊ ဝန်ဆောင်မှု ဆက်ဆံပုံနှင့် လည်ပတ်မည့် စီမံမှုတို့ ပါဝင်သော အစီအစဉ်သို့ ပြောင်းပေးသည်။ Specification နှင့် Prototype များဖြင့် Solution တစ်ခုကို အတည်မပြုမီ ရွေးချယ်စရာများ စမ်းသပ်နိုင်သည်။",
+    "For a password-reset service, prototype the user journey, specify verification rules and recovery support, then observe users completing the task before building the production feature.",
+    "Password Reset Service အတွက် User အသုံးပြုမည့် အဆင့်များကို Prototype လုပ်၊ Identity Verification နှင့် Recovery Support စည်းမျဉ်းသတ်မှတ်၊ Production Feature မတည်ဆောက်မီ User စမ်းသုံးပုံကို ကြည့်ပါ။",
+    "A visually attractive screen alone is not a complete design; reliability, support and operational arrangements also matter.",
+    "မျက်နှာပြင်လှရုံဖြင့် Design ပြည့်စုံပြီ မဟုတ်ပါ။ ယုံကြည်စိတ်ချရမှု၊ Support နှင့် လည်ပတ်စီမံပုံတို့လည်း အရေးကြီးသည်။"
+  ],
+  [
+    "3.2.3",
+    "Acquire obtains and allocates the resources needed for products and services, from internal or external sources. Consider suitability, cost over time, supplier conditions, capacity and sustainability, plus records needed to manage acquired resources.",
+    "Acquire သည် Product/Service အတွက် လိုအပ်သည့် Resource ကို အတွင်း သို့မဟုတ် ပြင်ပမှ ရယူ၍ အသုံးချရန် ခွဲဝေပေးခြင်း ဖြစ်သည်။ သင့်လျော်မှု၊ ရေရှည်ကုန်ကျစရိတ်၊ Supplier စည်းကမ်း၊ Capacity၊ Sustainability နှင့် ရယူထားသည့် Resource ထိန်းသိမ်းရန် မှတ်တမ်းတို့ကို စဉ်းစားပါ။",
+    "Allocate spare internal server capacity or procure suitable external hosting, recording capacity commitments, ownership and supplier responsibilities.",
+    "အတွင်းရှိ Server Capacity ပိုလျှံမှုကို ခွဲဝေပါ သို့မဟုတ် သင့်လျော်သော External Hosting ဝယ်ယူပါ။ Capacity ကတိကဝတ်၊ ပိုင်ဆိုင်မှုနှင့် Supplier တာဝန်များကို မှတ်တမ်းတင်ပါ။",
+    "Acquire includes allocating existing resources, not only procurement; creating and integrating the configured solution is Build.",
+    "Acquire မှာ ဝယ်ယူမှုသာမက ရှိပြီးသား Resource ခွဲဝေမှုလည်း ပါသည်။ Solution တည်ဆောက်ပြီး ပေါင်းစပ်ခြင်းက Build ဖြစ်သည်။"
+  ],
+  [
+    "3.2.4",
+    "Build creates and integrates functional components from approved design inputs. Development, configuration, integration, verification and relevant documentation help establish that the solution can perform as intended.",
+    "Build သည် Design မှ ရရှိသော သတ်မှတ်ချက်အတိုင်း အလုပ်လုပ်နိုင်သော Component များကို ဖန်တီးပေါင်းစပ်သည်။ Development၊ Configuration၊ Integration၊ Verification နှင့် လိုအပ်သည့် Documentation ဖြင့် ရည်မှန်းထားသလို Solution အလုပ်လုပ်နိုင်ကြောင်း စစ်ဆေးသည်။",
+    "Configure directory connectors for a staff application, integrate test accounts and automate checks for permissions, failure handling and functionality.",
+    "ဝန်ထမ်း Application အတွက် Directory Connector Configure လုပ်၊ Test Account များဖြင့် ချိတ်ဆက်ပြီး Permission၊ Error ကိုင်တွယ်ပုံနှင့် လုပ်ဆောင်ချက်တို့ကို အလိုအလျောက် စမ်းစစ်ပါ။",
+    "Build completion is not proof of successful Transition or user access to a live service.",
+    "Build ပြီးစီးခြင်းက Transition အောင်မြင်ပြီ သို့မဟုတ် User အနေနှင့် Live Service သုံးနိုင်ပြီဟု မသက်သေပြပါ။"
+  ],
+  [
+    "3.2.5",
+    "Transition introduces a built or acquired change into an operational setting and makes relevant people, technology and supplier arrangements ready. It can also remove or retire resources and end supplier participation safely where needed.",
+    "Transition သည် တည်ဆောက်ထားသော သို့မဟုတ် ရယူထားသော ပြောင်းလဲမှုကို လည်ပတ်သည့် ပတ်ဝန်းကျင်ထဲ မိတ်ဆက်ပြီး သက်ဆိုင်ရာ လူ၊ Technology နှင့် Supplier စီမံမှုများကို အဆင်သင့်ဖြစ်စေသည်။ လိုအပ်ပါက Resource ရုပ်သိမ်းခြင်းနှင့် Supplier ပါဝင်မှု အဆုံးသတ်ခြင်းကိုလည်း လုံခြုံစွာ ဆောင်ရွက်သည်။",
+    "Before switching a branch to a new ISP, test failover, prepare support ownership and monitoring, schedule a cutover with rollback arrangements, and confirm old circuit retirement separately.",
+    "ရုံးခွဲကို ISP အသစ်သို့ မပြောင်းမီ Failover စမ်း၊ Support တာဝန်ရှင်နှင့် Monitoring ပြင်၊ Rollback အစီအစဉ်ပါ Cutover သတ်မှတ်ပြီး Circuit အဟောင်း ရုပ်သိမ်းမှုကို သီးခြား အတည်ပြုပါ။",
+    "Transition is wider than installing software; readiness, recovery and supplier handover may be part of it.",
+    "Transition သည် Software ထည့်ခြင်းထက် ပိုကျယ်ပြန့်သည်။ Readiness၊ Recovery နှင့် Supplier လွှဲပြောင်းမှုလည်း ပါဝင်နိုင်သည်။"
+  ],
+  [
+    "3.2.6",
+    "Operate maintains live capability so products and services remain reliable, secure and performant within applicable constraints. Routine maintenance, monitoring, backup and capacity work are typical contributions, even when consumers never see them.",
+    "Operate သည် Product/Service ကို သတ်မှတ်ချက်အတွင်း ယုံကြည်စိတ်ချရ၊ လုံခြုံပြီး စွမ်းဆောင်ရည်ကောင်းစွာ ဆက်လက် လည်ပတ်နိုင်ရန် ထိန်းသိမ်းသည်။ Routine Maintenance၊ Monitoring၊ Backup၊ Capacity ဆောင်ရွက်မှုတို့ကို Consumer မမြင်ရသော်လည်း လိုအပ်သည်။",
+    "Maintain the virtual-server environment: monitor capacity and availability, apply scheduled maintenance, test recovery and record compliance evidence.",
+    "Virtual Server Environment တွင် Capacity နှင့် Availability ကြည့်၊ သတ်မှတ်ချိန် Maintenance လုပ်၊ Recovery စမ်းသပ်ကာ Compliance အထောက်အထား မှတ်တမ်းတင်ပါ။",
+    "Operate is not the same as fulfilling a user's specific routine request; the latter often belongs to Deliver.",
+    "Operate နှင့် User ၏ သတ်မှတ်ပြီး Routine Request ဖြည့်ဆည်းမှု မတူပါ။ ဒုတိယအလုပ်က Deliver နှင့် ပိုသက်ဆိုင်သည်။"
+  ],
+  [
+    "3.2.7",
+    "Deliver provides agreed service outputs or access to consumers and fulfills routine requests under established arrangements. Assess quality and consumer feedback, not merely the volume of completed transactions.",
+    "Deliver သည် သဘောတူထားသော ဝန်ဆောင်မှု Output သို့မဟုတ် Access ကို Consumer ထံ ပေးအပ်ပြီး ပုံမှန် Request များကို သတ်မှတ်ထားသည့် နည်းလမ်းအတိုင်း ဖြည့်ဆည်းသည်။ ပြီးစီးမှု အရေအတွက်သာမက အရည်အသွေးနှင့် Consumer Feedback ကိုလည်း အကဲဖြတ်ပါ။",
+    "Fulfill an authorized new-hire account request, provide access instructions, verify the employee can use the service, and track fulfillment time.",
+    "ဝန်ထမ်းအသစ်အတွက် ခွင့်ပြုထားသော Account Request ဖြည့်ဆည်း၊ ဝင်ရောက်အသုံးပြုနည်း ပေး၊ ဝန်ထမ်း သုံးနိုင်ကြောင်း စစ်ပြီး Request ပြီးစီးချိန်ကို တိုင်းပါ။",
+    "Not every ticket is Support: a pre-agreed access request is usually Deliver, unlike an unplanned loss of service.",
+    "Ticket တိုင်း Support မဟုတ်ပါ။ ကြိုတင်သတ်မှတ်ထားသော Access Request က ပုံမှန်အားဖြင့် Deliver ဖြစ်ပြီး မမျှော်လင့်ထားသော Service ပျက်ယွင်းမှုနှင့် ကွာသည်။"
+  ],
+  [
+    "3.2.8",
+    "Support helps recover from disruptions and resolve incidents so users regain normal service; it can include disaster recovery and follow-up investigation. Effective restoration and communication matter, not just closing a ticket.",
+    "Support သည် ဝန်ဆောင်မှု ပြတ်တောက်ခြင်းနှင့် Incident များကို ဖြေရှင်း၍ User များ ပုံမှန်ပြန်အသုံးပြုနိုင်စေသည်။ Disaster Recovery နှင့် နောက်ဆက်တွဲ ဆန်းစစ်မှုတို့လည်း ပါနိုင်သည်။ Ticket ပိတ်ရုံမက Service ပြန်ရခြင်းနှင့် ဆက်သွယ်အသိပေးမှု အရေးကြီးသည်။",
+    "An unexpected branch VPN outage is triaged, a safe fallback is enabled, affected staff are informed, service recovery is verified and evidence is retained for recurring-issue investigation.",
+    "ရုံးခွဲ VPN မမျှော်လင့်ဘဲ ပြတ်သွားလျှင် ပြဿနာဦးစားပေးဆန်းစစ်၊ လုံခြုံသည့် အစားထိုးနည်း အသုံးပြု၊ ထိခိုက်သူများကို အသိပေး၊ Service ပြန်ရသည်ကို စစ်ပြီး ထပ်တလဲလဲ ဖြစ်ရသည့် အကြောင်းရင်းအတွက် အထောက်အထားသိမ်းပါ။",
+    "Restoring service can happen before the underlying problem is fully analyzed; do not delay necessary restoration solely to determine root cause.",
+    "အခြေခံ Problem အကြောင်းရင်း အပြည့်အစုံ မသိသေးခင် Service ပြန်ပေးနိုင်သည်။ အကြောင်းရင်း ရှာဖွေရုံအတွက် လိုအပ်သည့် Recovery ကို မနှောင့်နှေးစေပါနှင့်။"
+  ],
   [
     "4.1.1",
     "The value system connects five complementary components. Principles inform choices, governance determines and oversees direction, the value chain organizes categories of work, practices supply usable capabilities, and improvement adapts the whole system. Demand and opportunity enter the model; stakeholder value is the intended result. An organization may structure work differently without changing this conceptual distinction.",
@@ -306,5 +702,158 @@ window.NOTEBOOK_DEEP_LESSONS = [
     "Support Agent များ Account အကြောင်း ရှုပ်ထွေးမှု ထပ်ဖြစ်တာတွေ့၍ ပိုရှင်းသော Guide အကြံပြု၊ အုပ်စုငယ်နဲ့စမ်းပြီး သင်ယူချက်မျှဝေပါ။",
     "Continual improvement is not the sole responsibility of a central improvement department.",
     "Continual Improvement က ဗဟို Improvement Department တစ်ခုတည်း၏ တာဝန် မဟုတ်ပါ။"
+  ],
+  [
+    "5.1.1",
+    "A value stream describes the end-to-end work that turns a demand or opportunity into an outcome. Core streams directly contribute to intended consumer value; enabling streams provide capabilities needed by other streams. Both matter to the organization's purpose.",
+    "Value stream သည် Demand သို့မဟုတ် Opportunity မှ ရလဒ်အထိ အစအဆုံး လုပ်ဆောင်မှုများကို ဆိုလိုသည်။ Core stream သည် Consumer မျှော်မှန်းသည့် တန်ဖိုးကို တိုက်ရိုက် ဖန်တီးပေးပြီး Enabling stream သည် အခြား Stream များ လည်ပတ်နိုင်ရန် စွမ်းဆောင်ရည် ပံ့ပိုးပေးသည်။ နှစ်မျိုးလုံး အဖွဲ့အစည်း၏ ရည်ရွယ်ချက်အတွက် အရေးကြီးသည်။",
+    "In a managed connectivity service, connecting a customer's branch can be a core stream, while maintaining the provider's internal purchasing capability supports it.",
+    "Managed Connectivity Service တွင် Customer ရုံးခွဲကို ကွန်ရက်ချိတ်ပေးခြင်းက Core stream ဖြစ်နိုင်ပြီး Provider အတွင်း ဝယ်ယူရေးစနစ် လည်ပတ်နိုင်မှုက ပံ့ပိုးပေးသည်။",
+    "Enabling does not mean unimportant, and classification depends on purpose rather than whether work is performed by IT.",
+    "Enabling ဆိုသည်မှာ တန်ဖိုးနည်းသည်ဟု မဆိုလိုပါ။ IT ဌာနက လုပ်သလားထက် အဖွဲ့အစည်း ရည်ရွယ်ချက်အပေါ် မူတည်၍ ခွဲခြားရသည်။"
+  ],
+  [
+    "5.1.2",
+    "Value stream mapping makes actual or proposed flow visible so participants can see steps, delays, dependencies and outcomes. Value stream management uses that understanding to coordinate and continually improve work, with ownership, measurement and adaptation over time.",
+    "Value stream mapping သည် အမှန်တကယ် သို့မဟုတ် ရည်မှန်းထားသည့် အလုပ်စီးဆင်းပုံကို မြင်နိုင်စေ၍ အဆင့်၊ စောင့်ဆိုင်းမှု၊ မှီခိုမှုနှင့် ရလဒ်ကို နားလည်စေသည်။ Value stream management က ထိုနားလည်မှုကို အသုံးပြုပြီး တာဝန်ရှင်၊ တိုင်းတာမှုနှင့် အခြေအနေလိုက် ပြုပြင်မှုတို့ဖြင့် အလုပ်ကို ဆက်လက် စီမံတိုးတက်စေသည်။",
+    "Map password-recovery steps and queues, then assign a cross-team owner to monitor recovery time and test improvements monthly.",
+    "Password ပြန်ရယူသည့် အဆင့်နှင့် စောင့်ဆိုင်းနေသော အလုပ်များကို Map ရေး၊ ဌာနများကြား တာဝန်ယူသူ သတ်မှတ်၊ Recovery Time တိုင်းပြီး ပြောင်းလဲမှုများကို လစဉ် စမ်းသပ်ပါ။",
+    "A diagram is not the management activity itself; it can become obsolete unless teams continually review actual flow.",
+    "Diagram သည် Management ကိုယ်တိုင် မဟုတ်ပါ။ အမှန်တကယ် လုပ်ငန်းစီးဆင်းပုံကို အဖွဲ့များ ဆက်လက် မသုံးသပ်လျှင် Diagram ဟောင်းသွားနိုင်သည်။"
+  ],
+  [
+    "5.1.3",
+    "Complexity thinking helps select a response that fits the degree of uncertainty. Stable, ordered work can use repeatable or expert-informed approaches; complex situations benefit from bounded experiments and feedback; chaotic situations need stabilization before systematic investigation; confusion needs clarification.",
+    "Complexity thinking သည် မသေချာမှုအဆင့်အလိုက် သင့်လျော်သော ဖြေရှင်းနည်း ရွေးရန် ကူညီသည်။ တည်ငြိမ်သော အလုပ်တွင် ထပ်လုပ်နိုင်သည့် နည်းလမ်း သို့မဟုတ် ကျွမ်းကျင်သူအမြင် အသုံးပြုနိုင်၊ ရှုပ်ထွေးမှုတွင် အကန့်အသတ်ဖြင့် စမ်းသပ်ပြီး Feedback ယူနိုင်၊ ထိန်းမနိုင်သေးသည့် အရေးပေါ်အခြေအနေကို အရင်တည်ငြိမ်စေ၊ မရှင်းလင်းမှုကို အရင်ရှင်းရန် လိုသည်။",
+    "A known access request follows a repeatable workflow; an unexplained pattern of intermittent failures may require small controlled changes and observation; a major outage requires safe stabilization first.",
+    "သတ်မှတ်ပြီး Access Request ကို ပုံမှန် Workflow အတိုင်း လုပ်၊ အကြောင်းရင်းမရှင်းဘဲ ပြတ်တောင်းပြတ်တောင်း ဖြစ်သည့် ပြဿနာကို အကန့်အသတ်ဖြင့် ပြောင်းလဲစမ်းပြီး စောင့်ကြည့်၊ ပြတ်တောက်မှုကြီးကို အရင် လုံခြုံစွာ တည်ငြိမ်အောင် လုပ်ပါ။",
+    "Complexity thinking does not imply all work needs experimentation or that established controls should be abandoned.",
+    "အလုပ်တိုင်းကို စမ်းသပ်နေရမည် သို့မဟုတ် ရှိပြီးသား ထိန်းချုပ်မှုများကို စွန့်လွှတ်ရမည်ဟု Complexity thinking မဆိုလိုပါ။"
+  ],
+  [
+    "5.1.4",
+    "Classify a stream by how its outcome relates to the organization's purpose and intended consumers. Work directly yielding the intended consumer outcome is core; work furnishing a capability used by other streams is enabling. The same activity may be classified differently in another business context.",
+    "Stream အမျိုးအစားကို ၎င်း၏ရလဒ်က အဖွဲ့အစည်း ရည်ရွယ်ချက်နှင့် ရည်ရွယ်ထားသော Consumer တို့ကို မည်သို့ အထောက်အကူပြုသလဲဖြင့် ခွဲပါ။ Consumer ရလဒ်ကို တိုက်ရိုက်ပေးလျှင် Core၊ အခြား Stream အတွက် စွမ်းဆောင်ရည် ပံ့ပိုးလျှင် Enabling ဖြစ်သည်။ Business Context ပြောင်းပါက တူညီသည့် အလုပ်ကို မတူညီစွာ ခွဲနိုင်သည်။",
+    "Internal procurement enables a school district's education delivery, but purchasing on customers' behalf can be core for a procurement service provider.",
+    "ကျောင်းခရိုင်၏ အတွင်းဝယ်ယူရေးက ပညာရေးပေးအပ်မှုကို ပံ့ပိုးသည်။ သို့သော် Customer ကိုယ်စား ပစ္စည်းဝယ်ပေးသည့် ဝန်ဆောင်မှုကုမ္ပဏီအတွက် ဝယ်ယူရေးက Core ဖြစ်နိုင်သည်။",
+    "Do not classify streams as core or enabling solely from their department, the presence of technology, or the cost of the work.",
+    "ဌာနအမည်၊ Technology ပါဝင်မှု သို့မဟုတ် ကုန်ကျစရိတ်အပေါ်သာ မူတည်၍ Core/Enabling မခွဲပါနှင့်။"
+  ],
+  [
+    "5.2.1",
+    "Choose workflow controls proportionate to uncertainty and impact. Repeatable cases can use standard steps, ambiguous cases need clarification or expert analysis, complex cases may benefit from safe experiments, and urgent uncontrolled disruption needs stabilization. Revise the workflow from evidence while retaining needed accountability.",
+    "မသေချာမှုနှင့် ထိခိုက်မှုအလိုက် Workflow ထိန်းချုပ်မှု ရွေးပါ။ သိပြီးသားအမှုကို Standard Steps၊ မရှင်းသေးသည့် အမှုကို ထပ်မံရှင်းလင်းမှု သို့မဟုတ် ကျွမ်းကျင်သူ သုံးသပ်မှု၊ ရှုပ်ထွေးသည့် အမှုကို လုံခြုံစွာ စမ်းသပ်မှု၊ မထိန်းနိုင်သေးသော အရေးပေါ် ပြတ်တောက်မှုကို တည်ငြိမ်အောင်လုပ်မှုတို့ သုံးပါ။ အထောက်အထားဖြင့် ပြောင်းလဲသော်လည်း လိုအပ်သော တာဝန်ခံမှု ထိန်းထားပါ။",
+    "Use the established recovery checklist for a known failed service, but when a new integration exhibits unexplained failures, isolate a small reversible test with monitoring and review before wider use.",
+    "သိထားပြီး Service ပျက်ကွက်မှုတွင် Recovery Checklist သုံးပါ။ Integration အသစ်၌ အကြောင်းရင်းမရှင်းသော Failure ဖြစ်ပါက ပြန်ပြင်နိုင်သည့် စမ်းသပ်မှုငယ်တစ်ခု သီးသန့်လုပ်၊ စောင့်ကြည့်သုံးသပ်ပြီးမှ ပိုကျယ်ပြန့်စွာ အသုံးချပါ။",
+    "Standardizing every situation is not the same as responsible management; nor does adaptability authorize uncontrolled production changes.",
+    "အခြေအနေတိုင်းကို Standard သတ်မှတ်ခြင်းက တာဝန်ယူစီမံခြင်းနှင့် မတူပါ။ Adaptability ရှိခြင်းက Production တွင် ထိန်းချုပ်မှုမရှိဘဲ ပြောင်းခွင့်ပေးခြင်းလည်း မဟုတ်ပါ။"
+  ],
+  [
+    "5.3.1",
+    "Begin mapping with a clear stream boundary and outcome, then document actual steps and evidence with participants. Identify waiting, rework and dependencies, envision a better flow and test prioritized changes. Continue measuring the end-to-end outcome after improvement.",
+    "Stream စမှတ်၊ ဆုံးမှတ်နှင့် ရလဒ်ကို ရှင်းလင်းသတ်မှတ်ပြီး လက်တွေ့ပါဝင်သူများနှင့် အတူ အမှန်တကယ် ဆောင်ရွက်ပုံကို မှတ်တမ်းရေးပါ။ စောင့်ဆိုင်းမှု၊ ပြန်လုပ်ရမှုနှင့် မှီခိုမှုကို ရှာ၊ ပိုကောင်းသော Flow ရည်မှန်း၊ ဦးစားပေး ပြောင်းလဲမှုကို စမ်းသပ်ပြီး အစအဆုံး ရလဒ်ကို ဆက်တိုင်းပါ။",
+    "For account onboarding, map the request, verification, approval, provisioning and confirmation steps. Find where requests wait and test one approved simplification while monitoring user readiness and security.",
+    "Account Onboarding အတွက် Request၊ Verification၊ Approval၊ Account ဖွင့်ပေးမှုနှင့် အတည်ပြုမှုကို Map ရေးပါ။ စောင့်ဆိုင်းရသည့် နေရာကို ရှာပြီး User အဆင်သင့်ဖြစ်မှုနှင့် Security တိုင်းတာလျက် ခွင့်ပြုထားသော ရိုးရှင်းမှုတစ်ခု စမ်းပါ။",
+    "A future-state map is a hypothesis to validate, not proof that the desired improvement has already occurred.",
+    "Future-state Map သည် စမ်းသပ်အတည်ပြုရမည့် ရည်မှန်းပုံဖြစ်သည်။ တိုးတက်မှု အမှန်တကယ် ဖြစ်ပြီးကြောင်း သက်သေ မဟုတ်ပါ။"
+  ],
+  [
+    "5.3.2",
+    "Mapping gives participants a shared model of work; management translates the model into decisions. Stream owners and contributors compare outcomes and constraints, coordinate improvements across team boundaries, update maps when the work changes and stop improvements that shift harm elsewhere.",
+    "Mapping က ပါဝင်သူများ အလုပ်ကို တူညီစွာ နားလည်ရန် Model တစ်ခု ပေးသည်။ Management က ထို Model ကို လက်တွေ့ ဆုံးဖြတ်ချက်အဖြစ် ပြောင်းသည်။ Stream တာဝန်ရှင်နှင့် ပါဝင်သူများက ရလဒ်နှင့် ကန့်သတ်ချက်တို့ နှိုင်းယှဉ်၊ အဖွဲ့များကြား တိုးတက်မှု ညှိနှိုင်း၊ အလုပ်ပြောင်းလဲလျှင် Map ပြင်၊ အခြားနေရာကို ထိခိုက်စေသည့် ပြောင်းလဲမှုကို ရပ်တန့်သည်။",
+    "An IT support map exposes approval delays. Rather than optimizing only the help desk's handle time, managers agree an approval target, measure whole restoration time and revise the process using real outcomes.",
+    "IT Support Map မှ Approval စောင့်ဆိုင်းမှု ပေါ်လာပါက Help Desk လက်ခံကိုင်တွယ်ချိန်သာ မလျှော့ဘဲ Manager များက Approval Target သဘောတူ၊ Service ပြန်ရရန် စုစုပေါင်းအချိန် တိုင်းပြီး ရလဒ်အတိုင်း Process ပြင်ပါ။",
+    "Value stream management is not merely maintaining a drawing or hitting one team's activity target.",
+    "Value stream management သည် Diagram ကို မွမ်းမံရုံ သို့မဟုတ် အဖွဲ့တစ်ခု၏ Activity Target ပြည့်မီရုံ မဟုတ်ပါ။"
+  ],
+  [
+    "5.3.3",
+    "A useful map connects trigger, intended outcome, actors, steps, input/output flows, decisions, controls, handoffs, waiting, processing and rework. Include enough actual evidence to understand delay and risk, rather than documenting every technical detail unnecessarily.",
+    "အသုံးဝင်သော Map တွင် Trigger၊ ရည်ရွယ်ရလဒ်၊ ပါဝင်သူများ၊ အဆင့်များ၊ Input/Output စီးဆင်းပုံ၊ ဆုံးဖြတ်ချက်နှင့် ထိန်းချုပ်မှု၊ အလုပ်လွှဲပြောင်းပုံ၊ စောင့်ချိန်၊ လုပ်ဆောင်ချိန်နှင့် ပြန်လုပ်ရမှုတို့ ချိတ်ဆက်ပါဝင်သည်။ မလိုအပ်သော နည်းပညာအသေးစိတ်တိုင်း မထည့်ဘဲ နှောင့်နှေးမှုနှင့် Risk နားလည်ရန် လက်တွေ့အထောက်အထား လုံလောက်စွာ ထည့်ပါ။",
+    "A new account waits ten hours for approval but provisioning takes five minutes. Show both waiting and processing time, the approval owner, and the confirmation that access works.",
+    "Account အသစ်ဖွင့်ရန် Approval ဆယ်နာရီ စောင့်ရပြီး တကယ်ဖွင့်ချိန် ငါးမိနစ်သာ ဆိုပါစို့။ စောင့်ချိန်နှင့် လုပ်ဆောင်ချိန်ကို သီးခြားပြ၊ Approval တာဝန်ခံနှင့် Access အလုပ်လုပ်ကြောင်း အတည်ပြုမှု ထည့်ပါ။",
+    "A procedure that lists only ideal steps and omits queues, handoffs and rework may hide the largest improvement opportunity.",
+    "စံပြအဆင့်များသာ ပါပြီး စောင့်ဆိုင်းမှု၊ လွှဲပြောင်းမှုနှင့် ပြန်လုပ်ရမှု မပါသော Procedure က အရေးကြီးဆုံး တိုးတက်စရာကို ဖုံးကွယ်နိုင်သည်။"
+  ],
+  [
+    "6.1.1",
+    "AI can assist tasks involving patterns, inference and action; generative AI creates content, while agentic AI can coordinate or execute authorized tasks toward a goal. AI maturity concerns how prepared and effective an organization is in adopting and governing AI, not one model's capability labels.",
+    "AI သည် Pattern ရှာဖွေခြင်း၊ ဆင်ခြင်သုံးသပ်ခြင်းနှင့် Action လုပ်ခြင်းတို့ကို ကူညီနိုင်သည်။ Generative AI က Content အသစ် ဖန်တီးပြီး Agentic AI က သတ်မှတ်ရည်မှန်းချက်အတွက် ခွင့်ပြုထားသည့် Task များ ညှိနှိုင်း သို့မဟုတ် ဆောင်ရွက်နိုင်သည်။ AI maturity သည် အဖွဲ့အစည်း၏ AI အသုံးချရန် ပြင်ဆင်ထားမှု၊ ထိရောက်မှုနှင့် ကြီးကြပ်နိုင်မှုကို ကြည့်ခြင်း ဖြစ်သည်။",
+    "A support assistant drafts a response from approved knowledge; an authorized agent may coordinate a ticket workflow with explicit human escalation. Readiness also depends on data quality, access protection and monitoring.",
+    "Support Assistant က အတည်ပြုထားသည့် Knowledge မှ အဖြေမူကြမ်းရေးနိုင်၊ ခွင့်ပြုထားသော Agent က သတ်မှတ်ထားသော Human Escalation ဖြင့် Ticket Workflow ညှိနှိုင်းနိုင်သည်။ အဆင်သင့်ဖြစ်မှုက Data အရည်အသွေး၊ Access ကာကွယ်မှုနှင့် Monitoring ပေါ်တွင်လည်း မူတည်သည်။",
+    "Generative and agentic AI are not synonymous with autonomous authority, and six capability categories are not maturity stages.",
+    "Generative/Agentic AI ရှိခြင်းက လုပ်ပိုင်ခွင့် အလိုအလျောက်ရှိခြင်း မဟုတ်ပါ။ Capability ခြောက်မျိုးသည် Maturity အဆင့်ခြောက်ဆင့်လည်း မဟုတ်ပါ။"
+  ],
+  [
+    "6.1.2",
+    "AI may support all lifecycle activities by generating drafts, finding patterns or coordinating appropriate work. Its value depends on a relevant problem, trustworthy inputs, validated outputs and accountable people; select use cases by outcome and risk rather than novelty.",
+    "AI သည် မူကြမ်းဖန်တီး၊ Pattern ရှာ သို့မဟုတ် သင့်လျော်သည့် အလုပ်ညှိနှိုင်း၍ Lifecycle Activity အားလုံးကို ပံ့ပိုးနိုင်သည်။ တန်ဖိုးရှိရန် ဖြေရှင်းသင့်သော ပြဿနာ၊ ယုံကြည်ရသော Input၊ စစ်ဆေးအတည်ပြုထားသည့် Output နှင့် တာဝန်ခံလူများ လိုသည်။ အသစ်ဖြစ်လို့ မရွေးဘဲ ရလဒ်နှင့် Risk အပေါ် မူတည်၍ သုံးပါ။",
+    "Use AI to summarize user feedback during Discover, propose design variations in Design, suggest test cases in Build, flag suspicious operational patterns in Operate and classify incoming Support requests for human review.",
+    "Discover တွင် User Feedback အနှစ်ချုပ်၊ Design တွင် ဒီဇိုင်းရွေးချယ်စရာ၊ Build တွင် Test Case နမူနာ၊ Operate တွင် သံသယဖြစ်ဖွယ် Pattern၊ Support တွင် Human Review အတွက် Request အမျိုးအစားခွဲခြားမှုတို့ကို AI ဖြင့် ကူညီနိုင်သည်။",
+    "An AI suggestion is not verified evidence, approval, or a substitute for accountable human judgment.",
+    "AI အကြံပြုချက်သည် အတည်ပြုထားသော အထောက်အထား၊ ခွင့်ပြုချက် သို့မဟုတ် လူသားတာဝန်ယူဆုံးဖြတ်မှုကို အစားထိုးခြင်း မဟုတ်ပါ။"
+  ],
+  [
+    "6.1.3",
+    "Match an AI capability to what a value-chain activity needs: generate material, organize evidence, explain it, analyze, exchange information, or coordinate work. The same capability can serve multiple activities; the relevant context determines its contribution and safeguards.",
+    "Value-chain Activity လိုအပ်ချက်နှင့် AI Capability ကို ချိတ်ပါ။ အကြောင်းအရာဖန်တီးခြင်း၊ အထောက်အထား စုစည်းခြင်း၊ ရှင်းပြခြင်း၊ ဆန်းစစ်ခြင်း၊ သတင်းအချက်အလက် လဲလှယ်ခြင်း သို့မဟုတ် အလုပ်ညှိနှိုင်းခြင်းတို့ ဖြစ်နိုင်သည်။ Capability တစ်မျိုးကို Activity များစွာတွင် သုံးနိုင်ပြီး Context က သက်ရောက်ပုံနှင့် ထိန်းချုပ်မှုကို ဆုံးဖြတ်သည်။",
+    "For a staff-access service: Discover—Cognition helps analyze feedback and demand; Design—Creation drafts prototype ideas; Acquire—Curation organizes supplier proposals; Build—Creation drafts test cases; Transition—Coordination arranges approved readiness tasks; Operate—Cognition flags anomaly patterns for review; Deliver—Communication shares verified request status; Support—Clarification explains a technical warning or troubleshooting step. These are illustrative, non-exclusive contributions.",
+    "ဝန်ထမ်း Access Service ဥပမာတွင် Discover—Cognition က Feedback နှင့် Demand ကို သုံးသပ်ရာမှာ ကူညီနိုင်ပါတယ်။ Design—Creation က Prototype အိုင်ဒီယာ မူကြမ်း ဖန်တီးနိုင်ပါတယ်။ Acquire—Curation က Supplier Proposal များ စုစည်းနိုင်ပါတယ်။ Build—Creation က Test Case မူကြမ်း ရေးနိုင်ပါတယ်။ Transition—Coordination က အတည်ပြုထားသည့် Readiness အလုပ်များကို ညှိနှိုင်းနိုင်ပါတယ်။ Operate—Cognition က ပုံမှန်မဟုတ်သော Pattern များ ဖော်ထုတ်၍ တာဝန်ရှင် စစ်ဆေးရန် ပံ့ပိုးနိုင်ပါတယ်။ Deliver—Communication က အတည်ပြုပြီးသော Request Status များ မျှဝေနိုင်ပါတယ်။ Support—Clarification က နည်းပညာ Warning သို့မဟုတ် ဖြေရှင်းရမည့် အဆင့်ကို နားလည်စေနိုင်ပါတယ်။ ဤအချက်များက သရုပ်ပြနမူနာသာ ဖြစ်ပြီး Activity တစ်ခုအတွက် Capability တစ်မျိုးသာ သတ်မှတ်ခြင်း မဟုတ်ပါ။",
+    "Do not assign one mandatory AI capability to each activity; examples are contextual, and approval remains separate.",
+    "Activity တစ်ခုစီနှင့် AI Capability တစ်မျိုးစီ မဖြစ်မနေ ချိတ်ရမည် မဟုတ်ပါ။ နမူနာများက Context အပေါ် မူတည်ပြီး Approval သည် သီးခြားဖြစ်သည်။"
+  ],
+  [
+    "6.2.1",
+    "AI governance sets direction and accountability for responsible AI use: authorization, data stewardship, safety, security, legal compliance, validation, monitoring and review. Controls should fit the impact and evolve with evidence and stakeholder needs.",
+    "AI governance သည် တာဝန်ယူသည့် AI အသုံးပြုမှုအတွက် ဦးတည်ချက်နှင့် တာဝန်ရှင် သတ်မှတ်သည်။ Authorization၊ Data ထိန်းသိမ်းမှု၊ Safety/Security၊ ဥပဒေလိုက်နာမှု၊ Validation၊ Monitoring နှင့် Review တို့ ပါဝင်သည်။ ထိန်းချုပ်မှုကို ထိခိုက်နိုင်မှုနှင့် ကိုက်ညီစေပြီး အထောက်အထားနှင့် Stakeholder လိုအပ်ချက် ပြောင်းလဲလျှင် မွမ်းမံပါ။",
+    "Before an AI assistant summarizes help-desk tickets, approve its data access, mask sensitive fields, evaluate response accuracy, retain auditable decisions and define when a person must intervene.",
+    "AI Assistant က Help Desk Ticket အနှစ်ချုပ်မလုပ်မီ Data Access အတည်ပြု၊ Sensitive Field ဖုံးကွယ်၊ အဖြေမှန်ကန်မှု အကဲဖြတ်၊ ပြန်စစ်နိုင်သော ဆုံးဖြတ်ချက်မှတ်တမ်း ထားပြီး လူက ဝင်ရောက်ဆောင်ရွက်ရမည့် အခြေအနေ သတ်မှတ်ပါ။",
+    "A successful demo does not establish safe or compliant use; governance is ongoing and human accountability cannot be delegated to the model.",
+    "Demo အောင်မြင်ခြင်းက လုံခြုံပြီး စည်းမျဉ်းလိုက်နာသည်ဟု မသက်သေပြပါ။ Governance သည် ဆက်တိုက်ဆောင်ရွက်ရပြီး လူ၏ တာဝန်ခံမှုကို Model ထံ လွှဲမပေးနိုင်ပါ။"
+  ],
+  [
+    "6.2.2",
+    "The 6C capability model distinguishes Creation (produce), Curation (select and organize), Clarification (make meaning clear), Cognition (analyze and reason), Communication (exchange information), and Coordination (organize connected tasks). Recognize the function in the scenario rather than implying a fixed sequence.",
+    "6C Model တွင် Creation (ဖန်တီး)၊ Curation (ရွေးချယ်စုစည်း)၊ Clarification (ရှင်းလင်းနားလည်စေ)၊ Cognition (ဆန်းစစ်ဆင်ခြင်)၊ Communication (အချက်အလက် လဲလှယ်)၊ Coordination (ဆက်စပ်အလုပ်များ ညှိနှိုင်း) ဟု ခွဲခြားသည်။ အစဉ်လိုက်အဆင့်များ မဟုတ်ဘဲ Scenario မှာ လုပ်ပေးသည့် Function ကို ခွဲမှတ်ပါ။",
+    "For an incident: Creation drafts a summary; Curation selects relevant logs; Clarification explains a technical warning; Cognition analyzes patterns; Communication shares verified updates; Coordination arranges assigned follow-ups.",
+    "Incident တစ်ခုတွင် Creation က အနှစ်ချုပ်မူကြမ်းရေး၊ Curation က သက်ဆိုင်ရာ Log ရွေးစု၊ Clarification က နည်းပညာ Warning ရှင်း၊ Cognition က Pattern ဆန်းစစ်၊ Communication က အတည်ပြုသတင်းမျှဝေ၊ Coordination က တာဝန်ခွဲထားသည့် နောက်ဆက်တွဲအလုပ် ညှိနှိုင်းသည်။",
+    "The six Cs are complementary functions, not a ranking of AI maturity, and their boundaries may overlap in one tool.",
+    "6C သည် အပြန်အလှန် ပံ့ပိုးသည့် Function များဖြစ်၍ AI maturity အဆင့်သတ်မှတ်မှု မဟုတ်ပါ။ Tool တစ်ခု၌ Function အများအပြား ထပ်တူပါနိုင်သည်။"
+  ],
+  [
+    "7.1.1",
+    "DevOps emphasizes collaboration between development and operations, continuous feedback and appropriate automation. ITIL complements this by connecting delivery to stakeholder value, management practices, governance and reliable service outcomes. Choose and combine useful practices according to context.",
+    "DevOps သည် Development နှင့် Operations ပူးပေါင်းမှု၊ ဆက်တိုက် Feedback နှင့် သင့်လျော်သော Automation ကို အလေးထားသည်။ ITIL က Delivery ကို Stakeholder Value၊ Management Practice၊ Governance နှင့် ယုံကြည်ရသည့် Service Outcome တို့နှင့် ချိတ်ဆက်ဖြည့်ဆည်းပေးသည်။ Context အလိုက် အသုံးဝင်သော နည်းလမ်းများကို ပေါင်းသုံးပါ။",
+    "A portal team uses automated integration tests and shared operations responsibility from DevOps, while ITIL-informed practices align release risk, service support, consumer feedback and continual improvement.",
+    "Portal Team သည် DevOps ကို အသုံးပြုပြီး Automated Integration Test နှင့် Operations တာဝန် ပူးပေါင်းမှု ရယူနိုင်သည်။ ITIL-informed Practice ဖြင့် Release Risk၊ Support၊ Consumer Feedback နှင့် Continual Improvement ကို ချိတ်ဆက်စီမံပါ။",
+    "DevOps does not make governance, service management or ongoing support unnecessary; ITIL does not prohibit rapid, automated delivery.",
+    "DevOps သုံးခြင်းက Governance၊ Service Management နှင့် ဆက်လက် Support မလိုတော့ခြင်း မဟုတ်ပါ။ ITIL ကလည်း မြန်ဆန်ပြီး Automated Delivery ကို တားမြစ်ခြင်း မဟုတ်ပါ။"
+  ],
+  [
+    "7.1.2",
+    "Shared delivery and operational ownership can improve feedback throughout lifecycle activities. DevOps approaches help teams design, build, transition and operate reliably, while ITIL emphasizes ongoing consumer outcomes, support, practices and improvement beyond release.",
+    "Delivery နှင့် Operations တာဝန်ကို ပူးပေါင်းယူခြင်းက Lifecycle တစ်လျှောက် Feedback တိုးတက်စေနိုင်သည်။ DevOps က Design၊ Build၊ Transition နှင့် Operate ကို ယုံကြည်ရစွာ လုပ်နိုင်ရန် ကူညီပြီး ITIL က Release ပြီးနောက် Consumer Outcome၊ Support၊ Practice နှင့် Improvement ကို အလေးထားသည်။",
+    "After introducing account recovery, developers and operators share failure telemetry, support feedback and ownership of improvements; service managers review recovery time and security outcomes rather than only deployment frequency.",
+    "Account Recovery မိတ်ဆက်ပြီးနောက် Developer နှင့် Operator များ Failure Telemetry၊ Support Feedback နှင့် တိုးတက်မှုတာဝန် မျှဝေကြသည်။ Service Manager က Deployment Frequency သာမက Recovery Time နှင့် Security Outcome ကို သုံးသပ်သည်။",
+    "Frequent deployment alone does not establish consumer value or reliability; use evidence of actual service outcomes.",
+    "Deployment မကြာခဏ လုပ်နိုင်သည်ဆိုရုံဖြင့် Consumer Value သို့မဟုတ် Reliability ရရှိပြီ မဆိုနိုင်ပါ။ Service Outcome အမှန်ကို အထောက်အထားဖြင့် စစ်ပါ။"
+  ],
+  [
+    "7.2.1",
+    "Project management coordinates temporary work to achieve a defined result within agreed constraints. ITIL connects that result to continuing product or service value, including adoption, operation, support and later improvement. Plan the interface between project work and ongoing ownership.",
+    "Project management သည် သတ်မှတ်ရလဒ်ရရှိရန် သဘောတူထားသည့် ကန့်သတ်ချက်များအတွင်း ယာယီအလုပ်ကို ညှိနှိုင်းစီမံသည်။ ITIL က ထိုရလဒ်ကို Adoption၊ Operation၊ Support နှင့် နောက်ပိုင်း Improvement ပါဝင်သည့် ဆက်လက် Product/Service Value နှင့် ချိတ်ဆက်သည်။ Project အလုပ်နှင့် ရေရှည်တာဝန်ယူသူကြား လွှဲပြောင်းမှုစီမံပါ။",
+    "A network-upgrade project delivers configured links; the service owner ensures monitoring, user readiness, supplier escalation, support ownership and benefit measures continue after the project closes.",
+    "Network Upgrade Project က Configure ပြီး Link များ ပေးအပ်နိုင်သည်။ Project ပိတ်ပြီးနောက် Monitoring၊ User Readiness၊ Supplier Escalation၊ Support တာဝန်နှင့် အကျိုးရလဒ် တိုင်းတာမှုတို့ ဆက်ရှိရန် Service Owner က စီမံပါ။",
+    "A project finishing on time and budget is not sufficient evidence that consumers receive intended ongoing value.",
+    "Project အချိန်မီ Budget အတွင်း ပြီးခဲ့သည်ဆိုရုံဖြင့် Consumer မျှော်မှန်းသည့် ရေရှည်တန်ဖိုး ရရှိပြီဟု သက်သေ မပြနိုင်ပါ။"
+  ],
+  [
+    "7.2.2",
+    "PRINCE2 provides a project-management approach with clear responsibilities, decision controls and focus on a justified temporary initiative. As further enrichment, PRINCE2 Agile can combine project governance with adaptive delivery. ITIL complements these approaches by connecting temporary project outputs to sustained service outcomes across the lifecycle.",
+    "PRINCE2 သည် တာဝန်ခွဲဝေမှု ရှင်းလင်းခြင်း၊ ဆုံးဖြတ်ချက်ထိန်းချုပ်ခြင်းနှင့် အကျိုးရှိကြောင်း အကြောင်းပြနိုင်သည့် ယာယီစီမံကိန်းကို အာရုံစိုက်သည့် Project Management နည်းလမ်း ဖြစ်သည်။ ထပ်ဆောင်း လေ့လာရန် PRINCE2 Agile က Project Governance နှင့် ပြောင်းလွယ်ပြင်လွယ် Delivery ကို ပေါင်းစပ်နိုင်ပါတယ်။ ITIL က Project Output ကို Lifecycle တစ်လျှောက် ရေရှည် Service Outcome နှင့် ချိတ်ဆက်ဖြည့်ဆည်းသည်။",
+    "An identity-platform project uses controlled project decisions and defined acceptance responsibilities; service teams prepare operational readiness, ongoing access support and monitoring of user outcomes after handover.",
+    "Identity Platform Project တွင် ထိန်းချုပ်ထားသော Project ဆုံးဖြတ်ချက်နှင့် Acceptance တာဝန် သတ်မှတ်နိုင်သည်။ Service Team များက Operational Readiness၊ ဆက်လက် Access Support နှင့် လွှဲပြောင်းပြီးနောက် User Outcome စောင့်ကြည့်မှုကို ပြင်ဆင်သည်။",
+    "PRINCE2 and ITIL are complementary rather than alternative names for one method. Project acceptance does not replace ongoing service management.",
+    "PRINCE2 နှင့် ITIL သည် နည်းလမ်းတစ်ခုတည်း၏ အမည်ကွဲများမဟုတ်ဘဲ အပြန်အလှန် ဖြည့်ဆည်းနိုင်သည်။ Project Acceptance က ဆက်လက် Service Management ကို အစားမထိုးပါ။"
   ]
 ];

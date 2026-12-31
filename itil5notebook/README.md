@@ -46,3 +46,7 @@ A searchable 108-entry original learning glossary keeps canonical English terms 
 
 ## V15 understand and apply
 Optional native disclosures underneath the key idea add deeper original explanations, illustrative workplace examples, and common misunderstandings. The first release covers the 34 Category 4 objectives; future rows can extend coverage without changing the reader. These learning supplements do not alter the 95 numbered notes, existing recall, progress, exam scores or browsing state. The V15 offline shell includes the bilingual deep-lesson data.
+
+## V16 deeper lessons for all 95 objectives
+
+All seven categories now have original bilingual concept explanations, practical IT examples and misconception corrections in the optional Understand and apply panel. Exact 95 unique mapped IDs and 95 distinct cases. These are supplemental teaching explanations; objective mapping and learning practice are not a validated exam result. The original key ideas, check answers, glossary, atlas, visual slides, and reading state remain unchanged. Versioned V16 offline shell.
