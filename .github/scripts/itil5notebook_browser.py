@@ -29,6 +29,30 @@ def ensure_toolbar(page):
     if page.locator(".deskbar").get_attribute("data-hidden")=="true":
         page.locator("#reveal-tools").click()
 
+def check_linked_glossary(page,objective,language):
+    drawer=page.locator("#toc")
+    assert drawer.is_visible() and drawer.get_attribute("data-view")=="glossary"
+    assert drawer.locator(".glossary-context").get_attribute("data-objective-filter")==objective
+    expected=page.evaluate("(id)=>window.NOTEBOOK_GLOSSARY.filter(r=>r.objectives.includes(id))",objective)
+    visible=drawer.locator(".glossary-card:not([hidden])")
+    assert set(visible.evaluate_all("els=>els.map(e=>e.dataset.glossaryId)"))=={r["id"] for r in expected}
+    assert visible.count()==len(expected)>0
+    lookup={r["id"]:r for r in expected}
+    for i in range(visible.count()):
+        card=visible.nth(i);record=lookup[card.get_attribute("data-glossary-id")]
+        assert card.locator(".glossary-term").text_content()==record["term"]
+        assert card.locator(".glossary-term").get_attribute("lang")=="en"
+        assert card.locator(".glossary-definition").text_content()==record["definition"][0 if language=="en" else 1]
+        assert card.locator(".glossary-definition").get_attribute("lang")==language
+        assert card.locator(".recap-objective-link[aria-current=page]").text_content()==objective
+    assert objective in drawer.locator(".glossary-status").inner_text()
+    assert drawer.locator(".glossary-context-toggle").evaluate("el=>el.getBoundingClientRect().height>=43.9")
+    assert drawer.locator(".glossary-list").evaluate("el=>el.clientHeight>0&&el.scrollWidth<=el.clientWidth+1")
+    assert drawer.evaluate("el=>el.scrollWidth<=el.clientWidth+1")
+
+def contents_snapshot(page):
+    return page.evaluate("""()=>{const d=document.querySelector('#toc');return {query:d.querySelector('.toc-search').value,filter:d.querySelector('.exam-filter').value,branches:[...d.querySelectorAll('.chapter')].map(c=>[c.querySelector('.chapter-number').textContent,c.open]),about:d.querySelector('.toc-about').open,scroll:Math.round(d.querySelector('.toc-list').scrollTop)}}""")
+
 def check_mind_map(page,expected_id,all_areas=False):
     drawer=page.locator("#toc")
     assert drawer.is_visible() and drawer.get_attribute("data-view")=="mind-map"
@@ -63,7 +87,7 @@ with sync_playwright() as p:
     # Single canonical-content audit per browser, separate from viewport interaction checks.
     content_ctx=browser.new_context()
     content_page=content_ctx.new_page()
-    content_page.goto(url+"?v=26")
+    content_page.goto(url+"?v=27")
     consistency=content_page.evaluate("""()=>{
  const c=window.NOTEBOOK_CONTENT,plan=new Map(c.plan.map(r=>[r[0],r[2]]));
  const setMatches=ids=>new Set(ids).size===plan.size&&ids.every(id=>plan.has(id));
@@ -93,8 +117,8 @@ with sync_playwright() as p:
     for width,height in [(320,640),(390,844),(768,1024),(844,390),(1024,768),(1366,900)]:
         ctx=browser.new_context(viewport={"width":width,"height":height},reduced_motion="reduce")
         page=ctx.new_page(); errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
-        page.goto(url+"?v=26")
-        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="26"
+        page.goto(url+"?v=27")
+        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="27"
         if engine=="chromium":
             page.evaluate("navigator.serviceWorker.ready")
             page.wait_for_function("navigator.serviceWorker.controller !== null")
@@ -117,11 +141,41 @@ with sync_playwright() as p:
         a,b=page.locator(".lesson").bounding_box(),page.locator(".recall").bounding_box()
         assert (abs(a["x"]-b["x"])<1 and b["y"]>=a["y"]+a["height"]-1) if width<height else (b["x"]>a["x"] and abs(a["y"]-b["y"])<1)
         page.screenshot(path=f"notebook-qa/reader-{width}.png")
+        # Reader-linked glossary uses canonical exact-ID membership and current explanation language.
+        before_glossary=page.evaluate("()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)]))")
+        assert page.locator(".glossary-reader").evaluate("el=>el.getBoundingClientRect().height>=43.9&&el.getBoundingClientRect().width>=43.9&&!!el.querySelector('svg')")
+        page.locator(".glossary-reader").click()
+        check_linked_glossary(page,"1.1.2","en")
+        assert page.locator(".glossary-card:not([hidden])[open]").count()==1
+        page.screenshot(path=f"notebook-qa/linked-glossary-{width}.png")
+        page.locator(".glossary-search").fill("zzzz_no_match")
+        page.locator(".glossary-filter").select_option("core")
+        assert page.locator(".glossary-card:not([hidden])").count()==0
+        page.locator(".glossary-context-toggle").click()
+        assert page.locator(".glossary-context").get_attribute("data-objective-filter")=="all"
+        assert page.locator(".glossary-card:not([hidden])").count()==108
+        assert page.locator(".glossary-filter").input_value()=="all" and page.locator(".glossary-search").input_value()==""
+        page.locator(".glossary-context-toggle").click()
+        check_linked_glossary(page,"1.1.2","en")
+        page.locator(".glossary-head .icon-control").first.click()
+        assert not page.locator("#toc").is_visible() and page.locator(".glossary-reader").evaluate("el=>el===document.activeElement")
+        assert page.locator(".spread").get_attribute("data-objective")=="1.1.2"
+        assert page.evaluate("()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)]))")==before_glossary
+        page.locator(".glossary-reader").click()
+        product=page.locator('.glossary-card[data-glossary-id="product"]')
+        if product.get_attribute("open") is None:product.locator(":scope > summary").click()
+        product.locator(".recap-objective-link",has_text="1.1.3").click()
+        assert not page.locator("#toc").is_visible() and page.locator(".spread").get_attribute("data-objective")=="1.1.3"
+        page.locator(".page-nav button").first.click()
+        assert page.locator(".spread").get_attribute("data-objective")=="1.1.2"
         # Concept navigation uses the actual syllabus IDs, not parallel page numbering.
         before_map=page.evaluate("localStorage.getItem('itil5-notebook-v1')")
         page.locator(".mind-map-reader").click()
         check_mind_map(page,"1.1.2")
         page.screenshot(path=f"notebook-qa/mind-map-{width}.png")
+        page.locator(".mind-map-back").click()
+        assert not page.locator("#toc").is_visible() and page.locator(".mind-map-reader").evaluate("el=>el===document.activeElement")
+        page.locator(".mind-map-reader").click()
         if width==320: check_mind_map(page,"1.1.2",True)
         area4=page.locator('.mind-map-node[data-area="4"]')
         area4.click()
@@ -172,13 +226,36 @@ with sync_playwright() as p:
         page.locator(".diagram > summary").click();assert page.locator(".visual-node").count()>0
         ensure_toolbar(page)
         page.locator("#tools .language").click();assert page.locator("html").get_attribute("lang")=="my"
+        page.locator(".glossary-reader").click()
+        check_linked_glossary(page,"1.1.3","my")
+        page.locator(".glossary-head .icon-control").last.click()
+        assert not page.locator("#toc").is_visible() and page.locator(".glossary-reader").evaluate("el=>el===document.activeElement")
+        assert page.locator(".spread").get_attribute("data-objective")=="1.1.3"
         ensure_toolbar(page)
         page.locator("#tools button").first.click()
         page.locator('[data-theme="night"].paper-tag').click()
         assert page.locator("html").get_attribute("data-theme")=="night"
         assert page.locator('[data-theme="night"].paper-tag').get_attribute("aria-pressed")=="true"
         assert page.locator("#toc").is_visible()
-        assert "Notebook v26" in page.locator(".release-label").inner_text()
+        assert "Notebook v27" in page.locator(".release-label").inner_text()
+        assert page.locator(".chapter").count()==10
+        # A reference Back returns the exact in-session Contents context, not a reset search/tree.
+        page.locator(".exam-filter").select_option("area-1")
+        page.locator(".toc-search").fill("1.")
+        assert page.locator(".chapter").count()==2
+        page.locator(".chapter").last.locator(":scope > summary").click()
+        page.locator(".toc-list").evaluate("el=>el.scrollTop=80")
+        prior_context=contents_snapshot(page)
+        assert prior_context["query"]=="1." and prior_context["filter"]=="area-1"
+        assert [x[1] for x in prior_context["branches"]]==[True,False]
+        for access,back in [(".glossary-access",".glossary-head .icon-control"),(".mind-map-access",".mind-map-back"),(".clinic-access",".clinic-head .icon-control"),(".applied-access",".applied-head .icon-control")]:
+            page.locator(access).click()
+            page.locator(back).first.click()
+            assert page.locator("#toc").get_attribute("data-view")=="contents"
+            assert contents_snapshot(page)==prior_context,(access,prior_context,contents_snapshot(page))
+            assert page.locator(access).evaluate("el=>el===document.activeElement")
+        page.locator(".toc-search").fill("")
+        page.locator(".exam-filter").select_option("all")
         assert page.locator(".chapter").count()==10
         page.locator(".mind-map-access").click()
         check_mind_map(page,"1.1.3")
@@ -323,7 +400,7 @@ with sync_playwright() as p:
         if engine=="chromium":
             page.evaluate("navigator.serviceWorker.ready")
             page.wait_for_function("navigator.serviceWorker.controller !== null")
-            assert page.evaluate("async()=>{const c=await caches.open('itil5notebook-shell-v26');return (await c.keys()).length===28}")
+            assert page.evaluate("async()=>{const c=await caches.open('itil5notebook-shell-v27');return (await c.keys()).length===28}")
             ctx.set_offline(True)
         page.reload()
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
@@ -336,6 +413,10 @@ with sync_playwright() as p:
         check_mind_map(page,"1.1.4")
         page.locator(".mind-map-close").click()
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
+        page.locator(".glossary-reader").click()
+        check_linked_glossary(page,"1.1.4","my")
+        page.locator(".glossary-head .icon-control").first.click()
+        assert not page.locator("#toc").is_visible() and page.locator(".spread").get_attribute("data-objective")=="1.1.4"
         ensure_toolbar(page)
         page.locator("#tools button").first.click()
         page.locator(".toc-search").fill("5.3.1")
@@ -385,7 +466,7 @@ with sync_playwright() as p:
         ctx.close();print(engine,width,height,"PASS including value-stream lab",flush=True)
     # All ten module recap entry points, both languages and no interference with objective search.
     ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
-    page=ctx.new_page();page.goto(url+"?v=26")
+    page=ctx.new_page();page.goto(url+"?v=27")
     assert page.evaluate("""()=>{const c=window.NOTEBOOK_CASEBOOK,plan=window.NOTEBOOK_CONTENT.plan,by=new Map(plan.map(p=>[p[0],p[1]])),qs=c.flatMap(x=>x.questions),w=[12,4,4,16,2,1,1];return c.length===10&&qs.length===40&&w.every((n,i)=>qs.filter(q=>by.get(q[0])===i+1).length===n)&&new Set(qs.map(q=>q[1][0])).size===40}""")
     assert page.evaluate("""()=>{const r=window.NOTEBOOK_MODULE_RECAPS;return r.recaps.length===10&&r.recaps.reduce((n,x)=>n+x[4].length,0)===25&&new Set(r.recaps.flatMap(x=>x[3])).size===95&&r.enrichment.length===9&&r.lifecycle.length===10&&r.practice.reduce((n,x)=>n+x[2].length,0)===34&&r.activities.length===2}""")
     assert page.evaluate("""()=>{const c=window.NOTEBOOK_CASEBOOK;return c.length===10&&c.reduce((n,r)=>n+r.questions.length,0)===40}""")
@@ -409,6 +490,11 @@ with sync_playwright() as p:
                 guide=page.locator(".readiness-guide");assert guide.count()==1
                 guide.locator(":scope > summary").click()
                 assert "95/95" in guide.locator("p").first.text_content() or "၉၅/၉၅" in guide.locator("p").first.text_content()
+                count_note=guide.locator("p").first.text_content()
+                if language=="en":
+                    assert "95 objective checks in total (40 module casebook questions + 55 supplemental checks)" in count_note and "three separate 40-question" in count_note
+                else:
+                    assert "Module Casebook မေးခွန်း ၄၀" in count_note and "Objective Check ၅၅" in count_note and "စုစုပေါင်း ၉၅" in count_note and "မေးခွန်း ၄၀ စီပါသော" in count_note
                 assert guide.locator(".readiness-link").get_attribute("href")=="/ITIL-learn/"
                 assert guide.locator(".readiness-steps li").count()==3
             else:assert page.locator(".readiness-guide").count()==0
@@ -504,6 +590,7 @@ with sync_playwright() as p:
                 page.locator(".applied-all").click()
                 assert page.locator(".applied-exercise").count()==12
                 page.locator(".applied-head .icon-control").last.click()
+                assert recap.locator(".module-applied-access").evaluate("el=>el===document.activeElement")
                 assert old_state==page.evaluate("()=>Object.fromEntries(['itil5-notebook-v1','itil5-notebook-exam-focus-v1','itil5-notebook-timed-v1','svc-learning-public-v1'].map(k=>[k,localStorage.getItem(k)]))")
             assert recap.locator(".module-all-cues").get_attribute("open") is None
             recap.locator(".module-all-cues > summary").click()
@@ -637,7 +724,7 @@ with sync_playwright() as p:
     ctx.close()
     # Actual idle auto-hide and reveal control; keep keyboard and pointer entry available.
     ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
-    page=ctx.new_page();page.goto(url+"?v=26")
+    page=ctx.new_page();page.goto(url+"?v=27")
     page.wait_for_function("document.querySelector('.deskbar').dataset.hidden==='true'",timeout=10000)
     assert page.locator("#reveal-tools").is_visible()
     assert not page.locator(".deskbar").is_visible()
@@ -764,7 +851,7 @@ with sync_playwright() as p:
 
     # Independent timed engine: all 80 data rows; real UI starts, reload, result and wall-clock expiry.
     ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",has_touch=True)
-    page=ctx.new_page();page.goto(url+"?v=26")
+    page=ctx.new_page();page.goto(url+"?v=27")
     forms=page.evaluate("window.NOTEBOOK_TIMED_FORMS")
     plan=page.evaluate("window.NOTEBOOK_CONTENT.plan")
     lookup={r[0]:r for r in plan}
@@ -1046,18 +1133,18 @@ with sync_playwright() as p:
         page.reload();assert page.locator("#old-shell").is_visible()
         legacy=False
         # This query must bypass the old cached index and versioned JS/CSS must bypass old assets.
-        page.goto(url+"?v=26")
-        page.wait_for_function("""async()=>{const keys=await caches.keys();return keys.includes('itil5notebook-shell-v26')&&!keys.includes('itil5notebook-shell-v3')}""")
+        page.goto(url+"?v=27")
+        page.wait_for_function("""async()=>{const keys=await caches.keys();return keys.includes('itil5notebook-shell-v27')&&!keys.includes('itil5notebook-shell-v3')}""")
         # Cache deletion precedes clients.claim; wait for the actual controlling worker's response.
-        page.wait_for_function("""()=>new Promise(resolve=>{const worker=navigator.serviceWorker.controller;if(!worker){resolve(false);return}const channel=new MessageChannel();const timer=setTimeout(()=>{channel.port1.close();resolve(false)},250);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data.release==='26')};worker.postMessage({type:'notebook-version'},[channel.port2])})""")
+        page.wait_for_function("""()=>new Promise(resolve=>{const worker=navigator.serviceWorker.controller;if(!worker){resolve(false);return}const channel=new MessageChannel();const timer=setTimeout(()=>{channel.port1.close();resolve(false)},250);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data.release==='27')};worker.postMessage({type:'notebook-version'},[channel.port2])})""")
         page.wait_for_load_state("load")
-        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="26"
+        assert page.locator('meta[name="notebook-release"]').get_attribute("content")=="27"
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
         assert page.locator("html").get_attribute("data-theme")=="night"
         assert page.locator(".reader-dock,.binding").count()==0
         assert page.locator(".leaf").first.evaluate("el=>getComputedStyle(el).fontFamily").lower().find("system-ui")>=0
         page.goto(url);assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
-        ctx.set_offline(True);page.goto(url+"?v=26")
+        ctx.set_offline(True);page.goto(url+"?v=27")
         assert page.locator(".spread").get_attribute("data-objective")=="1.1.4"
         ensure_toolbar(page)
         page.locator("#tools button").first.click();page.locator(".glossary-access").click()
@@ -1136,7 +1223,7 @@ with sync_playwright() as p:
         target=first_clinic.locator(".recap-objective-link").first.inner_text()
         first_clinic.locator(".recap-objective-link").first.click()
         assert page.locator(".spread").get_attribute("data-objective")==target and page.locator(".precision-clinic").count()==1
-        print("chromium stale v3 install → versioned v26 → offline glossary + atlas + deep lesson + objective practice + timed history + applied exercises + precision clinic PASS",flush=True)
+        print("chromium stale v3 install → versioned v27 → offline glossary + atlas + deep lesson + objective practice + timed history + applied exercises + precision clinic PASS",flush=True)
         ctx.close()
     browser.close()
 server.shutdown()
