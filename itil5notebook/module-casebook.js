@@ -65,8 +65,8 @@ window.NOTEBOOK_CASEBOOK = [
         2,
         [
           [
-            "Goods (tangible resources available for ownership transfer)",
-            "Goods (ပိုင်ဆိုင်မှုလွှဲပေးနိုင်သော ရုပ်ဝတ္ထုပစ္စည်း)",
+            "Transfer of goods (ownership passes)",
+            "Goods ပိုင်ဆိုင်မှုလွှဲပြောင်းခြင်း",
             "Goods are tangible resources available for ownership transfer; the rented resource remains owned by the supplier.",
             "Goods က ပိုင်ဆိုင်မှုလွှဲပေးနိုင်တဲ့ ရုပ်ဝတ္ထုပစ္စည်းဖြစ်ပါတယ်။ ငှားသုံးတဲ့ Resource ကို Supplier က ဆက်ပိုင်ပါတယ်။"
           ],
