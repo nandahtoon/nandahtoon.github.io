@@ -150,12 +150,12 @@ window.NOTEBOOK_EXAM_OTHER = [
     1,
     "Cost is money; risk is a possible event that could cause harm, loss or obstruct objectives.",
     "Cost က ငွေကုန်ကျမှု၊ Risk က ထိခိုက်မှု၊ ဆုံးရှုံးမှု သို့မဟုတ် ရည်ရွယ်ချက်တားဆီးမှု ဖြစ်စေနိုင်တဲ့ ဖြစ်ရပ်ပါ။",
-    "Risk is not only an actual incident.",
-    "Risk ဆိုတာ တကယ်ဖြစ်ပြီးသား Incident တစ်ခုတည်း မဟုတ်ပါ။",
+    "Risk is a possible event, not its likelihood alone or an incident that has already occurred.",
+    "Risk က ဖြစ်ပေါ်လာနိုင်တဲ့ ဖြစ်ရပ်ပါ။ ဖြစ်နိုင်ခြေတစ်ခုတည်း သို့မဟုတ် ဖြစ်ပွားပြီးသား Incident မဟုတ်ပါ။",
     "A backup subscription costs $200, but a failed restore is possible. Label both.",
-    "Backup စရိတ် $200 နဲ့ Restore မအောင်မြင်နိုင်ခြေကို ခွဲပါ။",
+    "Backup စရိတ် $200 နဲ့ အနာဂတ်မှာ Restore မအောင်မြင်တဲ့ ဖြစ်ရပ် ဖြစ်လာနိုင်ခြင်းကို ခွဲပါ။",
     "$200 is cost; possible restore failure is risk.",
-    "$200 က Cost၊ Restore မအောင်မြင်နိုင်ခြေက Risk ပါ။"
+    "$200 က Cost ပါ။ အနာဂတ်မှာ ဖြစ်လာနိုင်တဲ့ Restore Failure က Risk ဖြစ်ပါတယ်။"
   ],
   [
     "1.3.3",
@@ -308,10 +308,10 @@ window.NOTEBOOK_EXAM_OTHER = [
     "Vendor က Product တိုးတက်စေ၊ Provider က Service သက်ရောက်မှုကို ညှိပါတယ်။",
     "Vendor release does not automatically equal consumer-facing rollout.",
     "Vendor Release လုပ်ရုံနဲ့ Consumer အတွက် Rollout မဖြစ်သေးပါ။",
-    "A software vendor ships an update that affects staff login. Why coordinate?",
-    "Vendor Software Update က Staff Login ထိခိုက်နိုင်ရင် ဘာလို့ညှိရမလဲ။",
-    "Provider must plan and validate rollout with stakeholders and vendor to protect consumer outcomes.",
-    "Provider က Stakeholder၊ Vendor နဲ့ လက်တွေ့ Rollout စီမံစစ်ဆေးပြီး Outcome ထိန်းရပါမယ်။"
+    "A vendor creates updates to a shared identity product; providers plan adoption. Which role owns product evolution?",
+    "Vendor က မျှဝေသုံးတဲ့ Identity Product အတွက် Update ဖန်တီးပြီး Provider တွေက အသုံးချဖို့ စီစဉ်ကြပါတယ်။ Product ကို ဆက်လက်တိုးတက်စေဖို့ ဘယ် Role တာဝန်ယူသလဲ။",
+    "The digital product vendor evolves its product and related offerings. Providers coordinate service-specific adoption.",
+    "Digital Product Vendor က Product နဲ့ ဆက်စပ် Offering တွေကို ဆက်လက်တိုးတက်စေဖို့ တာဝန်ယူပြီး Provider တွေက မိမိ Service ထဲ အသုံးချနိုင်အောင် ညှိနှိုင်းကြပါတယ်။"
   ],
   [
     "1.4.10",
