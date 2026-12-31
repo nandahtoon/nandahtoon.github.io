@@ -592,8 +592,8 @@ window.NOTEBOOK_EXAM_OTHER = [
   [
     "5.3.1",
     1,
-    "Map real flow, identify waste, describe future flow, test improvement.",
-    "လက်တွေ့ Flow ဆွဲ၊ အပိုအလုပ်ရှာ၊ Future Flow သတ်မှတ်၊ စမ်းတိုးတက်စေပါ။",
+    "Mapping exposes real flow and waste; management improves end-to-end outcomes.",
+    "Mapping က လက်တွေ့အလုပ်စီးဆင်းမှုနဲ့ ဖြုန်းတီးမှုကို မြင်သာစေပြီး Management က အစအဆုံး ရလဒ်ကို တိုးတက်စေပါတယ်။",
     "Do not map only the ideal documented procedure.",
     "စာရွက်ပေါ် Ideal Procedure ကိုသာ မဆွဲပါနှင့်။",
     "Approvals consume three days while work takes one hour. What does mapping reveal?",
