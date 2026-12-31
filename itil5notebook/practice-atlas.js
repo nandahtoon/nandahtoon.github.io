@@ -309,8 +309,8 @@ window.NOTEBOOK_PRACTICE_ATLAS = [
       "သဘောတူ Service အချိန်အတွင်း အသုံးပြုနိုင်မှုနှုန်း။"
     ],
     "distinction": [
-      "Availability is usable when required; continuity addresses recovery after severe disruption.",
-      "Availability က လိုအပ်သည့်အချိန် သုံးနိုင်ခြင်းဖြစ်ပါတယ်။ Continuity က ပြင်းထန်သော ပြတ်တောက်မှုဖြစ်ပြီးနောက် အရေးကြီးဝန်ဆောင်မှုများ ပြန်လည်ရရှိရေးကို အလေးထားပါတယ်။"
+      "Availability concerns agreed usability when required; continuity prepares sufficient service levels during a disaster and recovery afterward.",
+      "Availability က လိုအပ်သည့်အချိန် သဘောတူထားသည့်အတိုင်း သုံးနိုင်ခြင်းဖြစ်ပါတယ်။ Continuity က Disaster ကာလအတွင်း လုံလောက်သည့် Service Level ကို ထိန်းနိုင်ရန်နှင့် ပြီးနောက် ပြန်လည်ရရှိရန် ကြိုတင်ပြင်ဆင်ပါတယ်။"
     ]
   },
   {
@@ -629,8 +629,8 @@ window.NOTEBOOK_PRACTICE_ATLAS = [
     "name": "Service continuity management",
     "group": "product",
     "purpose": [
-      "Maintain readiness to recover critical services from severe disruptions in line with agreed needs.",
-      "ပြင်းထန်သော ပြတ်တောက်မှုများမှ အရေးကြီးဝန်ဆောင်မှုများကို သဘောတူထားသော လိုအပ်ချက်အရ ပြန်လည်ရရှိနိုင်ရန် ပြင်ဆင်ထားပါတယ်။"
+      "Prepare to maintain sufficient service availability and performance during a disaster and recover critical services according to agreed needs.",
+      "Disaster ဖြစ်ပွားနေစဉ် လုံလောက်သည့် Service Availability နှင့် Performance ကို ထိန်းနိုင်ရန်၊ ထို့နောက် အရေးကြီးဝန်ဆောင်မှုများကို သဘောတူလိုအပ်ချက်အရ ပြန်လည်ရရှိရန် ကြိုတင်ပြင်ဆင်ပါတယ်။"
     ],
     "contribution": [
       "Design, Transition and Support: plan recovery, exercise arrangements and coordinate recovery.",
@@ -645,8 +645,8 @@ window.NOTEBOOK_PRACTICE_ATLAS = [
       "သဘောတူ Recovery Objective ပြည့်သော Recovery Exercise နှုန်း။"
     ],
     "distinction": [
-      "Availability handles being usable during required periods; continuity prepares recovery from severe disruption.",
-      "Availability က လိုအပ်သည့်အချိန် သုံးနိုင်ခြင်းကို ထိန်းသိမ်းပါတယ်။ Continuity က ပြင်းထန်သော ပြတ်တောက်မှုနောက် ပြန်လည်ရရှိရေးအတွက် အဆင်သင့်ပြင်ထားပါတယ်။"
+      "Availability concerns usability during required periods; continuity addresses sufficient service levels during a disaster and subsequent recovery.",
+      "Availability က လိုအပ်သည့်အချိန် အသုံးပြုနိုင်မှုကို ထိန်းသိမ်းပါတယ်။ Continuity က Disaster ကာလအတွင်း လုံလောက်သည့် Service Level နှင့် နောက်ဆက်တွဲ ပြန်လည်ရရှိရေးအတွက် ပြင်ဆင်ထားပါတယ်။"
     ]
   },
   {
