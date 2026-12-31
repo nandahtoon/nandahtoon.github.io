@@ -702,8 +702,11 @@ with sync_playwright() as p:
     timed=open_timed()
     study=timed.locator(".timed-study-session")
     assert study.get_attribute("data-plan-basis")=="general"
-    study.locator(":scope > summary").click()
-    assert study.locator(".timed-study-link").first.inner_text()=="4.1.1 · "+lookup["4.1.1"][3]
+    # The disclosure intentionally retains its prior open state when the timed dialog is rebuilt.
+    if study.get_attribute("open") is None:study.locator(":scope > summary").click()
+    assert study.get_attribute("open") is not None and study.locator(".timed-study-link").first.is_visible()
+    actual=study.locator(".timed-study-link").first.inner_text()
+    assert actual=="4.1.1 · "+lookup["4.1.1"][3],(actual,lookup["4.1.1"][3],page.locator("html").get_attribute("lang"))
     assert study.locator('.timed-study-item[data-plan-evidence="suggestion"]').count()==5
     timed.locator('[data-form="A"] .timed-form-start').click()
     assert saved_timed()["counts"]["A"]=={"started":1,"completed":0}
