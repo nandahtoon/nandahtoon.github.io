@@ -524,7 +524,7 @@ with sync_playwright() as p:
         assert page.locator(".explanation").inner_text()==page.evaluate("window.NOTEBOOK_CONTENT.notes.find(n=>n[0]==='1.1.4')[1]")
         page.locator(".leaf details").evaluate_all("els=>els.forEach(d=>d.open=true)")
         if width<height:
-            assert page.evaluate("""()=>{const q=s=>document.querySelector(s).getBoundingClientRect();return q('.lesson').bottom<=q('.recall').top+1&&q('.lesson .leaf-footer').bottom<=q('.recall h2').top+1}"""),"lesson overlaps recall"
+            assert page.evaluate("""()=>{const q=s=>document.querySelector(s).getBoundingClientRect();return q('.lesson').bottom<=q('.recall').top+1&&[...document.querySelector('.lesson').children].filter(x=>x.getClientRects().length).at(-1).getBoundingClientRect().bottom<=q('.recall h2').top+1}"""),"lesson overlaps recall"
         page.screenshot(path=f"notebook-qa/expanded-english-{width}.png")
         ensure_toolbar(page)
         page.locator("#tools .language").click()
@@ -994,8 +994,8 @@ with sync_playwright() as p:
             assert correct_letter+" · "+answers[correct][lang_index+2] in question.locator(".case-feedback > p").first.text_content()
             assert practice.evaluate("el=>el.scrollWidth<=el.clientWidth+1&&[...el.querySelectorAll('button')].every(b=>b.getBoundingClientRect().height>=43.9)")
             assert state_before==page.evaluate("()=>Object.fromEntries(['itil5-notebook-v1','itil5-notebook-exam-focus-v1','svc-learning-public-v1'].map(k=>[k,localStorage.getItem(k)]))")
-            geometry=page.evaluate("""()=>{document.querySelectorAll('.leaf details').forEach(d=>d.open=true);const rect=s=>document.querySelector(s).getBoundingClientRect();const spread=document.querySelector('.spread');const lesson=rect('.lesson'),recall=rect('.recall'),answer=rect('.answer'),nav=rect('.page-nav');return {lessonToRecall:recall.top-lesson.bottom,lessonFooterToRecall:recall.top-rect('.lesson .leaf-footer').bottom,answerToNav:nav.top-answer.bottom,inside:spread.scrollHeight-(recall.bottom-spread.getBoundingClientRect().top+spread.scrollTop),width:spread.scrollWidth-spread.clientWidth}}""")
-            assert all(geometry[k]>=-1 for k in ("lessonToRecall","lessonFooterToRecall","answerToNav","inside")) and geometry["width"]<=1,(engine,language,objective,geometry)
+            geometry=page.evaluate("""()=>{document.querySelectorAll('.leaf details').forEach(d=>d.open=true);const rect=s=>document.querySelector(s).getBoundingClientRect();const spread=document.querySelector('.spread');const lesson=rect('.lesson'),recall=rect('.recall'),answer=rect('.answer'),nav=rect('.page-nav');return {lessonToRecall:recall.top-lesson.bottom,lastLessonContentToRecall:recall.top-[...document.querySelector('.lesson').children].filter(x=>x.getClientRects().length).at(-1).getBoundingClientRect().bottom,answerToNav:nav.top-answer.bottom,inside:spread.scrollHeight-(recall.bottom-spread.getBoundingClientRect().top+spread.scrollTop),width:spread.scrollWidth-spread.clientWidth}}""")
+            assert all(geometry[k]>=-1 for k in ("lessonToRecall","lastLessonContentToRecall","answerToNav","inside")) and geometry["width"]<=1,(engine,language,objective,geometry)
             if j+1<len(ids):page.locator(".page-nav button").last.click()
         print(engine,language,len(ids),"expanded portrait pages / keyed objective MCQs PASS",flush=True)
     ctx.close()
