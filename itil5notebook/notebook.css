@@ -679,3 +679,13 @@ html[lang=my] .readiness-caption,html[lang=my] .readiness-card p{line-height:1.9
 /* V44: readable single-choice list statements and optional recall path. */
 .timed-stem,.format-trainer .case-stem{white-space:pre-line}
 .definition-recall .readiness-link{display:flex;width:100%;text-align:start}
+
+/* V46: the cover is the stable entry page, with explicit resume or fresh reading. */
+.cover-position{width:100%;max-width:360px;border-block:1px solid var(--gold);padding:12px 6px;display:grid;gap:6px;color:#f5ebd1;overflow-wrap:anywhere}
+.cover-position strong{font-weight:600;font-size:1rem;line-height:1.65}
+.cover-position .cover-folio{font-size:.8rem;color:var(--gold)}
+.cover-actions{display:grid;gap:8px;width:100%;max-width:360px}
+.cover-actions button{width:100%;min-height:44px;line-height:1.5;overflow-wrap:anywhere}
+.cover-start{border:1px solid var(--gold);padding:11px 18px;border-radius:5px;background:transparent;color:var(--gold);font-weight:650}
+html[lang=my] .cover-position strong,html[lang=my] .cover-actions button{line-height:1.8}
+@media(orientation:landscape) and (max-height:500px){.physical-cover{min-height:0;margin-block:0 18px;padding:22px 28px;gap:10px}.physical-cover .cover-ornament{font-size:1.6rem}.physical-cover h1{font-size:3rem}}

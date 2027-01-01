@@ -47,7 +47,7 @@ function rateExam(id,rating){
  examRatings[id]=rating;
  try{localStorage.setItem(examKey,JSON.stringify(examRatings));localStorage.setItem(recallKey,JSON.stringify(recallSchedule))}catch{examStorage=false}
 }
-let opened=true;
+let opened=false;
 let toolbarTimer=0;
 // Reference navigation preserves Contents while a reference is open, without storing new learner data.
 let referenceOrigin=null;
@@ -143,7 +143,15 @@ function themeTags(){
   }
   return rail;
 }
-function cover(){const c=put(node("article","physical-cover"),node("div","cover-ornament","◇"),node("p","edition","FOUNDATION · STUDY EDITION"),node("h1","","ITIL 5"),node("h2","",t("The Study Notebook","လေ့လာရေး မှတ်စုစာအုပ်")),node("div","cover-rule"),node("p","",t("95 objectives · 10 chapters · 36 concept diagrams","သင်ရိုးအချက် ၉၅ · အခန်း ၁၀ · ပုံပြချက် ၃၆")),node("p","cover-sub",t("Independent bilingual learning companion","လွတ်လပ်သော နှစ်ဘာသာ လေ့လာရေးစာအုပ်")),button(t("Open notebook","စာအုပ် ဖွင့်ရန်"),()=>openPage(index()),"cover-open"),button(t("Table of contents","မာတိကာ"),showToc,"cover-toc"),node("small","",t("Reading place: page ","ဖတ်လက်စ စာမျက်နှာ ")+(index()+1)));book.append(c)}
+function cover(){
+ const current=index(),p=pages[current],returning=current>0;
+ const c=put(node("article","physical-cover"),node("div","cover-ornament","◇"),node("p","edition","FOUNDATION · STUDY EDITION"),node("h1","","ITIL 5"),node("h2","",t("The Study Notebook","လေ့လာရေး မှတ်စုစာအုပ်")),node("div","cover-rule"),node("p","",t("95 objectives · 10 chapters · 36 concept diagrams","သင်ရိုးအချက် ၉၅ · အခန်း ၁၀ · ပုံပြချက် ၃၆")),node("p","cover-sub",t("Independent bilingual learning companion","လွတ်လပ်သော နှစ်ဘာသာ လေ့လာရေးစာအုပ်")));
+ c.dataset.resumeObjective=p.row[0];
+ if(returning)c.append(put(node("section","cover-position"),node("small","",t("Saved reading place","ဖတ်လက်စ နေရာ")),node("strong","",p.row[0]+" · "+t(p.row[3],p.row[4])),node("span","cover-folio",t("Page ","စာမျက်နှာ ")+(current+1)+" / "+pages.length)));
+ const actions=put(node("div","cover-actions"),button(returning?t("Resume reading","ဖတ်လက်စ ဆက်ဖတ်ရန်"):t("Start reading","စတင်ဖတ်ရန်"),()=>openPage(current),"cover-open"));
+ if(returning)actions.append(button(t("Start from first page","ပထမစာမျက်နှာမှ စဖတ်ရန်"),()=>openPage(0),"cover-start"));
+ actions.append(button(t("Table of contents","မာတိကာ"),showToc,"cover-toc"));c.append(actions);book.append(c)
+}
 function nav(i,cls){const prev=control("back",t("Previous page","ယခင်စာမျက်နှာ"),()=>openPage(i-1,true)),next=control("next",t("Next page","နောက်စာမျက်နှာ"),()=>openPage(i+1,true));prev.disabled=i===0;next.disabled=i===pages.length-1;const n=put(node("nav",cls),prev,node("span","folio",String(i+1).padStart(2,"0")+" / "+pages.length),next);n.setAttribute("aria-label",t("Page navigation","စာမျက်နှာပြောင်းရန်"));return n}
 function examFocus(id){
  if(!examReady)return null;
@@ -2364,14 +2372,14 @@ function fillToc(){
   }
   toc.append(list);
   const extras=node("div","toc-extras");
-  const coverButton=control("cover",t("Book cover","စာအုပ်မျက်နှာဖုံး"),()=>{toc.close();opened=false;render();book.focus()});
+  const coverButton=control("cover",t("Notebook home (book cover)","မှတ်စုစာအုပ် ပင်မစာမျက်နှာ"),()=>{toc.close();opened=false;render();book.focus()});
   coverButton.classList.add("drawer-action");extras.append(coverButton);
   if(document.fullscreenEnabled&&document.documentElement.requestFullscreen){
     const fullscreen=control("fullscreen",document.fullscreenElement?t("Exit full screen","မျက်နှာပြင်အပြည့်မှ ထွက်ရန်"):t("Full screen","မျက်နှာပြင်အပြည့်"),async()=>{toc.close();try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}});
     fullscreen.classList.add("drawer-action");extras.append(fullscreen);
   }
   const sources=button(t("About","အကြောင်း"),()=>{const panel=list.querySelector(".toc-about");if(!panel)return;panel.open=true;const summary=panel.querySelector("summary");summary.focus({preventScroll:true});summary.scrollIntoView({block:"start",inline:"nearest",behavior:"auto"})},"source-access");extras.append(sources);
-  extras.append(node("small","release-label","Notebook v45 · Exam readiness"));
+  extras.append(node("small","release-label","Notebook v46 · Notebook home"));
   toc.append(extras);fill();
 }
 function showToc(){

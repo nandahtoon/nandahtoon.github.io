@@ -176,3 +176,6 @@ Original bilingual precision refinements informed by the authorized July 2026 Gl
 ## V45 — Canonical Unicode search maintenance
 
 Normalize lookup queries and indexed text to NFC before case-insensitive comparison in Contents, Glossary and Practice Atlas. Canonically equivalent Myanmar spellings (e.g. ဦး and ဦး) now find identical entries; preserve source text, EN search, exact syllabus-ID lookup, timed items, history and local progress. No transliteration or Zawgyi conversion; existing font stack is unchanged.
+
+## V46 stable notebook home
+Direct and installed-PWA launches open the cover rather than silently resuming an unrelated objective. A saved reading position remains intact and is explicitly identified by objective and page; Resume opens it, Start from first page deliberately changes only the reading position, and Contents opens the existing navigation. No study, theme, language, exposure, history, or active timed-session resets.
