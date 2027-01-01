@@ -10,6 +10,8 @@ stale_index=False
 stale_launcher=False
 network_down=False
 previous_release=False
+previous45=False
+previous_worker45="\"use strict\";\nconst RELEASE=45;\nconst CACHE=\"itil5notebook-shell-v\"+RELEASE;\nconst ROOT=new URL(self.registration.scope);\nconst LAUNCH=\"./?v=\"+RELEASE;\nconst ALIASES=[\"./\",\"./index.html\",LAUNCH];\nconst ASSETS=[\"./notebook.css?v=45\",\"./notebook.js?v=45\",\"./readiness.js?v=45\",\"./next-steps.js?v=45\",\"./concept-map.js?v=45\",\"./value-stream-lab.js?v=45\",\"./precision-clinic.js?v=45\",\"./applied-exercises.js?v=45\",\"./timed-forms.js?v=45\",\"./timed-practice.js?v=45\",\"./objective-questions.js?v=45\",\"./deep-lessons.js?v=45\",\"./glossary.js?v=45\",\"./source-guide.js?v=45\",\"./practice-atlas.js?v=45\",\"./content.js?v=45\",\"./diagram.js?v=45\",\"./exam-focus-category4.js?v=45\",\"./exam-focus-other.js?v=45\",\"./module-recaps.js?v=45\",\"./module-casebook.js?v=45\",\"./module-visuals.js?v=45\",\"./experience-cases.js?v=45\",\"./manifest.webmanifest?v=45\",\"./icon.svg\",\"./icon-192.png\",\"./icon-512.png\"];\nconst releaseOf=html=>Number(html.match(/<meta\\s+name=[\"']notebook-release[\"']\\s+content=[\"'](\\d+)[\"']\\s*\\/?>/i)?.[1]||0);\n// Deployment edges can temporarily serve older HTML at the unversioned path.\n// Fetch one release-qualified launcher and verify it before staging any new shell.\n// All offline aliases use that exact response, rather than independent network copies.\nasync function installShell(){\n  const response=await fetch(new Request(new URL(LAUNCH,ROOT),{cache:\"reload\"}));\n  if(!response.ok||releaseOf(await response.clone().text())!==RELEASE)throw Error(\"Notebook launcher release mismatch\");\n  const cache=await caches.open(CACHE);\n  await cache.addAll(ASSETS.map(path=>new Request(new URL(path,ROOT),{cache:\"reload\"})));\n  await Promise.all(ALIASES.map(path=>cache.put(new URL(path,ROOT),response.clone())));\n  await self.skipWaiting();\n}\nself.addEventListener(\"install\",event=>event.waitUntil(installShell()));\nself.addEventListener(\"activate\",event=>event.waitUntil(\n  caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith(\"itil5notebook-shell-\")&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())\n));\n// Network first permits a newer release to load, while an outdated or invalid response\n// falls back to the coherent offline shell rather than downgrading the installed notebook.\nasync function navigation(request){\n  const abort=new AbortController();\n  const timer=setTimeout(()=>abort.abort(),2800);\n  try{\n    const response=await fetch(request,{cache:\"no-store\",signal:abort.signal});\n    if(response.ok&&releaseOf(await response.clone().text())>=RELEASE)return response;\n    throw Error(\"Notebook navigation unavailable or stale\");\n  }catch{\n    return (await caches.open(CACHE)).match(new URL(\"./index.html\",ROOT)).then(response=>response||Response.error());\n  }finally{clearTimeout(timer)}\n}\nself.addEventListener(\"fetch\",event=>{\n  if(event.request.method!==\"GET\"||!event.request.url.startsWith(ROOT.href))return;\n  if(event.request.mode===\"navigate\"){event.respondWith(navigation(event.request));return}\n  event.respondWith(caches.open(CACHE).then(cache=>cache.match(event.request)).then(response=>response||fetch(event.request)));\n});\nself.addEventListener(\"message\",event=>{if(event.data?.type===\"notebook-version\")event.ports[0]?.postMessage({release:String(RELEASE)})});\n".encode('utf-8')
 previous_worker="\"use strict\";\nconst RELEASE=44;\nconst CACHE=\"itil5notebook-shell-v\"+RELEASE;\nconst ROOT=new URL(self.registration.scope);\nconst LAUNCH=\"./?v=\"+RELEASE;\nconst ALIASES=[\"./\",\"./index.html\",LAUNCH];\nconst ASSETS=[\"./notebook.css?v=44\",\"./notebook.js?v=44\",\"./readiness.js?v=44\",\"./next-steps.js?v=44\",\"./concept-map.js?v=44\",\"./value-stream-lab.js?v=44\",\"./precision-clinic.js?v=44\",\"./applied-exercises.js?v=44\",\"./timed-forms.js?v=44\",\"./timed-practice.js?v=44\",\"./objective-questions.js?v=44\",\"./deep-lessons.js?v=44\",\"./glossary.js?v=44\",\"./source-guide.js?v=44\",\"./practice-atlas.js?v=44\",\"./content.js?v=44\",\"./diagram.js?v=44\",\"./exam-focus-category4.js?v=44\",\"./exam-focus-other.js?v=44\",\"./module-recaps.js?v=44\",\"./module-casebook.js?v=44\",\"./module-visuals.js?v=44\",\"./experience-cases.js?v=44\",\"./manifest.webmanifest?v=44\",\"./icon.svg\",\"./icon-192.png\",\"./icon-512.png\"];\nconst releaseOf=html=>Number(html.match(/<meta\\s+name=[\"']notebook-release[\"']\\s+content=[\"'](\\d+)[\"']\\s*\\/?>/i)?.[1]||0);\n// Deployment edges can temporarily serve older HTML at the unversioned path.\n// Fetch one release-qualified launcher and verify it before staging any new shell.\n// All offline aliases use that exact response, rather than independent network copies.\nasync function installShell(){\n  const response=await fetch(new Request(new URL(LAUNCH,ROOT),{cache:\"reload\"}));\n  if(!response.ok||releaseOf(await response.clone().text())!==RELEASE)throw Error(\"Notebook launcher release mismatch\");\n  const cache=await caches.open(CACHE);\n  await cache.addAll(ASSETS.map(path=>new Request(new URL(path,ROOT),{cache:\"reload\"})));\n  await Promise.all(ALIASES.map(path=>cache.put(new URL(path,ROOT),response.clone())));\n  await self.skipWaiting();\n}\nself.addEventListener(\"install\",event=>event.waitUntil(installShell()));\nself.addEventListener(\"activate\",event=>event.waitUntil(\n  caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith(\"itil5notebook-shell-\")&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())\n));\n// Network first permits a newer release to load, while an outdated or invalid response\n// falls back to the coherent offline shell rather than downgrading the installed notebook.\nasync function navigation(request){\n  const abort=new AbortController();\n  const timer=setTimeout(()=>abort.abort(),2800);\n  try{\n    const response=await fetch(request,{cache:\"no-store\",signal:abort.signal});\n    if(response.ok&&releaseOf(await response.clone().text())>=RELEASE)return response;\n    throw Error(\"Notebook navigation unavailable or stale\");\n  }catch{\n    return (await caches.open(CACHE)).match(new URL(\"./index.html\",ROOT)).then(response=>response||Response.error());\n  }finally{clearTimeout(timer)}\n}\nself.addEventListener(\"fetch\",event=>{\n  if(event.request.method!==\"GET\"||!event.request.url.startsWith(ROOT.href))return;\n  if(event.request.mode===\"navigate\"){event.respondWith(navigation(event.request));return}\n  event.respondWith(caches.open(CACHE).then(cache=>cache.match(event.request)).then(response=>response||fetch(event.request)));\n});\nself.addEventListener(\"message\",event=>{if(event.data?.type===\"notebook-version\")event.ports[0]?.postMessage({release:String(RELEASE)})});\n".encode('utf-8')
 stale_index_html=b'<!doctype html><meta name="notebook-release" content="44"><main id="stale-index">STALE EDGE INDEX</main>'
 legacy_html=b'<meta charset="utf-8"><link rel="stylesheet" href="notebook.css"><main id="old-shell">OLD NOTEBOOK</main><script src="notebook.js"></script>'
@@ -20,6 +22,17 @@ class Handler(SimpleHTTPRequestHandler):
         # An explicit server outage makes the service-worker fallback deterministic.
         if network_down and self.path.startswith("/itil5notebook/"):
             self.send_response(503);self.send_header("Content-Length","0");self.end_headers();return
+        if previous45 and self.path in ("/itil5notebook/notebook.js?v=45","/itil5notebook/manifest.webmanifest?v=45"):
+            name=self.path.split("/")[-1].split("?")[0]
+            body=Path("itil5notebook",name).read_bytes().replace(b"Notebook v46",b"Notebook v45").replace(b"v=46",b"v=45").replace(b"let opened=false;",b"let opened=true;")
+            kind="application/javascript" if name.endswith(".js") else "application/manifest+json"
+            self.send_response(200);self.send_header("Content-Type",kind);self.send_header("Content-Length",str(len(body)));self.end_headers();self.wfile.write(body);return
+        if previous45 and self.path in ("/itil5notebook/","/itil5notebook/index.html","/itil5notebook/?v=45","/itil5notebook/sw.js"):
+            if self.path.endswith("sw.js"):
+                body,kind=previous_worker45,"application/javascript"
+            else:
+                body=Path("itil5notebook/index.html").read_bytes().replace(b"v=46",b"v=45").replace(b'content="46"',b'content="45"');kind="text/html"
+            self.send_response(200);self.send_header("Content-Type",kind);self.send_header("Content-Length",str(len(body)));self.end_headers();self.wfile.write(body);return
         if previous_release and self.path in ("/itil5notebook/notebook.js?v=44","/itil5notebook/manifest.webmanifest?v=44"):
             name=self.path.split("/")[-1].split("?")[0];body=Path("itil5notebook",name).read_bytes().replace(b"Notebook v46",b"Notebook v44").replace(b"v=46",b"v=44")
             if name=="notebook.js":
@@ -53,10 +66,19 @@ Thread(target=server.serve_forever,daemon=True).start()
 Path("notebook-qa").mkdir(exist_ok=True)
 url=f"http://127.0.0.1:{server.server_port}/itil5notebook/"
 def resume_reading(page):
+    page.locator(".physical-cover").wait_for(state="visible",timeout=10000)
     assert page.locator(".physical-cover").is_visible(),"current release must open the notebook cover"
     assert page.locator(".spread").count()==0
     page.locator(".cover-open").click()
     assert page.locator(".spread").is_visible()
+
+def wait_release_worker(page,release):
+    # Await actual cache completion and handling by the current worker, not only registration/update.
+    for _ in range(120):
+        ready=page.evaluate("""async release=>{const cacheName='itil5notebook-shell-v'+release;if(!(await caches.keys()).includes(cacheName))return false;const c=await caches.open(cacheName);if((await c.keys()).length!==30)return false;const worker=navigator.serviceWorker.controller;if(!worker)return false;return await new Promise(resolve=>{const ch=new MessageChannel(),timer=setTimeout(()=>{ch.port1.close();resolve(false)},250);ch.port1.onmessage=e=>{clearTimeout(timer);ch.port1.close();resolve(e.data.release===String(release))};worker.postMessage({type:'notebook-version'},[ch.port2])})}""",release)
+        if ready:return
+        page.wait_for_timeout(100)
+    raise AssertionError(f"Release {release} cache/controller not ready")
 
 def ensure_toolbar(page):
     if page.locator(".deskbar").get_attribute("data-hidden")=="true":
@@ -274,11 +296,37 @@ with sync_playwright() as p:
         assert mp.locator("html").get_attribute("data-theme")=="night"
         assert mp.evaluate("localStorage.getItem('itil5-notebook-targeted-drill-v1')")==progress
         assert mp.evaluate("localStorage.getItem('itil5-notebook-external-readiness-v1')")==imported
+        wait_release_worker(mp,46)
         network_down=True;migrate_ctx.set_offline(True);mp.goto(url+"?v=46");resume_reading(mp)
         ensure_toolbar(mp);mp.locator("#tools button").first.click();mp.locator(".readiness-access").click()
         assert "1/1 checked" in mp.locator(".targeted-status").inner_text()
         migrate_ctx.close();stale_index=False;network_down=False
         print(engine,"actual V44 worker migration / V46 offline targeted review and imported evidence persistence PASS",flush=True)
+        # Install actual V45 service worker bytes with old auto-reader behavior, then request the same shared URL.
+        previous45=True
+        prior_ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce")
+        prior=prior_ctx.new_page();prior.goto(url+"?v=45")
+        wait_release_worker(prior,45)
+        prior.evaluate("""()=>localStorage.setItem('itil5-notebook-v1',JSON.stringify({id:'1.3.6',lang:'mm',theme:'night'}))""")
+        prior.reload()
+        assert prior.locator('meta[name="notebook-release"]').get_attribute("content")=="45"
+        assert prior.locator(".spread").get_attribute("data-objective")=="1.3.6"
+        saved_position=prior.evaluate("localStorage.getItem('itil5-notebook-v1')")
+        previous45=False
+        prior.goto(url+"?v=45")
+        assert prior.locator('meta[name="notebook-release"]').get_attribute("content")=="46"
+        assert prior.locator(".physical-cover").get_attribute("data-resume-objective")=="1.3.6"
+        assert prior.evaluate("localStorage.getItem('itil5-notebook-v1')")==saved_position
+        prior.evaluate("navigator.serviceWorker.ready.then(r=>r.update())")
+        wait_release_worker(prior,46)
+        network_down=True;prior_ctx.set_offline(True);prior.goto(url+"?v=45")
+        assert prior.locator('meta[name="notebook-release"]').get_attribute("content")=="46"
+        assert prior.locator(".physical-cover").get_attribute("data-resume-objective")=="1.3.6"
+        resume_reading(prior)
+        assert prior.locator(".spread").get_attribute("data-objective")=="1.3.6"
+        assert prior.evaluate("localStorage.getItem('itil5-notebook-v1')")==saved_position
+        prior_ctx.close();network_down=False
+        print(engine,"actual V45 worker / old shared link online + offline upgrade + explicit resume PASS",flush=True)
     # Unicode canonical equivalence on actual EN/MM UI, including the same cached app after a server outage.
     unicode_ctx=browser.new_context(viewport={"width":390,"height":844})
     up=unicode_ctx.new_page();up.goto(url+"?v=46");resume_reading(up)
@@ -605,7 +653,9 @@ with sync_playwright() as p:
     # Test both reading languages and representative portrait/landscape widths without reduced motion.
     for vw,vh in ((320,640),(390,844),(844,390)):
         kctx=browser.new_context(viewport={"width":vw,"height":vh},reduced_motion="no-preference")
-        kp=kctx.new_page();kp.goto(url+"?v=46");resume_reading(kp)
+        kp=kctx.new_page();kp.goto(url+"?v=46")
+        kp.locator(".cover-open").focus();kp.keyboard.press("Enter")
+        assert kp.locator(".spread").is_visible()
         kp.wait_for_function("document.querySelector('.deskbar').dataset.hidden==='true'",timeout=10000)
         kp.locator("#reveal-tools").focus()
         assert kp.locator("#reveal-tools").evaluate("e=>e===document.activeElement")
