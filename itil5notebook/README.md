@@ -171,3 +171,8 @@ Exam readiness → 40/40 study readiness → 17 objectives not covered in timed 
 ## V44 — Source precision and mixed-format practice
 
 Original bilingual precision refinements informed by the authorized July 2026 Glossary (copyright page v5.0) and QRG; no reproduction of official pages or exam items. Eight activity success-measure teaching comparisons under 4.4.11 deep lesson, 52 BL1 recall links and 14 unscored format trainer questions (4 standard, 4 missing word, 4 list single-combination, 2 negative). Recall → apply → validate; personal 95% target 38/40, stretch 40/40, no guarantee. Form D adds 40 independently authored questions (24 standard, 8 missing word, 6 list and 2 negative; not a prediction of official proportions). A–C and historical fingerprints unchanged; 160 timed questions across four forms, 93/95 distinct syllabus objectives represented, 5.1.2 and 6.1.3 remain covered by existing untimed checks. Original 95 objective checks, 17 A–C supplemental gap checks and 18 wording drills retained. Old attempts and exposure stay intact; D starts not previously opened in this browser, not a guarantee of unseen material. No official score calibration or native-speaker certification.
+
+
+## V45 — Canonical Unicode search maintenance
+
+Normalize lookup queries and indexed text to NFC before case-insensitive comparison in Contents, Glossary and Practice Atlas. Canonically equivalent Myanmar spellings (e.g. ဦး and ဦး) now find identical entries; preserve source text, EN search, exact syllabus-ID lookup, timed items, history and local progress. No transliteration or Zawgyi conversion; existing font stack is unchanged.
