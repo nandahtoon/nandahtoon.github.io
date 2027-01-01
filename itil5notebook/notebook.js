@@ -1,6 +1,8 @@
 "use strict";
 const content=window.NOTEBOOK_CONTENT, byId=new Map(content.plan.map(r=>[r[0],r])), notes=new Map(content.notes.map(r=>[r[0],r]));
 const pages=content.chapters.flatMap(c=>c[3].map(id=>({chapter:c,row:byId.get(id),note:notes.get(id),slide:content.visuals.find(s=>s.objectives.includes(id))})));
+// Canonical Unicode equivalence across EN/MY indexes and typed queries; no destructive transliteration.
+const searchText=value=>value.normalize("NFC").toLocaleLowerCase().normalize("NFC");
 const key="itil5-notebook-v1"; const validId=id=>pages.some(p=>p.row[0]===id);
 let saved={},storageAvailable=true;try{saved=JSON.parse(localStorage.getItem(key)||"{}")||{};if(!saved.id){const previous=JSON.parse(localStorage.getItem("svc-learning-public-v1")||"{}");if(validId(previous?.bookObjectiveId))saved.id=previous.bookObjectiveId}}catch{storageAvailable=false}
 let state={id:validId(saved.id)?saved.id:pages[0].row[0],lang:saved.lang==="mm"?"mm":"en",theme:saved.theme==="night"?"night":"parchment"};
@@ -350,12 +352,12 @@ function practiceRoster(){
    const body=node("dl","atlas-fields");
    for(const [key,enLabel,mmLabel] of atlasFields)body.append(node("dt","",t(enLabel,mmLabel)),node("dd","",t(...record[key])));
    card.append(body);list.append(li);
-   const haystack=[name,...atlasFields.flatMap(([key])=>record[key])].join(" ").toLocaleLowerCase();
+   const haystack=searchText([name,...atlasFields.flatMap(([key])=>record[key])].join(" "));
    entries.push({li,haystack});
   }
   cards.push({part,entries});groups.append(part);
  }
- function filter(){const q=search.value.trim().toLocaleLowerCase();let count=0;for(const {part,entries} of cards){let n=0;for(const {li,haystack} of entries){li.hidden=!!q&&!haystack.includes(q);if(!li.hidden)n++}part.hidden=n===0;count+=n}status.textContent=t(count+" of 34 practices", "Practice ၃၄ ခုအနက် "+count+" ခု")+(count===0?t(" · No matches"," · မတွေ့ပါ"):"");}
+ function filter(){const q=searchText(search.value.trim());let count=0;for(const {part,entries} of cards){let n=0;for(const {li,haystack} of entries){li.hidden=!!q&&!haystack.includes(q);if(!li.hidden)n++}part.hidden=n===0;count+=n}status.textContent=t(count+" of 34 practices", "Practice ၃၄ ခုအနက် "+count+" ခု")+(count===0?t(" · No matches"," · မတွေ့ပါ"):"");}
  search.addEventListener("input",filter);roster.append(search,status,groups,put(node("section","atlas-objectives"),node("h3","",t("Related syllabus objectives · practice concepts","ဆက်စပ် သင်ရိုးအချက်များ · Practice အယူအဆ")),recapObjectiveLinks(["4.5.1","4.5.2","4.5.3","4.5.4","4.5.5","4.5.6"])));filter();return roster;
 }
 function openPracticeAtlas(){openModuleRecap(6);const panel=book.querySelector(".module-practice-roster");if(!panel)return;panel.open=true;const summary=panel.querySelector("summary");summary.focus({preventScroll:true});requestAnimationFrame(()=>summary.scrollIntoView({block:"start",inline:"nearest",behavior:"auto"}))}
@@ -2262,13 +2264,13 @@ function showGlossary(objectiveId=null,trigger=null){
   const links=recapObjectiveLinks(record.objectives);
   for(const b of links.querySelectorAll("button")){const id=b.textContent;if(id===state.id)b.setAttribute("aria-current","page");b.onclick=()=>{toc.close();openPage(pages.findIndex(p=>p.row[0]===id))}}
   card.append(put(node("dl","glossary-fields"),defTitle,def,distTitle,dist),objectiveTitle,links);
-  const haystack=[record.term,record.id,...record.definition,...record.distinction,...record.objectives].join(" ").toLocaleLowerCase();
+  const haystack=searchText([record.term,record.id,...record.definition,...record.distinction,...record.objectives].join(" "));
   function translate(){scope.textContent=record.scope==="core"?label("Core","အဓိက"):label("Further learning","ထပ်ဆောင်း");defTitle.textContent=label("Meaning","အဓိပ္ပါယ်");def.textContent=record.definition[localLang];distTitle.textContent=label("Distinguish","ကွာခြားချက်");dist.textContent=record.distinction[localLang];objectiveTitle.textContent=label("Related syllabus objectives","ဆက်စပ် သင်ရိုးအချက်များ");def.lang=dist.lang=localLang?"my":"en";}
   translate();list.append(card);
   return {card,record,haystack,translate};
  });
  function updateFilter(){
-  const q=search.value.trim().toLocaleLowerCase();let n=0,total=0;
+  const q=searchText(search.value.trim());let n=0,total=0;
   for(const {card,record,haystack} of cards){const linked=!objectiveFilter||record.objectives.includes(objectiveFilter);if(linked)total++;card.hidden=!linked||(filter.value!=="all"&&record.scope!==filter.value)||(!!q&&!haystack.includes(q));if(!card.hidden)n++}
   status.textContent=(objectiveFilter?label("Objective ","သင်ရိုးအချက် ")+objectiveFilter+" · ":"")+label(n+" of "+total+" terms","ဝေါဟာရ "+total+" ခုအနက် "+n+" ခု")+(n===0?label(" · No matches"," · မတွေ့ပါ"):"");
   if(context){context.dataset.objectiveFilter=objectiveFilter||"all";contextButton.textContent=objectiveFilter?label("Show all 108","အားလုံး ၁၀၈ ခု ပြရန်"):label("Only "+linkedId,linkedId+" သာ ပြရန်");contextButton.setAttribute("aria-label",objectiveFilter?label("Clear objective filter; show all glossary terms","သင်ရိုးအချက် စစ်ထုတ်မှု ပယ်ပြီး ဝေါဟာရအားလုံး ပြရန်"):label("Filter glossary to objective "+linkedId,"သင်ရိုးအချက် "+linkedId+" နှင့် ဆက်စပ်သော ဝေါဟာရများသာ ပြရန်"))}
@@ -2309,9 +2311,9 @@ function fillToc(){
   const disclaimer=t("Independent study companion. Not affiliated with PeopleCert. Objective mapping is not exam mastery.","ကိုယ်ပိုင် လေ့လာရေးအထောက်အကူ ဖြစ်ပါတယ်။ PeopleCert နှင့် မသက်ဆိုင်ပါ။ သင်ရိုးအချက် ချိတ်ဆက်ထားမှုက စာမေးပွဲ အဆင်သင့်ဖြစ်ကြောင်း မဆိုလိုပါ။")+(storageAvailable?"":t(" Reading position cannot be saved."," ဖတ်လက်စနေရာ မသိမ်းနိုင်ပါ။"));
   const fill=()=>{
     list.replaceChildren();
-    const q=search.value.trim().toLocaleLowerCase(),exact=validId(q);
+    const q=searchText(search.value.trim()),exact=validId(q);
     for(const c of content.chapters){
-      const matches=pages.map((p,i)=>({p,i})).filter(({p})=>p.chapter[0]===c[0]&&(!examReady||examFilter==="all"||examFilter==="review"&&examRatings[p.row[0]]==="review"||examFilter==="due"&&recallDue(p.row[0])||examFilter==="unrated"&&!examRatings[p.row[0]]||examFilter==="confident"&&examRatings[p.row[0]]==="confident"||examFilter.startsWith("area-")&&p.row[1]===Number(examFilter.slice(5)))&&(!q||(exact?p.row[0]===q:[p.row[0],p.row[3],p.row[4],c[1],c[2]].some(x=>x.toLocaleLowerCase().includes(q)))));
+      const matches=pages.map((p,i)=>({p,i})).filter(({p})=>p.chapter[0]===c[0]&&(!examReady||examFilter==="all"||examFilter==="review"&&examRatings[p.row[0]]==="review"||examFilter==="due"&&recallDue(p.row[0])||examFilter==="unrated"&&!examRatings[p.row[0]]||examFilter==="confident"&&examRatings[p.row[0]]==="confident"||examFilter.startsWith("area-")&&p.row[1]===Number(examFilter.slice(5)))&&(!q||(exact?p.row[0]===q:[p.row[0],p.row[3],p.row[4],c[1],c[2]].some(x=>searchText(x).includes(q)))));
       if(!matches.length)continue;
       const summary=put(node("summary","chapter-summary"),node("span","chapter-number",String(c[0]).padStart(2,"0")),node("span","chapter-title",t(c[1],c[2])),node("span","chapter-count",String(matches.length)));
       const d=put(node("details","chapter"),summary);
@@ -2369,7 +2371,7 @@ function fillToc(){
     fullscreen.classList.add("drawer-action");extras.append(fullscreen);
   }
   const sources=button(t("About","အကြောင်း"),()=>{const panel=list.querySelector(".toc-about");if(!panel)return;panel.open=true;const summary=panel.querySelector("summary");summary.focus({preventScroll:true});summary.scrollIntoView({block:"start",inline:"nearest",behavior:"auto"})},"source-access");extras.append(sources);
-  extras.append(node("small","release-label","Notebook v44 · Exam readiness"));
+  extras.append(node("small","release-label","Notebook v45 · Exam readiness"));
   toc.append(extras);fill();
 }
 function showToc(){
