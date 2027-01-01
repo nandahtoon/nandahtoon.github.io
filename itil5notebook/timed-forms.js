@@ -3918,3 +3918,1287 @@ window.NOTEBOOK_TIMED_LEGACY_V40 = {
     ]
   }
 };
+
+// V44 independent public mixed-format Form D. Original A-C and V40 compatibility retained.
+window.NOTEBOOK_TIMED_FORMS.D = [
+  {
+    "id": "D-01",
+    "objective": "1.3.1",
+    "bl": 1,
+    "stem": "The perceived benefits, usefulness and importance of what is achieved together are referred to as [?].",
+    "options": [
+      "Output",
+      "Warranty",
+      "Value",
+      "Capability"
+    ],
+    "correct": 2,
+    "rationales": [
+      [
+        "An output is a delivered artifact or result of work.",
+        "Output က လုပ်ငန်းမှ ထုတ်ပေးလိုက်တဲ့အရာပါ။"
+      ],
+      [
+        "Warranty relates to dependable service.",
+        "Warranty က ဝန်ဆောင်မှုစိတ်ချရမှုနဲ့ ဆိုင်ပါတယ်။"
+      ],
+      [
+        "Value is the benefit perceived by stakeholders.",
+        "Value က သက်ဆိုင်သူတွေ ခံစားသိရှိတဲ့ အကျိုးတန်ဖိုးပါ။"
+      ],
+      [
+        "Capability indicates ability to perform work.",
+        "Capability က လုပ်ဆောင်နိုင်စွမ်းပါ။"
+      ]
+    ],
+    "style": "missing-word"
+  },
+  {
+    "id": "D-02",
+    "objective": "1.4.1",
+    "bl": 1,
+    "stem": "A group with its own functions, responsibilities, authorities and relationships to achieve objectives is a(n) [?].",
+    "options": [
+      "Organization",
+      "Utility",
+      "Consumer journey",
+      "Offering"
+    ],
+    "correct": 0,
+    "rationales": [
+      [
+        "An organization has functions and relationships directed toward objectives.",
+        "Organization က ရည်ရွယ်ချက်ရရှိဖို့ တာဝန်နဲ့ ဆက်နွှယ်မှုတွေ ရှိတဲ့အဖွဲ့ပါ။"
+      ],
+      [
+        "Utility concerns needed functionality.",
+        "Utility က လိုအပ်တဲ့ လုပ်ဆောင်ချက်နဲ့ ဆိုင်ပါတယ်။"
+      ],
+      [
+        "A journey describes interactions over time.",
+        "Journey က အဆင့်ဆင့် ဆက်ဆံမှုကို ဖော်ပြပါတယ်။"
+      ],
+      [
+        "An offering packages services.",
+        "Offering က ဝန်ဆောင်မှုတွေ စုစည်းထားတာပါ။"
+      ]
+    ],
+    "style": "missing-word"
+  },
+  {
+    "id": "D-03",
+    "objective": "1.4.2",
+    "bl": 1,
+    "stem": "A [?] service relationship primarily uses a standard offering with limited interaction between parties.",
+    "options": [
+      "Collaborative",
+      "Cooperative",
+      "Integrated",
+      "Basic"
+    ],
+    "correct": 3,
+    "rationales": [
+      [
+        "Collaboration involves joint decisions and deeper engagement.",
+        "Collaborative မှာ အတူဆုံးဖြတ်ပြီး ပိုနက်ရှိုင်းစွာ ပူးပေါင်းပါတယ်။"
+      ],
+      [
+        "Cooperation involves coordination of work.",
+        "Cooperative က အလုပ်တွေ ညှိနှိုင်းလုပ်ဆောင်တာပါ။"
+      ],
+      [
+        "Integrated is not one of the three relationship-depth terms here.",
+        "Integrated သည် ဤဆက်ဆံရေးအဆင့် သုံးမျိုးထဲ မပါပါ။"
+      ],
+      [
+        "Basic relationships have comparatively limited interaction.",
+        "Basic ဆက်ဆံရေးမှာ နှစ်ဖက် ထိတွေ့မှု အတော်နည်းပါတယ်။"
+      ]
+    ],
+    "style": "missing-word"
+  },
+  {
+    "id": "D-04",
+    "objective": "1.4.3",
+    "bl": 1,
+    "stem": "The evolving set of provider and consumer activities and interactions from initial engagement through service use and relationship change or ending is the service [?].",
+    "options": [
+      "Specification",
+      "Journey",
+      "Portfolio",
+      "Level"
+    ],
+    "correct": 1,
+    "rationales": [
+      [
+        "A specification defines characteristics and requirements.",
+        "Specification က လိုအပ်ချက်နဲ့ လက္ခဏာတွေ သတ်မှတ်ပေးပါတယ်။"
+      ],
+      [
+        "A journey covers the interactions of both parties throughout their relationship.",
+        "Journey က နှစ်ဖက်လုံး စတင်ဆက်သွယ်ချိန်မှ အသုံးပြုမှု၊ ဆက်ဆံရေး ပြောင်းလဲခြင်း သို့မဟုတ် ရပ်ဆိုင်းခြင်းအထိ အကျုံးဝင်ပါတယ်။"
+      ],
+      [
+        "A portfolio organizes products or services.",
+        "Portfolio က ထုတ်ကုန်နှင့် ဝန်ဆောင်မှုတွေ စုစည်းစီမံရာပါ။"
+      ],
+      [
+        "A level expresses measurable quality.",
+        "Level က တိုင်းတာနိုင်တဲ့ အရည်အသွေးကို ဖော်ပြပါတယ်။"
+      ]
+    ],
+    "style": "missing-word"
+  },
+  {
+    "id": "D-05",
+    "objective": "1.4.5",
+    "bl": 1,
+    "stem": "What distinguishes a service level from service quality?",
+    "options": [
+      "A level expresses quality using measures; quality concerns meeting needs and expectations.",
+      "A level describes satisfaction only; quality concerns contract price.",
+      "Quality is a numerical threshold; a level covers all consumer experiences.",
+      "Quality is solely the result of achieving a level."
+    ],
+    "correct": 0,
+    "rationales": [
+      [
+        "A level measures expected or actual quality; quality is broader.",
+        "Level က မျှော်မှန်း သို့မဟုတ် လက်တွေ့အရည်အသွေးကို တိုင်းပြီး Quality က ပိုကျယ်ပြန့်ပါတယ်။"
+      ],
+      [
+        "Satisfaction is only one possible quality aspect; price is cost.",
+        "ကျေနပ်မှုက Quality အချက်တစ်ခုသာဖြစ်ပြီး စျေးနှုန်းက Cost ပါ။"
+      ],
+      [
+        "This reverses the narrower and broader ideas.",
+        "ကျဉ်းမြောင်းတဲ့ အချက်နဲ့ ပိုကျယ်ပြန့်တဲ့ အချက်ကို ပြောင်းပြန် ဖော်ပြထားပါတယ်။"
+      ],
+      [
+        "Meeting a target may still leave other needs unmet.",
+        "Target ပြည့်သော်လည်း အခြားလိုအပ်ချက်တွေ ကျန်နိုင်ပါတယ်။"
+      ]
+    ],
+    "style": "standard"
+  },
+  {
+    "id": "D-06",
+    "objective": "1.4.7",
+    "bl": 1,
+    "stem": "Which contribution is characteristic of a provider in a service relationship?",
+    "options": [
+      "Use the service to complete the consumer's own tasks.",
+      "State the consumer's desired business results on its behalf.",
+      "Arrange the resources and work required to supply and support the service.",
+      "Authorize the consumer's purchase budget."
+    ],
+    "correct": 2,
+    "rationales": [
+      [
+        "Users perform the work with the service.",
+        "User က Service သုံးပြီး လက်တွေ့အလုပ် လုပ်ပါတယ်။"
+      ],
+      [
+        "The customer specifies requirements and desired outcomes.",
+        "Customer က လိုအပ်ချက်နဲ့ ရည်မှန်းရလဒ် ပြောကြားပါတယ်။"
+      ],
+      [
+        "Providers arrange delivery and support capabilities.",
+        "Provider က Service ပေးအပ်ပံ့ပိုးဖို့ Capability တွေ စီစဉ်ပါတယ်။"
+      ],
+      [
+        "Budget authorization is a sponsor contribution.",
+        "အသုံးစရိတ် အတည်ပြုတာ Sponsor ရဲ့ တာဝန်ပါ။"
+      ]
+    ],
+    "style": "standard"
+  },
+  {
+    "id": "D-07",
+    "objective": "1.2.3",
+    "bl": 2,
+    "stem": "A music school rents digital practice booths to learners, while teachers need scheduling and attendance reports. Why might a provider create distinct offerings?",
+    "options": [
+      "Separate offerings eliminate shared dependencies.",
+      "Each group needs a tailored package of shared capabilities.",
+      "Every offering requires a separate set of newly acquired resources.",
+      "Different groups must consume different underlying products to receive distinct offerings."
+    ],
+    "correct": 1,
+    "rationales": [
+      [
+        "Separate packages do not eliminate dependencies.",
+        "Package ခွဲလိုက်တာနဲ့ ဆက်နွှယ်မှုအားလုံး မပျောက်ပါ။"
+      ],
+      [
+        "Offerings package capabilities to meet distinct needs.",
+        "Offering က မတူတဲ့ လိုအပ်ချက်နဲ့ ကိုက်ညီတဲ့ Capability တွေ စုစည်းပေးပါတယ်။"
+      ],
+      [
+        "Existing resources can support multiple offerings.",
+        "ရှိပြီးသား အရင်းအမြစ်တွေက Offering အများအပြား ပံ့ပိုးနိုင်ပါတယ်။"
+      ],
+      [
+        "One product can support several services or offerings.",
+        "Product တစ်ခုက Service သို့မဟုတ် Offering အများအပြား ပံ့ပိုးနိုင်ပါတယ်။"
+      ]
+    ],
+    "style": "standard"
+  },
+  {
+    "id": "D-08",
+    "objective": "1.2.4",
+    "bl": 2,
+    "stem": "A workshop kit includes tools handed over permanently, a temporary license to a job planner, and installation by a technician. What is the license component?",
+    "options": [
+      "Outcome",
+      "Service action",
+      "Goods",
+      "Access to resources"
+    ],
+    "correct": 3,
+    "rationales": [
+      [
+        "An outcome is a result enabled through use.",
+        "Outcome က အသုံးချပြီး ရလာတဲ့ အကျိုးရလဒ်ပါ။"
+      ],
+      [
+        "Installation is work performed, whereas the license permits use.",
+        "Installation က လုပ်ဆောင်ပေးတဲ့အလုပ်၊ License က အသုံးပြုခွင့်ပါ။"
+      ],
+      [
+        "Goods are tangible resources whose ownership may be transferred; the license here grants temporary access instead.",
+        "Goods က ပိုင်ဆိုင်ခွင့် လွှဲနိုင်တဲ့ ရုပ်ဝတ္ထုပစ္စည်းတွေပါ။ ဒီ License ကတော့ ယာယီ အသုံးပြုခွင့်ပေးတာပါ။"
+      ],
+      [
+        "The license permits use without tangible ownership transfer.",
+        "License က ပစ္စည်းပိုင်ဆိုင်မှု မလွှဲဘဲ အသုံးပြုခွင့်ပေးတာပါ။"
+      ]
+    ],
+    "style": "standard"
+  },
+  {
+    "id": "D-09",
+    "objective": "1.3.4",
+    "bl": 2,
+    "stem": "A wildlife clinic introduces an online appointment service. Which TWO statements describe outcomes rather than outputs?\n1. Fewer animals miss scheduled treatment.\n2. A booking page is published.\n3. Receptionists spend less time rescheduling visits.\n4. A user manual is distributed.",
+    "options": [
+      "1 and 2",
+      "2 and 4",
+      "1 and 3",
+      "3 and 4"
+    ],
+    "correct": 2,
+    "rationales": [
+      [
+        "The page in statement 2 is a deliverable.",
+        "အချက် ၂ ရဲ့ Page က ထုတ်ပေးလိုက်တဲ့အရာပါ။"
+      ],
+      [
+        "The page and manual are both delivered artifacts.",
+        "Page နဲ့ Manual နှစ်ခုလုံးက ထုတ်ပေးတဲ့အရာတွေပါ။"
+      ],
+      [
+        "Statements 1 and 3 describe changes in results.",
+        "အချက် ၁ နဲ့ ၃ က လုပ်ငန်းရလဒ် ပြောင်းလဲလာတာကို ဖော်ပြပါတယ်။"
+      ],
+      [
+        "The manual in 4 is an output, even if it enables benefit.",
+        "အချက် ၄ Manual က အကျိုးရှိစေနိုင်ပေမယ့် Output ပါ။"
+      ]
+    ],
+    "style": "list"
+  },
+  {
+    "id": "D-10",
+    "objective": "1.3.5",
+    "bl": 2,
+    "stem": "A shared toolkit helps volunteers coordinate neighborhood repairs. The provider supplies instructions, while volunteers report actual repair conditions. Why is volunteer input essential?",
+    "options": [
+      "Reporting makes the volunteers responsible for managing all service costs and risks.",
+      "Value depends on service use and what volunteers contribute.",
+      "Once volunteers contribute, the provider's capability no longer affects the result.",
+      "Volunteer input changes the product classification."
+    ],
+    "correct": 1,
+    "rationales": [
+      [
+        "Allocation depends on the service arrangement.",
+        "တာဝန်ခွဲဝေပုံက သဘောတူညီချက်ပေါ် မူတည်ပါတယ်။"
+      ],
+      [
+        "Value depends on participation and use as well as delivery.",
+        "Value က ပေးအပ်ခြင်းသာမက ပါဝင်အသုံးချမှုတို့ပေါ်လည်း မူတည်ပါတယ်။"
+      ],
+      [
+        "Provider capabilities remain necessary to enable results.",
+        "ရလဒ်ရဖို့ Provider Capability တွေ ဆက်လိုပါတယ်။"
+      ],
+      [
+        "Participation does not change the service into a product.",
+        "ပူးပေါင်းပါဝင်လို့ Service က Product ဖြစ်မသွားပါ။"
+      ]
+    ],
+    "style": "standard"
+  },
+  {
+    "id": "D-11",
+    "objective": "1.4.9",
+    "bl": 2,
+    "stem": "A specialist makes and evolves digital scheduling software sold through a managed provider. Which TWO statements describe the specialist as a digital product vendor?\n1. It maintains and improves the software roadmap.\n2. It automatically authorizes every customer's spending.\n3. It is necessarily the actual user of every scheduling service.\n4. It develops the digital product and related offerings.",
+    "options": [
+      "1 and 4",
+      "1 and 2",
+      "2 and 3",
+      "3 and 4"
+    ],
+    "correct": 0,
+    "rationales": [
+      [
+        "Product creation and evolution are characteristic vendor contributions.",
+        "Product ဖန်တီးပြီး တိုးတက်စေတာ Vendor ရဲ့ အခန်းကဏ္ဍပါ။"
+      ],
+      [
+        "Budget approval belongs to the sponsor.",
+        "အသုံးစရိတ် အတည်ပြုမှုက Sponsor တာဝန်ပါ။"
+      ],
+      [
+        "Neither budget authorization nor direct consumption defines the vendor.",
+        "Budget အတည်ပြုခြင်းနဲ့ လက်တွေ့အသုံးပြုခြင်းက Vendor ကို မသတ်မှတ်ပါ။"
+      ],
+      [
+        "Statement 3 confuses a vendor with a service user.",
+        "အချက် ၃ က Vendor နဲ့ User ကို ရောထွေးထားပါတယ်။"
+      ]
+    ],
+    "style": "list"
+  },
+  {
+    "id": "D-12",
+    "objective": "1.4.11",
+    "bl": 2,
+    "stem": "An online archives service meets its promised response time and retrieval functions. Volunteers say the controls are confusing and make them anxious. Which lens best identifies the issue?",
+    "options": [
+      "Utility",
+      "Sustainability",
+      "Warranty",
+      "User experience"
+    ],
+    "correct": 3,
+    "rationales": [
+      [
+        "The required functionality is already present.",
+        "လိုအပ်တဲ့ လုပ်ဆောင်ချက် ရှိနေပြီးသားပါ။"
+      ],
+      [
+        "No long-term impact is described.",
+        "ရေရှည်သက်ရောက်မှုကို မဖော်ပြထားပါ။"
+      ],
+      [
+        "The promised response time is achieved.",
+        "သဘောတူထားတဲ့ Response Time ပြည့်မီနေပါတယ်။"
+      ],
+      [
+        "The difficulty concerns perceptions during service use.",
+        "ပြဿနာက Service သုံးနေစဉ် ခံစားရတဲ့ အတွေ့အကြုံနဲ့ ဆိုင်ပါတယ်။"
+      ]
+    ],
+    "style": "standard"
+  },
+  {
+    "id": "D-13",
+    "objective": "2.2.1",
+    "bl": 1,
+    "stem": "A rapid increase in the price of imported parts due to exchange-rate movements is primarily a(n) [?] PESTLE influence.",
+    "options": [
+      "Technological",
+      "Economic",
+      "Social",
+      "Environmental"
+    ],
+    "correct": 1,
+    "rationales": [
+      [
+        "No new tool or technology is described.",
+        "နည်းပညာအသစ်ကို မဖော်ပြထားပါ။"
+      ],
+      [
+        "Exchange-rate movements and prices are economic influences.",
+        "ငွေလဲနှုန်းနဲ့ ကုန်စျေးနှုန်း ပြောင်းလဲမှုတွေက Economic အချက်တွေပါ။"
+      ],
+      [
+        "Social factors concern people and societal trends.",
+        "Social က လူမှုအခြေအနေနဲ့ ခေတ်ရေစီးကြောင်းတွေပါ။"
+      ],
+      [
+        "Environmental factors concern the physical environment.",
+        "Environmental က သဘာဝပတ်ဝန်းကျင်ဆိုင်ရာ အချက်ပါ။"
+      ]
+    ],
+    "style": "missing-word"
+  },
+  {
+    "id": "D-14",
+    "objective": "2.1.2",
+    "bl": 2,
+    "stem": "A municipal workshop plans to move equipment repairs to a regional contractor. Which dimension most directly examines the agreed obligations and interfaces with that contractor?",
+    "options": [
+      "Value streams and processes",
+      "Organizations and people",
+      "Partners and suppliers",
+      "Information and technology"
+    ],
+    "correct": 2,
+    "rationales": [
+      [
+        "Workflow may be affected but the question focuses on the external arrangement.",
+        "Workflow ထိခိုက်နိုင်ပေမယ့် ပြင်ပသဘောတူညီမှုကို အဓိကမေးထားပါတယ်။"
+      ],
+      [
+        "Internal roles and competence are not the primary relationship issue.",
+        "အတွင်းအဖွဲ့ တာဝန်နဲ့ ကျွမ်းကျင်မှုက အဓိကမဟုတ်ပါ။"
+      ],
+      [
+        "The focus is the external contractual relationship.",
+        "အဓိကက ပြင်ပအဖွဲ့နဲ့ စာချုပ်ဆိုင်ရာ ဆက်ဆံရေးပါ။"
+      ],
+      [
+        "Tools and information are secondary here.",
+        "Tool နဲ့ အချက်အလက်တွေက ဒီမှာ ဒုတိယအရေးပါပါတယ်။"
+      ]
+    ],
+    "style": "standard"
+  },
+  {
+    "id": "D-15",
+    "objective": "2.1.3",
+    "bl": 2,
+    "stem": "A warehouse installs automated picking machines. Orders still wait because staff scheduling and replenishment workflows have not changed. Which lesson follows?",
+    "options": [
+      "Increase machine throughput before reviewing whether the other processes need to change.",
+      "Address the delays through staff training instead of changing the replenishment workflow.",
+      "Review only the machine specification.",
+      "Assess technology, staff capacity and replenishment workflows together."
+    ],
+    "correct": 3,
+    "rationales": [
+      [
+        "Higher machine speed may worsen existing queues.",
+        "စက်ပိုမြန်တာက စောင့်ဆိုင်းမှု ပိုဆိုးနိုင်ပါတယ်။"
+      ],
+      [
+        "Training alone does not resolve a workflow bottleneck.",
+        "သင်တန်းတစ်ခုတည်းနဲ့ Workflow အတားအဆီး မဖြေရှင်းနိုင်ပါ။"
+      ],
+      [
+        "Technical specifications omit the other dimensions.",
+        "နည်းပညာ Specification က ကျန် Dimension တွေ မပါပါ။"
+      ],
+      [
+        "A technology improvement alone may not improve the end-to-end result.",
+        "နည်းပညာတစ်ခုတည်း တိုးတက်ရုံနဲ့ အစမှအဆုံး ရလဒ် မကောင်းနိုင်ပါ။"
+      ]
+    ],
+    "style": "standard"
+  },
+  {
+    "id": "D-16",
+    "objective": "2.2.2",
+    "bl": 2,
+    "stem": "A legal clinic introduces an online filing service. Which TWO proposals explicitly address dimensions other than information and technology?\n1. Agree responsibility boundaries with the document-storage supplier.\n2. Encrypt stored case files.\n3. Define staff competence and role assignments.\n4. Upgrade server storage.",
+    "options": [
+      "1 and 3",
+      "3 and 4",
+      "2 and 4",
+      "1 and 2"
+    ],
+    "correct": 0,
+    "rationales": [
+      [
+        "Supplier relations and staff roles address partners/suppliers and organizations/people.",
+        "Supplier ဆက်ဆံရေးနဲ့ Staff Role က Partners/Suppliers နဲ့ Organizations/People ကို ဖော်ပြပါတယ်။"
+      ],
+      [
+        "Storage is a technology concern.",
+        "Storage က နည်းပညာဆိုင်ရာ အချက်ပါ။"
+      ],
+      [
+        "Both focus on technology and information security.",
+        "နှစ်ခုလုံးက နည်းပညာနဲ့ အချက်အလက်လုံခြုံရေးကို အဓိကထားပါတယ်။"
+      ],
+      [
+        "Encryption is part of information and technology.",
+        "Encryption က Information and Technology အပိုင်းပါ။"
+      ]
+    ],
+    "style": "list"
+  },
+  {
+    "id": "D-17",
+    "objective": "3.1.1",
+    "bl": 1,
+    "stem": "The eight lifecycle activities include Discover, Design, Acquire, Build, Transition, Operate, [?] and Support.",
+    "options": [
+      "Improve",
+      "Plan",
+      "Evaluate",
+      "Deliver"
+    ],
+    "correct": 3,
+    "rationales": [
+      [
+        "Continual improvement contributes across activities.",
+        "Continual Improvement က Activity တွေတစ်လျှောက် ပံ့ပိုးပါတယ်။"
+      ],
+      [
+        "Planning occurs across work but Plan is not an eight-activity label.",
+        "စီစဉ်မှုပါဝင်ပေမယ့် Plan က Activity အမည်ရှစ်ခုထဲ မပါပါ။"
+      ],
+      [
+        "Evaluate is governance work.",
+        "Evaluate က Governance Activity ပါ။"
+      ],
+      [
+        "Deliver is a lifecycle activity.",
+        "Deliver က Lifecycle Activity တစ်ခုပါ။"
+      ]
+    ],
+    "style": "missing-word"
+  },
+  {
+    "id": "D-18",
+    "objective": "3.2.3",
+    "bl": 1,
+    "stem": "Which lifecycle activity primarily obtains the hardware, external services and other resources required by a product?",
+    "options": [
+      "Transition",
+      "Acquire",
+      "Build",
+      "Design"
+    ],
+    "correct": 1,
+    "rationales": [
+      [
+        "Transition introduces capability safely into use.",
+        "Transition က Capability ကို စိတ်ချစွာ အသုံးပြုမှုထဲ ထည့်သွင်းပါတယ်။"
+      ],
+      [
+        "Acquire obtains necessary resources.",
+        "Acquire က လိုအပ်တဲ့ အရင်းအမြစ်တွေ ရယူတာပါ။"
+      ],
+      [
+        "Build creates and integrates components.",
+        "Build က အစိတ်အပိုင်းတွေ ဖန်တီးပေါင်းစပ်ပါတယ်။"
+      ],
+      [
+        "Design specifies how capability should work.",
+        "Design က Capability ဘယ်လို အလုပ်လုပ်မလဲ သတ်မှတ်ပါတယ်။"
+      ]
+    ],
+    "style": "standard"
+  },
+  {
+    "id": "D-19",
+    "objective": "3.2.6",
+    "bl": 1,
+    "stem": "Which lifecycle activity keeps an already deployed environmental sensor network functioning within agreed conditions?",
+    "options": [
+      "Acquire",
+      "Discover",
+      "Operate",
+      "Design"
+    ],
+    "correct": 2,
+    "rationales": [
+      [
+        "Acquire supplies required resources.",
+        "Acquire က လိုအပ်တဲ့ အရင်းအမြစ်တွေ ရယူပါတယ်။"
+      ],
+      [
+        "Discover identifies needs and opportunities.",
+        "Discover က လိုအပ်ချက်နဲ့ အခွင့်အလမ်းတွေ ရှာဖွေပါတယ်။"
+      ],
+      [
+        "Operate maintains functioning capability.",
+        "Operate က Capability ဆက်လည်ပတ်နိုင်ဖို့ ထိန်းသိမ်းပါတယ်။"
+      ],
+      [
+        "Design prepares suitable capability characteristics.",
+        "Design က သင့်တော်တဲ့ Capability လက္ခဏာတွေ စီစဉ်ပါတယ်။"
+      ]
+    ],
+    "style": "standard"
+  },
+  {
+    "id": "D-20",
+    "objective": "3.2.8",
+    "bl": 1,
+    "stem": "A visitor information kiosk stops responding, and the service team works to recover its normal function. Which lifecycle activity primarily covers this work?",
+    "options": [
+      "Support",
+      "Discover",
+      "Build",
+      "Deliver"
+    ],
+    "correct": 0,
+    "rationales": [
+      [
+        "Support resolves interruptions and restores use.",
+        "Support က ပြတ်တောက်မှု ဖြေရှင်းပြီး ပြန်အသုံးပြုနိုင်အောင် လုပ်ပါတယ်။"
+      ],
+      [
+        "Discover explores demand and opportunities.",
+        "Discover က လိုအပ်ချက်နဲ့ အခွင့်အလမ်းတွေ စစ်ဆေးပါတယ်။"
+      ],
+      [
+        "Build creates and integrates components.",
+        "Build က အစိတ်အပိုင်းတွေ ဖန်တီးပေါင်းစပ်ပါတယ်။"
+      ],
+      [
+        "Deliver fulfills agreed normal service.",
+        "Deliver က သဘောတူထားတဲ့ ပုံမှန် Service ပေးအပ်ပါတယ်။"
+      ]
+    ],
+    "style": "standard"
+  },
+  {
+    "id": "D-21",
+    "objective": "4.4.1",
+    "bl": 1,
+    "stem": "The interconnected categories of work that contribute to creating value are called the ITIL [?].",
+    "options": [
+      "Value stream",
+      "Operating model",
+      "Value chain",
+      "Service offering"
+    ],
+    "correct": 2,
+    "rationales": [
+      [
+        "A stream is a specific route through relevant work.",
+        "Value Stream က သက်ဆိုင်ရာအလုပ်တွေကို ဖြတ်သန်းတဲ့ သီးခြားလမ်းကြောင်းပါ။"
+      ],
+      [
+        "An operating model arranges resources and responsibilities.",
+        "Operating Model က အရင်းအမြစ်နဲ့ တာဝန်တွေ စီစဉ်ထားပုံပါ။"
+      ],
+      [
+        "The value chain describes connected categories of work.",
+        "Value Chain က ဆက်စပ်နေတဲ့ လုပ်ငန်းအမျိုးအစားတွေပါ။"
+      ],
+      [
+        "An offering packages service components for needs.",
+        "Offering က လိုအပ်ချက်အတွက် Service အစိတ်အပိုင်းတွေ စုစည်းပေးပါတယ်။"
+      ]
+    ],
+    "style": "missing-word"
+  },
+  {
+    "id": "D-22",
+    "objective": "4.5.2",
+    "bl": 1,
+    "stem": "How are the 34 ITIL management practices grouped?",
+    "options": [
+      "Discover and support",
+      "Governance and continual improvement",
+      "Technical management and service management only",
+      "General management and product and service management"
+    ],
+    "correct": 3,
+    "rationales": [
+      [
+        "Discover and Support are lifecycle activities.",
+        "Discover နဲ့ Support က Lifecycle Activity တွေပါ။"
+      ],
+      [
+        "These are Value System components, not the practice groupings.",
+        "ဒါတွေက Value System အစိတ်အပိုင်းတွေဖြစ်ပြီး Practice အုပ်စု မဟုတ်ပါ။"
+      ],
+      [
+        "These are not the two current group labels.",
+        "ဒီအမည်တွေက လက်ရှိအုပ်စုနှစ်ခုရဲ့ အမည် မဟုတ်ပါ။"
+      ],
+      [
+        "ITIL 5 identifies the two practice groups stated.",
+        "ITIL 5 က ဖော်ပြထားတဲ့ Practice အုပ်စုနှစ်ခု ခွဲထားပါတယ်။"
+      ]
+    ],
+    "style": "standard"
+  },
+  {
+    "id": "D-23",
+    "objective": "4.6.1",
+    "bl": 1,
+    "stem": "Which TWO prompts occur after taking action in the continual improvement model?\n1. Assess progress.\n2. Establish the vision.\n3. Keep the improvement relevant.\n4. Determine the target.",
+    "options": [
+      "1 and 3",
+      "1 and 2",
+      "2 and 4",
+      "3 and 4"
+    ],
+    "correct": 0,
+    "rationales": [
+      [
+        "Assessment and keeping the improvement relevant follow implementation.",
+        "အကောင်အထည်ဖော်ပြီးမှ တိုးတက်မှုစစ်ပြီး ဆက်အသုံးဝင်အောင် ထိန်းသိမ်းပါတယ်။"
+      ],
+      [
+        "The vision is established before action.",
+        "Vision ကို လက်တွေ့လုပ်ဆောင်မှု မတိုင်မီ ချမှတ်ပါတယ်။"
+      ],
+      [
+        "Both vision and target precede action.",
+        "Vision နဲ့ Target နှစ်ခုလုံးက Action မတိုင်မီပါ။"
+      ],
+      [
+        "The target precedes action, even if adjusted later.",
+        "နောက်ပိုင်း ပြင်ဆင်နိုင်ပေမယ့် Target ကို Action မတိုင်မီ ချပါတယ်။"
+      ]
+    ],
+    "style": "list"
+  },
+  {
+    "id": "D-24",
+    "objective": "4.1.2",
+    "bl": 2,
+    "stem": "A manufacturer receives demand for a safer maintenance service. Leadership sets priorities, teams execute the work, and learning from results improves future delivery. What does the value system explain?",
+    "options": [
+      "How a particular offering's price is calculated.",
+      "How organizational components and activities interact to enable value.",
+      "How duties and responsibilities are allocated to each employee performing service work.",
+      "The detailed sequence of steps used to fulfill an individual service request."
+    ],
+    "correct": 1,
+    "rationales": [
+      [
+        "Price is a commercial detail, not the value system's scope.",
+        "စျေးနှုန်းက စီးပွားရေးသတ်မှတ်ချက်ဖြစ်ပြီး Value System တစ်ခုလုံး မဟုတ်ပါ။"
+      ],
+      [
+        "The value system connects direction, work and adaptation.",
+        "Value System က ဦးတည်ချက်၊ လုပ်ဆောင်မှုနဲ့ ပြင်ဆင်တိုးတက်မှုကို ချိတ်ဆက်ပေးပါတယ်။"
+      ],
+      [
+        "Role assignment is part of organizational arrangements.",
+        "တာဝန်ခွဲဝေပုံက အဖွဲ့အစည်း စီစဉ်ထားပုံတစ်စိတ်တစ်ပိုင်းပါ။"
+      ],
+      [
+        "One request follows a particular value stream.",
+        "Request တစ်ခုက သီးခြား Value Stream အတိုင်း စီးဆင်းပါတယ်။"
+      ]
+    ],
+    "style": "standard"
+  },
+  {
+    "id": "D-25",
+    "objective": "4.2.2",
+    "bl": 2,
+    "stem": "A visitor center can add either animated banners or accurate accessibility route guidance. Visitors report that inaccessible entrances prevent them from attending events. What decision best reflects Focus on Value?",
+    "options": [
+      "Prioritize banners based on the shorter implementation time and lower delivery effort.",
+      "Let designers determine the preferred option using their professional aesthetic judgment.",
+      "Favor the option yielding more display assets.",
+      "Prioritize accessible route guidance to address barriers to attendance."
+    ],
+    "correct": 3,
+    "rationales": [
+      [
+        "Implementation speed alone does not determine value.",
+        "ဆောင်ရွက်မြန်နှုန်းတစ်ခုတည်းက Value ကို မသတ်မှတ်ပါ။"
+      ],
+      [
+        "Designer preference need not address the attendance outcome.",
+        "Designer ကြိုက်တာက ခရီးသည်တက်ရောက်နိုင်ရေးကို ဖြေရှင်းပေးမယ် မဆိုလိုပါ။"
+      ],
+      [
+        "Asset counts are outputs, not evidence of participation.",
+        "Asset အရေအတွက်က Output ဖြစ်ပြီး ပါဝင်နိုင်မှုသက်သေ မဟုတ်ပါ။"
+      ],
+      [
+        "Focus on value prioritizes outcomes that matter to consumers.",
+        "Focus on Value က Consumer အတွက် အရေးပါတဲ့ Outcome ကို ဦးစားပေးပါတယ်။"
+      ]
+    ],
+    "style": "standard"
+  },
+  {
+    "id": "D-26",
+    "objective": "4.2.3",
+    "bl": 2,
+    "stem": "A printing service plans to redesign pickup labels. Existing scanning records and staff observations identify which labels already work. How should this evidence influence the redesign?",
+    "options": [
+      "Base the redesign on current label standards instead of considering operational observations.",
+      "Choose a new scanning system first.",
+      "Use evidence to retain effective elements and address demonstrated weaknesses.",
+      "Preserve all existing labels because familiar procedures reduce change-related effort."
+    ],
+    "correct": 2,
+    "rationales": [
+      [
+        "Staff observations can provide relevant current-state evidence.",
+        "ဝန်ထမ်းတွေ့ရှိချက်က လက်ရှိအခြေအနေ အထောက်အထား ဖြစ်နိုင်ပါတယ်။"
+      ],
+      [
+        "Replacing tools first may discard a useful capability.",
+        "Tool အရင်လဲလိုက်ရင် အသုံးဝင်တာ ဆုံးရှုံးနိုင်ပါတယ်။"
+      ],
+      [
+        "Assess existing resources and preserve what works.",
+        "ရှိပြီးသား အရင်းအမြစ်တွေ စစ်ပြီး အသုံးဝင်တာ ဆက်ထားပါ။"
+      ],
+      [
+        "Retention without evaluation is not the principle.",
+        "မစစ်ဆေးဘဲ အကုန်ဆက်ထားတာ ဒီ Principle မဟုတ်ပါ။"
+      ]
+    ],
+    "style": "standard"
+  },
+  {
+    "id": "D-27",
+    "objective": "4.2.4",
+    "bl": 2,
+    "stem": "A garden center is uncertain whether customers prefer a pickup calendar or a stock reservation tool. What best reflects Progress Iteratively with Feedback?",
+    "options": [
+      "Trial a usable feature and let customer feedback shape the next increment.",
+      "Build both full options and compare acceptance after launch.",
+      "Deliver monthly increments while retaining the original requirements regardless of feedback.",
+      "Use an initial customer survey to freeze the requirements before implementation starts."
+    ],
+    "correct": 0,
+    "rationales": [
+      [
+        "Small experiments and feedback guide subsequent work.",
+        "စမ်းသပ်မှုငယ်တွေနဲ့ Feedback က နောက်အဆင့်ကို လမ်းညွှန်ပါတယ်။"
+      ],
+      [
+        "Completing both first delays learning and may waste effort.",
+        "နှစ်ခုလုံး အရင်ပြီးအောင်လုပ်တာက သင်ယူမှုနောက်ကျပြီး အလုပ်ပိုနိုင်ပါတယ်။"
+      ],
+      [
+        "Increments need feedback-driven adaptation.",
+        "အဆင့်လိုက်လုပ်ရာမှာ Feedback အရ ညှိနှိုင်းပြင်ဆင်ဖို့ လိုပါတယ်။"
+      ],
+      [
+        "One initial survey does not create continuing feedback.",
+        "အစပိုင်း Survey တစ်ခုက ဆက်တိုက် Feedback မဖြစ်ပါ။"
+      ]
+    ],
+    "style": "standard"
+  },
+  {
+    "id": "D-28",
+    "objective": "4.2.5",
+    "bl": 2,
+    "stem": "A regional maintenance team and an equipment supplier disagree about the cause of slow repairs. Which intervention best applies Collaborate and Promote Visibility?",
+    "options": [
+      "Maintain separate investigations and exchange conclusions only after process changes are made.",
+      "Share relevant timestamp records and jointly review disputed handoffs.",
+      "Request supplier changes from internal assumptions.",
+      "Report aggregate repair figures regularly without exposing the specific disputed handoffs."
+    ],
+    "correct": 1,
+    "rationales": [
+      [
+        "Delayed sharing prevents timely joint learning.",
+        "နောက်ကျမှ မျှဝေတာက အချိန်မီ အတူသင်ယူမှုကို နှောင့်နှေးစေပါတယ်။"
+      ],
+      [
+        "Relevant shared evidence supports joint understanding and action.",
+        "သက်ဆိုင်တဲ့ အထောက်အထား အတူမျှဝေခြင်းက နားလည်မှုနဲ့ ပူးပေါင်းလုပ်ဆောင်မှုကို အားပေးပါတယ်။"
+      ],
+      [
+        "Unilateral assumptions undermine collaboration.",
+        "တစ်ဖက်သတ် မှန်းဆမှုက ပူးပေါင်းမှုကို ထိခိုက်ပါတယ်။"
+      ],
+      [
+        "Aggregate totals may conceal handoff issues.",
+        "စုစုပေါင်းကိန်းဂဏန်းတွေက Handoff ပြဿနာကို ဖုံးထားနိုင်ပါတယ်။"
+      ]
+    ],
+    "style": "standard"
+  },
+  {
+    "id": "D-29",
+    "objective": "4.2.6",
+    "bl": 2,
+    "stem": "A staff cafeteria introduces prepaid orders to shorten cashier queues, but the kitchen becomes overloaded and meals arrive late. What best demonstrates Think and Work Holistically?",
+    "options": [
+      "Extend prepaid ordering to improve cashier throughput before addressing kitchen performance.",
+      "Increase cashier staffing without reviewing meal preparation.",
+      "Assess ordering, kitchen capacity and pickup as a connected service.",
+      "Review transaction speed separately from meal readiness to preserve each team's performance measures."
+    ],
+    "correct": 2,
+    "rationales": [
+      [
+        "A local metric may improve while the overall result worsens.",
+        "နေရာတစ်ခုက Measure ကောင်းပြီး ရလဒ်တစ်ခုလုံး ဆိုးနိုင်ပါတယ်။"
+      ],
+      [
+        "A cashier does not address the kitchen constraint directly.",
+        "Cashier ထပ်ထားတာက Kitchen အတားအဆီးကို တိုက်ရိုက်မဖြေရှင်းပါ။"
+      ],
+      [
+        "Whole-service interactions determine outcomes.",
+        "Service တစ်ခုလုံး ဆက်စပ်အလုပ်လုပ်ပုံက ရလဒ်ကို သတ်မှတ်ပါတယ်။"
+      ],
+      [
+        "Independent measurement obscures end-to-end effects.",
+        "သီးခြားတိုင်းတာတာက အစမှအဆုံး သက်ရောက်မှုကို မမြင်စေပါ။"
+      ]
+    ],
+    "style": "standard"
+  },
+  {
+    "id": "D-30",
+    "objective": "4.2.7",
+    "bl": 2,
+    "stem": "A theater simplifies its seat-allocation procedure. Which TWO actions reflect Keep It Simple and Practical?\n1. Remove a duplicate check that adds no evidence.\n2. Retain an accessibility verification required to prevent foreseeable harm.\n3. Introduce approval of every unchanged seat number.\n4. Omit all safeguards simply to minimize steps.",
+    "options": [
+      "1 and 2",
+      "3 and 4",
+      "2 and 4",
+      "1 and 3"
+    ],
+    "correct": 0,
+    "rationales": [
+      [
+        "Remove needless work while retaining meaningful safeguards.",
+        "မလိုတဲ့အလုပ် ဖယ်ပြီး အရေးကြီး ကာကွယ်မှုကို ဆက်ထားပါ။"
+      ],
+      [
+        "Neither extra approval nor removing safeguards is appropriate.",
+        "အပိုအတည်ပြုချက်နဲ့ ကာကွယ်မှုဖယ်ရှားတာ နှစ်ခုလုံး မသင့်တော်ပါ။"
+      ],
+      [
+        "Removing every safeguard undermines practicality.",
+        "ကာကွယ်မှုအားလုံး ဖယ်တာက လက်တွေ့သင့်တော်မှုကို ထိခိုက်ပါတယ်။"
+      ],
+      [
+        "Approval of unchanged numbers adds work without a stated purpose.",
+        "မပြောင်းတဲ့ နံပါတ်တွေ ထပ်အတည်ပြုတာက ရည်ရွယ်ချက်မရှိ အလုပ်ပိုစေပါတယ်။"
+      ]
+    ],
+    "style": "list"
+  },
+  {
+    "id": "D-31",
+    "objective": "4.2.8",
+    "bl": 2,
+    "stem": "A community hall intends to automate room assignments, but its paper records contain contradictory reservations. What is the best initial action?",
+    "options": [
+      "Automate the current rules to discover conflicts more quickly.",
+      "Add a second independent booking database as a fallback.",
+      "Begin automation by removing every review of unusual reservations.",
+      "Correct record rules and streamline the allocation flow before automating."
+    ],
+    "correct": 3,
+    "rationales": [
+      [
+        "Automating conflicting data can accelerate errors.",
+        "ဆန့်ကျင်နေတဲ့ Data ကို Automate လုပ်ရင် Error ပိုမြန်လာနိုင်ပါတယ်။"
+      ],
+      [
+        "Two databases can increase conflicting records.",
+        "Database နှစ်ခုက မှတ်တမ်းမကိုက်ညီမှု တိုးစေနိုင်ပါတယ်။"
+      ],
+      [
+        "Some exceptions may require review.",
+        "ချွင်းချက်အခြေအနေတွေမှာ လူက စစ်ဆေးဖို့ လိုနိုင်ပါတယ်။"
+      ],
+      [
+        "Optimization precedes suitable automation.",
+        "သင့်တော်တဲ့ Automation မလုပ်ခင် လုပ်ငန်းကို ကောင်းအောင် အရင်ပြင်ပါ။"
+      ]
+    ],
+    "style": "standard"
+  },
+  {
+    "id": "D-32",
+    "objective": "4.2.9",
+    "bl": 2,
+    "stem": "A regional service office is redesigning a public form. Which outcome must NOT occur when applying Keep It Simple and Practical alongside Focus on Value?",
+    "options": [
+      "Required accessibility features are preserved.",
+      "A simplified form prevents eligible people from completing essential applications.",
+      "The team checks whether applicants can complete the revised form.",
+      "Redundant questions are removed after confirming they serve no purpose."
+    ],
+    "correct": 1,
+    "rationales": [
+      [
+        "Essential accessibility should remain.",
+        "အရေးကြီး Accessibility ကို ဆက်ထားသင့်ပါတယ်။"
+      ],
+      [
+        "Losing essential consumer outcomes contradicts both principles.",
+        "Consumer အရေးကြီးရလဒ် မရတော့တာက Principle နှစ်ခုလုံးနဲ့ ဆန့်ကျင်ပါတယ်။"
+      ],
+      [
+        "Testing the achieved outcome supports value.",
+        "ရရှိတဲ့ Outcome ကို စမ်းတာ Value ရရှိရေးကို ပံ့ပိုးပါတယ်။"
+      ],
+      [
+        "Removing unnecessary work supports simplicity.",
+        "မလိုတဲ့ အလုပ်ဖယ်တာ ရိုးရှင်းမှုကို ပံ့ပိုးပါတယ်။"
+      ]
+    ],
+    "style": "negative"
+  },
+  {
+    "id": "D-33",
+    "objective": "4.3.2",
+    "bl": 2,
+    "stem": "A governing body has already heard members' views. It now compares alternative data-retention policies against legal obligations and organizational goals before setting direction. Which governance activity is illustrated?",
+    "options": [
+      "Evaluate",
+      "Direct",
+      "Monitor",
+      "Engage stakeholders"
+    ],
+    "correct": 0,
+    "rationales": [
+      [
+        "Comparing options and assessing constraints is Evaluate.",
+        "ရွေးချယ်စရာနဲ့ ကန့်သတ်ချက်တွေ ချိန်ဆတာ Evaluate ပါ။"
+      ],
+      [
+        "Direct establishes direction or policy after assessment.",
+        "Direct က စစ်ဆေးပြီးနောက် ဦးတည်ချက် သို့မဟုတ် Policy ချပါတယ်။"
+      ],
+      [
+        "Monitor reviews performance against direction.",
+        "Monitor က ချထားတဲ့ ဦးတည်ချက်နဲ့ လက်တွေ့ရလဒ် တိုက်စစ်ပါတယ်။"
+      ],
+      [
+        "Engagement has already occurred in this scenario.",
+        "ဒီအခြေအနေမှာ Stakeholder ပါဝင်ဆွေးနွေးမှု ပြီးခဲ့ပါပြီ။"
+      ]
+    ],
+    "style": "standard"
+  },
+  {
+    "id": "D-34",
+    "objective": "4.4.11",
+    "bl": 2,
+    "stem": "A team seeks evidence that newly designed wayfinding controls are understandable before construction starts. Which measure most directly evaluates Design?",
+    "options": [
+      "Median time to restore live navigation after a fault.",
+      "Proportion of introduced changes causing service interruptions.",
+      "Proportion of components passing integration tests after assembly.",
+      "Proportion of representative users completing a prototype navigation task."
+    ],
+    "correct": 3,
+    "rationales": [
+      [
+        "Restoration time primarily reflects Support.",
+        "ပြန်လည်ရရှိချိန်က Support ကို အဓိကတိုင်းပါတယ်။"
+      ],
+      [
+        "Introduction failures primarily measure Transition.",
+        "အသုံးပြုမှုထဲ ထည့်သွင်းရာ ချို့ယွင်းမှုက Transition ကို အဓိကတိုင်းပါတယ်။"
+      ],
+      [
+        "Component integration testing primarily measures Build.",
+        "Component Integration စမ်းသပ်မှုက Build ကို အဓိကတိုင်းပါတယ်။"
+      ],
+      [
+        "Prototype usability evidence is directly relevant to Design.",
+        "Prototype အသုံးပြုရလွယ်မှု အထောက်အထားက Design နဲ့ တိုက်ရိုက်ဆိုင်ပါတယ်။"
+      ]
+    ],
+    "style": "standard"
+  },
+  {
+    "id": "D-35",
+    "objective": "4.5.5",
+    "bl": 2,
+    "stem": "A ferry company wants to use a practice guide designed around daily office operations, but it runs different shifts and severe-weather contingencies. What is the appropriate approach?",
+    "options": [
+      "Use every illustrated procedure unchanged to maintain conformity.",
+      "Adapt roles and methods from the guide to the shift and contingency requirements.",
+      "Discard the guide because examples differ from its work.",
+      "Choose only the performance measures used in the office example."
+    ],
+    "correct": 1,
+    "rationales": [
+      [
+        "Examples are not mandatory fixed procedures.",
+        "ဥပမာတွေက မဖြစ်မနေ လိုက်နာရတဲ့ Procedure မဟုတ်ပါ။"
+      ],
+      [
+        "Guidance should be adapted to intended outcomes and context.",
+        "လမ်းညွှန်မှုကို လိုချင်တဲ့ Outcome နဲ့ အခြေအနေနဲ့ ကိုက်အောင် ပြင်ယူသုံးပါ။"
+      ],
+      [
+        "Different examples do not make the guide irrelevant.",
+        "ဥပမာမတူတာနဲ့ Guide ကို မသုံးနိုင်ဘူး မဟုတ်ပါ။"
+      ],
+      [
+        "Measures should be relevant to the actual operating context.",
+        "Measure တွေက လက်တွေ့လုပ်ငန်းအခြေအနေနဲ့ သက်ဆိုင်ရပါမယ်။"
+      ]
+    ],
+    "style": "standard"
+  },
+  {
+    "id": "D-36",
+    "objective": "4.6.3",
+    "bl": 2,
+    "stem": "A transport information team wants continual improvement to become part of normal work. Which outcome must NOT occur?",
+    "options": [
+      "Lessons from completed work inform subsequent decisions.",
+      "Teams update improvement actions when passenger needs change.",
+      "Staff discoveries about recurring service weaknesses are excluded from improvement decisions.",
+      "Routine work includes review of opportunities and evidence."
+    ],
+    "correct": 2,
+    "rationales": [
+      [
+        "Lessons should guide later work.",
+        "သင်ယူရရှိချက်တွေက နောက်လာမယ့် အလုပ်ကို လမ်းညွှန်သင့်ပါတယ်။"
+      ],
+      [
+        "Adapting when needs change maintains relevance.",
+        "လိုအပ်ချက်ပြောင်းတဲ့အခါ ပြင်ဆင်တာက ဆက်အသုံးဝင်စေပါတယ်။"
+      ],
+      [
+        "Excluding relevant discoveries prevents ongoing learning and improvement.",
+        "သက်ဆိုင်တဲ့ တွေ့ရှိချက်တွေ မထည့်စဉ်းစားတာက ဆက်တိုက်သင်ယူတိုးတက်မှုကို တားဆီးပါတယ်။"
+      ],
+      [
+        "Evidence review supports continual improvement.",
+        "အထောက်အထားသုံးသပ်မှုက Continual Improvement ကို ပံ့ပိုးပါတယ်။"
+      ]
+    ],
+    "style": "negative"
+  },
+  {
+    "id": "D-37",
+    "objective": "5.1.1",
+    "bl": 1,
+    "stem": "A [?] value stream directly contributes to the intended value experienced by service consumers.",
+    "options": [
+      "Enabling",
+      "Core",
+      "Governance",
+      "Continual improvement"
+    ],
+    "correct": 1,
+    "rationales": [
+      [
+        "Enabling streams support other streams or capabilities.",
+        "Enabling Stream က အခြား Stream သို့မဟုတ် Capability တွေကို ပံ့ပိုးပါတယ်။"
+      ],
+      [
+        "Core streams directly enable intended consumer value.",
+        "Core Stream က Consumer ရရှိလိုတဲ့ Value ကို တိုက်ရိုက်ပံ့ပိုးပါတယ်။"
+      ],
+      [
+        "Governance is a system component rather than a stream classification here.",
+        "Governance က Value System အစိတ်အပိုင်းဖြစ်ပြီး ဒီနေရာမှာ Stream အမျိုးအစား မဟုတ်ပါ။"
+      ],
+      [
+        "Continual improvement supports work across streams.",
+        "Continual Improvement က Stream တွေတစ်လျှောက် လုပ်ငန်းကို ပံ့ပိုးပါတယ်။"
+      ]
+    ],
+    "style": "missing-word"
+  },
+  {
+    "id": "D-38",
+    "objective": "5.1.3",
+    "bl": 1,
+    "stem": "What characteristic of complex service work makes fixed predictions less dependable?",
+    "options": [
+      "Interactions between factors can produce unpredictable outcomes.",
+      "Each element's behavior can be determined independently and then combined into a fixed prediction.",
+      "Only technology determines complex outcomes.",
+      "Adding more process steps makes the outcome easier to calculate with precision."
+    ],
+    "correct": 0,
+    "rationales": [
+      [
+        "Interdependence and uncertainty make adaptation important.",
+        "အပြန်အလှန် မှီခိုမှုနဲ့ မသေချာမှုကြောင့် လိုက်လျောညီထွေ ပြင်ဆင်နိုင်မှု အရေးကြီးပါတယ်။"
+      ],
+      [
+        "Interactions rather than independence are central to complexity.",
+        "အပြန်အလှန်ဆက်စပ်မှုက Complexity ရဲ့ အရေးကြီးအချက်ပါ။"
+      ],
+      [
+        "People, partners and work interactions also influence results.",
+        "လူ၊ Supplier နဲ့ အလုပ်ဆက်စပ်မှုတွေကလည်း ရလဒ်ကို သက်ရောက်ပါတယ်။"
+      ],
+      [
+        "The number of steps alone does not determine predictability.",
+        "အဆင့်အရေအတွက် တစ်ခုတည်းက ခန့်မှန်းနိုင်မှုကို မသတ်မှတ်ပါ။"
+      ]
+    ],
+    "style": "standard"
+  },
+  {
+    "id": "D-39",
+    "objective": "6.1.2",
+    "bl": 2,
+    "stem": "A public works team is considering AI assistance. Which TWO proposed uses preserve an appropriate role for AI in the product and service lifecycle?\n1. Use AI to compare verified usability-test summaries during Design, with designers validating the comparison before selecting a layout.\n2. Treat AI-generated code as automatically safe without testing.\n3. Use AI to draft troubleshooting guidance that support staff review before use.\n4. Make AI responsible for every risk decision without accountability.",
+    "options": [
+      "1 and 2",
+      "2 and 4",
+      "1 and 3",
+      "3 and 4"
+    ],
+    "correct": 2,
+    "rationales": [
+      [
+        "AI-generated code still needs appropriate verification.",
+        "AI ထုတ်ပေးတဲ့ Code ကိုလည်း သင့်တော်သလို စစ်ဆေးဖို့ လိုပါတယ်။"
+      ],
+      [
+        "Both proposals remove necessary safeguards.",
+        "နှစ်ခုလုံးက လိုအပ်တဲ့ ကာကွယ်မှုတွေ ဖယ်ထားပါတယ်။"
+      ],
+      [
+        "Both uses assist lifecycle tasks while retaining validation and accountability: comparison in Design and drafting in Support.",
+        "Design မှာ စမ်းသပ်ချက်တွေ နှိုင်းယှဉ်ခြင်းနဲ့ Support မှာ လမ်းညွှန်ချက် မူကြမ်းရေးခြင်းတို့ကို AI က ကူညီနိုင်ပါတယ်။ အတည်ပြုစစ်ဆေးမှုနဲ့ တာဝန်ယူမှုကို လူတွေက ဆက်တာဝန်ယူပါတယ်။"
+      ],
+      [
+        "Risk decisions require appropriate accountability.",
+        "Risk ဆုံးဖြတ်ချက်တွေအတွက် သင့်တော်တဲ့ တာဝန်ယူမှု လိုပါတယ်။"
+      ]
+    ],
+    "style": "list"
+  },
+  {
+    "id": "D-40",
+    "objective": "7.1.2",
+    "bl": 2,
+    "stem": "A kitchen-order software team uses automated tests and shared developer/operator responsibility. A new release raises support call volume. How can its DevOps approach best support continued service outcomes?",
+    "options": [
+      "Assign the service desk exclusive responsibility for all changes following a software release.",
+      "Increase deployment frequency without reviewing support calls.",
+      "End developer responsibility at launch and let operations manage subsequent issues independently.",
+      "Use shared operational and support feedback to improve subsequent delivery."
+    ],
+    "correct": 3,
+    "rationales": [
+      [
+        "The service desk supports consumers; shared change responsibility remains important.",
+        "Service Desk က Consumer ကို ပံ့ပိုးပြီး Change တာဝန် အတူယူခြင်းလည်း အရေးကြီးပါတယ်။"
+      ],
+      [
+        "More deployments may not resolve the underlying problem.",
+        "Deployment ပိုများတာက အရင်းခံပြဿနာကို မဖြေရှင်းနိုင်ပါ။"
+      ],
+      [
+        "DevOps collaboration continues beyond release.",
+        "DevOps ပူးပေါင်းမှုက Release ပြီးနောက် ဆက်ရှိပါတယ်။"
+      ],
+      [
+        "Shared feedback and responsibility connect delivery with operational outcomes.",
+        "Feedback နဲ့ တာဝန်မျှဝေမှုက Delivery ကို လည်ပတ်မှုရလဒ်နဲ့ ချိတ်ဆက်ပါတယ်။"
+      ]
+    ],
+    "style": "standard"
+  }
+];

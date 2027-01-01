@@ -1505,8 +1505,8 @@ window.NOTEBOOK_CASEBOOK = [
       [
         "6.2.2",
         [
-          "AI selects relevant articles, explains an article to a user, then arranges an approved follow-up task. Which capabilities match these actions?",
-          "AI က သက်ဆိုင် Article ရွေး၊ User ကိုရှင်း၊ Approved Follow-up Task စီစဉ်ရင် ဘယ် Capability တွေလဲ။"
+          "AI selects relevant articles, explains an article to a user, then carries out an approved follow-up action. Which capabilities match these actions?",
+          "AI က သက်ဆိုင် Article ရွေး၊ User ကိုရှင်းပြီး Approved Follow-up Action ကို ကိုယ်တိုင်ဆောင်ရွက်ရင် ဘယ် Capability တွေလဲ။"
         ],
         1,
         [
@@ -1519,8 +1519,8 @@ window.NOTEBOOK_CASEBOOK = [
           [
             "Curation, Clarification, Coordination",
             "Curation၊ Clarification၊ Coordination",
-            "Selecting, explaining and organizing work correspond to these capabilities.",
-            "ရွေး၊ ရှင်း၊ အလုပ်စီတာနှင့် ကိုက်ညီပါတယ်။"
+            "Selecting, explaining and executing authorized work correspond to these capabilities.",
+            "ရွေးချယ်၊ ရှင်းပြ၊ ခွင့်ပြုအလုပ် ကိုယ်တိုင်လုပ်ခြင်းနဲ့ ကိုက်ညီပါတယ်။"
           ],
           [
             "Clarification, Curation, Creation",

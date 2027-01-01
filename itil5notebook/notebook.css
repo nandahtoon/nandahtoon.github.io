@@ -675,3 +675,7 @@ html[lang=my] .readiness-caption,html[lang=my] .readiness-card p{line-height:1.9
 .timed-learning>summary,.timed-learning-note>summary{min-height:44px;padding:9px 0;line-height:1.55;cursor:pointer;color:var(--accent);font-weight:650}
 .timed-learning-body{min-width:0;padding-bottom:8px}
 #timed-practice .timed-learning .case-choice,#timed-practice .timed-learning .case-check{min-height:44px;max-width:100%;white-space:normal;text-align:left;overflow-wrap:anywhere}
+
+/* V44: readable single-choice list statements and optional recall path. */
+.timed-stem,.format-trainer .case-stem{white-space:pre-line}
+.definition-recall .readiness-link{display:flex;width:100%;text-align:start}

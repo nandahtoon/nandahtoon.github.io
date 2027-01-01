@@ -445,8 +445,8 @@ window.NOTEBOOK_PRECISION_CLINIC=[
     ],
     "contrast": [
       [
-        "Creation generates material; Curation selects and organizes information; Clarification makes meaning understandable; Cognition analyzes patterns; Communication exchanges information; Coordination organizes connected tasks. They are complementary functions, not sequential AI maturity levels.",
-        "Creation က အကြောင်းအရာဖန်တီး၊ Curation က Information ရွေးချယ်စုစည်း၊ Clarification က အဓိပ္ပါယ်နားလည်စေ၊ Cognition က Pattern ဆန်းစစ်၊ Communication က Information ဖလှယ်၊ Coordination က ဆက်စပ်အလုပ်များ ညှိနှိုင်းပါတယ်။ Function များ အချင်းချင်းဖြည့်စွက်ပြီး AI Maturity အစဉ်လိုက်အဆင့်များ မဟုတ်ပါ။"
+        "Creation generates material; Curation selects and organizes information; Clarification makes meaning understandable; Cognition analyzes patterns; Communication exchanges information; Coordination organizes and autonomously carries out authorized actions. They are complementary functions, not sequential AI maturity levels.",
+        "Creation က အကြောင်းအရာဖန်တီး၊ Curation က Information ရွေးချယ်စုစည်း၊ Clarification က အဓိပ္ပါယ်နားလည်စေ၊ Cognition က Pattern ဆန်းစစ်၊ Communication က Information ဖလှယ်၊ Coordination က ခွင့်ပြုလုပ်ဆောင်ချက်များ ညှိနှိုင်းပြီး ကိုယ်တိုင်ဆောင်ရွက်ပါတယ်။ Function များ အချင်းချင်းဖြည့်စွက်ပြီး AI Maturity အစဉ်လိုက်အဆင့်များ မဟုတ်ပါ။"
       ],
       [
         "Maturity concerns organizational readiness and responsible adoption. Reliable data, human accountability, validation and appropriate access/action limits matter. AI may identify useful patterns, but cannot guarantee unbiased results or authorize its own actions.",
@@ -454,8 +454,8 @@ window.NOTEBOOK_PRECISION_CLINIC=[
       ]
     ],
     "prompt": [
-      "AI selects relevant incident reports, rewrites the conclusion for nontechnical staff and arranges an approved follow-up. Name the three functions; may it approve a new intrusive action itself?",
-      "AI က သက်ဆိုင်သော Incident Report များရွေး၊ နည်းပညာမကျွမ်းကျင်သူများ နားလည်စေရန် Conclusion ပြန်ရှင်းပြီး အတည်ပြု Follow-up စီစဉ်ပါတယ်။ Function သုံးမျိုး အမည်ပေးပါ။ အရေးကြီး Action အသစ်ကို ကိုယ်တိုင် အတည်ပြုနိုင်သလား။"
+      "AI selects relevant incident reports, rewrites the conclusion for nontechnical staff and carries out an approved follow-up action. Name the three functions; may it approve a new intrusive action itself?",
+      "AI က သက်ဆိုင်သော Incident Report များရွေး၊ နည်းပညာမကျွမ်းကျင်သူများ နားလည်စေရန် Conclusion ပြန်ရှင်းပြီး အတည်ပြု Follow-up Action ကို ကိုယ်တိုင် ဆောင်ရွက်ပါတယ်။ Function သုံးမျိုး အမည်ပေးပါ။ အရေးကြီး Action အသစ်ကို ကိုယ်တိုင် အတည်ပြုနိုင်သလား။"
     ],
     "answer": [
       "Curation, Clarification and Coordination respectively. No; accountable authorization and safeguards are separate from the functional capability.",

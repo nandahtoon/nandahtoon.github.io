@@ -1143,10 +1143,10 @@ const gapPracticeRows=[
  ]
 ];
 function gapPracticePanel(){
- const listed=new Set(gapPracticeRows.map(q=>q[0])),timed=new Set(Object.values(window.NOTEBOOK_TIMED_FORMS||{}).flat().map(q=>q.objective));
+ const listed=new Set(gapPracticeRows.map(q=>q[0])),timed=new Set(["A","B","C"].flatMap(f=>window.NOTEBOOK_TIMED_FORMS?.[f]||[]).map(q=>q.objective));
  const missing=[...byId.keys()].filter(id=>!timed.has(id));
  if(missing.length!==17||listed.size!==17||!missing.every(id=>listed.has(id)))return null;
- const p=put(node("details","gap-practice"),node("summary","",t("17 objectives not covered in timed forms","Timed Form များတွင် မပါသော သင်ရိုးအချက် ၁၇ ခု")));
+ const p=put(node("details","gap-practice"),node("summary","",t("17 objectives not covered in Forms A–C","Form A–C တွင် မပါသော သင်ရိုးအချက် ၁၇ ခု")));
  p.append(node("p","",t("Additional original untimed practice, separate from the 95 objective checks. No score, rating, exposure or readiness evidence is recorded.","ရှိပြီးသား Objective Check ၉၅ ခုနဲ့ သီးခြား ကိုယ်ပိုင် အချိန်မသတ်မှတ် လေ့ကျင့်ခန်းများပါ။ အမှတ်၊ Rating၊ Exposure သို့မဟုတ် Readiness အထောက်အထား မသိမ်းပါ။")));
  for(const [i,q] of gapPracticeRows.entries()){
   const page=pages.find(x=>x.row[0]===q[0]);if(!page)continue;
@@ -1157,13 +1157,530 @@ function gapPracticePanel(){
  return p;
 }
 
+
+const activitySuccessRows=[["Discover","Strategic fit, evidence of market relevance, stakeholder satisfaction, and commercial performance where applicable.","မဟာဗျူဟာနှင့် ကိုက်ညီမှု၊ ဈေးကွက်လိုအပ်ချက်ကို ဖြည့်ဆည်းနိုင်မှု၊ သက်ဆိုင်သူများ၏ ကျေနပ်မှုနှင့် သက်ဆိုင်ပါက စီးပွားရေးရလဒ်ကို တိုင်းပါ။"],["Design","Suitability of the design approach, satisfaction with design capability, innovation outcomes, utility/warranty requirements met, and spending efficiency.","Design ချဉ်းကပ်ပုံ သင့်တော်မှု၊ Design စွမ်းဆောင်ရည်အပေါ် ကျေနပ်မှု၊ ဆန်းသစ်တီထွင်မှုရလဒ်၊ Utility/Warranty လိုအပ်ချက်များ ပြည့်မီမှုနှင့် အသုံးစရိတ်ထိရောက်မှုကို တိုင်းပါ။"],["Acquire","Acquisition cost efficiency, supplier performance, resource availability, and procurement/governance compliance.","အရင်းအမြစ်ရယူရာတွင် ကုန်ကျစရိတ်ထိရောက်မှု၊ Supplier စွမ်းဆောင်ရည်၊ လိုအပ်သည့်အရင်းအမြစ် ရရှိနိုင်မှု၊ ဝယ်ယူမှုစည်းမျဉ်းနှင့် Governance သတ်မှတ်ချက် လိုက်နာမှုကို တိုင်းပါ။"],["Build","Verified output quality, build cycle time, fit to specifications and roadmap, and stakeholder satisfaction.","တည်ဆောက်ပြီးရလဒ်၏ စစ်ဆေးအတည်ပြုထားသော အရည်အသွေး၊ Build ကြာချိန်၊ Specification/Roadmap နှင့် ကိုက်ညီမှု၊ သက်ဆိုင်သူများ၏ ကျေနပ်မှုကို တိုင်းပါ။"],["Transition","Smooth rollout, user readiness, release disruption, fit to expectations, and failure or rollback rate.","Rollout ချောမွေ့မှု၊ အသုံးပြုသူအသင့်ဖြစ်မှု၊ Release ကြောင့် ဝန်ဆောင်မှုထိခိုက်မှု၊ သက်ဆိုင်သူမျှော်လင့်ချက်နှင့် ကိုက်ညီမှု၊ မအောင်မြင်မှု သို့မဟုတ် Rollback ဖြစ်နှုန်းကို တိုင်းပါ။"],["Operate","Monitoring coverage and effectiveness, reliability/security, incident frequency and impact, roadmap adherence, stakeholder satisfaction.","Monitoring လွှမ်းခြုံမှုနှင့် အသုံးဝင်ထိရောက်မှု၊ ယုံကြည်စိတ်ချရမှုနှင့် လုံခြုံမှု၊ Incident ဖြစ်နှုန်းနှင့် ထိခိုက်မှု၊ Roadmap နှင့် ကိုက်ညီမှု၊ သက်ဆိုင်သူကျေနပ်မှုကို တိုင်းပါ။"],["Deliver","Efficient onboarding/offboarding, timely and accurate service actions, SLA attainment, customer satisfaction.","ဝန်ဆောင်မှု စတင်အသုံးပြုခြင်းနှင့် ရပ်ဆိုင်းခြင်းလုပ်ငန်း ထိရောက်မှု၊ Service Action များ အချိန်မီ မှန်ကန်စွာပြီးမြောက်မှု၊ SLA ပစ်မှတ် ပြည့်မီမှု၊ Customer ကျေနပ်မှုကို တိုင်းပါ။"],["Support","Restoration speed, incident/disaster impact, support-event SLA attainment, customer/user satisfaction, strategy/policy alignment.","ဝန်ဆောင်မှုပြန်ရရှိမြန်ဆန်မှု၊ Incident/Disaster ထိခိုက်မှု၊ Support လုပ်ငန်းအတွက် SLA ပြည့်မီမှု၊ Customer/User ကျေနပ်မှုနှင့် မဟာဗျူဟာ၊ မူဝါဒများနှင့် ကိုက်ညီမှုကို တိုင်းပါ။"]];
+function activitySuccessPanel(){
+ const d=put(node("details","activity-success-metrics"),node("summary","",t("Eight activity success measures","Activity ရှစ်မျိုး၏ အောင်မြင်မှု တိုင်းတာချက်များ")));
+ d.append(node("p","",t("These potential measures are contextual, not mandatory assignments. Reliability, satisfaction and SLA may appear in different activities; select indicators by intended outcome. The employee-access examples illustrate this distinction.","ဤတိုင်းတာချက်များသည် အခြေအနေအရ ရွေးချယ်သုံးနိုင်သော ဥပမာများပါ။ Reliability၊ ကျေနပ်မှု၊ SLA စသည်တို့ကို Activity အမျိုးမျိုးတွင် သုံးနိုင်ပါတယ်။ ရည်ရွယ်ရလဒ်ကို အကောင်းဆုံးဖော်ပြသော Indicator ရွေးပါ။ ဝန်ထမ်း Access Service ဥပမာက ဒီကွာခြားချက်ကို ရှင်းပြပါတယ်။")));
+ for(const [name,en,mm] of activitySuccessRows){const row=put(node("section","activity-success-row"),node("h4","",name),node("p","",t(en,mm)));row.dataset.activity=name;d.append(row)}return d;
+}
+function definitionRecallPanel(){
+ const d=put(node("details","definition-recall"),node("summary","",t("52 BL1 objectives · definition recall","BL1 သင်ရိုးအချက် ၅၂ ခု · အဓိပ္ပါယ် ပြန်မှတ်ရန်")));
+ d.append(node("p","",t("Recall the exact concept, then open the objective to explain it without notes. Apply it in untimed learning checks. Validate with genuinely fresh timed practice: 38/40 is your personal 95% goal; 40/40 is a stretch, not a guarantee.","အယူအဆ အတိအကျကို ပြန်မှတ်ပြီး သင်ရိုးအချက်ဖွင့်ကာ မှတ်စုမကြည့်ဘဲ ရှင်းပြပါ။ Untimed Check နှင့် လက်တွေ့အသုံးချပါ။ မတွေ့ဖူးသေးသော Timed Practice နှင့် စစ်ပါ။ ၃၈/၄၀ က ကိုယ်ပိုင် ၉၅% ရည်မှန်းချက်၊ ၄၀/၄၀ က ပိုမြင့်သော ရည်မှန်းချက်ဖြစ်ပြီး အာမခံချက် မဟုတ်ပါ။")));
+ for(const page of pages.filter(p=>p.row[2]===1)){const r=page.row,b=button(r[0]+" · "+t(r[3],r[4]),()=>{toc.close();openPage(pages.indexOf(page))},"readiness-link");b.dataset.recallObjective=r[0];d.append(b)}
+ return d;
+}
+
+
+const examFormatRows=[
+ {
+  "style": "standard",
+  "objective": "1.1.2",
+  "stem": [
+   "A local theatre uses a shared ticketing platform to offer several booking services. What is the platform best described as?",
+   "ပြဇာတ်ရုံက Booking Service များစွာအတွက် Ticketing Platform တစ်ခုကို အသုံးပြုသည်။ Platform ကို ဘယ်လိုဖော်ပြသင့်သလဲ။"
+  ],
+  "correct": 0,
+  "choices": [
+   [
+    "A product supplying capabilities for services",
+    "Service များအတွက် စွမ်းဆောင်နိုင်မှု ပေးသော Product",
+    "A product combines resources to offer value; several services may use it.",
+    "Product က တန်ဖိုးပေးနိုင်မည့် Resource များ ပေါင်းစပ်ထားပြီး Service များစွာ သုံးနိုင်ပါတယ်။"
+   ],
+   [
+    "The consumer's achieved outcome",
+    "Consumer ရရှိသည့် Outcome",
+    "An outcome is a resulting change, not the platform.",
+    "Outcome က ဖြစ်လာတဲ့ ပြောင်းလဲမှုဖြစ်ပြီး Platform မဟုတ်ပါ။"
+   ],
+   [
+    "The service relationship itself",
+    "Service Relationship ကိုယ်တိုင်",
+    "A relationship involves interactions and responsibilities.",
+    "Relationship မှာ ဆက်သွယ်မှုနဲ့ တာဝန်များ ပါပါတယ်။"
+   ],
+   [
+    "A service level describing availability",
+    "Availability ဖော်ပြသော Service Level",
+    "A service level describes quality with measures.",
+    "Service Level က Quality ကို တိုင်းတာချက်နဲ့ ဖော်ပြပါတယ်။"
+   ]
+  ]
+ },
+ {
+  "style": "standard",
+  "objective": "1.3.2",
+  "stem": [
+   "A courier company identifies the possibility that a future network outage would prevent deliveries. What concept is the outage possibility?",
+   "Courier Company က အနာဂတ်မှာ Network ပြတ်တောက်ပြီး ပစ္စည်းမပို့နိုင်တော့မည့် အခြေအနေ ဖြစ်နိုင်ကြောင်း တွေ့ရှိသည်။ ထိုဖြစ်နိုင်သည့် ပြတ်တောက်မှုက ဘယ်အယူအဆလဲ။"
+  ],
+  "correct": 1,
+  "choices": [
+   [
+    "An incident",
+    "Incident",
+    "An incident involves actual service interruption or reduced quality.",
+    "Incident က Service အမှန်တကယ် ပြတ်တောက်ခြင်း သို့မဟုတ် Quality ကျဆင်းခြင်းပါ။"
+   ],
+   [
+    "A risk",
+    "Risk",
+    "A possible event that could obstruct an objective is a risk.",
+    "ရည်မှန်းချက် ဟန့်တားနိုင်တဲ့ ဖြစ်ရပ်တစ်ခု ဖြစ်လာနိုင်ခြင်းက Risk ပါ။"
+   ],
+   [
+    "A monetary cost",
+    "ငွေကြေး Cost",
+    "Cost concerns spending, not the potential outage itself.",
+    "Cost က ငွေကြေးအသုံးစရိတ်ဖြစ်ပြီး ဖြစ်လာနိုင်တဲ့ Outage ကိုယ်တိုင် မဟုတ်ပါ။"
+   ],
+   [
+    "An output",
+    "Output",
+    "An output results from an activity, not a possible harmful event.",
+    "Output က Activity မှ ထွက်လာသောအရာဖြစ်ပြီး ထိခိုက်မှု ဖြစ်လာနိုင်ခြင်း မဟုတ်ပါ။"
+   ]
+  ]
+ },
+ {
+  "style": "standard",
+  "objective": "4.4.4",
+  "stem": [
+   "A team installs a new reporting feature in production but keeps it hidden until staff training finishes. Which statement is most accurate?",
+   "Team က Reporting Feature အသစ်ကို Production ထဲတင်ပြီး Staff Training ပြီးသည်အထိ User မသုံးနိုင်အောင် ထားသည်။ ဘယ်ဖော်ပြချက်က အတိကျဆုံးလဲ။"
+  ],
+  "correct": 2,
+  "choices": [
+   [
+    "It is released but not deployed",
+    "Release လုပ်ပြီး Deploy မလုပ်ရသေး",
+    "Production installation is deployment, but the users cannot access it yet.",
+    "Production ထဲ တင်တာက Deployment ပါ။ User မသုံးနိုင်သေးပါ။"
+   ],
+   [
+    "Completing deployment proves the feature is successful",
+    "Deploy ပြီးတာနဲ့ Feature အောင်မြင်ကြောင်း သက်သေပြပြီး",
+    "Deployment does not establish usability or achieved value.",
+    "Deployment ပြီးရုံနဲ့ အသုံးဝင်မှုနဲ့ Value ကို မသက်သေပြပါ။"
+   ],
+   [
+    "It is deployed; release to the intended users is pending",
+    "Deploy လုပ်ပြီး ရည်ရွယ်သော User များအတွက် Release မလုပ်ရသေး",
+    "Deployment places components in an environment; release makes them available for use.",
+    "Deployment က Component ကို Environment ထဲ တင်ပြီး Release က User သုံးနိုင်အောင် လုပ်ပေးပါတယ်။"
+   ],
+   [
+    "It is only a prototype until users access it",
+    "User မသုံးမီ Prototype သာဖြစ်သည်",
+    "A production component can be deployed but unavailable to users.",
+    "Production Component က Deploy လုပ်ပြီး User မသုံးနိုင်သေးတာ ဖြစ်နိုင်ပါတယ်။"
+   ]
+  ]
+ },
+ {
+  "style": "standard",
+  "objective": "4.2.8",
+  "stem": [
+   "A library wants to automate a loan-extension process. Staff discover that borrowers enter the same details three times. What should the team do first?",
+   "စာကြည့်တိုက်က ငှားရက်တိုးခြင်းကို Automate လုပ်လိုသည်။ Borrower များက တူညီသော အချက်အလက်ကို သုံးကြိမ်ဖြည့်ရသည်။ Team က အရင် ဘာလုပ်သင့်သလဲ။"
+  ],
+  "correct": 3,
+  "choices": [
+   [
+    "Automate all three entries separately",
+    "Data Entry သုံးခုလုံး သီးခြား Automate လုပ်ရန်",
+    "Automation could preserve duplication.",
+    "Automation က ထပ်နေတဲ့ အလုပ်ကို ဆက်ထားနိုင်ပါတယ်။"
+   ],
+   [
+    "Replace the process entirely without examining it",
+    "Process ကို မစစ်ဘဲ အားလုံး အစားထိုးရန်",
+    "Assess existing useful work and constraints first.",
+    "လက်ရှိ အသုံးဝင်တဲ့အလုပ်နဲ့ ကန့်သတ်ချက်တွေကို အရင်စစ်ပါ။"
+   ],
+   [
+    "Skip validation to reduce steps",
+    "အဆင့်လျှော့ရန် Validation မလုပ်တော့ရန်",
+    "Essential controls must remain.",
+    "လိုအပ်တဲ့ Control တွေ ဆက်ထားရပါတယ်။"
+   ],
+   [
+    "Remove duplication, retain controls, then automate suitable steps",
+    "ထပ်နေမှု ဖယ်ရှား၊ Control ထိန်းပြီး သင့်တော်သည့်အဆင့်များ Automate လုပ်ရန်",
+    "Optimize the flow before automating suitable work.",
+    "သင့်တော်တဲ့ အလုပ်ကို Automate မလုပ်မီ Flow ကို အရင်ကောင်းအောင် ပြင်ပါ။"
+   ]
+  ]
+ },
+ {
+  "style": "missing-word",
+  "objective": "4.3.2",
+  "stem": [
+   "Complete the statement: When a governing body reviews actual performance against agreed direction, it primarily [?].",
+   "ဝါကျဖြည့်ပါ။ Governing Body က သတ်မှတ်ဦးတည်ချက်နဲ့ လက်တွေ့ Performance ကို ယှဉ်စစ်ရာတွင် အဓိက [?] လုပ်သည်။"
+  ],
+  "correct": 0,
+  "choices": [
+   [
+    "monitors",
+    "Monitor",
+    "Monitor checks performance and compliance against direction.",
+    "Monitor က ဦးတည်ချက်နဲ့ Performance၊ Compliance ကို ယှဉ်စစ်ပါတယ်။"
+   ],
+   [
+    "directs",
+    "Direct",
+    "Direct sets or changes policies and priorities.",
+    "Direct က Policy နဲ့ ဦးစားပေးချက် ချမှတ်ပြင်ဆင်ပါတယ်။"
+   ],
+   [
+    "evaluates options",
+    "ရွေးချယ်စရာများ Evaluate",
+    "Evaluate weighs conditions and choices.",
+    "Evaluate က အခြေအနေနဲ့ ရွေးချယ်စရာများ ချိန်ဆပါတယ်။"
+   ],
+   [
+    "manages daily work",
+    "နေ့စဉ်အလုပ် စီမံ",
+    "Implementation is management, not the oversight activity.",
+    "လက်တွေ့ဆောင်ရွက်မှုက Management ဖြစ်ပြီး ကြီးကြပ်မှု Activity မဟုတ်ပါ။"
+   ]
+  ]
+ },
+ {
+  "style": "missing-word",
+  "objective": "4.5.6",
+  "stem": [
+   "Complete the statement: A necessary precondition for achieving an intended result is a [?].",
+   "ဝါကျဖြည့်ပါ။ ရည်ရွယ်ရလဒ် ရရှိရန် မရှိမဖြစ်လိုအပ်သည့် အခြေအနေသည် [?] ဖြစ်သည်။"
+  ],
+  "correct": 1,
+  "choices": [
+   [
+    "Metric",
+    "Metric",
+    "A metric is a monitored measurement or calculation.",
+    "Metric က စောင့်ကြည့်သည့် တိုင်းတာချက် သို့မဟုတ် တွက်ချက်ချက်ပါ။"
+   ],
+   [
+    "Critical success factor",
+    "Critical Success Factor",
+    "A critical success factor is necessary for achieving the intended result.",
+    "CSF က ရည်ရွယ်ရလဒ်ရဖို့ မရှိမဖြစ်လိုအပ်သော အခြေအနေပါ။"
+   ],
+   [
+    "Target",
+    "Target",
+    "A target sets a desired measured value.",
+    "Target က လိုချင်တဲ့ တိုင်းတာချက်တန်ဖိုး သတ်မှတ်ပါတယ်။"
+   ],
+   [
+    "Procedure",
+    "Procedure",
+    "A procedure describes how work is carried out.",
+    "Procedure က အလုပ်ဆောင်ရွက်ပုံကို ဖော်ပြပါတယ်။"
+   ]
+  ]
+ },
+ {
+  "style": "missing-word",
+  "objective": "5.1.1",
+  "stem": [
+   "Complete the statement: A stream providing internal capabilities that support another stream is an [?] value stream.",
+   "ဝါကျဖြည့်ပါ။ အခြား Stream ကို ပံ့ပိုးနိုင်ရန် အတွင်းပိုင်း Capability ပေးသည့် Stream သည် [?] Value Stream ဖြစ်သည်။"
+  ],
+  "correct": 2,
+  "choices": [
+   [
+    "Core",
+    "Core",
+    "Core streams directly contribute to intended consumer value.",
+    "Core Stream က Consumer အတွက် ရည်ရွယ် Value ကို တိုက်ရိုက်ပံ့ပိုးပါတယ်။"
+   ],
+   [
+    "External",
+    "External",
+    "Sourcing does not determine the core/enabling role.",
+    "Sourcing က Core/Enabling Role ကို မဆုံးဖြတ်ပါ။"
+   ],
+   [
+    "Enabling",
+    "Enabling",
+    "Enabling streams provide capabilities or services used by other streams.",
+    "Enabling Stream က အခြား Stream များ သုံးသော Capability သို့မဟုတ် Service ကို ပေးပါတယ်။"
+   ],
+   [
+    "Collaborative",
+    "Collaborative",
+    "Collaborative describes relationship depth, not a stream type.",
+    "Collaborative က Relationship Depth ဖြစ်ပြီး Stream အမျိုးအစား မဟုတ်ပါ။"
+   ]
+  ]
+ },
+ {
+  "style": "missing-word",
+  "objective": "6.2.2",
+  "stem": [
+   "Complete the statement: In the AI capability model, [?] primarily selects and organizes relevant existing information.",
+   "ဝါကျဖြည့်ပါ။ AI Capability Model တွင် ရှိပြီးသား သက်ဆိုင်ရာ အချက်အလက်ကို ရွေးစုခြင်းက [?] ၏ အဓိကလုပ်ဆောင်မှု ဖြစ်သည်။"
+  ],
+  "correct": 3,
+  "choices": [
+   [
+    "Creation",
+    "Creation",
+    "Creation generates new material.",
+    "Creation က အကြောင်းအရာအသစ် ဖန်တီးပါတယ်။"
+   ],
+   [
+    "Clarification",
+    "Clarification",
+    "Clarification makes meaning understandable.",
+    "Clarification က နားလည်လွယ်အောင် ရှင်းပြပါတယ်။"
+   ],
+   [
+    "Cognition",
+    "Cognition",
+    "Cognition analyzes or reasons about information.",
+    "Cognition က အချက်အလက် သုံးသပ်ဆင်ခြင်ပါတယ်။"
+   ],
+   [
+    "Curation",
+    "Curation",
+    "Curation selects and organizes existing information.",
+    "Curation က ရှိပြီးသား အချက်အလက်ကို ရွေးချယ်စုစည်းပါတယ်။"
+   ]
+  ]
+ },
+ {
+  "style": "list",
+  "objective": "1.4.10",
+  "stem": [
+   "Which TWO statements about relationship depth are correct? Select ONE combination.\n1. Basic relationships may fit standardized services.\n2. Cooperative relationships require joint strategic ownership.\n3. Collaborative relationships can involve joint innovation.\n4. The deepest relationship always delivers the most value.",
+   "Relationship Depth နှင့်ပတ်သက်၍ မှန်သောအချက် နှစ်ခုကို ရွေးပါ။ ပေါင်းစပ်အဖြေ တစ်ခုတည်း ရွေးပါ။\n1. Basic Relationship က စံသတ်မှတ် Service နဲ့ ကိုက်ညီနိုင်သည်။\n2. Cooperative Relationship မှာ မဟာဗျူဟာ ပူးတွဲပိုင်ဆိုင်မှု မဖြစ်မနေလိုသည်။\n3. Collaborative Relationship မှာ ပူးတွဲ Innovation ပါနိုင်သည်။\n4. အနက်ရှိုင်းဆုံး Relationship က အမြဲ Value အများဆုံး ပေးသည်။"
+  ],
+  "correct": 0,
+  "choices": [
+   [
+    "1 and 3",
+    "1 နှင့် 3",
+    "Both fit their relationship depths; context determines suitability.",
+    "နှစ်ခုလုံး မှန်ပါတယ်။ အခြေအနေအရ သင့်တော်မှု ရွေးချယ်ရပါတယ်။"
+   ],
+   [
+    "1 and 2",
+    "1 နှင့် 2",
+    "1 is correct; cooperation does not require joint strategic ownership.",
+    "1 မှန်ပါတယ်။ Cooperative မှာ ပူးတွဲမဟာဗျူဟာပိုင်ဆိုင်မှု မဖြစ်မနေမလိုပါ။"
+   ],
+   [
+    "2 and 4",
+    "2 နှင့် 4",
+    "Neither is correct; deeper is not always better and cooperation does not require joint strategic ownership.",
+    "နှစ်ခုလုံး မှားပါတယ်။ ပိုနက်ရှိုင်းတာ အမြဲပိုကောင်းတာ မဟုတ်ပါ။ Cooperative မှာလည်း ပူးတွဲမဟာဗျူဟာပိုင်ဆိုင်မှု မဖြစ်မနေ မလိုပါ။"
+   ],
+   [
+    "3 and 4",
+    "3 နှင့် 4",
+    "3 is correct; 4 imposes an unjustified universal ranking.",
+    "3 မှန်ပါတယ်။ 4 က Relationship ကို အကန့်အသတ်မရှိ အဆင့်သတ်မှတ်ထားပါတယ်။"
+   ]
+  ]
+ },
+ {
+  "style": "list",
+  "objective": "3.1.1",
+  "stem": [
+   "Which TWO names belong to the ITIL lifecycle activity set? Select ONE combination.\n1. Authorize\n2. Acquire\n3. Test\n4. Deliver",
+   "ITIL Lifecycle Activity အမည်ထဲ ပါသည့် နှစ်ခု ရွေးပါ။ ပေါင်းစပ်အဖြေတစ်ခု ရွေးပါ။\n1. Authorize\n2. Acquire\n3. Test\n4. Deliver"
+  ],
+  "correct": 1,
+  "choices": [
+   [
+    "1 and 2",
+    "1 နှင့် 2",
+    "Acquire is named; Authorize is not one of the eight labels.",
+    "Acquire ပါပါတယ်။ Authorize က Activity အမည် ရှစ်ခုထဲ မပါပါ။"
+   ],
+   [
+    "2 and 4",
+    "2 နှင့် 4",
+    "Acquire and Deliver are both lifecycle activities.",
+    "Acquire နဲ့ Deliver နှစ်ခုလုံး Lifecycle Activity ပါ။"
+   ],
+   [
+    "1 and 3",
+    "1 နှင့် 3",
+    "Authorization and testing are work, not separate named activities.",
+    "Authorization နဲ့ Testing က အလုပ်တွေဖြစ်ပြီး သီးခြား Activity အမည် မဟုတ်ပါ။"
+   ],
+   [
+    "3 and 4",
+    "3 နှင့် 4",
+    "Deliver is named; testing is work within activities.",
+    "Deliver ပါပါတယ်။ Testing က Activity အတွင်း ဆောင်ရွက်နိုင်သော အလုပ်ပါ။"
+   ]
+  ]
+ },
+ {
+  "style": "list",
+  "objective": "4.4.5",
+  "stem": [
+   "Which TWO statements about continuous integration and deployment are correct? Select ONE combination.\n1. Continuous integration combines and verifies changes frequently.\n2. Continuous delivery requires every qualifying change to deploy automatically.\n3. Continuous deployment automatically deploys eligible verified changes.\n4. A production deployment always makes features immediately available to users.",
+   "CI နှင့် Deployment ဆိုင်ရာ မှန်သောအချက် နှစ်ခု ရွေးပါ။ ပေါင်းစပ်အဖြေတစ်ခု ရွေးပါ။\n1. CI က Change တွေ မကြာခဏ ပေါင်းစပ်စစ်ဆေးသည်။\n2. Continuous Delivery မှာ စံပြည့် Change တိုင်း အလိုအလျောက် Deploy လုပ်ရသည်။\n3. Continuous Deployment က စံပြည့်ပြီး စစ်ဆေးထားသော Change တွေကို အလိုအလျောက် Deploy လုပ်သည်။\n4. Production Deployment လုပ်တိုင်း User များ Feature ကို ချက်ချင်းသုံးနိုင်သည်။"
+  ],
+  "correct": 2,
+  "choices": [
+   [
+    "1 and 2",
+    "1 နှင့် 2",
+    "1 is correct; 2 confuses delivery readiness with automatic deployment.",
+    "1 မှန်ပါတယ်။ 2 က Delivery အသင့်ဖြစ်မှုနဲ့ အလိုအလျောက် Deployment ရောထားပါတယ်။"
+   ],
+   [
+    "2 and 4",
+    "2 နှင့် 4",
+    "Delivery retains a deployment decision; deployment alone does not imply release.",
+    "Delivery မှာ Deploy ဆုံးဖြတ်ချက် ရှိသေးပြီး Deploy လုပ်ရုံနဲ့ Release မဖြစ်ပါ။"
+   ],
+   [
+    "1 and 3",
+    "1 နှင့် 3",
+    "Both statements correctly describe their respective techniques.",
+    "နှစ်ခုလုံး သက်ဆိုင်ရာ နည်းလမ်းကို မှန်စွာဖော်ပြပါတယ်။"
+   ],
+   [
+    "3 and 4",
+    "3 နှင့် 4",
+    "3 is correct; 4 ignores the separate release decision.",
+    "3 မှန်ပါတယ်။ 4 က သီးခြား Release ဆုံးဖြတ်ချက်ကို မစဉ်းစားပါ။"
+   ]
+  ]
+ },
+ {
+  "style": "list",
+  "objective": "4.6.1",
+  "stem": [
+   "Which TWO statements reflect the continual improvement model? Select ONE combination.\n1. Completing an improvement ends the need for feedback.\n2. Understand the present position to establish a baseline.\n3. Target measures can be omitted if the team is confident.\n4. Keep improvements relevant as conditions change.",
+   "Continual Improvement Model နှင့် ကိုက်ညီသောအချက်နှစ်ခု ရွေးပါ။ ပေါင်းစပ်အဖြေတစ်ခု ရွေးပါ။\n1. Improvement ပြီးလျှင် Feedback မလိုတော့ပါ။\n2. လက်ရှိ အခြေအနေကို နားလည်ပြီး Baseline သတ်မှတ်ပါ။\n3. Team ယုံကြည်မှုရှိလျှင် Target တိုင်းတာချက် ချန်လှပ်နိုင်သည်။\n4. အခြေအနေပြောင်းလဲလာသည့်အခါ Improvement ကို ဆက်လက်ကိုက်ညီအောင် ထိန်းပါ။"
+  ],
+  "correct": 3,
+  "choices": [
+   [
+    "1 and 2",
+    "1 နှင့် 2",
+    "2 is correct; 1 ends learning too soon.",
+    "2 မှန်ပါတယ်။ 1 က သင်ယူမှု စောစောရပ်ပစ်တာ မှားပါတယ်။"
+   ],
+   [
+    "1 and 3",
+    "1 နှင့် 3",
+    "Feedback and evidence remain essential to sustain improvement.",
+    "Improvement ဆက်ထိန်းရန် Feedback နဲ့ Evidence လိုအပ်ဆဲပါ။"
+   ],
+   [
+    "3 and 4",
+    "3 နှင့် 4",
+    "4 is correct; confidence does not replace evidence against a target.",
+    "4 မှန်ပါတယ်။ ယုံကြည်မှုက Target နဲ့ ယှဉ်သော Evidence ကို အစားမထိုးပါ။"
+   ],
+   [
+    "2 and 4",
+    "2 နှင့် 4",
+    "A baseline supports assessment; ongoing relevance sustains improvement.",
+    "Baseline က အကဲဖြတ်မှုကို ပံ့ပိုးပြီး ကိုက်ညီမှုဆက်ထိန်းခြင်းက Improvement ဆက်ဖြစ်စေပါတယ်။"
+   ]
+  ]
+ },
+ {
+  "style": "negative",
+  "objective": "4.2.7",
+  "stem": [
+   "Which action should NOT be taken when applying Keep it simple and practical to an access request workflow?",
+   "Access Request Workflow မှာ Keep it simple and practical အသုံးချရာတွင် ဘယ်အလုပ်ကို မလုပ်သင့်သလဲ။"
+  ],
+  "correct": 0,
+  "choices": [
+   [
+    "Remove a required audit control simply to reduce steps",
+    "အဆင့်လျှော့ရန် လိုအပ်သော Audit Control ဖယ်ရှား",
+    "Simplicity removes unnecessary work, not necessary controls.",
+    "Simplicity က မလိုအပ်တဲ့ အလုပ်ကို ဖယ်တာဖြစ်ပြီး လိုအပ်တဲ့ Control မဖယ်ပါ။"
+   ],
+   [
+    "Eliminate duplicated data entry",
+    "ထပ်နေသော Data Entry ဖယ်ရှား",
+    "Removing redundancy supports simplicity.",
+    "ထပ်နေမှု ဖယ်ရှားခြင်းက Simplicity ကို ပံ့ပိုးပါတယ်။"
+   ],
+   [
+    "Check whether an approval adds value or manages risk",
+    "Approval က Value ပေးသလား Risk ထိန်းသလား စစ်",
+    "Examining purpose supports sensible simplification.",
+    "အဆင့်ရည်ရွယ်ချက် စစ်ခြင်းက သင့်တော်စွာ ရိုးရှင်းစေပါတယ်။"
+   ],
+   [
+    "Use a clear form requesting only necessary information",
+    "လိုအပ်သော အချက်အလက်သာ တောင်းသော Form သုံး",
+    "A focused form reduces needless effort.",
+    "လိုအပ်တာသာပါတဲ့ Form က မလိုအပ်တဲ့ အလုပ်ကို လျှော့ပေးပါတယ်။"
+   ]
+  ]
+ },
+ {
+  "style": "negative",
+  "objective": "6.2.1",
+  "stem": [
+   "Which action should NOT be permitted in responsible governance of an AI assistant handling service requests?",
+   "Service Request ကို ကူညီဆောင်ရွက်သည့် AI Assistant ကို တာဝန်ယူကြီးကြပ်ရာတွင် ဘယ်အလုပ်ကို ခွင့်မပြုသင့်သလဲ။"
+  ],
+  "correct": 1,
+  "choices": [
+   [
+    "Define authorized action boundaries",
+    "ခွင့်ပြုထားသော လုပ်ဆောင်မှုနယ်ပယ် သတ်မှတ်ရန်",
+    "Boundaries support accountability and control.",
+    "နယ်ပယ်သတ်မှတ်ခြင်းက တာဝန်ခံမှုနဲ့ Control ကို ပံ့ပိုးပါတယ်။"
+   ],
+   [
+    "Allow unverified high-impact actions without accountable authorization",
+    "တာဝန်ခံ ခွင့်ပြုချက်မရှိဘဲ မစစ်ဆေးထားသော ထိခိုက်မှုကြီး အလုပ်များ လုပ်ခွင့်ပြုရန်",
+    "Unverified high-impact actions undermine responsible governance.",
+    "မစစ်ဆေးထားသော ထိခိုက်မှုကြီး အလုပ်ခွင့်ပြုခြင်းက Governance ကို အားနည်းစေပါတယ်။"
+   ],
+   [
+    "Monitor results and investigate unexpected outcomes",
+    "ရလဒ် စောင့်ကြည့်ပြီး မမျှော်လင့် Outcome စုံစမ်းရန်",
+    "Monitoring supports oversight and improvement.",
+    "Monitoring က ကြီးကြပ်မှုနဲ့ တိုးတက်ရေးကို ပံ့ပိုးပါတယ်။"
+   ],
+   [
+    "Protect information and document important decisions",
+    "အချက်အလက် ကာကွယ်ပြီး အရေးကြီး ဆုံးဖြတ်ချက် မှတ်တမ်းတင်ရန်",
+    "Protection and decision records support accountable use.",
+    "အချက်အလက် ကာကွယ်မှုနဲ့ ဆုံးဖြတ်ချက်မှတ်တမ်းက တာဝန်ယူအသုံးပြုမှုကို ပံ့ပိုးပါတယ်။"
+   ]
+  ]
+ }
+];
+function examFormatPanel(){
+ const p=put(node("details","format-trainer"),node("summary","",t("Exam format trainer · 14 original questions","စာမေးပွဲ မေးခွန်းပုံစံ လေ့ကျင့်ရန် · ကိုယ်ပိုင် ၁၄ ခု")));
+ p.append(node("p","",t("Practice the four question formats: Standard, Missing word, List and Negative. For List, choose ONE combination of two true statements. Negative questions are rare; read the qualifier carefully. No timed score or readiness evidence is recorded. No format proportions are claimed.","Standard၊ Missing word၊ List နှင့် Negative မေးခွန်းပုံစံများ လေ့ကျင့်ပါ။ List မှာ မှန်တဲ့အချက်နှစ်ခု ပါသော ပေါင်းစပ်အဖြေတစ်ခုသာ ရွေးပါ။ Negative မေးခွန်း ရှားပြီး မလုပ်သင့်/မမှန်ကို သေချာဖတ်ပါ။ Timed Score သို့မဟုတ် Readiness မှတ်တမ်း မသိမ်းပါ။ စာမေးပွဲတွင် ပါဝင်နှုန်းကို မခန့်မှန်းပါ။")));
+ const styles={"standard":["Standard","Standard"],"missing-word":["Missing word","Missing word"],"list":["List · one combination","List · ပေါင်းစပ်အဖြေတစ်ခု"],"negative":["Negative","Negative"]};
+ for(const [i,r] of examFormatRows.entries()){
+  const page=pages.find(x=>x.row[0]===r.objective);if(!page)continue;
+  const card=questionCard([r.objective,r.stem,r.correct,r.choices],page.chapter[0],950+i,44,t(...styles[r.style]));card.dataset.formatStyle=r.style;p.append(card)
+ }return p;
+}
+
 function readinessGuide(){
  const panel=put(node("details","readiness-guide"),node("summary","",t("40/40 study readiness","၄၀/၄၀ ရည်မှန်းချက်အတွက် ပြင်ဆင်မှု")));
- panel.append(node("p","",t("95/95 mapped objectives means coverage, not proven mastery. Study with 95 objective checks in total (40 module casebook questions + 55 supplemental checks), plus three separate 40-question timed practice forms. These are original learning and practice materials, not official exams.","သင်ရိုးအချက် ၉၅/၉၅ ချိတ်ဆက်ထားခြင်းသည် အကြောင်းအရာ လွှမ်းခြုံမှုဖြစ်ပြီး ကျွမ်းကျင်မှုကို သက်သေမပြပါ။ Module Casebook မေးခွန်း ၄၀ နှင့် ထပ်ဆောင်း Objective Check ၅၅ ခု ပေါင်း၍ လေ့လာရေးစစ်ဆေးချက် စုစုပေါင်း ၉၅ ခု ရှိပါတယ်။ ထို့အပြင် မေးခွန်း ၄၀ စီပါသော အချိန်သတ်မှတ် လေ့ကျင့်ခန်း သုံးစောင် သီးခြားရှိပါတယ်။ ၎င်းတို့သည် ကိုယ်ပိုင်သင်ယူရေး လေ့ကျင့်ခန်းများသာဖြစ်ပြီး တရားဝင်စာမေးပွဲ မဟုတ်ပါ။")));
+ panel.append(node("p","",t("95/95 mapped objectives means coverage, not proven mastery. Study with 95 objective checks in total (40 module casebook questions + 55 supplemental checks), plus four separate 40-question timed practice forms. These are original learning and practice materials, not official exams.","သင်ရိုးအချက် ၉၅/၉၅ ချိတ်ဆက်ထားခြင်းသည် အကြောင်းအရာ လွှမ်းခြုံမှုဖြစ်ပြီး ကျွမ်းကျင်မှုကို သက်သေမပြပါ။ Module Casebook မေးခွန်း ၄၀ နှင့် ထပ်ဆောင်း Objective Check ၅၅ ခု ပေါင်း၍ လေ့လာရေးစစ်ဆေးချက် စုစုပေါင်း ၉၅ ခု ရှိပါတယ်။ ထို့အပြင် မေးခွန်း ၄၀ စီပါသော အချိန်သတ်မှတ် လေ့ကျင့်ခန်း လေးစောင် သီးခြားရှိပါတယ်။ ၎င်းတို့သည် ကိုယ်ပိုင်သင်ယူရေး လေ့ကျင့်ခန်းများသာဖြစ်ပြီး တရားဝင်စာမေးပွဲ မဟုတ်ပါ။")));
  const steps=node("ol","readiness-steps");
  for(const [en,mm] of [["Study all seven syllabus areas and explain every objective without notes. Review missed or guessed answers by category.","သင်ရိုးအပိုင်း ခုနစ်ခုလုံး လေ့လာပြီး မှတ်စုမကြည့်ဘဲ သင်ရိုးအချက်တိုင်း ရှင်းပြပါ။ မှားသော သို့မဟုတ် ခန့်မှန်းသောအဖြေများကို အပိုင်းလိုက် ပြန်လေ့လာပါ။"],["Try 40 questions in 60 minutes without notes. Official pass mark: 26/40. Your stretch goal: 40/40 with no uncertain/flagged answers on a genuinely unseen attempt.","မှတ်စုမကြည့်ဘဲ မေးခွန်း ၄၀ ကို မိနစ် ၆၀ အတွင်း ဖြေပါ။ တရားဝင် အောင်မှတ် ၂၆/၄၀ ဖြစ်ပါတယ်။ ကိုယ်ပိုင် ရည်မှန်းချက်မှာ မတွေ့ဖူးသော မေးခွန်းများကို မသေချာ/မှတ်သားထားသော အဖြေမရှိဘဲ ၄၀/၄၀ ဖြေရန် ဖြစ်ပါတယ်။"],["Use genuinely fresh questions for repeat attempts. A small study pool cannot guarantee disjoint fresh mocks; a repeated score does not prove readiness.","ထပ်မံ စမ်းဖြေရာတွင် တကယ်မတွေ့ဖူးသေးသော မေးခွန်းများ သုံးပါ။ မေးခွန်းရေ အကန့်အသတ်ရှိသော စုစည်းမှုဖြင့် လုံးဝမထပ်သော mock များကို အာမမခံနိုင်ပါ။ ထပ်ဖြေသော အမှတ်က အဆင်သင့်ဖြစ်ကြောင်း မသက်သေပြပါ။"]])steps.append(node("li","",t(en,mm)));
  const a=button(t("Open Notebook timed practice","Notebook အချိန်သတ်မှတ် လေ့ကျင့်မှု ဖွင့်ရန်"),()=>{toc.close();clearTimeout(toolbarTimer);window.NOTEBOOK_TIMED.open(id=>{const i=pages.findIndex(p=>p.row[0]===id);if(i>=0)openPage(i)},timedReviewLearning)},"readiness-link readiness-guide-timed");
- panel.append(steps,node("p","readiness-plan-note",t("Use Timed practice → Next study session for up to five priority concepts. After submitting, review the exact missed concept in each question or use Targeted objective drills below. These study activities do not alter the timed score.","Timed practice → Next study session တွင် ဦးစားပေး အယူအဆ ငါးခုအထိ လေ့လာပါ။ ဖြေဆိုပြီးလျှင် မေးခွန်းတစ်ခုစီရှိ မှားယွင်းခဲ့သော အယူအဆကို ပြန်လေ့လာပါ၊ သို့မဟုတ် အောက်ရှိ Targeted objective drills ကို အသုံးပြုပါ။ ဤလေ့လာမှုများက Timed Score ကို မပြောင်းလဲပါ။")),a,node("small","readiness-note",t("Independent practice. No guaranteed score or certification result.","ကိုယ်ပိုင် လေ့ကျင့်မှုသာ ဖြစ်ပါတယ်။ အမှတ် သို့မဟုတ် အောင်လက်မှတ်ရလဒ် အာမမခံပါ။")));const gap=gapPracticePanel();if(gap)panel.append(gap);return panel;
+ panel.append(steps,node("p","readiness-plan-note",t("Use Timed practice → Next study session for up to five priority concepts. After submitting, review the exact missed concept in each question or use Targeted objective drills below. These study activities do not alter the timed score.","Timed practice → Next study session တွင် ဦးစားပေး အယူအဆ ငါးခုအထိ လေ့လာပါ။ ဖြေဆိုပြီးလျှင် မေးခွန်းတစ်ခုစီရှိ မှားယွင်းခဲ့သော အယူအဆကို ပြန်လေ့လာပါ၊ သို့မဟုတ် အောက်ရှိ Targeted objective drills ကို အသုံးပြုပါ။ ဤလေ့လာမှုများက Timed Score ကို မပြောင်းလဲပါ။")),a,node("small","readiness-note",t("Independent practice. No guaranteed score or certification result.","ကိုယ်ပိုင် လေ့ကျင့်မှုသာ ဖြစ်ပါတယ်။ အမှတ် သို့မဟုတ် အောင်လက်မှတ်ရလဒ် အာမမခံပါ။")));panel.append(definitionRecallPanel(),examFormatPanel());const gap=gapPracticePanel();if(gap)panel.append(gap);return panel;
 }
 
  // Optional original supplementary explanation; no change to numbered objectives or recall state.
@@ -1176,6 +1693,7 @@ function deepLesson(id){
  for(const [key,enLabel,mmLabel,a,b] of [["explanation","Concept in context","အယူအဆကို ပိုနားလည်ရန်",1,2],["example","Workplace example","လုပ်ငန်းခွင် နမူနာ",3,4],["misconception","Common misunderstanding","မကြာခဏ နားလည်မှုလွဲတတ်သည့် အချက်",5,6]]){
   const section=put(node("section","deep-"+key),node("h2","deep-heading",t(enLabel,mmLabel)),node("p","",t(r[a],r[b])));body.append(section);
  }
+ if(id==="4.4.11")body.append(activitySuccessPanel());
  body.append(node("small","deep-note",t("Original learning explanation and illustrative example, not official course wording or an exam question.","ကိုယ်ပိုင် လေ့လာရေးရှင်းလင်းချက်နှင့် သရုပ်ပြနမူနာ ဖြစ်ပါတယ်။ တရားဝင်သင်တန်း စာသား သို့မဟုတ် စာမေးပွဲမေးခွန်း မဟုတ်ပါ။")));
  panel.append(body);return panel;
 }
@@ -1851,7 +2369,7 @@ function fillToc(){
     fullscreen.classList.add("drawer-action");extras.append(fullscreen);
   }
   const sources=button(t("About","အကြောင်း"),()=>{const panel=list.querySelector(".toc-about");if(!panel)return;panel.open=true;const summary=panel.querySelector("summary");summary.focus({preventScroll:true});summary.scrollIntoView({block:"start",inline:"nearest",behavior:"auto"})},"source-access");extras.append(sources);
-  extras.append(node("small","release-label","Notebook v43 · Exam readiness"));
+  extras.append(node("small","release-label","Notebook v44 · Exam readiness"));
   toc.append(extras);fill();
 }
 function showToc(){
