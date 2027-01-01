@@ -1737,7 +1737,8 @@ with sync_playwright() as p:
         dquestion=dmap[qid]
         styles.add(dquestion["style"])
         assert timed.locator(".timed-question").get_attribute("data-question-style")==dquestion["style"]
-        assert timed.locator(".timed-stem").inner_text().strip()==dquestion["stem"].strip()
+        assert timed.locator(".timed-stem").is_visible() and timed.locator(".timed-stem").text_content().strip()==dquestion["stem"].strip()
+        if dquestion["style"]=="list":assert timed.locator(".timed-stem").evaluate("el=>getComputedStyle(el).whiteSpace")== "pre-line"
         assert timed.locator(".timed-choice").count()==4
         assert timed.locator(".timed-rationale,.timed-learning,.format-trainer").count()==0
         timed.locator(f'.timed-choice[data-choice="{dquestion["correct"]}"]').click()
